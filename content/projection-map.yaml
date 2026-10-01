@@ -11100,6 +11100,54 @@ generatedInputs:
               - sections
               - sources
               - limitations
+        - contentRecord:
+            path: content/taxa/Eukaryota/Animalia/Chordata/Vertebrata/Gnathostomata/Osteichthyes/Tetrapoda/Aves/Sphenisciformes/Spheniscidae/Pygoscelis/Pygoscelis_papua
+            key: catalogue-profile
+            inject:
+              colId: 78R2P
+            originalFields:
+              - colId
+              - scientificName
+              - rank
+              - sourceDatasetId
+              - name
+              - reviewStatus
+              - checkedAt
+              - sections
+              - sources
+              - limitations
+        - contentRecord:
+            path: content/taxa/Eukaryota/Animalia/Chordata/Vertebrata/Gnathostomata/Osteichthyes/Tetrapoda/Aves/Sphenisciformes/Spheniscidae/Pygoscelis/Pygoscelis_antarcticus
+            key: catalogue-profile
+            inject:
+              colId: 4QPKS
+            originalFields:
+              - colId
+              - scientificName
+              - rank
+              - sourceDatasetId
+              - name
+              - reviewStatus
+              - checkedAt
+              - sections
+              - sources
+              - limitations
+        - contentRecord:
+            path: content/taxa/Eukaryota/Animalia/Chordata/Vertebrata/Gnathostomata/Osteichthyes/Tetrapoda/Aves/Sphenisciformes/Spheniscidae/Pygoscelis
+            key: catalogue-profile
+            inject:
+              colId: 75VG
+            originalFields:
+              - colId
+              - scientificName
+              - rank
+              - sourceDatasetId
+              - name
+              - reviewStatus
+              - checkedAt
+              - sections
+              - sources
+              - limitations
   data/knowledge/catalogue-dossiers.json:
     encoding: json
     importSemanticSha256: 95d136d762137ecaa6919658bcb042f030c288ef3b60d765bef07c701e60589e
