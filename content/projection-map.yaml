@@ -11292,6 +11292,38 @@ generatedInputs:
               - sections
               - sources
               - limitations
+        - contentRecord:
+            path: content/taxa/Eukaryota/Animalia/Chordata/Vertebrata/Gnathostomata/Osteichthyes/Tetrapoda/Reptilia/Testudines/Cryptodira/Chelonioidea/Cheloniidae/Chelonia
+            key: catalogue-profile
+            inject:
+              colId: 3MPC
+            originalFields:
+              - colId
+              - scientificName
+              - rank
+              - sourceDatasetId
+              - name
+              - reviewStatus
+              - checkedAt
+              - sections
+              - sources
+              - limitations
+        - contentRecord:
+            path: content/taxa/Eukaryota/Animalia/Chordata/Vertebrata/Gnathostomata/Osteichthyes/Tetrapoda/Reptilia/Testudines/Cryptodira/Chelonioidea/Cheloniidae/Chelonia/Chelonia_mydas
+            key: catalogue-profile
+            inject:
+              colId: TVGD
+            originalFields:
+              - colId
+              - scientificName
+              - rank
+              - sourceDatasetId
+              - name
+              - reviewStatus
+              - checkedAt
+              - sections
+              - sources
+              - limitations
   data/knowledge/catalogue-dossiers.json:
     encoding: json
     importSemanticSha256: 95d136d762137ecaa6919658bcb042f030c288ef3b60d765bef07c701e60589e
@@ -635283,6 +635315,22 @@ generatedInputs:
             - evidenceSummary
             - confidence
             - referenceIds
+        readerLanguageStatus:
+          contentRecord:
+            path: content/taxa/Eukaryota/Animalia/Chordata/Vertebrata/Gnathostomata/Osteichthyes/Tetrapoda/Aves/Neornithes/Neognathae/Pangalloanserae/Asteriornis
+            key: readerLanguageStatus
+        readerSections:
+          contentRecord:
+            path: content/taxa/Eukaryota/Animalia/Chordata/Vertebrata/Gnathostomata/Osteichthyes/Tetrapoda/Aves/Neornithes/Neognathae/Pangalloanserae/Asteriornis
+            key: readerSections
+        readerSources:
+          contentRecord:
+            path: content/taxa/Eukaryota/Animalia/Chordata/Vertebrata/Gnathostomata/Osteichthyes/Tetrapoda/Aves/Neornithes/Neognathae/Pangalloanserae/Asteriornis
+            key: readerSources
+        readerLimitations:
+          contentRecord:
+            path: content/taxa/Eukaryota/Animalia/Chordata/Vertebrata/Gnathostomata/Osteichthyes/Tetrapoda/Aves/Neornithes/Neognathae/Pangalloanserae/Asteriornis
+            key: readerLimitations
       - contentRecord:
           path: content/taxa/Eukaryota/Animalia/Chordata/Vertebrata/Gnathostomata/Osteichthyes/Tetrapoda/Reptilia/Eureptilia/Romeriida/Diapsida/Archosauromorpha/Crocopoda/Archosauriformes/Eucrocopoda/Archosauria/Pseudosuchia/Suchia/Paracrocodylomorpha/Loricata/Crocodylomorpha/Carnufex/Carnufex_carolinensis/research/Carnufex_carolinensis
           key: atlas-profile
@@ -635329,6 +635377,22 @@ generatedInputs:
             - evidenceSummary
             - confidence
             - referenceIds
+        readerLanguageStatus:
+          contentRecord:
+            path: content/taxa/Eukaryota/Animalia/Chordata/Vertebrata/Gnathostomata/Osteichthyes/Tetrapoda/Aves/Neornithes/Neognathae/Pangalloanserae/Asteriornis/Asteriornis_maastrichtensis
+            key: readerLanguageStatus
+        readerSections:
+          contentRecord:
+            path: content/taxa/Eukaryota/Animalia/Chordata/Vertebrata/Gnathostomata/Osteichthyes/Tetrapoda/Aves/Neornithes/Neognathae/Pangalloanserae/Asteriornis/Asteriornis_maastrichtensis
+            key: readerSections
+        readerSources:
+          contentRecord:
+            path: content/taxa/Eukaryota/Animalia/Chordata/Vertebrata/Gnathostomata/Osteichthyes/Tetrapoda/Aves/Neornithes/Neognathae/Pangalloanserae/Asteriornis/Asteriornis_maastrichtensis
+            key: readerSources
+        readerLimitations:
+          contentRecord:
+            path: content/taxa/Eukaryota/Animalia/Chordata/Vertebrata/Gnathostomata/Osteichthyes/Tetrapoda/Aves/Neornithes/Neognathae/Pangalloanserae/Asteriornis/Asteriornis_maastrichtensis
+            key: readerLimitations
   data/packages/archosauria/dinosauria/profiles.source.json:
     encoding: json
     importSemanticSha256: 55f602471e4292271be6f37ac841c46d4473b29f49728cfbdfb2a6ec834abb02
