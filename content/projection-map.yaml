@@ -635515,6 +635515,37 @@ generatedInputs:
             - evidenceSummary
             - confidence
             - referenceIds
+      - contentRecord:
+          path: content/topics/atlas/Gnathostomata/Osteichthyes/Sarcopterygii/Tetrapodomorpha/Tetrapoda/Amniota/Sauropsida/Archosauria/Dinosauria
+          key: atlas-profile
+          inject:
+            id: dinosauria
+            treeNodeId: dinosauria
+          originalFields:
+            - id
+            - treeNodeId
+            - scientificName
+            - commonName
+            - commonNameZh
+            - rank
+            - parentName
+            - extinct
+            - firstAppearance
+            - lastAppearance
+            - rangeEvidenceLevel
+            - rangeReviewStatus
+            - rangeProvisional
+            - geography
+            - overview
+            - ecology
+            - traits
+            - evidenceSummary
+            - confidence
+            - referenceIds
+            - readerLanguageStatus
+            - readerSections
+            - readerSources
+            - readerLimitations
   data/packages/arthropoda/crustaceans-insects/profiles.source.json:
     encoding: json
     importSemanticSha256: 046f242d0f6f3b8d8365f0ead5990b744117d051c9263443ad79a68174a553e0
