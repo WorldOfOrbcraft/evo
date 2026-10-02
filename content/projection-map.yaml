@@ -2877,6 +2877,22 @@ generatedInputs:
               - sources
               - limitations
         - contentRecord:
+            path: content/taxa/Eukaryota/Animalia/Chordata/Vertebrata/Gnathostomata/Osteichthyes/Tetrapoda/Aves/Accipitriformes/Cathartidae/Vultur
+            key: catalogue-profile
+            inject:
+              colId: 87CF
+            originalFields:
+              - colId
+              - scientificName
+              - rank
+              - sourceDatasetId
+              - name
+              - reviewStatus
+              - checkedAt
+              - sections
+              - sources
+              - limitations
+        - contentRecord:
             path: content/taxa/Eukaryota/Animalia/Chordata/Vertebrata/Gnathostomata/Osteichthyes/Tetrapoda/Aves/Sphenisciformes/Spheniscidae/Aptenodytes/Aptenodytes_forsteri
             key: catalogue-profile
             inject:
@@ -11313,6 +11329,38 @@ generatedInputs:
             key: catalogue-profile
             inject:
               colId: TVGD
+            originalFields:
+              - colId
+              - scientificName
+              - rank
+              - sourceDatasetId
+              - name
+              - reviewStatus
+              - checkedAt
+              - sections
+              - sources
+              - limitations
+        - contentRecord:
+            path: content/taxa/Eukaryota/Animalia/Chordata/Vertebrata/Gnathostomata/Osteichthyes/Tetrapoda/Reptilia/Testudines/Cryptodira/Chelonioidea/Dermochelyidae/Dermochelys
+            key: catalogue-profile
+            inject:
+              colId: 62PMJ
+            originalFields:
+              - colId
+              - scientificName
+              - rank
+              - sourceDatasetId
+              - name
+              - reviewStatus
+              - checkedAt
+              - sections
+              - sources
+              - limitations
+        - contentRecord:
+            path: content/taxa/Eukaryota/Animalia/Chordata/Vertebrata/Gnathostomata/Osteichthyes/Tetrapoda/Reptilia/Testudines/Cryptodira/Chelonioidea/Dermochelyidae/Dermochelys/Dermochelys_coriacea
+            key: catalogue-profile
+            inject:
+              colId: 34XB9
             originalFields:
               - colId
               - scientificName
