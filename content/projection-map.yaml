@@ -699088,6 +699088,10 @@ generatedInputs:
             path: content/taxa/Eukaryota/Animalia/Chordata/Vertebrata/Gnathostomata/Osteichthyes/Tetrapoda/Reptilia/Eureptilia/Romeriida/Diapsida/Archosauromorpha/Crocopoda/Archosauriformes/Eucrocopoda/Archosauria/Avemetatarsalia/Ornithodira/Dinosauromorpha/Dinosauriformes/Dinosauria/Theropoda/Neotheropoda/Averostra/Tetanurae/Coelurosauria/Tyrannosauroidea/Proceratosauridae/Yutyrannus/Yutyrannus_huali/research/Yutyrannus_huali
             key: field-claim-overrides
             index: 0
+        dinosauria:
+          contentRecord:
+            path: content/topics/atlas/Gnathostomata/Osteichthyes/Sarcopterygii/Tetrapodomorpha/Tetrapoda/Amniota/Sauropsida/Archosauria/Dinosauria
+            key: field-claim-overrides
   data/packages/archosauria/dinosauria/phylogeny/hypotheses.source.json:
     encoding: json
     importSemanticSha256: a34b25760dae6fd6a93597585ab8b90ec3c93753b7fd58a1154486443b9c61c2
