@@ -11372,6 +11372,38 @@ generatedInputs:
               - sections
               - sources
               - limitations
+        - contentRecord:
+            path: content/taxa/Eukaryota/Animalia/Chordata/Vertebrata/Gnathostomata/Osteichthyes/Tetrapoda/Reptilia/Testudines/Cryptodira/Chelonioidea/Cheloniidae/Caretta
+            key: catalogue-profile
+            inject:
+              colId: 3HH4
+            originalFields:
+              - colId
+              - scientificName
+              - rank
+              - sourceDatasetId
+              - name
+              - reviewStatus
+              - checkedAt
+              - sections
+              - sources
+              - limitations
+        - contentRecord:
+            path: content/taxa/Eukaryota/Animalia/Chordata/Vertebrata/Gnathostomata/Osteichthyes/Tetrapoda/Reptilia/Testudines/Cryptodira/Chelonioidea/Cheloniidae/Caretta/Caretta_caretta
+            key: catalogue-profile
+            inject:
+              colId: 69BHK
+            originalFields:
+              - colId
+              - scientificName
+              - rank
+              - sourceDatasetId
+              - name
+              - reviewStatus
+              - checkedAt
+              - sections
+              - sources
+              - limitations
   data/knowledge/catalogue-dossiers.json:
     encoding: json
     importSemanticSha256: 95d136d762137ecaa6919658bcb042f030c288ef3b60d765bef07c701e60589e
