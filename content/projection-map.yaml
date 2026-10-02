@@ -11181,6 +11181,22 @@ generatedInputs:
               - sources
               - limitations
         - contentRecord:
+            path: content/taxa/Eukaryota/Animalia/Chordata/Vertebrata/Gnathostomata/Osteichthyes/Tetrapoda/Aves/Sphenisciformes
+            key: catalogue-profile
+            inject:
+              colId: 44K
+            originalFields:
+              - colId
+              - scientificName
+              - rank
+              - sourceDatasetId
+              - name
+              - reviewStatus
+              - checkedAt
+              - sections
+              - sources
+              - limitations
+        - contentRecord:
             path: content/taxa/Eukaryota/Animalia/Chordata/Vertebrata/Gnathostomata/Osteichthyes/Tetrapoda/Aves/Passeriformes
             key: catalogue-profile
             inject:
