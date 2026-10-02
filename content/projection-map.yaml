@@ -11149,6 +11149,22 @@ generatedInputs:
               - sources
               - limitations
         - contentRecord:
+            path: content/taxa/Eukaryota/Animalia/Chordata/Vertebrata/Gnathostomata/Osteichthyes/Tetrapoda/Aves/Sphenisciformes/Spheniscidae/Pygoscelis/Pygoscelis_adeliae
+            key: catalogue-profile
+            inject:
+              colId: 4QPKQ
+            originalFields:
+              - colId
+              - scientificName
+              - rank
+              - sourceDatasetId
+              - name
+              - reviewStatus
+              - checkedAt
+              - sections
+              - sources
+              - limitations
+        - contentRecord:
             path: content/taxa/Eukaryota/Animalia/Chordata/Vertebrata/Gnathostomata/Osteichthyes/Tetrapoda/Aves/Passeriformes
             key: catalogue-profile
             inject:
