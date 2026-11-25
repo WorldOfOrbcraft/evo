@@ -17,10 +17,11 @@ count and SHA-256, then extracts it. It checks the Web edition, dataset version
 and source commit before publishing. Runtime payloads retain their original
 bytes and integrity descriptors. Static document metadata uses the Vercel host.
 
-Git-triggered Vercel deployments are disabled in `vercel.json`. Source and
-documentation pushes must not accidentally republish an old artifact. Publish
-the verified descriptor explicitly with the scoped CLI; the scope helper is
-also included in the Vercel source allowlist.
+Vercel watches `main`. The ignored build step compares the checked-in artifact
+descriptor with the production `/evo/deployment.json`. A new artifact digest
+with a later packaging timestamp proceeds to the normal build and integrity
+checks. Source-only pushes keep serving the existing artifact. A build is also
+skipped if the production descriptor cannot be read or verified.
 
 This avoids uploading the authoring corpus, private research directories,
 credentials or the full runtime as Vercel source files. It also avoids running
@@ -32,8 +33,8 @@ production output with `npm run build`. Package its public `dist/` contents
 under an `evo/` archive prefix, publish the archive as a GitHub release asset,
 and update the descriptor with the actual URL, bytes, SHA-256, source commit
 and dataset version. Preserve the previous artifact; do not replace an
-existing release asset with different bytes. Deploy again after those fields
-match the new output.
+existing release asset with different bytes. Push the updated descriptor to
+`main` after those fields match the new output.
 
 The former [full reading publication](../archive/docs/full-reading-publication.md)
 procedure is archived and does not authorize republishing the local corpus.

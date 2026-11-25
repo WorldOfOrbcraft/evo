@@ -5,4 +5,5 @@
 !/scripts
 /scripts/*
 !/scripts/deploy-static-artifact.mjs
+!/scripts/ignore-vercel-build.mjs
 !/scripts/publication-scope.mjs
