@@ -98,7 +98,7 @@ export function I18nProvider({ children }: { children: ReactNode }) {
     return interpolate(template, values)
   }, [extendedZh, language])
 
-  const number = useCallback((value: number) => new Intl.NumberFormat(language === 'zh' ? 'zh-CN' : 'en-US').format(value), [language])
+  const number = useMemo(() => new Intl.NumberFormat(language === 'zh' ? 'zh-CN' : 'en-US').format, [language])
   const toggleLanguage = useCallback(() => setLanguage((current) => current === 'en' ? 'zh' : 'en'), [])
   const value = useMemo(() => ({ language, setLanguage, toggleLanguage, t, number }), [language, number, t, toggleLanguage])
 
