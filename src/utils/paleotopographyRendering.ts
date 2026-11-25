@@ -1,4 +1,4 @@
-import { renderElevationPalette, type ElevationGridView } from "@dajiaohuang/orbcraft/terrain"
+import { RasterProjectionCache, renderElevationPalette, type ElevationGridView } from "@dajiaohuang/orbcraft/terrain"
 import { createMapProjection, type MapProjectionId, type MapViewport } from "./mapProjection"
 import type { MapViewState } from "../types"
 
@@ -24,9 +24,11 @@ const palette = [
   [2000, [143, 104, 72]],
   [3600, [232, 226, 209]],
 ] as const
+const projectionCache = new RasterProjectionCache()
 
 export function renderProjectedGrid(grid: ElevationGridView, request: ProjectedGridRequest): Uint8ClampedArray {
   const { width, height, viewport, camera, projectionId } = request
   const projection = createMapProjection(projectionId, camera, viewport)
-  return renderElevationPalette(grid, { projection, projectionId, viewport, width, height }, palette)
+  const key = JSON.stringify([camera.center[0],camera.center[1],camera.zoom])
+  return renderElevationPalette(grid, { projection, projectionId, viewport, width, height }, palette, projectionCache, key)
 }
