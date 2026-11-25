@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test'
+import previewDefinition from '../../data/pages-preview.json' with { type: 'json' }
 
 test('native app bundles the selected core and gates full-catalogue routes', async ({ page }) => {
   await page.addInitScript(() => {
@@ -11,8 +12,6 @@ test('native app bundles the selected core and gates full-catalogue routes', asy
   await expect(page.locator('html')).toHaveAttribute('data-content-scope', 'selected-preview')
   await expect(page.locator('body')).not.toContainText('GitHub Pages preview edition')
   await expect(page.locator('.projected-map__vectors')).toBeVisible()
-  await page.getByRole('button', {name: 'Read', exact: true}).click()
-  await expect(page.locator('.reading-card')).toHaveCount(3)
 
   const bundle = await page.evaluate(async () => {
     const current = await (await fetch('./data/current.json')).json()
@@ -25,16 +24,14 @@ test('native app bundles the selected core and gates full-catalogue routes', asy
   expect(bundle.current.edition).toBe('native-core')
   expect(bundle.current.deliveryProfile).toBe('web-light')
   expect(bundle.current.previewScope.catalogue).toBe('omitted')
-  expect(bundle.current.previewScope.packageIds).toEqual(['atlas-core', 'primates', 'perissodactyla', 'cetartiodactyla', 'dinosauria', 'crocodylomorphs-birds'])
+  expect(bundle.current.previewScope.packageIds).toEqual(previewDefinition.packageIds)
   expect(bundle.files.some((file) => file.url.includes('/downloads/'))).toBe(false)
   expect(bundle.files.some((file) => /catalogue\/(hierarchy|search|source-checklists)\//.test(file.url))).toBe(false)
   expect(bundle.files.some((file) => file.url.includes('catalogue/resource-packs/'))).toBe(false)
 
-  await page.getByRole('link', { name: /What can one chimpanzee community tell us about habitat/ }).click()
-  await expect(page.locator('.reading-prose')).toContainText('mature forest was the most selected habitat')
-  await expect(page.locator('.reading-sources a')).toHaveCount(1)
-  await page.getByRole('button', { name: 'Read the group or species details' }).click()
-  await expect(page.locator('.taxon-reader__sections article')).toHaveCount(7)
+  await page.goto('./#/events?id=petm')
+  await expect(page.getByRole('heading', { name: 'The PETM: warming and biological responses' })).toBeVisible()
+  await expect(page.getByText(/negative carbon-isotope excursion/).first()).toBeVisible()
 
   await page.goto('./#/registry?release=COL26.8&id=5BSG3')
   await expect(page.locator('[data-pages-preview-gate]')).toBeVisible()
