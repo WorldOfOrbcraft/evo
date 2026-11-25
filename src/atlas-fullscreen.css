@@ -20,6 +20,7 @@
 .app-shell--immersive .explorer-timeline { position: absolute; bottom: max(12px, env(safe-area-inset-bottom)); left: 12px; right: 12px; border: 1px solid var(--color-border); border-radius: 12px; overflow: hidden; box-shadow: var(--shadow-lg); }
 .app-shell--immersive .projected-map__viewport { inset: 0; }
 .atlas-tools-window, .map-controls-window { position: absolute; z-index: 1200; top: 12px; right: 12px; max-width: calc(100% - 24px); }
+.atlas-tools-window[open] { z-index: 1900; }
 .map-controls-window { top: 64px; }
 .atlas-tools-window > summary, .map-controls-window > summary { width: fit-content; margin-left: auto; min-height: 44px; padding: 12px; border: 1px solid var(--color-border); border-radius: 10px; background: var(--color-surface); color: var(--color-text); cursor: pointer; font-size: 12px; }
 .app-shell--immersive .stage-toolbar { position: relative; display: flex; flex-wrap: wrap; padding: 12px; gap: 8px; border: 1px solid var(--color-border); border-radius: 10px; box-shadow: var(--shadow-lg); }
@@ -33,8 +34,13 @@
 .app-shell--immersive .explorer-inspector { right: 12px; left: auto; }
 .app-shell--immersive .mobile-panel-close { display: inline-grid; min-width: 44px; min-height: 44px; }
 .app-shell--immersive .explorer-workspace .map-layer-control { display: block; top: 116px; max-height: calc(100% - var(--timeline-height) - 150px); }
+.app-shell--immersive .map-data-alternative { bottom: calc(var(--timeline-height) + 24px); z-index: 1810; }
+.app-shell--immersive .cao-observation-detail { z-index: 1820; }
 .app-shell--immersive .reading-window { position: absolute; top: 116px; right: 12px; bottom: calc(var(--timeline-height) + 30px); height: auto; max-height: none; border: 1px solid var(--color-border); border-radius: 12px; }
 .app-shell--immersive .reading-window.is-collapsed { top: 116px; bottom: auto; }
+@media (min-width: 721px) {
+  .app-shell--immersive .explorer-workspace.is-details-open .map-layer-control { right: 364px; }
+}
 @media (max-width: 720px) {
   .app-shell--immersive .explorer-timeline { max-height: 112px; }
   .app-shell--immersive .projected-map__viewport { inset: 0; }
