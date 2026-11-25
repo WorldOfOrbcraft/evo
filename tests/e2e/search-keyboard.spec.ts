@@ -3,6 +3,7 @@ import { expect, test } from '@playwright/test'
 test('@cross-browser search supports named input, result navigation and focus return', async ({ page }) => {
   await page.addInitScript(() => localStorage.setItem('evo-atlas-language', 'en'))
   await page.goto('./#/catalog')
+  await page.getByRole('button', { name: 'EVO ☰', exact: true }).click()
   const trigger = page.getByRole('button', { name: 'Search', exact: true })
   await trigger.focus()
   await page.keyboard.press('Control+k')
