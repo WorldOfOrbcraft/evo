@@ -12,7 +12,6 @@
 - `src/data-client/nodeMapClient.ts`：按 SHA-256 校验共享后代集合和年代分片，最多缓存四个年代分片。
 - `src/hooks/useNodeMap.ts`：将节点数据绑定到实际海岸线年代和文件 SHA；屏蔽过时请求结果。
 - `src/components/map/NodeMapPanel.tsx`：搜索、直接/后代范围、气泡/网格热力/证据点、来源分类树和 GeoJSON 导出。
-- `src/services/nodeMap.test.ts`、`database/node-map-schema.test.mjs`：查询与数据库约束测试。
 
 ## 请求
 
@@ -89,12 +88,6 @@ matched = unknownAge + outsideTime + missingReconstruction
 ## 验证命令
 
 ```powershell
-rtk npx vitest run src/services/nodeMap.test.ts
-rtk proxy node --test database/node-map-schema.test.mjs
 rtk npm run typecheck
 rtk proxy py -3.13 scripts/node-map-verify.py
-rtk proxy py -3.13 scripts/node-map-test-reconstruction.py
-rtk proxy node scripts/verify-node-map-ui.mjs
 ```
-
-浏览器验证脚本使用 `.git/platform-v2/local/node-map/ui` 的 UI-only Vite 构建，并从 public/dist 读取已有数据，不触发全量科学内容重建。

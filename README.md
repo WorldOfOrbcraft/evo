@@ -7,7 +7,7 @@ Evo Atlas 是双语深时探索应用。以全屏古地图和物种树为入口�
 ## 当前交付
 
 - **Vercel** 提供正式交互应用，路径为 `/evo/`。发布方式与现行归档以[部署说明](docs/vercel-deployment.md)为准。
-- **GitHub Pages** 的项目介绍保留为历史页面，发布工作流已停用。
+- **GitHub Pages** 的项目介绍保留为历史页面，发布工作流已移除。
 - **Wikipedia** 只交付条目链接与匹配依据，不抓取或转载摘要。候选匹配、未确认与可靠映射分别显示，见[链接数据说明](docs/wikipedia-col.md)。
 - **节点地图** 按类群选择加载有来源、可靠分类绑定和兼容重建坐标的化石记录。无映射保持未知；记录数不代表真实多样性，见[查询契约](docs/node-map-query.md)。
 - **本地创作** 通过受控 Turso 接口保存。旧正文、专题和导读已暂停公开交付；保存草稿不代表发布。原生工程保留，移动版本须单独验证。
@@ -20,15 +20,6 @@ Evo Atlas 是双语深时探索应用。以全屏古地图和物种树为入口�
 rtk npm ci
 rtk npm run dev
 rtk npm run typecheck
-rtk npm test
-~~~
-
-只构建和验证介绍页，不读取科学源库：
-
-~~~powershell
-rtk npm run pages:build
-rtk npm run pages:check
-rtk npm run pages:test
 ~~~
 
 应用完整构建使用 `rtk npm run build`；它仍依赖当前冻结科学输入，不等于发布本地 Turso 草稿。修改应用、来源导入或原生工程时，按[贡献说明](CONTRIBUTING.md)运行对应检查。

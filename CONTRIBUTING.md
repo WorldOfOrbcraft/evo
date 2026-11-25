@@ -12,20 +12,12 @@ Follow the [current project scope](docs/project-scope.md). The interactive appli
 
 ## Checks
 
-Use Node.js 22, `rtk npm ci`, then the checks matching the change:
+Use Node.js 22 and install dependencies with `rtk npm ci`. Run `rtk npm run typecheck` for TypeScript changes and `rtk npm run build` to build the application from its frozen inputs. Use the relevant import and data validation commands when changing a scientific source.
 
-~~~powershell
-rtk npm run typecheck
-rtk npm test
-rtk npm run verify:pages
-~~~
-
-`verify:pages` checks the independent introduction and its real browser flows. `verify:web` checks the interactive client and frozen data, reports artifact sizes, and runs browser correctness tests; it does not publish Turso drafts. `npm run test:performance` records map and timeline timings separately. `test:authoring` runs importer replay checks. Native workflows are manual and need native validation; passing Web checks is not native acceptance.
-
-Historical reader tests and reports live in `archive/` and are excluded from routine checks and site output. Existing data and content files still used by generators remain dependencies; do not delete them based only on a retired navigation entry. Preserve original source bytes and hashes. Never overwrite another contributor's work.
+Preserve original source bytes and hashes. Existing data and content still used by generators remain dependencies even if a navigation entry has been retired.
 
 ## Publication
 
-Follow [upload boundaries](docs/project-scope.md) and [Vercel deployment](docs/vercel-deployment.md). Only `dist-pages/` enters Pages. Vercel source upload is constrained by `.vercelignore`; runtime archives must be verified and bound to the actual source revision. Do not publish local databases, credentials, logs, research workspaces or the repository archive.
+Follow [upload boundaries](docs/project-scope.md) and [Vercel deployment](docs/vercel-deployment.md). Vercel source upload is constrained by `.vercelignore`; runtime archives must be verified and bound to the actual source revision. Do not publish local databases, credentials, logs, research workspaces or the repository archive.
 
 This reorganization does not remove old GitHub Releases or Vercel deployments. Remote cleanup beyond current Git files and website delivery needs separate authorization.
