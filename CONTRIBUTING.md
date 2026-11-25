@@ -20,7 +20,7 @@ rtk npm test
 rtk npm run verify:pages
 ~~~
 
-`verify:pages` checks the independent introduction and its real browser flows. `verify:web` checks the full interactive client and existing frozen data; it does not publish Turso drafts. `test:authoring` retains importer replay checks. Native workflows are manual and need native validation; passing Web checks is not native acceptance.
+`verify:pages` checks the independent introduction and its real browser flows. `verify:web` checks the interactive client and frozen data, reports artifact sizes, and runs browser correctness tests; it does not publish Turso drafts. `npm run test:performance` records map and timeline timings separately. `test:authoring` runs importer replay checks. Native workflows are manual and need native validation; passing Web checks is not native acceptance.
 
 Historical reader tests and reports live in `archive/` and are excluded from routine checks and site output. Existing data and content files still used by generators remain dependencies; do not delete them based only on a retired navigation entry. Preserve original source bytes and hashes. Never overwrite another contributor's work.
 

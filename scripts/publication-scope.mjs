@@ -2,6 +2,11 @@ import assert from 'node:assert/strict'
 import { existsSync, lstatSync, readdirSync, readFileSync, rmSync, unlinkSync } from 'node:fs'
 import { join, relative, resolve, sep } from 'node:path'
 
+export const retiredPublicationPaths = [
+  'archive', 'content', 'database', 'docs', 'stories', 'read', 'taxa', 'pbdb',
+  'zh/stories', 'zh/read', 'zh/taxa', 'zh/pbdb', 'wikipedia/abstracts.json',
+]
+
 // Apply only to disposable site outputs. Source archives and authoring state
 // are never accepted deletion roots.
 export function enforcePublicationScope(directory) {
@@ -15,8 +20,7 @@ export function enforcePublicationScope(directory) {
     return result
   }
   // These are retired public projections, not scientific source inputs.
-  for (const path of ['archive', 'content', 'database', 'docs', 'stories', 'read', 'taxa', 'pbdb',
-    'zh/stories', 'zh/read', 'zh/taxa', 'zh/pbdb', 'wikipedia/abstracts.json']) {
+  for (const path of retiredPublicationPaths) {
     const file = target(path)
     if (existsSync(file)) { rmSync(file, { recursive: true, force: true }); removed.push(path) }
   }

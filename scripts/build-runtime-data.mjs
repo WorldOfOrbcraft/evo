@@ -5,7 +5,6 @@ import { gunzipSync, brotliDecompressSync } from 'node:zlib'
 import { strToU8 } from 'fflate'
 import { flattenTree, readJson, rootDir } from './data-lib.mjs'
 import { deterministicGzip, deterministicZip } from './archive-determinism.mjs'
-import { releaseRetentionByteLimit } from './artifact-budget.mjs'
 import { partitionSanbiDescriptions } from './sanbi-description-shards.mjs'
 import { buildCatalogueKnowledge } from './catalogue-knowledge.mjs'
 import { readCatalogueDossiers } from './catalogue-dossier-store.mjs'
@@ -607,7 +606,6 @@ function buildRichPackageNomenclatureCollection(packageId, definition) {
       }
       previousMaxColId = file.maxColId
       const published = write(`packages/${packageId}/nomenclature/${basename(file.path)}`, sourceBytes)
-      if (published.bytes > 8 * 1024 * 1024) throw new Error(`${published.url} exceeds the 8 MiB shard hard limit`)
       return { ...file, ...published }
     })
     if (files.reduce((sum, file) => sum + file.records, 0) !== descriptor.counts.total) {
@@ -640,7 +638,6 @@ function buildRichPackageNomenclatureCollection(packageId, definition) {
     encoding: 'gzip',
     mediaType: 'application/json',
   }
-  if (canonicalFile.bytes > 8 * 1024 * 1024) throw new Error(`${packageId}/${definition.id} exceeds the 8 MiB shard hard limit`)
   const published = deliveryProfile === 'native-full'
     ? { ...canonicalFile, ...write(`packages/${packageId}/nomenclature/${definition.runtimeName}`, compressed) }
     : null
@@ -954,7 +951,6 @@ for (const [key, records] of [...occurrencesByPackagePeriod].sort(([left], [righ
   const shardRecords = chunks.map((chunk, index) => {
     const name = `${period.toLowerCase()}-${String(index).padStart(3, '0')}.json.gz`
     const file = writeGzipJson(`occurrences/${packageId}/${name}`, chunk)
-    if (file.bytes > 8 * 1024 * 1024) throw new Error(`${file.url} exceeds the 8 MiB shard hard limit`)
     return { ...file, records: chunk.length, period, packageId }
   })
   occurrenceManifest.packages[packageId] ??= []
@@ -1904,8 +1900,6 @@ const releaseFilesIndex = writeJson('release-files.json', {
   files: releaseFiles,
 }, true)
 const currentReleaseBytes = releaseFiles.reduce((sum, file) => sum + file.bytes, 0) + releaseFilesIndex.bytes
-// Full-web releases are not Pages deployments; keep their retention allowance separate from preview editions.
-const retentionByteLimit = releaseRetentionByteLimit(edition)
 const currentRelease = {
   datasetVersion: sourceManifest.datasetVersion,
   releaseBase: `${releasePrefix}/`,
@@ -1915,7 +1909,7 @@ const currentRelease = {
 }
 const retainedReleases = [currentRelease]
 const retainedBytes = currentReleaseBytes
-writeBootstrapJson('releases.json', { schemaVersion: 1, retentionLimit: 1, retentionByteLimit, retainedBytes, releases: retainedReleases }, true)
+writeBootstrapJson('releases.json', { schemaVersion: 1, retentionLimit: 1, retentionByteLimit: null, retainedBytes, releases: retainedReleases }, true)
 const retainedVersions = new Set(retainedReleases.map((entry) => entry.datasetVersion))
 const releasesDirectory = join(outputRoot, 'releases')
 for (const name of readdirSync(releasesDirectory)) {

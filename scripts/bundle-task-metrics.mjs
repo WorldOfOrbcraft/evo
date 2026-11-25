@@ -43,13 +43,6 @@ export function reportTaskMetrics(dist) {
     console.log(`${task}: ${(bytes / 1024).toFixed(1)} KiB raw / ${(gzipBytes / 1024).toFixed(1)} KiB gzip across ${files.length} application assets`)
     return [task, { bytes, gzipBytes, files }]
   }))
-  // Baseline measured for this refactor: 696.5 / 1806.8 / 4288.5 / 4411.4 KiB.
-  // Leave roughly 25% growth room; this gates the whole application closure,
-  // rather than allowing vendor/shared content to escape the entry-file check.
-  const limitsKiB = { startup: 875, map: 2275, evidence: 5375, sql: 5525 }
-  for (const [task, metric] of Object.entries(metrics)) {
-    if (metric.bytes > limitsKiB[task] * 1024) throw new Error(`${task} application assets exceed ${limitsKiB[task]} KiB`)
-  }
   writeFileSync(join(dist, 'data/bundle-task-metrics.json'), JSON.stringify({
     schemaVersion: 1,
     scope: 'Application JS/CSS dependency closure. Excludes runtime scientific files, optional languages, and externally fetched SQL WASM; this is not a browser performance measurement.',

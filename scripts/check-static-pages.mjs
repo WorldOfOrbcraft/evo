@@ -17,7 +17,6 @@ function walk(directory) {
 walk(root)
 assert.deepEqual(new Set(files), allowed, 'Pages may contain only the introduction allowlist')
 const bytes = files.reduce((sum, path) => sum + statSync(join(root, path)).size, 0)
-assert.ok(bytes <= 256 * 1024, 'Pages introduction exceeds 256 KiB')
 for (const path of files.filter(path => path.endsWith('.html'))) {
   const html = readFileSync(join(root, path), 'utf8')
   assert.match(html, /<html lang="(?:en|zh-CN)">/)

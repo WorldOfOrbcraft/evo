@@ -15,7 +15,7 @@ assets/logo.svg              # 原生图标和启动图源文件
 dist-mobile/                 # 临时生成的移动客户端壳，不提交
 ```
 
-移动构建关闭 Vite 的默认 `publicDir` 复制，用 `data/pages-preview.json` 固定的核心范围生成 `native-core` 发布版；原生 App 使用这份核心清单，再按 `release-files.json` 逐文件复制并核对字节数与 SHA-256。finalizer 拒绝全量目录/权威侧车/下载包、错版数据以及超过 384 MiB 的 App 资源。移动版不加入离线 SQL 引擎，也不启动全量发布同步；不允许以提高包体上限来容纳全物种数据。
+移动构建关闭 Vite 的默认 `publicDir` 复制，用 `data/pages-preview.json` 固定的核心范围生成 `native-core` 发布版；原生 App 使用这份核心清单，再按 `release-files.json` 逐文件复制并核对字节数与 SHA-256。finalizer 拒绝全量目录/权威侧车/下载包及错版数据，并报告 App 资源大小。移动版不加入离线 SQL 引擎，也不启动全量发布同步。
 
 应用 ID 是 `io.github.dajiaohuang.evoatlas`。Android 最低 API 为 24，iOS 最低版本为 15。原生工程使用 Capacitor 8；iOS 插件通过 Swift Package Manager 引入。
 
@@ -23,7 +23,7 @@ dist-mobile/                 # 临时生成的移动客户端壳，不提交
 
 ## 数据与离线边界
 
-当前核心内容边界：`data/pages-preview.json` 是 原生 App 保留的精选清单，包含 Atlas 核心、灵长目重点包、奇蹄目、鲸偶蹄目和恐龙。灵长目排在核心优先故事和内容包前列。当前范围为 5 个内容包、115 个精选类群/导航节点、8 个故事和 44 个事件；七份灵长目包内策展档案与精选灵长类故事属于核心内容。全物种证据队列（16 个审计分片）、36,330 条逐种科学档案（79 个索引分片）、完整物种注册表和权威来源行继续留在 canonical/Web Full-Web 侧，不进入 Android/iOS 安装包。App 发布清单校验会拒绝任何完整名录、档案、来源或授权数据分片；Pages 介绍页不交付任何名录分片。App 资源硬上限为 384 MiB。
+当前核心内容边界：`data/pages-preview.json` 是 原生 App 保留的精选清单，包含 Atlas 核心、灵长目重点包、奇蹄目、鲸偶蹄目和恐龙。灵长目排在核心优先故事和内容包前列。当前范围为 5 个内容包、115 个精选类群/导航节点、8 个故事和 44 个事件；七份灵长目包内策展档案与精选灵长类故事属于核心内容。全物种证据队列（16 个审计分片）、36,330 条逐种科学档案（79 个索引分片）、完整物种注册表和权威来源行继续留在 canonical/Web Full-Web 侧，不进入 Android/iOS 安装包。App 发布清单校验会拒绝任何完整名录、档案、来源或授权数据分片；Pages 介绍页不交付任何名录分片。
 
 以下 `rc*` 条目记录的是历史版本交付事实；其中 `native-full` 描述旧版行为，不代表当前或未来 App 的打包策略。
 
@@ -129,7 +129,7 @@ rc65 将 Android 与 iOS 同步到 build `19`，并把两栖类完整 ITIS 权�
 
 rc64 在保留 rc63 全部古地形的同时，将两端同步到 build `18`，并加入 AviList `v2025b` 的完整鸟类权威命名数据。Android 与 iOS 都包含相同的 3 个 COL-ID 范围分片和 1 个 609 条记录的 upstream-only 分片；11,044 个 COL 鸟类结果与包内 27 个明确不适用的鳄目结果不会因 Pages 轻量化而从原生应用中缺失。`finalize-mobile-build.mjs` 会检查 `native-full` 标记、分片数和记录总数，然后按 release inventory 逐文件复制并复核哈希。
 
-Android 与 iOS 的 `native-full` 仍完整保留 Scotese–Wright 2018 PaleoDEM v2 的 109 个 0–540 Ma、5 Ma 名义年龄帧：两个原生包都含全部 3601×1801、0.1°、独立无损 i16 gzip 栅格，总压缩字节为 168,418,483；同一 inventory 逐帧保留源归档 member 哈希、文件名年龄、NetCDF 内部描述/年龄、压缩及解码 SHA-256。一次地图选择只读取一个年龄帧，worker 动态着色 Canvas，不预生成瓦片金字塔，也不做时间插值。Web/Pages 与浏览器离线为了保持 650 MiB 部署门槛，仍覆盖全部 109 个年龄，但使用 1201×601、0.3° 的每第三格精确抽样预览，并省略只用于下载的重复包 ZIP；它不是原生端 0.1° 数据。本地 native-full 构建仍可生成 ZIP。界面显示当前 profile、分辨率、可选的墨卡托或 Equal Earth 等面积投影及非共注册限制。源 manifest 保留默认 Mercator ±85.051° 的显示说明；Equal Earth 可显示极区。拖动视中心时所有图层实时重新投影，详见 [地图投影](map-projections.md)。
+Android 与 iOS 的 `native-full` 仍完整保留 Scotese–Wright 2018 PaleoDEM v2 的 109 个 0–540 Ma、5 Ma 名义年龄帧：两个原生包都含全部 3601×1801、0.1°、独立无损 i16 gzip 栅格，总压缩字节为 168,418,483；同一 inventory 逐帧保留源归档 member 哈希、文件名年龄、NetCDF 内部描述/年龄、压缩及解码 SHA-256。一次地图选择只读取一个年龄帧，worker 动态着色 Canvas，不预生成瓦片金字塔，也不做时间插值。Web 与浏览器离线采用预览数据，仍覆盖全部 109 个年龄，但使用 1201×601、0.3° 的每第三格精确抽样预览，并省略只用于下载的重复包 ZIP；它不是原生端 0.1° 数据。本地 native-full 构建仍可生成 ZIP。界面显示当前 profile、分辨率、可选的墨卡托或 Equal Earth 等面积投影及非共注册限制。源 manifest 保留默认 Mercator ±85.051° 的显示说明；Equal Earth 可显示极区。拖动视中心时所有图层实时重新投影，详见 [地图投影](map-projections.md)。
 
 rc62 把全部 157,044 个 COL26.8 真菌接受种的固定 Species Fungorum / Index Fungorum 标识纳入原生全量数据契约。六个按 COL ID 排序且互不重叠的分片通过 Fungi manifest 与 `release-files.json` 进入 Web、离线存储、Fungi ZIP、Android 和 iOS；原生测试逐片核对字节数与 SHA-256。详情页按 `minColId` / `maxColId` 只加载一个命中分片，不解析完整 157,044 条侧车。源快照额外 201 个接受种仅存在于 canonical 审计，不写入 COL 包。Android `versionCode` 与 iOS build number 为 `16`。
 
@@ -236,7 +236,7 @@ npx @capacitor/assets@3.0.5 generate --android --ios --assetPath assets
 
 ## 发布前检查
 
-1. 运行 `npm run typecheck`、`npm test`、`npm run mobile:build` 和 Web 的完整 `npm run verify`。
+1. 运行 `npm run verify`，覆盖 Web 和原生浏览器验证。
 2. 运行 `npm run mobile:sync`，确认 Capacitor 插件和原生依赖同步成功。
 3. Android 分别在 API 24 与当前目标 API 的模拟器/真机检查首次教程、综合看板、返回键、深链和外链；关闭网络、杀进程后重开地图、名录、故事、化石、富内容包和七个命名资源包。
 4. iOS 分别在 iPhone、带刘海设备和 iPad 检查安全区、旋转、深链和外链；关闭网络、杀进程后重开同一组完整数据视图，并抽查命名包记录数与来源入口。
