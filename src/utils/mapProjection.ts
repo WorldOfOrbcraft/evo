@@ -10,10 +10,10 @@ export type MapProjectionId = Extract<ProjectionId, 'mercator' | 'equal-earth'>
 export type MapViewport = Viewport
 export { MERCATOR_LATITUDE_LIMIT, visiblePointProjector, wrapLongitude } from '@dajiaohuang/orbcraft'
 
-const atlasZoomLimits = { min: 1, max: 6 }
+export const ATLAS_ZOOM_LIMITS = { min: 1, max: 6 }
 
 export function normalizeMapView(view: MapViewState, kind: MapProjectionId): MapViewState {
-  return toLegacyView(normalizeCamera(fromLegacyView(view), kind, atlasZoomLimits))
+  return toLegacyView(normalizeCamera(fromLegacyView(view), kind, ATLAS_ZOOM_LIMITS))
 }
 
 export function createMapProjection(kind: MapProjectionId, view: MapViewState, viewport: MapViewport): GeoProjection {
@@ -27,9 +27,9 @@ export function projectVisiblePoint(projection: GeoProjection, point: [number, n
 export const invertMapPoint = invertPoint
 
 export function panMapView(view: MapViewState, kind: MapProjectionId, viewport: MapViewport, dx: number, dy: number): MapViewState {
-  return toLegacyView(panCamera(fromLegacyView(view), kind, viewport, dx, dy, atlasZoomLimits))
+  return toLegacyView(panCamera(fromLegacyView(view), kind, viewport, dx, dy, ATLAS_ZOOM_LIMITS))
 }
 
 export function zoomMapView(view: MapViewState, kind: MapProjectionId, viewport: MapViewport, zoom: number, anchor: [number, number]): MapViewState {
-  return toLegacyView(zoomCamera(fromLegacyView(view), kind, viewport, zoom, anchor, atlasZoomLimits))
+  return toLegacyView(zoomCamera(fromLegacyView(view), kind, viewport, zoom, anchor, ATLAS_ZOOM_LIMITS))
 }

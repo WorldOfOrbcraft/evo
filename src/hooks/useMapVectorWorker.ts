@@ -57,7 +57,8 @@ export function useMapVectorWorker(enabled: boolean, onFrame: (frame: VectorFram
       const snapshot = state.sent!, target = state.latest
       state.busy = false
       // A stale coastline generation must never be combined with new evidence points.
-      if (target && snapshot.shapes === target.shapes && snapshot.size === target.size && snapshot.projectionId === target.projectionId) {
+      if (target && snapshot.shapes === target.shapes && snapshot.projectionId === target.projectionId
+        && snapshot.size.width === target.size.width && snapshot.size.height === target.size.height && snapshot.ratio === target.ratio) {
         present(message, snapshot); state.displayed = message.id
       } else message.bitmap.close()
       state.pump()
