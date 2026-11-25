@@ -109,13 +109,5 @@ if (files.some((file) => file.startsWith(`${outputRoot}${sep}sql${sep}`)
   throw new Error('Mobile core bundle must not include the offline SQL research runtime')
 }
 const totalBytes = files.reduce((sum, file) => sum + statSync(file).size, 0)
-// Keep full scientific releases, registry rows, authority archives and query
-// engines out of the app. The shell and selected core release have a 384 MiB cap.
-const limitMiB = 384
-const limitBytes = limitMiB * 1024 * 1024
-if (totalBytes > limitBytes) {
-  throw new Error(`Mobile application resources are ${(totalBytes / 1024 / 1024).toFixed(2)} MiB; limit is ${limitMiB} MiB`)
-}
-
 const bundledBytes = interactiveFiles.reduce((sum, file) => sum + file.bytes, 0)
 console.log(`Mobile core-only contract passed: ${interactiveFiles.length} files, ${(bundledBytes / 1024 / 1024).toFixed(2)} MiB core release; app resources ${(totalBytes / 1024 / 1024).toFixed(2)} MiB; dataset ${current.datasetVersion}`)

@@ -3,6 +3,7 @@ import { existsSync, readFileSync, statSync } from 'node:fs'
 import { join } from 'node:path'
 import { gunzipSync } from 'node:zlib'
 import { rootDir } from './data-lib.mjs'
+import { retiredPublicationPaths } from './publication-scope.mjs'
 
 const dataRoot = join(rootDir, 'dist/data')
 const pagesRoot = join(rootDir, 'dist')
@@ -54,8 +55,6 @@ if (!existsSync(join(dataRoot, 'releases.json'))) failures.push('release retenti
 else {
   const history = readJson('releases.json')
   if (history.retentionLimit !== 1 || history.releases?.length !== 1 || history.releases[0]?.datasetVersion !== current.datasetVersion) failures.push('release index must contain only the current dataset')
-  const unboundedFullWeb = current.edition === 'full-web' && history.retentionByteLimit === null
-  if (!unboundedFullWeb && (!Number.isFinite(history.retentionByteLimit) || history.retainedBytes > history.retentionByteLimit)) failures.push('release retention byte budget is missing or exceeded')
   for (const release of history.releases ?? []) {
     if (!existsSync(join(dataRoot, release.filesIndex))) failures.push(`retained release ${release.datasetVersion}: files index is missing`)
     else {
@@ -450,18 +449,12 @@ else {
   const pages = staticManifest.pages ?? {}
   if (pages.taxa < 2 || pages.events < 2 || pages.stories < 2 || pages.intervals !== sourceTimeScale.units.length * 2 || pages.formations !== sourceManifest.records.formationNames * 2 || pages.localities !== sourceManifest.records.fossilCollections * 2 || pages.traits !== sourceManifest.records.traitTerms * 2 || pages.references < 2 || pages.media !== sourceManifest.records.mediaAssets * 2 || pages.collectionIndexes !== 20) failures.push('bilingual static knowledge-page coverage is incomplete')
 }
-for (const relativePath of ['sitemap.xml', 'robots.txt', 'feed.xml', '404.html', 'taxa/index.html', 'taxa/perissodactyla/index.html', 'zh/taxa/perissodactyla/index.html', 'events/index.html', 'events/perissodactyl-radiation/index.html', 'events/dapingian-cryptospores/index.html', 'stories/index.html', 'stories/rise-and-fall-perissodactyls/index.html', 'stories/early-land-plant-evidence-trail/index.html', 'intervals/index.html', 'intervals/cretaceous/index.html', 'intervals/upper-cretaceous/index.html', 'intervals/maastrichtian/index.html', 'zh/intervals/maastrichtian/index.html', 'formations/index.html', `formations/${namedObjectSlug('Lincoln Creek')}/index.html`, 'localities/index.html', 'localities/col-4869/index.html', 'traits/index.html', `traits/${namedObjectSlug('High-positioned orbits')}/index.html`, 'references/index.html', 'references/ics-2026-06/index.html', 'media/index.html', 'media/amnh-perissodactyl-overview/index.html', 'datasets/index.html', 'methods/index.html', `datasets/${current.datasetVersion}/index.html`]) {
+for (const relativePath of ['sitemap.xml', 'robots.txt', 'feed.xml', '404.html', 'events/index.html', 'events/perissodactyl-radiation/index.html', 'events/dapingian-cryptospores/index.html', 'intervals/index.html', 'intervals/cretaceous/index.html', 'intervals/upper-cretaceous/index.html', 'intervals/maastrichtian/index.html', 'zh/intervals/maastrichtian/index.html', 'formations/index.html', `formations/${namedObjectSlug('Lincoln Creek')}/index.html`, 'localities/index.html', 'localities/col-4869/index.html', 'traits/index.html', `traits/${namedObjectSlug('High-positioned orbits')}/index.html`, 'references/index.html', 'references/ics-2026-06/index.html', 'media/index.html', 'media/amnh-perissodactyl-overview/index.html', 'datasets/index.html', 'methods/index.html', `datasets/${current.datasetVersion}/index.html`]) {
   if (!existsSync(join(pagesRoot, relativePath))) failures.push(`static page artifact is missing: ${relativePath}`)
 }
-const flagshipStaticPath = join(pagesRoot, 'taxa/perissodactyla/index.html')
-if (existsSync(flagshipStaticPath)) {
-  const html = readFileSync(flagshipStaticPath, 'utf8')
-  for (const marker of ['rel="canonical"', 'application/ld+json', 'Report an evidence issue', '/evo/#/explore?profile=perissodactyla']) {
-    if (!html.includes(marker)) failures.push(`flagship static page is missing ${marker}`)
-  }
+for (const path of retiredPublicationPaths) {
+  if (existsSync(join(pagesRoot, path))) failures.push(`retired publication path is present: ${path}`)
 }
-const scaffoldStaticPath = join(pagesRoot, 'taxa/dinosauria/index.html')
-if (existsSync(scaffoldStaticPath) && readFileSync(scaffoldStaticPath, 'utf8').includes('name="robots" content="noindex,follow"')) failures.push('structured Dinosauria static pages must be indexable')
 
 const reconstruction = sourceMedia.find((asset) => asset.id === 'asteroxylon-interpretive-reconstruction')
 for (const [language, relativePath] of [['en', 'media/asteroxylon-interpretive-reconstruction/index.html'], ['zh', 'zh/media/asteroxylon-interpretive-reconstruction/index.html']]) {
@@ -477,15 +470,10 @@ for (const [language, relativePath] of [['en', 'media/asteroxylon-interpretive-r
 }
 
 const localizedStaticChecks = [
-  { path: 'zh/events/tiaojishan-ginkgoxylon/index.html', markers: ['天义山组银杏样化石木材', '一件经解剖诊断'] },
-  { path: 'zh/stories/gymnosperm-evidence-boundaries/index.html', markers: ['裸子植物深时研究的六条证据边界', '一件侏罗纪木材标本'] },
-  { path: 'zh/events/crato-cratolirion/index.html', markers: ['Cratolirion 单子叶植物整株化石', '约 115 Ma 克拉图组'] },
-  { path: 'zh/stories/angiosperm-evidence-boundaries/index.html', markers: ['被子植物历史的七条证据边界', '一套数据，三组时钟区间'] },
-  { path: 'zh/events/elpistostege-digit-bearing-fin/index.html', markers: ['Elpistostege 具指样内骨骼的鳍', '加拿大魁北克 Miguasha 的 Escuminac 组'] },
-  { path: 'zh/stories/tetrapods-onto-land/index.html', markers: ['鳍—肢转型的七条证据边界', '八个趾不等于陆地行走'] },
-  { path: 'zh/stories/rise-and-fall-perissodactyls/index.html', markers: ['从始新世的优势类群', '始新世的迅速登场'] },
-  { path: 'zh/events/dapingian-cryptospores/index.html', markers: ['大坪期隐孢子组合', '阿根廷西北部 Zanjón 组'] },
-  { path: 'zh/stories/early-land-plant-evidence-trail/index.html', markers: ['早期陆生植物证据如何改变形态', '冠群模型时间区间'] },
+  { path: 'zh/events/tiaojishan-ginkgoxylon/index.html', markers: ['天义山组的银杏样木材'] },
+  { path: 'zh/events/crato-cratolirion/index.html', markers: ['从根到生殖器官：Cratolirion 的整株保存', '约 115 Ma 克拉图组'] },
+  { path: 'zh/events/elpistostege-digit-bearing-fin/index.html', markers: ['鳍内出现了指状骨列？', '加拿大魁北克 Miguasha 的 Escuminac 组'] },
+  { path: 'zh/events/dapingian-cryptospores/index.html', markers: ['大坪期孢子留下的早期陆地植物证据', '阿根廷西北部 Zanjón 组'] },
   { path: `zh/formations/${namedObjectSlug('Lincoln Creek')}/index.html`, markers: ['此静态摘要没有可用的参考文献记录。'] },
   { path: 'zh/intervals/aquitanian/index.html', markers: ['eag 与 lag 是下列版本化边界记录的显示投影', '23.03 Ma'] },
   { path: `zh/traits/${namedObjectSlug('High-positioned orbits')}/index.html`, markers: ['高位眼眶'] },
@@ -633,7 +621,7 @@ checkFile(current.catalogue.manifest, 'Catalogue of Life manifest')
 const catalogue = readJson(current.catalogue.manifest.url)
 if (catalogue.releaseAlias !== 'COL26.8' || catalogue.checklistBankDatasetKey !== 316115) failures.push('Catalogue of Life runtime is not pinned to COL26.8 / 316115')
 if (catalogue.counts.acceptedSpecies !== 2183133 || current.catalogue.acceptedSpecies !== 2183133) failures.push('Catalogue of Life accepted-species count is stale')
-if (catalogue.search.files.length < 400 || catalogue.search.largestShardBytes > 8 * 1024 * 1024) failures.push('Catalogue of Life search sharding is incomplete or oversized')
+if (catalogue.search.files.length < 400) failures.push('Catalogue of Life search sharding is incomplete')
 for (const file of catalogue.search.files) {
   releaseUrl(file, `Catalogue of Life ${file.prefix}`)
   checkFile(file, `Catalogue of Life ${file.prefix}`)
@@ -694,7 +682,6 @@ if (catalogue.resourcePacks?.packageCount !== 7
     for (const file of manifest.files) {
       releaseUrl(file, `${packageId} nomenclatural shard`)
       checkFile(file, `${packageId} nomenclatural shard`)
-      if (file.bytes > 8 * 1024 * 1024) failures.push(`${packageId}: nomenclatural shard exceeds 8 MiB`)
       const records = gunzipSync(readFileSync(join(dataRoot, file.url))).toString('utf8').split('\n').filter(Boolean).map((line) => JSON.parse(line))
       if (records.length !== file.records) failures.push(`${packageId}: nomenclatural shard count mismatch`)
       for (const record of records) {

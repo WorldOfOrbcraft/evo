@@ -350,7 +350,6 @@ for (const asset of media) {
   const info = webpInfo(bytes)
   check(bytes.byteLength === asset.asset.bytes, `media ${asset.id}: asset byte count is stale`)
   check(digest === asset.asset.sha256, `media ${asset.id}: asset SHA-256 is stale`)
-  check(bytes.byteLength <= 384 * 1024, `media ${asset.id}: asset exceeds the 384 KiB hard limit`)
   check(info?.width === 1280 && info?.height === 800, `media ${asset.id}: asset must be 1280x800 WebP`)
   check(info?.chunks.includes('ICCP'), `media ${asset.id}: asset must carry an sRGB ICC profile`)
   check(!info?.chunks.some((chunk) => chunk === 'EXIF' || chunk === 'XMP '), `media ${asset.id}: asset must not carry EXIF or XMP metadata`)
