@@ -33,7 +33,6 @@ rtk proxy node --env-file=.env.local database/import.mjs --from .git/platform-v2
 rtk proxy node --env-file=.env.local database/import.mjs --from .git/platform-v2/export/<SOURCE_SHA>
 rtk proxy node --env-file=.env.local database/import-taxonomy.mjs --commit <SOURCE_SHA>
 rtk proxy node --env-file=.env.local database/verify-import.mjs --from .git/platform-v2/export/<SOURCE_SHA>
-rtk proxy node --env-file=.env.local database/verify-native.mjs
 ```
 
 上传先读回确定的内容地址，再决定是否写入；固定私有路径、禁止覆盖、最多 6 个并发，每个对象都完整下载核对 SHA-256。数据库逐批事务提交，原生回读比较身份、源文件散列、载荷引用、投影入口和书目依赖。`read-revision.mjs` 真实执行 PostgreSQL → 私有 Blob → 解压 → 唯一修订选择 → 内容散列与身份核验。
@@ -47,12 +46,11 @@ rtk proxy node --env-file=.env.local database/verify-native.mjs
 `0009`–`0015` 为页面模型增量迁移，复用现有科学记录。`0016` 在现有回执表中加入节点草稿操作，本轮只应用到本地 PostgreSQL。`dependency_entity/version/edge/seal` 保存类型化依赖图；`release_page/page_release_seal` 固定发布快照；页面草稿和共享节点草稿分别比较版本，同一节点的双语事实不会各自分叉。新的修订与发布不再要求 Git SHA，历史 SHA 作为迁移出处保留。
 
 ```powershell
-rtk proxy node --env-file=.env.local database/verify-page-model.mjs
 rtk proxy node --env-file=.env.local database/verify-page-index.mjs
 rtk proxy node --env-file=.env.local database/trace-page-dependencies.mjs ffaa640d-c515-5a03-98c2-b91013b04672
 ```
 
-`index-page-dependencies.mjs` 从已核对的节点修订读取私有对象，默认 dry-run 回滚，`--apply` 提交私有图索引。当前只自动适配 catalogue-profile 的阅读聚合；未知内容/资源保持覆盖不全，渲染构建未验证时页面不可发布。原生功能测试的合成记录全部回滚。`trace-page-dependencies.mjs --artifact <sha256> --reverse` 可以查看文件对应的上游页面和用途；未全量索引的旧来源不能据此删除。
+`index-page-dependencies.mjs` 从已核对的节点修订读取私有对象，默认 dry-run 回滚，`--apply` 提交私有图索引。当前只自动适配 catalogue-profile 的阅读聚合；未知内容/资源保持覆盖不全，渲染构建未验证时页面不可发布。`trace-page-dependencies.mjs --artifact <sha256> --reverse` 可以查看文件对应的上游页面和用途；未全量索引的旧来源不能据此删除。
 
 ## 容量与验收
 
