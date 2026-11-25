@@ -14,7 +14,7 @@ The terrain worker retains one checksum-verified grid and inverse-projects viewp
 
 The map toolbar's **Rendering quality** setting chooses the canvas resolution and terrain preview and refinement budgets. **Balanced** is the default; **Performance** lowers those budgets and **High quality** raises them. The setting affects only display resolution.
 
-The Web and native map builds use [Orbcraft 0.3.1](https://github.com/dajiaohuang/orbcraft/releases/tag/v0.3.1) for camera transforms, coastal display geometry and terrain sampling. Run `npm ci` from this checkout. The lockfile verifies the release tarball stored in `vendor/` with its SHA-512 integrity value. The tarball's SHA-256 is `8bafeaa81de57a95d85769882bddb226b85d9f00aca70d6176be6553623a311f`.
+The Web and native map builds use [Orbcraft 0.4.1](https://github.com/dajiaohuang/orbcraft/releases/tag/v0.4.1) for the viewport, camera gestures, coastal display geometry, terrain rendering, map markers, clustering, picking and tooltips. Evo supplies the scientific layers, styling and evidence labels. Run `npm ci` from this checkout. The lockfile verifies the release tarball stored in `vendor/` with its SHA-512 integrity value. The tarball's SHA-256 is `e21f8cf082a156f32165209e9a4c6596d43723d29c20e04cd9b30665cd230e26`.
 
 The source manifest retains its original EPSG:3857 visualization defaults and polar-limit note. These describe the default Mercator presentation, not a restriction on the new Equal Earth renderer. Both source and delivery grids still contain the polar rows. Runtime projection state belongs to the application and does not alter the immutable scientific manifest.
 
