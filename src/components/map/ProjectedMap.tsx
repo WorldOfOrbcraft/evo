@@ -59,13 +59,12 @@ export function ProjectedMap({ timeInteracting = false, projectionId, view, onVi
   const hitsRef = useRef<{ points: ScreenPoint[]; shapes: ShapeHit[] }>({ points: [], shapes: [] })
   const paintCount = useRef(0)
   const latestInputTime = useRef(0)
-  const displayedShapes = useRef(shapes)
   const hoverSequence = useRef(0)
   const hasTerrain = Boolean(terrain)
   const vectorWorker = useMapVectorWorker(!hasTerrain && !fossils.length, (frame, snapshot) => {
     const canvas = canvasRef.current
     const context = canvas?.getContext('2d')
-    if (!canvas || !context) { frame.bitmap.close(); return }
+    if (!canvas || !context) { frame.bitmap.close(); return false }
     const started = performance.now()
     resizeViewportCanvas(canvas, { viewport: snapshot.size, pixelRatio: snapshot.ratio })
     context.resetTransform()
@@ -76,7 +75,6 @@ export function ProjectedMap({ timeInteracting = false, projectionId, view, onVi
     const points = paintMapPoints(context, projection, NO_NODE_POINTS, snapshot.observations, snapshot.nodePoints, markerMode,
       count => t('{count} sampled occurrences', { count }))
     hitsRef.current = { points, shapes: [] }
-    displayedShapes.current = snapshot.shapes
     const elapsed = performance.now() - started
     recordFrame(canvas, snapshot.camera, snapshot.projectionId, points.length, snapshot.nodePoints.length, elapsed,
       [0, 0, elapsed, 0], snapshot.inputTime)
@@ -85,6 +83,7 @@ export function ProjectedMap({ timeInteracting = false, projectionId, view, onVi
     canvas.dataset.drawingMs = frame.drawingMs.toFixed(2)
     canvas.dataset.renderer = 'worker'
     canvas.dataset.renderQuality = snapshot.preview ? 'preview' : 'full'
+    return true
   })
 
   function updateView(next: MapViewState) {
@@ -174,11 +173,8 @@ export function ProjectedMap({ timeInteracting = false, projectionId, view, onVi
     const point = hitAt(x, y)?.point
     if (point) onSelect(point)
     else if (vectorWorker.active) {
-      const scene = displayedShapes.current
-      void vectorWorker.hit(x, y).then(index => {
-        if (scene !== displayedShapes.current) return
-        const point = index === null ? null : scene[index]?.point
-        if (point) onSelect(point)
+      void vectorWorker.hit(x, y).then(shape => {
+        if (shape?.point) onSelect(shape.point)
       })
     }
   })
@@ -188,9 +184,8 @@ export function ProjectedMap({ timeInteracting = false, projectionId, view, onVi
     const [x, y] = pixel
     const hit = hitAt(x, y)
     setTooltip(hit ? { x, y, label: hit.label } : null)
-    if (!hit && vectorWorker.active) void vectorWorker.hit(x, y).then(index => {
+    if (!hit && vectorWorker.active) void vectorWorker.hit(x, y, true).then(shape => {
       if (sequence !== hoverSequence.current) return
-      const shape = index === null ? null : displayedShapes.current[index]
       setTooltip(shape?.label ? { x, y, label: shape.label } : null)
     })
   })
