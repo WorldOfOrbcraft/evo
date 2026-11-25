@@ -1,10 +1,11 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "git": {
-    "deploymentEnabled": false
+    "deploymentEnabled": { "main": true, "**": false }
   },
   "framework": null,
   "installCommand": "node --version",
+  "ignoreCommand": "node scripts/ignore-vercel-build.mjs",
   "buildCommand": "node scripts/deploy-static-artifact.mjs",
   "outputDirectory": "site",
   "redirects": [
