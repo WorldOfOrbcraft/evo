@@ -19,7 +19,7 @@ dist-mobile/                 # 临时生成的移动客户端壳，不提交
 
 应用 ID 是 `io.github.dajiaohuang.evoatlas`。Android 最低 API 为 24，iOS 最低版本为 15。原生工程使用 Capacitor 8；iOS 插件通过 Swift Package Manager 引入。
 
-仓库中的 Android Studio 与 Xcode 项目是可复现的原生壳源工程，不是商店发布证明。应用级 Android/iOS 测试源随工程维护，但 AAB、IPA、签名 Archive、Play Console 和 App Store Connect 发布物均不在仓库中；只有在相应平台工具链、模拟器/真机和商店流程完成后才能声称原生版本已发布。
+仓库中的 Android Studio 与 Xcode 项目是可复现的原生壳源工程，不是商店发布证明。AAB、IPA、签名 Archive、Play Console 和 App Store Connect 发布物均不在仓库中；只有在相应平台工具链、模拟器/真机和商店流程完成后才能声称原生版本已发布。
 
 ## 数据与离线边界
 
@@ -168,16 +168,15 @@ npm ci
 npm run mobile:doctor
 ```
 
-Android 命令行构建需要 JDK 21、Android SDK 36 和工程自带的 Gradle Wrapper；Android Studio 2025.2.1+ 可用于交互开发，但不是命令行构建的前提。iOS 构建必须在 macOS 上使用 Xcode 26+；模拟器测试无需开发团队或生产签名，真机与发布构建才需要相应签名配置。
+Android 命令行构建需要 JDK 21、Android SDK 36 和工程自带的 Gradle Wrapper；Android Studio 2025.2.1+ 可用于交互开发，但不是命令行构建的前提。iOS 构建必须在 macOS 上使用 Xcode 26+；真机与发布构建才需要相应签名配置。
 
 完成 `mobile:sync` 后，可在 `android/` 运行：
 
 ```bash
-./gradlew :app:assembleDebug :app:testDebugUnitTest :app:assembleDebugAndroidTest
-./gradlew :app:connectedDebugAndroidTest
+./gradlew :app:assembleDebug
 ```
 
-Windows 使用 `gradlew.bat`。第二条命令需要已启动的模拟器或测试设备。macOS 的 `.github/workflows/native-ios.yml` 会同步全量资源并运行共享 `App` scheme 的 hosted `AppTests`，不签名、不发布商店；失败时保留 XCTest 结果供诊断。
+Windows 使用 `gradlew.bat`。
 
 ## 构建与同步
 
@@ -236,11 +235,10 @@ npx @capacitor/assets@3.0.5 generate --android --ios --assetPath assets
 
 ## 发布前检查
 
-1. 运行 `npm run verify`，覆盖 Web 和原生浏览器验证。
-2. 运行 `npm run mobile:sync`，确认 Capacitor 插件和原生依赖同步成功。
-3. Android 分别在 API 24 与当前目标 API 的模拟器/真机检查首次教程、综合看板、返回键、深链和外链；关闭网络、杀进程后重开地图、名录、故事、化石、富内容包和七个命名资源包。
-4. iOS 分别在 iPhone、带刘海设备和 iPad 检查安全区、旋转、深链和外链；关闭网络、杀进程后重开同一组完整数据视图，并抽查命名包记录数与来源入口。
-5. 检查应用版本、Android `versionCode`、iOS `CURRENT_PROJECT_VERSION`、隐私说明、商店截图和签名配置。
-6. 以发布模式生成 AAB/Archive，检查安装包不包含签名私钥、令牌、开发服务器地址或未授权第三方资产。
+1. 运行 `npm run mobile:sync`，确认 Capacitor 插件和原生依赖同步成功。
+2. Android 分别在 API 24 与当前目标 API 的模拟器/真机检查首次教程、综合看板、返回键、深链和外链；关闭网络、杀进程后重开地图、名录、故事、化石、富内容包和七个命名资源包。
+3. iOS 分别在 iPhone、带刘海设备和 iPad 检查安全区、旋转、深链和外链；关闭网络、杀进程后重开同一组完整数据视图，并抽查命名包记录数与来源入口。
+4. 检查应用版本、Android `versionCode`、iOS `CURRENT_PROJECT_VERSION`、隐私说明、商店截图和签名配置。
+5. 以发布模式生成 AAB/Archive，检查安装包不包含签名私钥、令牌、开发服务器地址或未授权第三方资产。
 
 仓库只维护可复现的应用工程，不存放商店签名、App Store Connect/Play Console 凭据，也不声称未经真机与商店审核的版本已经发布。

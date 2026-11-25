@@ -15,7 +15,7 @@ GitHub Pages 只介绍应用并提供 Vercel 入口，不发布应用副本、�
 | 目录 | 用途 | 交付范围 |
 | --- | --- | --- |
 | `src/`, `public/`, `config/` | 应用、公共资源、站点入口配置 | 仅构建所需资源和经过核验的公开产物 |
-| `pages/` | GitHub Pages 介绍页模板和样式 | 独立输出到 `dist-pages/` |
+| `pages/` | GitHub Pages 介绍页模板和样式 | 历史介绍页源码 |
 | `scripts/`, `database/`, `backend/` | 构建、数据工具、本地创作和可选查询服务 | 源码随 Git；数据库、凭据和本地回执不上传 |
 | `data/`, `content/` | 冻结科学输入、来源绑定、历史规范文件和构建依赖 | Git 中现有输入保留；不直接上传到 Pages 或 Vercel 源码包 |
 | `docs/` | 当前维护、产品、来源与交付规范 | Git 文档；不是网站正文 |
@@ -28,11 +28,11 @@ GitHub Pages 只介绍应用并提供 Vercel 入口，不发布应用副本、�
 ## 上传边界
 
 1. **Git 主分支**：源码、规范、冻结输入与有追溯清单的文档归档。只暂存本次文件；不包含并行修改、凭据、数据库、生成目录、缓存或本地研究产物。
-2. **GitHub Pages**：发布工作流已停用。`pages:build` 和 `pages:check` 仍可在本地生成及校验历史介绍页。
+2. **GitHub Pages**：保留历史介绍页，发布工作流已移除。
 3. **Vercel**：手动发布按大小和 SHA-256 校验的 Release 产物，使用[部署说明](vercel-deployment.md)中的源文件白名单与验收口径。
 4. **Wikipedia 数据分支**：只发布链接分片和 manifest；保持原子更新和内容哈希。不得把正在使用的分片当旧数据撤下。
 5. **远端撤下**：本轮仅调整 Git 当前文件和网站发布范围。用户明确选择保留旧 GitHub Release 资源与旧 Vercel 部署；它们不在本轮删除范围内。
 
 ## 验证
 
-`rtk npm run verify:pages` 检查介绍页的实际文件、链接、语言、手机布局和旧路径提示。`rtk npm run typecheck` 检查应用类型；应用交互、Wikipedia 与节点地图改动分别运行对应测试。历史阅读站测试仅保留追溯，不再充当 Pages 验收。
+`rtk npm run typecheck` 检查应用类型，`rtk npm run build` 从冻结输入构建应用。数据变更按各来源契约核对。

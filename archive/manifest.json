@@ -922,42 +922,6 @@
       "originalSha256": "b88e08978cc07a1b66bf0c86f6036e7450551413bdcf74cda436dd5f01ea7ba3"
     },
     {
-      "from": "scripts/build-pages.mjs",
-      "to": "archive/scripts/build-pages.mjs",
-      "sha256": "0352ace9e1322511a0a250280a981ce1c2e11445d8ec1deab6d58bdaa3892a03",
-      "originalSha256": "0352ace9e1322511a0a250280a981ce1c2e11445d8ec1deab6d58bdaa3892a03"
-    },
-    {
-      "from": "scripts/check-static-pages.mjs",
-      "to": "archive/scripts/check-static-pages.mjs",
-      "sha256": "871352d1752e47132d88c90737d333ec36ddd5ba67ac164e0e00ca1b396cd5ac",
-      "originalSha256": "871352d1752e47132d88c90737d333ec36ddd5ba67ac164e0e00ca1b396cd5ac"
-    },
-    {
-      "from": "tests/pages/catalogue-changes.spec.ts",
-      "to": "archive/tests/pages/catalogue-changes.spec.ts",
-      "sha256": "4677a989f2165f2dea30b128b6bf8cff3e50515500745ce4db20b0a89a7f08d8",
-      "originalSha256": "4677a989f2165f2dea30b128b6bf8cff3e50515500745ce4db20b0a89a7f08d8"
-    },
-    {
-      "from": "tests/pages/discovery.spec.ts",
-      "to": "archive/tests/pages/discovery.spec.ts",
-      "sha256": "d7b7a8172be1614ebabb28b8a0d3583008c34640af7f5aabee578a497a5b8eb4",
-      "originalSha256": "d7b7a8172be1614ebabb28b8a0d3583008c34640af7f5aabee578a497a5b8eb4"
-    },
-    {
-      "from": "tests/pages/map.spec.ts",
-      "to": "archive/tests/pages/map.spec.ts",
-      "sha256": "2e42d4969d73011ce5eaa673ea81130d5488633551197679df2f2134088566de",
-      "originalSha256": "2e42d4969d73011ce5eaa673ea81130d5488633551197679df2f2134088566de"
-    },
-    {
-      "from": "tests/pages/reading.spec.ts",
-      "to": "archive/tests/pages/reading.spec.ts",
-      "sha256": "7f40ff25e3848c1895dc790069b7eaff29864580b418dfb0b41459980035737c",
-      "originalSha256": "7f40ff25e3848c1895dc790069b7eaff29864580b418dfb0b41459980035737c"
-    },
-    {
       "from": "README.md",
       "to": "archive/root/README.md",
       "sha256": "ae0fe104f1a9ee5bd61489acb8f541cf9b68f50594be8ed38d0698dddfaba0fd",
@@ -1016,12 +980,6 @@
       "to": "archive/src/services/wikipedia.ts",
       "sha256": "56592f232a50db1f4bffb454f96452fc8a0bce216eb4775a6f40ba9169d274a3",
       "originalSha256": "56592f232a50db1f4bffb454f96452fc8a0bce216eb4775a6f40ba9169d274a3"
-    },
-    {
-      "from": "src/services/wikipedia.test.ts",
-      "to": "archive/src/services/wikipedia.test.ts",
-      "sha256": "a8ec1628c38562945ead5dafa9e377d286273a4735cdbab8025e14cd1ad62336",
-      "originalSha256": "a8ec1628c38562945ead5dafa9e377d286273a4735cdbab8025e14cd1ad62336"
     },
     {
       "from": "scripts/archive-project-history.mjs",

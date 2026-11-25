@@ -33,4 +33,4 @@ Files listed in `data/registry/generated-files.json` are generated. Change their
 
 ## 6. Validate and publish
 
-Run `npm run verify`; inspect the generated reading page, direct Explorer state, offline package and evidence-correction link.
+Run `rtk npm run build`; inspect the generated reading page, direct Explorer state, offline package and evidence-correction link.
