@@ -83,4 +83,3 @@ URL、标题或 Wikidata 身份变化以及未处理的异常都会阻止导出�
 `livePageAuditComplete: false`。新快照覆盖 2,429,092 个节点、3,072,870 个链接，
 完整逐链接审核比较为 0 缺失、0 冲突；其余实时复核仍保持待完成。
 
-核对工具的 Node 原生测试使用 `rtk npm run test:links`，与 Vitest 来源重放测试分开。
