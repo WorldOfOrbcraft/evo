@@ -34,6 +34,7 @@ export function GeoTimeline() {
   const playbackAgeRef = useRef(currentAge)
   const [interactionAge, setInteractionAge] = useState<number | null>(null)
   const lastCommit = useRef(0)
+  const activePointerId = useRef<number | null>(null)
   const latestPointerX = useRef<number | null>(null)
   const displayedAge = interactionAge ?? currentAge
 
@@ -50,7 +51,7 @@ export function GeoTimeline() {
   }, [totalMa])
 
   const handlePointerMove = useCallback((e: PointerEvent) => {
-    if (!dragging || !svgRef.current) return
+    if (e.pointerId !== activePointerId.current || !svgRef.current) return
     latestPointerX.current = e.clientX
     if (rafRef.current) return
     rafRef.current = requestAnimationFrame(() => {
@@ -66,9 +67,11 @@ export function GeoTimeline() {
         setTime(age)
       }
     })
-  }, [dragging, xToAge, setTime])
+  }, [xToAge, setTime])
 
   const handlePointerUp = useCallback((event: PointerEvent) => {
+    if (event.pointerId !== activePointerId.current) return
+    activePointerId.current = null
     cancelAnimationFrame(rafRef.current)
     rafRef.current = 0
     if (svgRef.current && event.type !== 'pointercancel') {
@@ -130,9 +133,10 @@ export function GeoTimeline() {
   }, [playing, setTime, speed])
 
   const handleTrackClick = useCallback((e: React.PointerEvent) => {
-    if (!svgRef.current || e.button !== 0 || !e.isPrimary) return
+    if (!svgRef.current || activePointerId.current !== null || e.button !== 0 || !e.isPrimary) return
     e.preventDefault()
     e.currentTarget.setPointerCapture(e.pointerId)
+    activePointerId.current = e.pointerId
     const rect = svgRef.current.getBoundingClientRect()
     const x = e.clientX - rect.left
     const age = xToAge(x, rect.width)
