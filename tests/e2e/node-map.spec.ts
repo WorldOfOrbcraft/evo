@@ -44,6 +44,8 @@ test('real node data: bubble, heatmap, evidence, export, and unknown identity', 
   const projector = visiblePointProjector(createMapProjection('equal-earth', { center, zoom: Number(await canvas.getAttribute('data-zoom')) }, { width: box.width, height: box.height }))
   const hit = result.bubbles.map(bubble => projector([bubble.longitude, bubble.latitude])).find(point => point && point[0] > 40 && point[0] < box.width - 40 && point[1] > 140 && point[1] < box.height - 220)
   expect(hit).toBeTruthy()
+  await page.mouse.move(box.x + hit![0], box.y + hit![1])
+  await expect(canvas.locator('..').getByRole('tooltip')).toContainText(/sampled records/)
   await page.mouse.click(box.x + hit![0], box.y + hit![1])
   await expect(panel).toBeVisible()
   await expect(panel.locator('.node-map-records')).toHaveAttribute('open', '')
@@ -82,7 +84,7 @@ test('a tree node opens its PBDB identity on the map', async ({ page }) => {
   await expect(page.locator('.atlas-view-window').first()).toBeHidden()
 })
 
-test('mobile can find a node, jump to its records and keep the map touchable', async ({ page }) => {
+test('mobile can find a node, jump to its records and keep the map touchable', async ({ page }, testInfo) => {
   await page.setViewportSize({ width: 390, height: 844 })
   await page.goto(`${base}?lang=en#/home?age=65`)
   await page.getByRole('button', { name: 'Taxon map', exact: true }).click()
@@ -97,5 +99,5 @@ test('mobile can find a node, jump to its records and keep the map touchable', a
   await panel.getByRole('button', { name: 'Collapse taxon map' }).click()
   await expect(panel).toHaveCount(0)
   await expect(page.locator('.projected-map__vectors')).toHaveAttribute('data-node-point-count', /^[1-9]\d*$/)
-  await page.screenshot({ path: '.git/platform-v2/local/node-map/mobile-map.png' })
+  await page.screenshot({ path: testInfo.outputPath('mobile-map.png') })
 })
