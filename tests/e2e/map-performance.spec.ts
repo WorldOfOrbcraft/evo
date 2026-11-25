@@ -10,7 +10,7 @@ interface Measurement {
   duration: number
 }
 
-test('measure map and timeline interaction frames', async ({ page }, testInfo) => {
+test('measure map and timeline interaction frames', { tag: '@performance' }, async ({ page }, testInfo) => {
   await page.setViewportSize({ width: 1440, height: 900 })
   await page.goto('./?lang=en#/home?age=0&projection=equal-earth&zoom=2')
   const canvas = page.locator('.projected-map__vectors')

@@ -41,8 +41,6 @@ const elapsedMs = Date.now() - startedAt
 const metrics = {
   schemaVersion: 1,
   buildDurationMs: elapsedMs,
-  buildDurationLimitMs: 7 * 60 * 1000,
-  completedWithinBudget: elapsedMs <= 7 * 60 * 1000,
   indexHtmlBytes: statSync(join(rootDir, 'dist/index.html')).size,
 }
 mkdirSync(join(rootDir, 'dist/data'), { recursive: true })

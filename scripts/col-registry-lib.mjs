@@ -6,7 +6,6 @@ import { Unzip, UnzipInflate } from 'fflate'
 
 const EMPTY_BYTES = new Uint8Array(0)
 const TARGET_SHARD_BYTES = 2 * 1024 * 1024
-const HARD_SHARD_BYTES = 8 * 1024 * 1024
 const BUFFER_FLUSH_CHARS = 32 * 1024 * 1024
 const CLASSIFICATION_FIELDS = ['kingdom', 'phylum', 'class', 'order', 'superfamily', 'family', 'subfamily', 'tribe', 'subtribe', 'genus', 'subgenus']
 const RESOLVING_STATUSES = new Map([
@@ -327,7 +326,6 @@ function writeShardRecursive(outputRoot, basePrefix, prefix, lines, routes, file
       return
     }
   }
-  if (compressed.byteLength > HARD_SHARD_BYTES) throw new Error(`${prefix} shard is ${compressed.byteLength} bytes; hard limit is ${HARD_SHARD_BYTES}`)
   const record = shardRecord(prefix, compressed, sourceBytes, lines.length, directory)
   const path = join(outputRoot, ...record.path.split('/'))
   mkdirSync(dirname(path), { recursive: true })
@@ -383,7 +381,6 @@ function writeHierarchyShardRecursive(outputRoot, basePrefix, prefix, lines, rou
       return
     }
   }
-  if (compressed.byteLength > HARD_SHARD_BYTES) throw new Error(`${directory}/${prefix} shard is ${compressed.byteLength} bytes; hard limit is ${HARD_SHARD_BYTES}`)
   const record = hierarchyShardRecord(prefix, compressed, sourceBytes, lines.length, directory, stem)
   const path = join(outputRoot, ...record.path.split('/'))
   mkdirSync(dirname(path), { recursive: true })

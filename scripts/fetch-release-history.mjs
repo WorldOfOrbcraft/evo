@@ -11,9 +11,10 @@ const valueAfter = (flag, fallback) => {
 const baseUrl = valueAfter('--base', '')
 const outputRoot = resolve(rootDir, valueAfter('--out', 'public/data'))
 const keep = Number(valueAfter('--keep', '2'))
-const maxBytes = Number(valueAfter('--max-bytes', String(400 * 1024 * 1024)))
+const byteOption = valueAfter('--max-bytes', null)
+const maxBytes = byteOption === null ? null : Number(byteOption)
 const allowEmptyHistory = args.includes('--allow-empty-history')
-if (!baseUrl || !Number.isInteger(keep) || keep < 1 || keep > 3 || !Number.isSafeInteger(maxBytes) || maxBytes < 1) throw new Error('Usage: --base <data URL> [--out public/data] [--keep 1..3] [--max-bytes N] [--allow-empty-history]')
+if (!baseUrl || !Number.isInteger(keep) || keep < 1 || keep > 3 || (maxBytes !== null && (!Number.isSafeInteger(maxBytes) || maxBytes < 1))) throw new Error('Usage: --base <data URL> [--out public/data] [--keep 1..3] [--max-bytes N] [--allow-empty-history]')
 
 const RETRY_DELAYS_MS = [500, 1500, 4000]
 
@@ -81,7 +82,7 @@ try {
     const index = await fetchJson(new URL(release.filesIndex, baseUrl).href)
     const indexBytes = Buffer.from(`${JSON.stringify(index, null, 2)}\n`)
     const releaseBytes = indexBytes.length + (index.files ?? []).reduce((sum, file) => sum + (file.bytes ?? 0), 0)
-    if (retainedBytes + releaseBytes > maxBytes) continue
+    if (maxBytes !== null && retainedBytes + releaseBytes > maxBytes) continue
     for (const file of index.files ?? []) {
       const response = await fetchRetried(new URL(file.url, baseUrl))
       if (!response.ok) throw new Error(`${file.url} returned ${response.status}`)

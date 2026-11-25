@@ -4,7 +4,7 @@ import react from '@vitejs/plugin-react'
 export const coreScriptTests = [
   'scripts/application-data.test.mjs',
   'scripts/archive-determinism.test.mjs',
-  'scripts/artifact-budget.test.mjs',
+  'scripts/check-web-artifact.test.mjs',
   'scripts/bundle-task-metrics.test.mjs',
   'scripts/build-content-projections.test.mjs',
   'scripts/build-content-projections.determinism.test.mjs',

@@ -12,7 +12,7 @@ The application still has frozen scientific build inputs and release-pinned stat
 
 ## GitHub Pages
 
-`pages/` retains the bilingual introduction, template and legacy-worker helper. Its standalone generator writes `dist-pages/` with a 256 KiB budget. The Pages publishing workflow is disabled. See [publication scope](project-scope.md).
+`pages/` retains the bilingual introduction, template and legacy-worker helper. Its standalone generator writes `dist-pages/` and reports its file count and size. The Pages publishing workflow is disabled. See [publication scope](project-scope.md).
 
 ## Native and local authoring
 
