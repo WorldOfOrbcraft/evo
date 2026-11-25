@@ -47,7 +47,6 @@ rtk proxy node --env-file=.env.local database/verify-native.mjs
 `0009`–`0015` 为页面模型增量迁移，复用现有科学记录。`0016` 在现有回执表中加入节点草稿操作，本轮只应用到本地 PostgreSQL。`dependency_entity/version/edge/seal` 保存类型化依赖图；`release_page/page_release_seal` 固定发布快照；页面草稿和共享节点草稿分别比较版本，同一节点的双语事实不会各自分叉。新的修订与发布不再要求 Git SHA，历史 SHA 作为迁移出处保留。
 
 ```powershell
-rtk proxy node --test database/page-dependencies.test.mjs
 rtk proxy node --env-file=.env.local database/verify-page-model.mjs
 rtk proxy node --env-file=.env.local database/verify-page-index.mjs
 rtk proxy node --env-file=.env.local database/trace-page-dependencies.mjs ffaa640d-c515-5a03-98c2-b91013b04672

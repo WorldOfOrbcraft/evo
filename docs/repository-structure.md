@@ -10,7 +10,7 @@
 | `pages/`, `config/` | Independent bilingual introduction and the current production/application URLs |
 | `scripts/` | Current application/data builds, verification and retained reproducible import tools |
 | `database/`, `backend/` | Local Turso authoring and optional source-query service; historical migration tools are explicitly labelled |
-| `tests/`, root tool configurations | Current unit, browser, type and build checks |
+| Root tool configurations | TypeScript and application build configuration |
 | `android/`, `ios/` | Preserved native projects with independent validation and release boundaries |
 
 ## Scientific and historical inputs
@@ -19,14 +19,13 @@
 
 `docs/` holds current product, authoring, methods and delivery guidance. `docs/sources/` and `docs/amphibia-content/` retain source ledgers still referenced by importers and recorded provenance. These are not public reading collections.
 
-`archive/manifest.json` records individually verified moves of former designs, migration reports, audits, old reading-site tools/tests and the abandoned Wikipedia summary implementation/snapshot. `originalSha256` identifies the pre-move bytes; `sha256` verifies the archive after any Markdown link adjustment. JSON evidence retains its original bytes. Historical tooling is retained for inspection, not advertised as an executable current workflow.
+`archive/manifest.json` records individually verified moves of former designs, migration reports, audits, old reading-site tools and the abandoned Wikipedia summary implementation/snapshot. `originalSha256` identifies the pre-move bytes; `sha256` verifies the archive after any Markdown link adjustment. JSON evidence retains its original bytes. Historical tooling is retained for inspection, not advertised as an executable current workflow.
 
 ## What uploads where
 
 | Channel | Inputs | Exclusions |
 | --- | --- | --- |
 | Git main | Intended source/doc changes, frozen dependencies and tracked archive | Credentials, databases, local workspaces, caches, generated outputs and unrelated edits |
-| GitHub Pages | Exactly the 11 allowlisted introduction files in `dist-pages/` | Full application, source corpus, scientific shards, old readers and repository archive |
 | Vercel source | `.vercelignore` allowlist: package/config/descriptor and artifact/scope scripts | Entire source and authoring corpus, local databases and archive |
 | Vercel runtime | Verified base + overlay, filtered by `publication-scope.mjs` | Retired node/topic readers, old summary snapshot and map files outside the current map manifest |
 | Wikipedia data branch | Current links-only manifest and addressed shards | Article summaries and authoring material |

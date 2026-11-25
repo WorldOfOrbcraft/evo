@@ -45,28 +45,6 @@ The App does not use the full offline profile: Android and iOS ship only the sel
 
 `/v1/sync/files.ndjson` is the current-release streaming full-data manifest for explicit transfer clients. It emits a bounded manifest header followed by one descriptor per line and intentionally rejects non-current `since` values; the native App does not consume it.
 
-To exercise the real full-release transfer path locally, including descriptor SHA-256 verification and a two-part `Range` resume against the largest resource, run:
-
-```powershell
-go -C backend run ./cmd/evo-bench -data-root .. -full-sync -sync-concurrency 4
-```
-
-This is opt-in because it transfers and hashes the complete current `full` profile. The command reports the pinned dataset version, inventory totals, transferred bytes, mismatches, errors, throughput and resume hash result.
-
-To measure the same flow through a real listening HTTP socket, start `evo-api` and pass its URL; the report labels this as `http-socket` rather than `httptest-in-process`:
-
-```powershell
-go -C backend run ./cmd/evo-bench -full-sync -server-url http://127.0.0.1:8787 -sync-concurrency 4
-```
-
-For query-load evidence through a real listening socket, including search, resident node detail, direct children, sequential lineage and mixed concurrent requests:
-
-```powershell
-go -C backend run ./cmd/evo-bench -server-url http://127.0.0.1:8787 -rounds 50 -concurrency 32
-```
-
-The benchmark discovers `treeNodeCount` from `/v1/capabilities`; it does not use a small fixture or hardcode the tree size. `-server-url` reports client-visible HTTP timings, while server RSS must be sampled separately.
-
 ## Build the deterministic inventory
 
 The server indexes the current `data/` tree without trusting generated checksum metadata as a resource ETag. It hashes each file lazily from the current bytes when sync or resource delivery needs a digest. To create a complete standalone hash-addressed inventory artifact:
@@ -85,11 +63,3 @@ The command walks the exact data tree, calculates SHA-256 with bounded memory, a
 - Evidence responses preserve source-bounded claim, range, reference and uncertainty records already present in `data/`.
 - Map responses expose nearest-frame selection metadata and preserve separate reconstructed geometry, observation and paleotopography resources. No interpolation is introduced.
 - A release reload constructs a new immutable snapshot and swaps it under a lock. The executable uses one startup snapshot; an embedding host can call `Store.Reload` for the same atomic replacement without serving a partially imported version.
-
-## Test
-
-```powershell
-go -C backend test ./...
-```
-
-Tests exercise the current pinned release data for entity queries, evidence, routed name search, children, range/ETag resources, sync descriptors and scene payloads. They are functional checks, not a claim that the underlying scientific release is exhaustive.
