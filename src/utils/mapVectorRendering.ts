@@ -1,7 +1,7 @@
 import { geoGraticule10, geoPath, type GeoProjection } from 'd3'
 import type { MapShape } from '../components/map/mapScene'
 import type { MapViewport } from './mapProjection'
-import { mapDisplayDetail } from './mapDisplayDetail'
+import { mapDisplayDetail } from '@dajiaohuang/orbcraft'
 
 const graticule = geoGraticule10()
 const projectionPath = () => Object.assign(new Path2D(), { beginPath() {} })

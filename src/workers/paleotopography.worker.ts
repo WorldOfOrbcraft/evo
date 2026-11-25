@@ -1,3 +1,4 @@
+import type { ElevationGridView } from '@dajiaohuang/orbcraft/terrain'
 import { gunzipSync } from 'fflate'
 import { renderProjectedGrid, type ProjectedGridRequest } from '../utils/paleotopographyRendering'
 
@@ -13,7 +14,7 @@ interface InitializeMessage {
 
 type RequestMessage = InitializeMessage | ProjectedGridRequest
 
-let gridPromise: Promise<{ values: Int16Array; width: number; height: number }> | null = null
+let gridPromise: Promise<ElevationGridView> | null = null
 
 async function sha256(bytes: ArrayBuffer | Uint8Array): Promise<string> {
   const view = bytes instanceof Uint8Array ? bytes : new Uint8Array(bytes)
@@ -21,7 +22,7 @@ async function sha256(bytes: ArrayBuffer | Uint8Array): Promise<string> {
   return Array.from(new Uint8Array(digest), (value) => value.toString(16).padStart(2, '0')).join('')
 }
 
-async function initialize(message: InitializeMessage) {
+async function initialize(message: InitializeMessage): Promise<ElevationGridView> {
   const response = await fetch(message.url)
   if (!response.ok) throw new Error(`PaleoDEM grid request failed (${response.status})`)
   const wireBytes = new Uint8Array(await response.arrayBuffer())
@@ -39,7 +40,7 @@ async function initialize(message: InitializeMessage) {
   const source = new DataView(decoded.buffer, decoded.byteOffset, decoded.byteLength)
   const values = new Int16Array(message.width * message.height)
   for (let index = 0; index < values.length; index += 1) values[index] = source.getInt16(index * 2, true)
-  return { values, width: message.width, height: message.height }
+  return { values, width: message.width, height: message.height, bounds: [-180, -90, 180, 90] }
 }
 
 self.onmessage = async (event: MessageEvent<RequestMessage>) => {

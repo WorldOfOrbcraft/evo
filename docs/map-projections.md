@@ -12,6 +12,10 @@ While dragging, a cached zoom-dependent geographic display copy reduces line ver
 
 The terrain worker retains one checksum-verified grid and inverse-projects viewport pixels through the same camera transform as vectors. Dragging uses a freshly projected coarse display preview; releasing the pointer refines the viewport. Obsolete worker responses cannot cover a newer camera, and camera/projection changes do not download the grid again. Bilinear spatial colour sampling is retained; geological frames are not interpolated.
 
+The map toolbar's **Rendering quality** setting chooses the canvas resolution and terrain preview and refinement budgets. **Balanced** is the default; **Performance** lowers those budgets and **High quality** raises them. The setting affects only display resolution.
+
+The Web and native map builds use [Orbcraft 0.3.1](https://github.com/dajiaohuang/orbcraft/releases/tag/v0.3.1) for camera transforms, coastal display geometry and terrain sampling. Run `npm ci` from this checkout. The lockfile verifies the release tarball stored in `vendor/` with its SHA-512 integrity value. The tarball's SHA-256 is `8bafeaa81de57a95d85769882bddb226b85d9f00aca70d6176be6553623a311f`.
+
 The source manifest retains its original EPSG:3857 visualization defaults and polar-limit note. These describe the default Mercator presentation, not a restriction on the new Equal Earth renderer. Both source and delivery grids still contain the polar rows. Runtime projection state belongs to the application and does not alter the immutable scientific manifest.
 
 The interactive Web application is hosted on Vercel. GitHub Pages is only the

@@ -4,7 +4,7 @@ import type { RuntimeMapObservationDataset } from '../../data-client/types'
 import type { CoordinateMode } from '../../utils/spatial'
 import { getSpatialPosition } from '../../utils/spatial'
 import { reconstructedObservationPosition } from '../../utils/caoObservations'
-import { sphericalMapCollection } from '../../utils/projectionGeometry'
+import { sphericalMapCollection } from '@dajiaohuang/orbcraft'
 
 export interface MapShape {
   point?: MapPoint
