@@ -10,34 +10,39 @@ test.beforeEach(async ({ page }) => {
   await page.addInitScript(() => window.localStorage.setItem('evo-explorer-guide-v2', 'dismissed'))
 })
 
-test('language switch localizes the shell and scientific content, then persists', async ({ page }) => {
-  await page.addInitScript(() => {
-    if (!window.localStorage.getItem('evo-atlas-language')) window.localStorage.setItem('evo-atlas-language', 'en')
-  })
-  await page.goto('./#/taxa?id=perissodactyla')
-  await expect(page.locator('.catalog-dek')).toContainText('Horses, tapirs and rhinoceroses look strikingly different today')
+async function openAtlasMenu(page: Page) {
+  await page.getByRole('button', { name: 'EVO ☰', exact: true }).click()
+}
 
+async function openMapPanels(page: Page, detailed = false) {
+  const projectionMenu = page.getByText('Map projection · + / −', { exact: true })
+  await projectionMenu.click()
+  await page.getByRole('button', { name: 'Show map panels', exact: true }).click()
+  await projectionMenu.click()
+  if (detailed) {
+    const viewsMenu = page.getByText('Views & tools', { exact: true })
+    await viewsMenu.click()
+    await page.getByRole('button', { name: 'Open detailed tools', exact: true }).click()
+    await viewsMenu.click()
+  }
+}
+
+test('language switch localizes a published event and persists', async ({ page }) => {
+  await page.goto('./#/events?id=dapingian-cryptospores')
+  await expect(page.getByRole('heading', { name: 'Dapingian spores record plants on emerged land' })).toBeVisible()
+  await openAtlasMenu(page)
   await page.getByRole('button', { name: '中文', exact: true }).click()
-
   await expect(page.locator('html')).toHaveAttribute('lang', 'zh-CN')
-  await expect(page).toHaveTitle('Perissodactyla — Evo Atlas')
-  await expect(page.getByRole('button', { name: '古地图', exact: true })).toBeVisible()
-  await expect(page.locator('.catalog-dek')).toContainText('马、貘和犀牛今天的外形差异明显')
-
+  const localized = page.getByRole('heading', { name: '大坪期孢子留下的早期陆地植物证据' })
+  await expect(localized).toBeVisible()
   await page.reload()
-  await expect(page.getByRole('button', { name: '古地图', exact: true })).toBeVisible()
-  await expect.poll(async () => {
-    try {
-      return await page.evaluate(() => window.localStorage.getItem('evo-atlas-language'))
-    } catch {
-      return null
-    }
-  }).toBe('zh')
+  await expect(localized).toBeVisible()
 })
 
 test('global search indexes structured Chinese ontology and interval names', async ({ page }) => {
   await page.addInitScript(() => window.localStorage.setItem('evo-atlas-language', 'zh'))
   await page.goto('./#/home')
+  await openAtlasMenu(page)
   await page.locator('.global-search-trigger').click()
   const search = page.getByPlaceholder('搜索类群、地质时段、事件、地点…')
 
@@ -48,80 +53,32 @@ test('global search indexes structured Chinese ontology and interval names', asy
   await expect(page.getByRole('button', { name: /^时间 侏罗纪 Jurassic$/ })).toBeVisible()
 })
 
-test('global search lazily resolves accepted Catalogue of Life species without claiming a dossier', async ({ page }) => {
-  await page.addInitScript(() => window.localStorage.setItem('evo-atlas-language', 'en'))
+test('global search distinguishes accepted species from synonyms and links to the retired-node notice', async ({ page }) => {
   await page.goto('./#/catalog')
-  await page.locator('.global-search-trigger').click()
+  await openAtlasMenu(page)
+  await page.getByRole('button', { name: 'Search', exact: true }).click()
   const search = page.getByPlaceholder('Search taxa, intervals, events, places…')
-
+  await search.fill('Felis leo')
+  await expect(page.locator('button.catalogue-search-result', { hasText: 'Felis leo' }).first()).toContainText('synonym · resolves to accepted 4CGXP')
   await search.fill('Homo sapiens')
-  await expect(page.getByText('Catalogue of Life nomenclatural registry')).toBeVisible()
-  await expect(page.getByText(/COL26\.8 · 2026-08-20 · ≈80% upstream coverage · not an Atlas dossier/)).toBeVisible()
   const result = page.locator('button.catalogue-search-result', { hasText: 'Homo sapiens' }).first()
   await expect(result).toContainText('Accepted species name')
   await result.click()
   await expect(page).toHaveURL(/#\/registry\?release=COL26\.8&id=6MB3T$/)
-  await expect(page.getByRole('heading', { name: /Homo sapiens/ })).toBeVisible()
-  await expect(page.getByRole('heading', { name: 'Exclusive resource ownership' })).toBeVisible()
-  await expect(page.locator('.reading-window main:visible .catalogue-owner-card')).toContainText('Primates')
-  await expect(page.locator('.reading-window main:visible .catalogue-owner-card')).toContainText('530')
-  await expect(page.locator('.reading-window main:visible .catalogue-owner-card')).toContainText('does not provide morphology, distribution or phylogenetic evidence')
-  await expect(page.getByRole('link', { name: /Verify the upstream record/ })).toHaveAttribute('href', /checklistbank\.org\/dataset\/316115\/taxon\/6MB3T$/)
-
-  await page.goto('./#/catalog')
-  await page.locator('.global-search-trigger').click()
-  const synonymSearch = page.getByPlaceholder('Search taxa, intervals, events, places…')
-  await synonymSearch.fill('Felis leo')
-  const synonym = page.locator('button.catalogue-search-result', { hasText: 'Felis leo' }).first()
-  await expect(synonym).toContainText('synonym · resolves to accepted 4CGXP')
-  await synonym.click()
-  await expect(page).toHaveURL(/#\/registry\?release=COL26\.8&id=4CGXP$/)
-
-  await page.goto('./#/catalog')
-  await page.locator('.global-search-trigger').click()
-  await page.getByPlaceholder('Search taxa, intervals, events, places…').fill('Aaronsohnia pubescens')
-  const resolvingName = page.locator('button.catalogue-search-result', { hasText: 'Aaronsohnia pubescens' }).first()
-  await expect(resolvingName).toContainText('synonym · resolves to accepted 9CF4V')
-  await resolvingName.click()
-  await expect(page).toHaveURL(/#\/registry\?release=COL26\.8&id=9CF4V$/)
-  await expect(page.getByRole('heading', { name: /Otoglyphis pubescens subsp\. pubescens/ })).toBeVisible()
-  await expect(page.locator('.reading-window main:visible .catalogue-status')).toHaveText('Accepted')
-  await expect(page.locator('.reading-window main:visible .catalogue-taxon-heading dl')).toContainText('subspecies')
-  await expect(page.locator('.reading-window main:visible .catalogue-taxon-heading dl')).toContainText('Resolution target')
-  await expect(page.locator('.reading-window main:visible .catalogue-lineage')).toContainText('outside the accepted-species ancestor closure')
-  await expect(page.locator('.reading-window main:visible .catalogue-ownership-section')).toContainText('not forced into accepted-species resource partitions')
-  await expect(page.locator('.reading-window main:visible .catalogue-owner-card')).toHaveCount(0)
-  await expect(page.locator('.reading-window main:visible .catalogue-source-panel .catalogue-source-card')).toContainText('Synonymic Checklists of the Vascular Plants of the World')
-
-  await page.goto('./#/catalog')
-  await page.locator('.global-search-trigger').click()
-  await page.getByPlaceholder('Search taxa, intervals, events, places…').fill('par')
-  await expect(page.locator('.catalogue-search-heading small')).toContainText(/showing 12 of \d+/)
+  await expect(page.getByRole('heading', { name: 'Node pages are temporarily offline' })).toBeVisible()
 })
 
-test('Catalog publishes every research preset with bilingual evidence limits and working routes', async ({ page }) => {
-  await page.addInitScript(() => window.localStorage.setItem('evo-atlas-language', 'en'))
-  await page.goto('./#/catalog')
-
-  await page.getByText('Explore further: maps and comparisons from studies', { exact: true }).click()
-  const cards = page.locator('.research-preset-card')
-  await expect(cards).toHaveCount(313)
-  await expect(cards.locator('code')).toHaveCount(0)
-  const lifePreset = cards.filter({ hasText: 'Life source-bound evidence' })
-  await expect(lifePreset).toContainText('Limitations')
-  await expect(lifePreset).toContainText('does not establish an exact origin')
-  await lifePreset.getByRole('link', { name: /Open research preset/ }).click()
-  await expect.poll(() => new URLSearchParams(page.url().split('?')[1]).get('taxon')).toBe('life')
-  await expect(page.getByRole('button', {name:'Tree', exact:true})).toHaveClass(/is-active/)
-  await expect(page.locator('.explorer-stage')).toBeVisible()
-
-  await page.goto('./#/catalog')
-  await page.getByRole('button', { name: '中文', exact: true }).click()
-  const chineseResearch = page.locator('details').filter({ has: page.locator('summary', { hasText: '进一步探索：研究中的地图与比较' }) })
-  if (await chineseResearch.getAttribute('open') === null) await chineseResearch.locator('summary').click()
-  const chineseLifePreset = page.locator('.research-preset-card').filter({ hasText: '地球生命来源限定证据' })
-  await expect(chineseLifePreset).toBeVisible()
-  await expect(chineseLifePreset).toContainText('探索器入口不能确立精确起源')
+test('retired reader links direct visitors to the current species tree or map', async ({ page }) => {
+  for (const route of ['taxa?id=perissodactyla', 'pbdb?id=106418']) {
+    await page.goto(`./#/${route}`)
+    await expect(page.getByRole('heading', { name: 'Node pages are temporarily offline' })).toBeVisible()
+    await page.getByRole('button', { name: 'Open species tree' }).click()
+    await expect(page).toHaveURL(/view=tree/)
+  }
+  await page.goto('./#/stories?id=early-land-plant-evidence-trail')
+  await expect(page.getByRole('heading', { name: 'Topics are temporarily offline' })).toBeVisible()
+  await page.getByRole('button', { name: 'Return to the map', exact: true }).click()
+  await expect(page).toHaveURL(/#\/home/)
 })
 
 test('comparison scenes hydrate both requested profile subjects', async ({ page }) => {
@@ -132,96 +89,23 @@ test('comparison scenes hydrate both requested profile subjects', async ({ page 
   await expect(page.getByLabel('Taxon B')).toHaveValue('paraceratherium')
 })
 
-test('interpretive reconstruction images are paired with visible AI and uncertainty notices', async ({ page }) => {
-  await page.addInitScript(() => window.localStorage.setItem('evo-atlas-language', 'en'))
-  await page.goto('./#/taxa?id=lycophyta')
-
-  await page.getByText('Fossil samples, identifiers and query scope', {exact:true}).click()
-  await page.getByText('Specimen images and reconstructions', {exact:true}).click()
-  const reconstruction = page.locator('.media-card--reconstruction')
-  await expect(reconstruction.getByRole('img')).toHaveAttribute('alt', 'A small branching Asteroxylon exemplar with upright axes and a creeping root-bearing axis')
-  await expect(reconstruction.locator('.media-card__badge')).toHaveText('AI-assisted interpretive reconstruction — not a specimen photograph, scale drawing or direct evidence.')
-  await expect(reconstruction.locator('.media-card__uncertainty')).toContainText('Asteroxylon is a species-level exemplar.')
+test('published reconstruction images disclose AI assistance and uncertainty', async ({ page }) => {
+  await page.goto('./media/asteroxylon-interpretive-reconstruction/')
+  await expect(page.getByRole('heading', { name: 'Asteroxylon rooting-system interpretive reconstruction' })).toBeVisible()
+  await expect(page.getByRole('img', { name: /Asteroxylon/ })).toBeVisible()
+  await expect(page.getByText(/AI-assisted interpretive reconstruction/).first()).toBeVisible()
+  await expect(page.getByText(/Asteroxylon is a species-level exemplar/).first()).toBeVisible()
 })
 
 test('Catalogue search returns every usage in an exact-name homonym cluster larger than 12', async ({ page }) => {
   await page.addInitScript(() => window.localStorage.setItem('evo-atlas-language', 'en'))
   await page.goto('./#/catalog')
-  await page.locator('.global-search-trigger').click()
+  await openAtlasMenu(page)
+  await page.getByRole('button', { name: 'Search', exact: true }).click()
   await page.getByPlaceholder('Search taxa, intervals, events, places…').fill('Phimenes flavopictum Blanchard, 1845')
 
   await expect(page.locator('button.catalogue-search-result')).toHaveCount(16)
   await expect(page.locator('.catalogue-search-heading small')).not.toContainText('showing 12')
-})
-
-test('Catalogue deep links browse exact parent-child hierarchy without silently switching releases', async ({ page }) => {
-  await page.addInitScript(() => window.localStorage.setItem('evo-atlas-language', 'en'))
-  await page.goto('./#/registry?release=COL26.8&id=636X2')
-  await expect(page.locator('.reading-window main:visible .catalogue-taxon-heading h1')).toContainText('Homo')
-  await expect(page.getByRole('button', { name: /Homo sapiens/ })).toBeVisible()
-  await page.getByRole('button', { name: /Homo sapiens/ }).click()
-  await expect(page).toHaveURL(/#\/registry\?release=COL26\.8&id=6MB3T$/)
-  await expect(page.getByRole('heading', { name: /Homo sapiens/ })).toBeVisible()
-
-  await page.goto('./#/registry?release=COL26.7&id=6MB3T')
-  await expect(page.getByRole('heading', { name: 'The requested release is not the published release' })).toBeVisible()
-  await expect(page.getByText(/No record was silently substituted/)).toBeVisible()
-  await expect(page.getByRole('heading', { name: /Homo sapiens/ })).toHaveCount(0)
-})
-
-test('Archaea records expose their pinned LPSN source identifier without implying a dossier', async ({ page }) => {
-  await page.addInitScript(() => window.localStorage.setItem('evo-atlas-language', 'en'))
-  await page.goto('./#/registry?release=COL26.8&id=354SW')
-
-  const lpsn = page.locator('.reading-window main:visible .catalogue-lpsn-card')
-  await expect(lpsn).toContainText('Pinned LPSN source record')
-  await expect(lpsn).toContainText('LPSN 2026-07-26')
-  await expect(lpsn).toContainText('not a name-based guess')
-  await expect(lpsn).toContainText('claim of completed ecology')
-  await expect(lpsn.getByRole('link', { name: /Open the specific LPSN record/ })).toHaveAttribute('href', 'https://lpsn.dsmz.de/taxon/775725')
-  await expect(lpsn.getByRole('link', { name: /CC BY-SA 4.0/ })).toHaveAttribute('href', 'https://creativecommons.org/licenses/by-sa/4.0/')
-})
-
-test('switching Archaea records never retains the previous LPSN URL', async ({ page }) => {
-  await page.addInitScript(() => window.localStorage.setItem('evo-atlas-language', 'en'))
-  await page.goto('./#/registry?release=COL26.8&id=354SW')
-  await expect(page.locator('.reading-window main:visible .catalogue-lpsn-card a[href="https://lpsn.dsmz.de/taxon/775725"]')).toBeVisible()
-
-  await page.evaluate(() => { window.location.hash = '#/registry?release=COL26.8&id=354T2' })
-  await expect(page).toHaveURL(/#\/registry\?release=COL26\.8&id=354T2$/)
-  await expect(page.locator('.reading-window main:visible .catalogue-lpsn-card a[href="https://lpsn.dsmz.de/taxon/775725"]')).toHaveCount(0)
-  await expect(page.locator('.reading-window main:visible .catalogue-lpsn-card a[href="https://lpsn.dsmz.de/taxon/775728"]')).toBeVisible()
-})
-
-test('Virus records expose the exact pinned ICTV taxonomy and exemplar metadata', async ({ page }) => {
-  await page.addInitScript(() => window.localStorage.setItem('evo-atlas-language', 'en'))
-  await page.goto('./#/registry?release=COL26.8&id=__P2cHTzzJfvA8KpCMJQq0')
-
-  const ictv = page.locator('.reading-window main:visible .catalogue-lpsn-card', { hasText: 'Current ICTV taxonomy and virus metadata' })
-  await expect(ictv).toContainText('MSL41.v1 · VMR 2026-07-29 · ICTV201907903')
-  await expect(ictv).toContainText('All 17,554 current ICTV species ship with the pack; 2 do not yet have a COL26.8 accepted-species ID.')
-  await expect(ictv).toContainText('Exemplar virus: Vibrio phage 1.188.A._10N.286.51.A6')
-  await expect(ictv.getByRole('link', { name: /Open the specific ICTV taxon record/ })).toHaveAttribute('href', 'https://ictv.global/id/ICTV201907903')
-  await expect(ictv.getByRole('link', { name: /GenBank/ })).toHaveAttribute('href', 'https://www.ncbi.nlm.nih.gov/nuccore/MG592554')
-  await expect(ictv.getByRole('link', { name: /CC BY 4.0/ })).toHaveAttribute('href', 'https://creativecommons.org/licenses/by/4.0/')
-})
-
-test('Plant records expose every exact WFO mapping outcome without routing WFO-only species into COL', async ({ page }) => {
-  await page.addInitScript(() => window.localStorage.setItem('evo-atlas-language', 'en'))
-  const cases = [
-    ['322F4', 'ACCEPTED', 'Open pinned WFO record'],
-    ['3237L', 'REDIRECT', 'explicit accepted-name target'],
-    ['33CTC', 'AMBIGUOUS', 'wfo-0000377696 · wfo-0001302265'],
-    ['322LZ', 'UNMATCHED', 'no substitute was guessed'],
-    ['343BQ', 'WITHHELD', 'authorship-is-not-an-exact-trailing-suffix'],
-  ] as const
-  for (const [id, status, evidence] of cases) {
-    await page.goto(`./#/registry?release=COL26.8&id=${id}`)
-    const wfo = page.locator('.reading-window main:visible .catalogue-wfo-card')
-    await expect(wfo).toContainText(`WFO 2026-06 · COL26.8 · ${status}`)
-    await expect(wfo).toContainText(evidence)
-    await expect(wfo).toContainText('All 382,438 WFO accepted species ship with the dataset; 60,751 without a provable COL26.8 ID remain in a separate non-COL partition.')
-  }
 })
 
 test('global search distinguishes registry verification failures from no matches', async ({ browser, baseURL }) => {
@@ -230,7 +114,8 @@ test('global search distinguishes registry verification failures from no matches
   await page.addInitScript(() => window.localStorage.setItem('evo-atlas-language', 'en'))
   await page.route('**/catalogue/**', (route) => route.abort())
   await page.goto('./#/catalog')
-  await page.locator('.global-search-trigger').click()
+  await openAtlasMenu(page)
+  await page.getByRole('button', { name: 'Search', exact: true }).click()
   await page.getByPlaceholder('Search taxa, intervals, events, places…').fill('Homo sapiens')
   await expect(page.getByText('The species registry is unavailable, or shard verification failed.')).toBeVisible()
   await expect(page.getByText(/No catalog entry matches/)).toHaveCount(0)
@@ -268,117 +153,25 @@ test('deep links keep route state and do not coerce a missing age to zero', asyn
   expect(page.url()).not.toContain('age=0.0')
 })
 
-test('early land-plant story keeps model, occurrence and exemplar evidence distinct', async ({ page }) => {
-  await page.addInitScript(() => window.localStorage.setItem('evo-atlas-language', 'zh'))
-  await page.goto('./#/stories?id=early-land-plant-evidence-trail')
-  await expect(page.getByRole('heading', { name: '早期陆生植物证据如何改变形态' })).toBeVisible()
-  await expect(page.getByRole('heading', { name: '冠群模型时间区间' })).toBeVisible()
-  await expect(page.getByRole('heading', { name: '露出陆地上的分散孢子' })).toBeVisible()
-  await expect(page.getByRole('heading', { name: '三类轴构成的根系' })).toBeVisible()
-  await expect(page.getByText('物种层级实例不能替全部石松类支系提供形态。', { exact: true })).toBeVisible()
-  await expect(page.locator('.story-step')).toHaveCount(5)
-})
-
-test('gymnosperm story keeps specimens, models and topology distinct', async ({ page }) => {
-  await page.addInitScript(() => window.localStorage.setItem('evo-atlas-language', 'zh'))
-  await page.goto('./#/stories?id=gymnosperm-evidence-boundaries')
-  await expect(page.getByRole('heading', { name: '裸子植物深时研究的六条证据边界' })).toBeVisible()
-  await expect(page.getByRole('heading', { name: '一件侏罗纪木材标本' })).toBeVisible()
-  await expect(page.getByRole('heading', { name: '冠群年龄随校准而移动' })).toBeVisible()
-  await expect(page.getByRole('heading', { name: '拓扑不是时间线' })).toBeVisible()
-  await expect(page.getByText('现生种辐射、冠群年龄、干群历史与化石首现必须彼此分开。', { exact: true })).toBeVisible()
-  await expect(page.locator('.story-step')).toHaveCount(6)
-})
-
-test('trilobite and chelicerate story separates observations, models and catalogue coverage', async ({ page }) => {
-  await page.addInitScript(() => window.localStorage.setItem('evo-atlas-language', 'en'))
-  await page.goto('./#/stories?id=trilobites-chelicerates-evidence-boundaries')
-  await expect(page.getByRole('heading', { name: 'Trilobites and chelicerates: anatomy, models and disputed roots' })).toBeVisible()
-  await expect(page.getByRole('heading', { name: 'Ash preserves a complete ventral view' })).toBeVisible()
-  await expect(page.getByRole('heading', { name: 'A giant claw does not equal a complete body' })).toBeVisible()
-  await expect(page.getByRole('heading', { name: 'Genomes do not yet yield one arachnid root' })).toBeVisible()
-  await expect(page.getByText('COL26.8 routes 104,126 strictly accepted species names through exact Chelicerata and Trilobita roots;', { exact: false })).toBeVisible()
-  await expect(page.locator('.story-step')).toHaveCount(12)
-})
-
-test('angiosperm story separates clocks, specimens and vegetation proxies', async ({ page }) => {
-  await page.addInitScript(() => window.localStorage.setItem('evo-atlas-language', 'zh'))
-  await page.goto('./#/stories?id=angiosperm-evidence-boundaries')
-  await expect(page.getByRole('heading', { name: '被子植物历史的七条证据边界' })).toBeVisible()
-  await expect(page.getByRole('heading', { name: '一套数据，三组时钟区间' })).toBeVisible()
-  await expect(page.getByRole('heading', { name: '同一株单子叶植物的根与花' })).toBeVisible()
-  await expect(page.getByRole('heading', { name: '动物食性揭示 C4 生物量' })).toBeVisible()
-  await expect(page.getByText('导航树是教育性子集：单子叶与真双子叶植物并不穷尽被子植物，木兰纲也不是目录中的精确真双子叶根。', { exact: true })).toBeVisible()
-  await expect(page.locator('.story-step')).toHaveCount(7)
-})
-
-test('tetrapod-transition story keeps traces, fins, digits and mobility models distinct', async ({ page }) => {
-  await page.addInitScript(() => window.localStorage.setItem('evo-atlas-language', 'zh'))
-  await page.goto('./#/stories?id=tetrapods-onto-land')
-  await expect(page.getByRole('heading', { name: '鳍—肢转型的七条证据边界' })).toBeVisible()
-  await expect(page.getByRole('heading', { name: '没有身体化石的趾印记录' })).toBeVisible()
-  await expect(page.getByRole('heading', { name: '仍在鳍内的可动腕部' })).toBeVisible()
-  await expect(page.getByRole('heading', { name: '八个趾不等于陆地行走' })).toBeVisible()
-  await expect(page.getByText('可行关节动作是模型约束，不是行为的直接观察，也不是每一种泥盆纪四足动物的模板。', { exact: true })).toBeVisible()
-  await expect(page.locator('.story-step')).toHaveCount(7)
-})
-
-test('marine reptile and pterosaur story keeps specimens and models in three separate radiations', async ({ page }) => {
-  await page.addInitScript(() => window.localStorage.setItem('evo-atlas-language', 'en'))
-  await page.goto('./#/stories?id=marine-reptile-pterosaur-evidence-boundaries')
-  await expect(page.getByRole('heading', { name: 'Three reptile radiations, ten evidence dossiers' })).toBeVisible()
-  await expect(page.getByRole('heading', { name: 'Older does not mean diagnostically plesiosaurian' })).toBeVisible()
-  await expect(page.getByRole('heading', { name: 'A short-snouted ichthyosauromorph holotype' })).toBeVisible()
-  await expect(page.getByRole('heading', { name: 'Four flippers tested in a water channel' })).toBeVisible()
-  await expect(page.getByRole('heading', { name: 'Hundreds of eggs, sixteen with embryos' })).toBeVisible()
-  await expect(page.getByText('COL26.8 contributes zero accepted species through these fossil-root routes; naming coverage does not establish species-specific evidence, and the three radiations remain separate.', { exact: true })).toBeVisible()
-  await expect(page.locator('.story-step')).toHaveCount(10)
-})
-
-test('cetartiodactyl story separates specimens, interpretations, molecular models and catalogue coverage', async ({ page }) => {
-  await page.addInitScript(() => window.localStorage.setItem('evo-atlas-language', 'zh'))
-  await page.goto('./#/stories?id=whale-evidence-without-an-ancestor-ladder')
-  await expect(page.getByRole('heading', { name: '不构成祖先阶梯的八个鲸类转型档案' })).toBeVisible()
-  await expect(page.getByRole('heading', { name: '多组样本支持一个有界推断' })).toBeVisible()
-  await expect(page.getByRole('heading', { name: '微小的足不等于行走足' })).toBeVisible()
-  await expect(page.getByRole('heading', { name: '2009 年的树不是 2026 年的名录' })).toBeVisible()
-  await expect(page.getByText('COL26.8 通过本包精确的偶蹄目与鲸目 usage 根路由 503 个严格接受种；这是命名覆盖，不是 503 棵分子树、化石档案或已评审延限。', { exact: true })).toBeVisible()
-  await expect(page.locator('.story-step')).toHaveCount(8)
-})
-
-test('crocodylomorph and bird story separates specimens, functions, topologies and clocks', async ({ page }) => {
-  await page.addInitScript(() => window.localStorage.setItem('evo-atlas-language', 'en'))
-  await page.goto('./#/stories?id=crocodylomorph-bird-evidence-boundaries')
-  await expect(page.getByRole('heading', { name: 'Two archosaur branches, eleven evidence dossiers' })).toBeVisible()
-  await expect(page.getByRole('heading', { name: 'A suchian can resemble a theropod' })).toBeVisible()
-  await expect(page.getByRole('heading', { name: 'A wind tunnel tests feasibility' })).toBeVisible()
-  await expect(page.getByRole('heading', { name: 'A calibrated time tree is a model' })).toBeVisible()
-  await expect(page.getByText('COL26.8 routes 11,071 accepted living species into this package. That is a nomenclatural coverage boundary, not fossil completeness, direct ancestry or agreement on a single crown-bird date.', { exact: true })).toBeVisible()
-  await expect(page.locator('.story-step')).toHaveCount(11)
-})
-
-test('skip and catalog section controls do not corrupt the hash route', async ({ page }) => {
-  await page.goto('./#/taxa?id=perissodactyla')
+test('the keyboard skip link focuses the main content without changing routes', async ({ page }) => {
+  await page.goto('./#/events?id=dapingian-cryptospores')
   const originalHash = await page.evaluate(() => window.location.hash)
   await page.getByRole('button', { name: 'Skip to atlas content' }).focus()
-  await expect(page.getByRole('button', { name: 'Skip to atlas content' })).toBeFocused()
   await page.keyboard.press('Enter')
   await expect(page.locator('#main-content')).toBeFocused()
-  expect(await page.evaluate(() => window.location.hash)).toBe(originalHash)
-  await page.locator('.node-reading__contents button').first().click()
-  await expect(page.locator('.node-reading__section').first()).toBeVisible()
   expect(await page.evaluate(() => window.location.hash)).toBe(originalHash)
 })
 
 test('Explorer restores state and removes the unsupported global model parameter', async ({ page }) => {
   await page.goto('./#/explore?age=12.3&older=20&younger=5&view=map&lat=10&lng=20&zoom=3&markers=points&coords=modern&land=0&treeMode=fossil-range&model=test-model')
-  await page.getByRole('button', {name:'Open detailed tools', exact:true}).click()
+  await openMapPanels(page, true)
   const datasetVersion = await currentDatasetVersion(page)
-  await expect(page.getByRole('button', { name: 'points' })).toHaveClass(/is-active/)
   await expect(page.getByRole('button', { name: 'modern' })).toHaveClass(/is-active/)
-  await expect(page.getByText('Shared time window 20–5 Ma')).toBeVisible()
+  await expect(page.getByRole('spinbutton', { name: 'Age in millions of years' })).toHaveValue('12.3')
+  await expect(page.locator('.projected-map__vectors')).toHaveAttribute('data-center', '10,20')
+  await expect(page.locator('.projected-map__vectors')).toHaveAttribute('data-zoom', '3')
   await expect.poll(() => page.url()).toContain(`dataset=${datasetVersion}`)
-  for (const fragment of ['older=20', 'younger=5', 'lat=10.000', 'lng=20.000', 'zoom=3.00', 'treeMode=fossil-range']) {
+  for (const fragment of ['older=20', 'younger=5', 'lat=10.000', 'lng=20.000', 'zoom=3.00', 'markers=points', 'treeMode=fossil-range']) {
     expect(page.url()).toContain(fragment)
   }
   expect(page.url()).not.toContain('model=')
@@ -410,18 +203,6 @@ test('a service-worker upgrade removes dataset A caches and dataset B remains co
   await expect.poll(() => page.evaluate(async () => (await caches.keys()).includes('evo-runtime-data-2026.08-static-v3'))).toBe(false)
 
   await page.goto('./#/info?tab=sources')
-  await expect(page.locator('.package-row')).toHaveCount(25)
-  await expect(page.getByRole('heading', { name: 'One species, one resource partition' })).toBeVisible()
-  await expect(page.locator('.ownership-row')).toHaveCount(33)
-  await expect(page.locator('.ownership-row--nomenclatural-resource-pack')).toHaveCount(7)
-  await expect(page.locator('.ownership-row--catalogue-only')).toHaveCount(1)
-  await expect(page.locator('.ownership-summary')).toContainText('2,183,133')
-  await expect(page.locator('.ownership-summary')).toContainText('7nomenclatural packs')
-  await expect(page.getByRole('link', { name: 'Download ZIP' })).toHaveCount(0)
-  await expect(page.getByText(/Pages light omits duplicate ZIPs; full data is bundled with Android\/iOS/).first()).toBeVisible()
-  await expect(page.getByRole('button', { name: 'Save offline' }).first()).toBeVisible()
-  await expect(page.locator('.ownership-proof')).toContainText('0 unmatched')
-  await expect(page.getByRole('button', { name: /Save complete Atlas \(\d+ MiB\)/ })).toBeVisible()
   const releaseState = await page.evaluate(async () => {
     const current = await fetch('/evo/data/current.json', { cache: 'no-store' }).then((response) => response.json()) as {
       datasetVersion: string
@@ -446,32 +227,36 @@ test('a service-worker upgrade removes dataset A caches and dataset B remains co
 test('an active service worker does not replace static knowledge pages with the app shell', async ({ page }) => {
   await page.goto('./#/home')
   await page.evaluate(async () => { await navigator.serviceWorker.ready })
-  await page.goto('./taxa/perissodactyla/')
-  await expect(page).toHaveTitle('Odd-toed Ungulates · Perissodactyla — Evo Atlas')
-  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', 'https://dajiaohuang.github.io/evo/taxa/perissodactyla/')
+  await page.goto('./media/asteroxylon-interpretive-reconstruction/')
+  await expect(page).toHaveTitle('Asteroxylon rooting-system interpretive reconstruction — Evo Atlas')
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', 'https://evo-lovat.vercel.app/evo/media/asteroxylon-interpretive-reconstruction/')
   await expect(page.locator('script[type="application/ld+json"]')).toHaveCount(1)
 })
 
 test('browser back and forward preserve hash navigation', async ({ page }) => {
   await page.goto('./#/home')
+  await openAtlasMenu(page)
   await page.getByRole('navigation', { name: 'Primary navigation' }).getByRole('button', { name: 'Groups & species', exact: true }).click()
   await expect(page).toHaveTitle('Catalog — Evo Atlas')
   await page.goBack()
-  await expect(page).toHaveTitle('Paleomap and stories of life — Evo Atlas')
+  await expect(page).toHaveTitle('Paleomap and species tree — Evo Atlas')
   await page.goForward()
   await expect(page).toHaveTitle('Catalog — Evo Atlas')
 })
 
-test('mobile Explorer panels remain operable', async ({ page }) => {
-  await page.setViewportSize({ width: 390, height: 844 })
-  await page.goto('./#/explore?age=66')
-  const navigationBox = await page.getByRole('navigation', { name: 'Primary navigation' }).boundingBox()
-  expect(navigationBox?.y).toBeGreaterThan(760)
-  const inspector = page.locator('aside.explorer-inspector')
-  await page.getByRole('button', { name: 'Evidence', exact: true }).click()
-  await expect(inspector).toHaveClass(/is-open/)
-  await page.getByRole('button', { name: 'Close evidence panel' }).click()
-  await expect(inspector).not.toHaveClass(/is-open/)
+test.describe('mobile Explorer controls', () => {
+  test.use({ viewport: { width: 390, height: 844 }, hasTouch: true })
+
+  test('opens and closes the evidence panel with touch input', async ({ page }) => {
+    await page.goto('./#/explore?age=66')
+    await page.getByText('Views & tools', { exact: true }).tap()
+    const inspector = page.locator('aside.explorer-inspector')
+    await page.getByRole('button', { name: 'Evidence', exact: true }).tap()
+    await expect(inspector).toHaveClass(/is-open/)
+    await page.getByText('Views & tools', { exact: true }).tap()
+    await page.getByRole('button', { name: 'Close evidence panel' }).tap()
+    await expect(inspector).toHaveCount(0)
+  })
 })
 
 test('dense CAO2024 coastlines select and request distinct frames within the Cretaceous', async ({ browser, baseURL }) => {
@@ -487,6 +272,7 @@ test('dense CAO2024 coastlines select and request distinct frames within the Cre
   })
 
   await page.goto('./#/explore?view=map&age=102')
+  await openMapPanels(page)
   await expect(page.getByText('CAO2024 nearest frame 100 Ma · requested 102 Ma · Δ 2 Myr', { exact: true })).toBeVisible()
   await expect.poll(() => coastlineRequests.some((url) => url.includes('/maps/coastlines/ma-0100.000.json.gz'))).toBe(true)
 
@@ -513,8 +299,8 @@ test('the complete PaleoDEM series loads one Web preview grid per selected age a
     }
   })
 
-  await page.goto('./#/explore?view=map&age=65')
-  await page.getByRole('button', {name:'Open detailed tools', exact:true}).click()
+  await page.goto('./#/explore?view=map&age=65&projection=mercator')
+  await openMapPanels(page, true)
   const terrain = page.getByLabel('PALEOMAP elevation and bathymetry')
   await expect(terrain).toBeEnabled()
   await terrain.check()
@@ -554,7 +340,7 @@ test('ages beyond the CAO2024 range remain unavailable instead of clamping to 18
   })
 
   await page.goto('./#/explore?view=map&age=1800.1')
-  await page.getByRole('button', {name:'Open detailed tools', exact:true}).click()
+  await openMapPanels(page, true)
   const ledger = page.locator('.map-model-ledger')
   await expect(ledger.locator('div', { has: page.getByText('Requested age', { exact: true }) })).toContainText('1,800.1 Ma')
   await expect(ledger.locator('div', { has: page.getByText('coastlines', { exact: true }) })).toContainText('unavailable')
@@ -569,9 +355,9 @@ test('ages beyond the CAO2024 range remain unavailable instead of clamping to 18
 test('a detailed CAO2024 layer reports its independently selected frame age', async ({ page }) => {
   await page.addInitScript(() => window.localStorage.setItem('evo-atlas-language', 'en'))
   await page.goto('./#/explore?view=map&age=107')
+  await openMapPanels(page, true)
   await expect(page.getByText('CAO2024 nearest frame 105 Ma · requested 107 Ma · Δ 2 Myr', { exact: true })).toBeVisible()
 
-  await page.getByRole('button', {name:'Open detailed tools', exact:true}).click()
   const continentalCrust = page.getByLabel('continental-crust extent')
   await expect(continentalCrust).toBeEnabled()
   await continentalCrust.check()
@@ -584,8 +370,10 @@ test('CAO2024 point data loads separately from geometry and exposes source field
   await page.addInitScript(() => window.localStorage.setItem('evo-atlas-language', 'en'))
   await page.goto('./#/explore?view=map&age=1000')
 
-  await page.getByRole('button', {name:'Open detailed tools', exact:true}).click()
-  await page.getByLabel('Palaeomagnetic poles and sample sites').check()
+  await openMapPanels(page, true)
+  const observations = page.getByRole('checkbox', { name: /Palaeomagnetic poles and sample sites/ })
+  await expect(observations).toBeEnabled()
+  await observations.check()
   await expect(page.getByText('Palaeomagnetic poles and sample sites · 15', { exact: true })).toBeVisible()
   await expect(page.getByText('Observation points are source data or model constraints, not geometry, terrain, elevation or bathymetry. Raw source positions never replace missing reconstructed positions.')).toBeVisible()
 
@@ -596,7 +384,7 @@ test('CAO2024 point data loads separately from geometry and exposes source field
   await expect(page.getByRole('region', { name: 'CAO2024 observation details' })).toContainText('not supplied by this source feature')
 })
 
-for (const route of ['#/home', '#/taxa?id=perissodactyla', '#/registry?release=COL26.8&id=6MB3T', '#/explore?view=tree&treeMode=cladogram&age=20', '#/lab', '#/compare']) {
+for (const route of ['#/home', '#/events?id=dapingian-cryptospores', '#/explore?view=tree&treeMode=cladogram&age=20', '#/lab', '#/compare']) {
   test(`has no serious automated accessibility violations on ${route}`, async ({ page }) => {
     await page.goto(`./${route}`)
     await page.waitForLoadState('networkidle')
