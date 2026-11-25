@@ -28,8 +28,8 @@ GitHub Pages 只介绍应用并提供 Vercel 入口，不发布应用副本、�
 ## 上传边界
 
 1. **Git 主分支**：源码、规范、冻结输入与有追溯清单的文档归档。只暂存本次文件；不包含并行修改、凭据、数据库、生成目录、缓存或本地研究产物。
-2. **GitHub Pages**：`pages:build` 和 `pages:check` 生成、校验的 `dist-pages/`；体积上限 256 KiB。工作流不执行科学数据构建。
-3. **Vercel**：`.vercelignore` 白名单中的配置、产物描述及解包脚本；应用来自按大小和 SHA-256 固定的 Release 产物，不从整库上传。当前基包与 overlay 都是部署依赖。
+2. **GitHub Pages**：发布工作流已停用。`pages:build` 和 `pages:check` 仍可在本地生成及校验历史介绍页。
+3. **Vercel**：手动发布按大小和 SHA-256 校验的 Release 产物，使用[部署说明](vercel-deployment.md)中的源文件白名单与验收口径。
 4. **Wikipedia 数据分支**：只发布链接分片和 manifest；保持原子更新和内容哈希。不得把正在使用的分片当旧数据撤下。
 5. **远端撤下**：本轮仅调整 Git 当前文件和网站发布范围。用户明确选择保留旧 GitHub Release 资源与旧 Vercel 部署；它们不在本轮删除范围内。
 
