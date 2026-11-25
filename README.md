@@ -1,13 +1,13 @@
 # Evo Atlas — 古地图与生命树
 
-[打开应用](https://evo-lovat.vercel.app/evo/) · [项目介绍](https://dajiaohuang.github.io/evo/zh/) · [当前定位与上传范围](docs/project-scope.md) · [目录说明](docs/repository-structure.md)
+[打开应用](https://evo-lovat.vercel.app/evo/) · [当前定位与上传范围](docs/project-scope.md) · [目录说明](docs/repository-structure.md)
 
 Evo Atlas 是双语深时探索应用。以全屏古地图和物种树为入口，切换地质年代、浏览来源分类、打开 Wikipedia 原文链接，并查看与所选类群可靠关联的化石证据。模型重建、采样记录、来源分类和系统发育假说保留各自的含义与局限。
 
 ## 当前交付
 
-- **Vercel** 提供正式交互应用，路径为 `/evo/`。现行生产产物由校验和固定的基包和增量包组成；[部署说明](docs/vercel-deployment.md)记录发布边界。
-- **GitHub Pages** 只提供中英文项目介绍和应用入口；不再部署交互应用、静态阅读站、科学分片或旧正文。
+- **Vercel** 提供正式交互应用，路径为 `/evo/`。发布方式与现行归档以[部署说明](docs/vercel-deployment.md)为准。
+- **GitHub Pages** 的项目介绍保留为历史页面，发布工作流已停用。
 - **Wikipedia** 只交付条目链接与匹配依据，不抓取或转载摘要。候选匹配、未确认与可靠映射分别显示，见[链接数据说明](docs/wikipedia-col.md)。
 - **节点地图** 按类群选择加载有来源、可靠分类绑定和兼容重建坐标的化石记录。无映射保持未知；记录数不代表真实多样性，见[查询契约](docs/node-map-query.md)。
 - **本地创作** 通过受控 Turso 接口保存。旧正文、专题和导读已暂停公开交付；保存草稿不代表发布。原生工程保留，移动版本须单独验证。

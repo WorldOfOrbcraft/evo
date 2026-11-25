@@ -39,10 +39,13 @@ The former [full reading publication](../archive/docs/full-reading-publication.m
 procedure is archived and does not authorize republishing the local corpus.
 Current Turso drafts remain local. See [project scope](project-scope.md).
 
-Both the pinned base archive and overlay are current dependencies. The descriptor
-must match the actual hosted `deployment.json`; an old local descriptor can roll
-back the map/UI even when a deployment succeeds. This reorganization retains old
-GitHub Releases and old Vercel deployments, as requested.
+The current hosted `deployment.json` records the single verified release archive.
+Compare the descriptor you intend to publish with that production record before
+running the CLI. The older two-archive descriptor in Git remains a historical
+input. When GitHub rejects an unauthenticated asset download, give only this build
+a short-lived asset URL through `EVO_RELEASE_ASSET_URL` and keep the GitHub release
+digest and byte count pinned. Previous GitHub Releases and Vercel deployments
+serve as historical records.
 
 The archive must contain generated public site files only. Local previews,
 candidate/review folders and credentials are not deployment inputs. Verify the

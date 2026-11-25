@@ -12,7 +12,7 @@ The application still has frozen scientific build inputs and release-pinned stat
 
 ## GitHub Pages
 
-`pages/` contains bilingual introduction copy, template, style and a narrowly scoped legacy-worker update helper. `scripts/build-pages.mjs` uses Node built-ins only and outputs `dist-pages/`. It never imports application code or scientific generators. The checker enforces an exact file allowlist and 256 KiB budget. The deployment workflow uploads only that directory. Unknown old reading URLs return the introduction's 404 with the Vercel entry.
+`pages/` retains the bilingual introduction, template and legacy-worker helper. Its standalone generator writes `dist-pages/` with a 256 KiB budget. The Pages publishing workflow is disabled. See [publication scope](project-scope.md).
 
 ## Native and local authoring
 
@@ -22,4 +22,4 @@ Current scientific drafts are saved through the local embedded Turso service; se
 
 ## Deployment
 
-Vercel source upload contains only its allowlisted deployment configuration and verified-artifact unpacker. The pinned base and overlay are both required until a verified replacement artifact exists. GitHub Pages and the Wikipedia data branch are independent publication channels. See [deployment](vercel-deployment.md) and [repository structure](repository-structure.md).
+Vercel builds the verified archive selected for manual production deployment. The [deployment procedure](vercel-deployment.md) owns the source allowlist and artifact contract. See [repository structure](repository-structure.md) for local development inputs.

@@ -38,6 +38,9 @@ export default function App() {
   const [routeState, setRouteState] = useState(() => parseRouteHash(window.location.hash))
   const [comparisonOrigin, setComparisonOrigin] = useState<ReturnType<typeof parseRouteHash> | null>(null)
   const route = routeState.route
+  const retiredNodePage = route === 'registry' || route === 'taxa' || route === 'pbdb'
+  const nodeNotice = language === 'zh' ? '节点页面暂时下线' : 'Node pages are temporarily offline'
+  const topicsNotice = language === 'zh' ? '专题暂时下线' : 'Topics are temporarily offline'
   const exploring = route === 'explore' || route === 'home'
   const [explorerRoute, setExplorerRoute] = useState(exploring ? routeState : { route: 'home' as const, params: new URLSearchParams() })
   if (exploring && explorerRoute !== routeState) setExplorerRoute(routeState)
@@ -108,22 +111,19 @@ export default function App() {
     }
 
     const id = routeState.params.get('id')
-    if (route === 'stories') {
-      applyMetadata(language === 'zh' ? '专题暂时下线' : 'Topics are temporarily offline', fallbackDescription)
-    } else if (id && (route === 'taxa' || route === 'events')) {
+    if (retiredNodePage || route === 'stories') {
+      applyMetadata(retiredNodePage ? nodeNotice : topicsNotice, fallbackDescription)
+    } else if (id && route === 'events') {
       applyMetadata(null, fallbackDescription)
-      void import('./services/catalog').then(({ getEvolutionEvent, getTaxonProfile }) => {
-        const profile = route === 'taxa' ? getTaxonProfile(id) : null
-        const event = route === 'events' ? getEvolutionEvent(id) : null
-        const entityTitle = profile?.scientificName ?? (event ? (language === 'zh' ? event.titleZh : event.title) : null)
-        const description = profile?.readerSections?.find(section => section.id === 'reading-introduction')?.text[language] ?? profile?.overview ?? event?.summary ?? fallbackDescription
-        applyMetadata(entityTitle, description)
+      void import('./services/catalog').then(({ getEvolutionEvent }) => {
+        const event = getEvolutionEvent(id)
+        applyMetadata(event ? (language === 'zh' ? event.titleZh : event.title) : null, event?.summary ?? fallbackDescription)
       })
     } else {
       applyMetadata(null, route === 'home' && !routeState.params.size ? language === 'zh' ? '浏览古大陆、物种树与有来源的化石记录。' : 'Explore reconstructed continents, the species tree and source-linked fossil records.' : fallbackDescription)
     }
     return () => { cancelled = true }
-  }, [language, route, routeState.params, t])
+  }, [language, nodeNotice, retiredNodePage, route, routeState.params, t, topicsNotice])
 
   const navigate = useCallback((nextRoute: AppRoute, params: Record<string, string> = {}) => {
     const current = parseRouteHash(window.location.hash)
@@ -148,8 +148,8 @@ export default function App() {
     <p>{language === 'zh' ? '在物种树中选择名称，查看 Wikipedia 条目。' : 'Select a name in the species tree to open its Wikipedia article.'}</p>
     <button type="button" onClick={() => navigate('home', { view: 'tree' })}>{language === 'zh' ? '打开物种树' : 'Open species tree'}</button>
   </section>
-  else if (route === 'registry' || route === 'taxa' || route === 'pbdb') page = <section style={{ padding: 24 }}>
-    <h1>{language === 'zh' ? '节点页面暂时下线' : 'Node pages are temporarily offline'}</h1>
+  else if (retiredNodePage) page = <section style={{ padding: 24 }}>
+    <h1>{nodeNotice}</h1>
     <p>{language === 'zh' ? '请在物种树中点击名称，查看 Wikipedia 原文链接。' : 'Select a name in the species tree to open its original Wikipedia article link.'}</p>
     <button type="button" onClick={() => navigate('home', { view: 'tree' })}>{language === 'zh' ? '打开物种树' : 'Open species tree'}</button>
   </section>
@@ -157,7 +157,7 @@ export default function App() {
   else if (route === 'info') page = <InformationPage params={routeState.params} onNavigate={navigate} />
   else if (route === 'events') page = <EventPage id={routeState.params.get('id')} onNavigate={navigate} />
   else if (route === 'stories') page = <section style={{ padding: 24 }}>
-    <h1>{language === 'zh' ? '专题暂时下线' : 'Topics are temporarily offline'}</h1>
+    <h1>{topicsNotice}</h1>
     <button type="button" onClick={() => navigate('home')}>{language === 'zh' ? '返回古地图' : 'Return to the map'}</button>
   </section>
   else if (route === 'compare') page = <ComparePage params={routeState.params} onNavigate={navigate} />
