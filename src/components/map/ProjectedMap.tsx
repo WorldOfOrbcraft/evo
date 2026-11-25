@@ -54,7 +54,8 @@ export function ProjectedMap({ timeInteracting = false, projectionId, view, onVi
   const projection = useMemo(() => createMapProjection(projectionId, camera, size), [projectionId, camera, size])
   const displayedShapes = useRef(shapes)
   const hoverSequence = useRef(0)
-  const vectorWorker = useMapVectorWorker(!terrain && !fossils.length, (frame, snapshot) => {
+  const hasTerrain = Boolean(terrain)
+  const vectorWorker = useMapVectorWorker(!hasTerrain && !fossils.length, (frame, snapshot) => {
     const canvas = canvasRef.current
     const context = canvas?.getContext('2d')
     if (!canvas || !context) { frame.bitmap.close(); return }
@@ -173,7 +174,7 @@ export function ProjectedMap({ timeInteracting = false, projectionId, view, onVi
     const started = performance.now()
     const ratio = Math.min(window.devicePixelRatio || 1, 2)
     const geometry = paintMapGeometry(context, shapes, projection, size, ratio,
-      interacting || timeInteracting ? Math.ceil(camera.zoom) : null, Boolean(terrain))
+      interacting || timeInteracting ? Math.ceil(camera.zoom) : null, hasTerrain)
     const pointStart = performance.now()
     const points = paintMapPoints(context, projection, fossils, observations, nodePoints, markerMode,
       count => t('{count} sampled occurrences', { count }))
@@ -184,7 +185,7 @@ export function ProjectedMap({ timeInteracting = false, projectionId, view, onVi
     canvas.dataset.drawingMs = geometry.drawingMs.toFixed(2)
     canvas.dataset.renderer = 'main'
     canvas.dataset.renderQuality = interacting || timeInteracting ? 'preview' : 'full'
-  }, [camera, size, projection, projectionId, shapes, interacting, timeInteracting, fossils, observations, nodePoints, markerMode, terrain, t, vectorWorker.active])
+  }, [camera, size, projection, projectionId, shapes, interacting, timeInteracting, fossils, observations, nodePoints, markerMode, hasTerrain, t, vectorWorker.active])
 
   function hitAt(x: number, y: number): { point?: MapPoint; label: string } | null {
     for (const point of [...hitsRef.current.points].reverse()) {
