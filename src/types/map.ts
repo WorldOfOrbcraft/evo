@@ -86,10 +86,11 @@ export interface PaleogeographyFeature {
     pid?: number
     polarity?: 'Left' | 'Right'
   }
-  geometry: {
-    type: 'Polygon' | 'MultiPolygon' | 'LineString' | 'MultiLineString'
-    coordinates: PolygonCoordinates | MultiPolygonCoordinates | LineCoordinates | MultiLineCoordinates
-  }
+  geometry:
+    | { type: 'Polygon'; coordinates: PolygonCoordinates }
+    | { type: 'MultiPolygon'; coordinates: MultiPolygonCoordinates }
+    | { type: 'LineString'; coordinates: LineCoordinates }
+    | { type: 'MultiLineString'; coordinates: MultiLineCoordinates }
 }
 
 export interface PaleogeographyFeatureCollection {

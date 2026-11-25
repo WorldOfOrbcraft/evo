@@ -1,9 +1,11 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { qualityPresets, type QualitySettings } from '@dajiaohuang/orbcraft'
+import type { ElevationGridView } from '@dajiaohuang/orbcraft/terrain'
 import { runtimeDataUrl } from '../../data-client/staticDataClient'
 import type { RuntimePaleotopographyCollection, RuntimePaleotopographyFrame } from '../../data-client/types'
 import type { MapViewState } from '../../types'
 import type { MapProjectionId, MapViewport } from '../../utils/mapProjection'
-import { renderProjectedGrid, type PaleotopographyGrid, type ProjectedGridRequest } from '../../utils/paleotopographyRendering'
+import { renderProjectedGrid, type ProjectedGridRequest } from '../../utils/paleotopographyRendering'
 
 interface Props {
   collection: RuntimePaleotopographyCollection
@@ -12,6 +14,7 @@ interface Props {
   camera: MapViewState
   viewport: MapViewport
   interacting: boolean
+  quality?: Readonly<QualitySettings>
   onStatus?: (status: 'loading' | 'ready' | 'error', error?: string) => void
 }
 
@@ -38,11 +41,11 @@ function paintRaster(canvas: HTMLCanvasElement, request: ProjectedGridRequest, r
 }
 
 /** Preview the verified grid with the current camera; refine in its worker at rest. */
-export function PaleotopographyLayer({ collection, frame, projectionId, camera, viewport, interacting, onStatus }: Props) {
+export function PaleotopographyLayer({ collection, frame, projectionId, camera, viewport, interacting, quality = qualityPresets.balanced, onStatus }: Props) {
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const engineRef = useRef<Engine | null>(null)
   const sequence = useRef(0)
-  const [loadedGrid, setLoadedGrid] = useState<{ frame: RuntimePaleotopographyFrame; grid: PaleotopographyGrid } | null>(null)
+  const [loadedGrid, setLoadedGrid] = useState<{ frame: RuntimePaleotopographyFrame; grid: ElevationGridView } | null>(null)
 
   useEffect(() => {
     let disposed = false
@@ -54,7 +57,7 @@ export function PaleotopographyLayer({ collection, frame, projectionId, camera, 
       worker.postMessage(engine.latest)
     } }
     engineRef.current = engine
-    worker.onmessage = (event: MessageEvent<{ type: string; id?: number; width?: number; height?: number; rgba?: ArrayBuffer; error?: string; grid?: PaleotopographyGrid }>) => {
+    worker.onmessage = (event: MessageEvent<{ type: string; id?: number; width?: number; height?: number; rgba?: ArrayBuffer; error?: string; grid?: ElevationGridView }>) => {
       if (disposed) return
       const message = event.data
       if (message.type === 'ready' && message.grid) {
@@ -98,7 +101,8 @@ export function PaleotopographyLayer({ collection, frame, projectionId, camera, 
       canvas.hidden = true
       return
     }
-    const ratio = Math.min(1, 192 / viewport.width, 128 / viewport.height)
+    const previewScale = quality.previewPixels / qualityPresets.balanced.previewPixels
+    const ratio = Math.min(1, 192 * previewScale / viewport.width, 128 * previewScale / viewport.height)
     const request: ProjectedGridRequest = {
       type: 'render', id: ++sequence.current, projectionId, camera, viewport,
       width: Math.max(1, Math.round(viewport.width * ratio)), height: Math.max(1, Math.round(viewport.height * ratio)),
@@ -108,7 +112,7 @@ export function PaleotopographyLayer({ collection, frame, projectionId, camera, 
     if (!paintRaster(canvas, request, renderProjectedGrid(loadedGrid.grid, request), 'preview')) {
       onStatus?.('error', 'Canvas 2D context is unavailable')
     }
-  }, [camera, viewport, projectionId, frame, loadedGrid, onStatus])
+  }, [camera, viewport, projectionId, frame, loadedGrid, onStatus, quality])
 
   useEffect(() => {
     const engine = engineRef.current
@@ -118,13 +122,14 @@ export function PaleotopographyLayer({ collection, frame, projectionId, camera, 
       return
     }
     // Refine only at rest; camera changes coalesce while a full frame is busy.
-    const ratio = Math.min(1, 1000 / viewport.width, 800 / viewport.height)
+    const refineScale = quality.refinePixels / qualityPresets.balanced.refinePixels
+    const ratio = Math.min(1, 1000 * refineScale / viewport.width, 800 * refineScale / viewport.height)
     engine.latest = {
       type: 'render', id: ++sequence.current, projectionId, camera, viewport,
       width: Math.max(1, Math.round(viewport.width * ratio)), height: Math.max(1, Math.round(viewport.height * ratio)),
     }
     engine.send()
-  }, [camera, viewport, projectionId, interacting, collection, frame, loadedGrid, onStatus])
+  }, [camera, viewport, projectionId, interacting, collection, frame, loadedGrid, onStatus, quality])
 
   return <canvas ref={canvasRef} className="projected-map__terrain" aria-hidden="true" hidden />
 }

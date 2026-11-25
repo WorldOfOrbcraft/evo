@@ -1,4 +1,5 @@
 import { useEffect, useEffectEvent, useLayoutEffect, useMemo, useRef, useState } from 'react'
+import { qualityPresets, type QualityPreset } from '@dajiaohuang/orbcraft'
 import type { MapViewState } from '../../types'
 import type { FossilMarkerMode } from '../../store/mapSlice'
 import type { RuntimePaleotopographyCollection, RuntimePaleotopographyFrame } from '../../data-client/types'
@@ -39,6 +40,8 @@ export function ProjectedMap({ timeInteracting = false, projectionId, view, onVi
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const [size, setSize] = useState({ width: 1, height: 1 })
   const [camera, setCamera] = useState(view)
+  const [qualityPreset, setQualityPreset] = useState<QualityPreset>('balanced')
+  const quality = qualityPresets[qualityPreset]
   const cameraRef = useRef(view)
   const [interacting, setInteracting] = useState(false)
   const [tooltip, setTooltip] = useState<{ x: number; y: number; label: string } | null>(null)
@@ -161,7 +164,7 @@ export function ProjectedMap({ timeInteracting = false, projectionId, view, onVi
 
   // Geographic coordinates are reprojected for each camera; no stretched bitmap pan.
   const submitWorker = useEffectEvent(() => vectorWorker.render({ camera, projectionId, size,
-    ratio: Math.min(window.devicePixelRatio || 1, 2), preview: interacting || timeInteracting,
+    ratio: Math.min(window.devicePixelRatio || 1, quality.pixelRatio), preview: interacting || timeInteracting,
     shapes, observations, nodePoints, inputTime: latestInputTime.current }))
   useLayoutEffect(() => {
     const canvas = canvasRef.current
@@ -172,7 +175,7 @@ export function ProjectedMap({ timeInteracting = false, projectionId, view, onVi
     const context = canvas.getContext('2d')
     if (!context) return
     const started = performance.now()
-    const ratio = Math.min(window.devicePixelRatio || 1, 2)
+    const ratio = Math.min(window.devicePixelRatio || 1, quality.pixelRatio)
     const geometry = paintMapGeometry(context, shapes, projection, size, ratio,
       interacting || timeInteracting ? Math.ceil(camera.zoom) : null, hasTerrain)
     const pointStart = performance.now()
@@ -185,7 +188,7 @@ export function ProjectedMap({ timeInteracting = false, projectionId, view, onVi
     canvas.dataset.drawingMs = geometry.drawingMs.toFixed(2)
     canvas.dataset.renderer = 'main'
     canvas.dataset.renderQuality = interacting || timeInteracting ? 'preview' : 'full'
-  }, [camera, size, projection, projectionId, shapes, interacting, timeInteracting, fossils, observations, nodePoints, markerMode, hasTerrain, t, vectorWorker.active])
+  }, [camera, size, projection, projectionId, shapes, interacting, timeInteracting, fossils, observations, nodePoints, markerMode, hasTerrain, t, vectorWorker.active, quality])
 
   function hitAt(x: number, y: number): { point?: MapPoint; label: string } | null {
     for (const point of [...hitsRef.current.points].reverse()) {
@@ -226,7 +229,7 @@ export function ProjectedMap({ timeInteracting = false, projectionId, view, onVi
     <div className="projected-map__viewport" ref={hostRef}>
     {terrain && <PaleotopographyLayer
       collection={terrain.collection} frame={terrain.frame} projectionId={projectionId}
-      camera={camera} viewport={size} interacting={interacting} onStatus={onTerrainStatus}
+      camera={camera} viewport={size} interacting={interacting || timeInteracting} quality={quality} onStatus={onTerrainStatus}
     />}
     <canvas
       ref={canvasRef} className="projected-map__vectors" tabIndex={0} role="application"
@@ -318,6 +321,11 @@ export function ProjectedMap({ timeInteracting = false, projectionId, view, onVi
     <div className="projected-map__controls">
       <label>{t('Projection')}<select aria-label={t('Map projection')} value={projectionId} onChange={(event) => onProjectionChange(event.target.value as MapProjectionId)}>
         <option value="mercator">{t('Mercator')}</option><option value="equal-earth">{t('Equal Earth (equal-area)')}</option>
+      </select></label>
+      <label>{t('Rendering quality')}<select value={qualityPreset} onChange={(event) => setQualityPreset(event.target.value as QualityPreset)}>
+        <option value="performance">{t('Performance')}</option>
+        <option value="balanced">{t('Balanced')}</option>
+        <option value="quality">{t('High quality')}</option>
       </select></label>
       <div className="projected-map__zoom">
         <button type="button" aria-label={t('Zoom in')} disabled={camera.zoom >= 6} onClick={() => updateView({ ...cameraRef.current, zoom: cameraRef.current.zoom + .5 }, true)}>+</button>

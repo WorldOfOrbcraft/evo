@@ -1,4 +1,4 @@
-import { render } from '@testing-library/react'
+import { fireEvent, render } from '@testing-library/react'
 import { expect, it, vi } from 'vitest'
 import type { RuntimePaleotopographyCollection, RuntimePaleotopographyFrame } from '../../data-client/types'
 import { I18nProvider } from '../../i18n'
@@ -27,7 +27,7 @@ it('leaves vectors intact across terrain frames but redraws when the ocean backg
     }
     const collection = {} as RuntimePaleotopographyCollection
     const frame = {} as RuntimePaleotopographyFrame
-    const { rerender, unmount } = render(<ProjectedMap {...props} terrain={{ collection, frame }} />, { wrapper: I18nProvider })
+    const { rerender, unmount, getByLabelText } = render(<ProjectedMap {...props} terrain={{ collection, frame }} />, { wrapper: I18nProvider })
     expect(paintMapGeometry).toHaveBeenCalledTimes(1)
     for (let update = 0; update < 60; update++) {
       rerender(<ProjectedMap {...props} terrain={{ collection, frame: { ...frame } }} />)
@@ -36,6 +36,12 @@ it('leaves vectors intact across terrain frames but redraws when the ocean backg
     rerender(<ProjectedMap {...props} />)
     expect(paintMapGeometry).toHaveBeenCalledTimes(2)
     expect(paintMapGeometry).toHaveBeenLastCalledWith(expect.anything(), props.shapes, expect.anything(), expect.anything(), expect.anything(), null, false)
+    vi.stubGlobal('devicePixelRatio', 3)
+    const select = getByLabelText('Rendering quality')
+    fireEvent.change(select, { target: { value: 'performance' } })
+    expect(vi.mocked(paintMapGeometry).mock.lastCall?.[4]).toBe(1)
+    fireEvent.change(select, { target: { value: 'quality' } })
+    expect(vi.mocked(paintMapGeometry).mock.lastCall?.[4]).toBe(2.5)
     unmount()
   } finally {
     context.mockRestore()

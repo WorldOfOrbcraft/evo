@@ -1,3 +1,4 @@
+import type { ElevationGridView } from '@dajiaohuang/orbcraft/terrain'
 import { expect, it } from 'vitest'
 import { renderProjectedGrid, type ProjectedGridRequest } from './paleotopographyRendering'
 
@@ -6,13 +7,13 @@ it.each([
   [0, [112, 176, 174]], [1, [72, 116, 70]], [150.5, [88, 127, 74]],
 ] as const)('preserves the palette and fractional interpolation at %s metres', (elevation, rgb) => {
   // The centre interpolates four cells; no rounding of the sampled elevation.
-  const grid = { values: new Int16Array([Math.floor(elevation), Math.ceil(elevation), Math.floor(elevation), Math.ceil(elevation)]), width: 2, height: 2 }
+  const grid: ElevationGridView = { bounds: [-180, -90, 180, 90], values: new Int16Array([Math.floor(elevation), Math.ceil(elevation), Math.floor(elevation), Math.ceil(elevation)]), width: 2, height: 2 }
   const request: ProjectedGridRequest = { type: 'render', id: 1, projectionId: 'mercator', camera: { center: [0, 0], zoom: 1 }, viewport: { width: 100, height: 100 }, width: 1, height: 1 }
   expect([...renderProjectedGrid(grid, request)]).toEqual([...rgb, 255])
 })
 
 it('inverse-projects terrain using the current centre and preserves empty map corners', () => {
-  const grid = { values: new Int16Array([0, 0, 0, 1000, 1000, 1000, 3600, 3600, 3600]), width: 3, height: 3 }
+  const grid = { bounds: [-180, -90, 180, 90], values: new Int16Array([0, 0, 0, 1000, 1000, 1000, 3600, 3600, 3600]), width: 3, height: 3 } satisfies ElevationGridView
   const request: ProjectedGridRequest = { type: 'render', id: 1, projectionId: 'equal-earth', camera: { center: [0, 0], zoom: 1 }, viewport: { width: 1000, height: 600 }, width: 1, height: 1 }
   expect([...renderProjectedGrid(grid, request)]).toEqual([157, 143, 91, 255])
   expect([...renderProjectedGrid(grid, { ...request, camera: { center: [90, 0], zoom: 1 } })]).toEqual([112, 176, 174, 255])

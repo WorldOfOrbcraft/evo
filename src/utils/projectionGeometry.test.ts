@@ -1,6 +1,6 @@
 import { expect, it } from 'vitest'
 import { geoArea, geoContains, geoEqualEarth, geoPath } from 'd3'
-import { sphericalMapCollection } from './projectionGeometry'
+import { sphericalMapCollection } from '@dajiaohuang/orbcraft'
 import type { PaleogeographyFeatureCollection } from '../types'
 
 it('normalizes mixed polygon winding and holes without changing source geometry', () => {
