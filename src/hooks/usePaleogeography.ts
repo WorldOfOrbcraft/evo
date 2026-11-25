@@ -81,7 +81,7 @@ export function usePaleogeography(ageMa: number | null, requestedLayers: readonl
       for (const layerId of wantedIds) {
         const target = selectionByLayer.get(layerId)
         const prior = current.selections[layerId]
-        if (target && prior?.frame.url === target.frame.url && current.layers[layerId]) {
+        if (target && prior?.frame.url === target.frame.url && prior.frame.sha256 === target.frame.sha256 && current.layers[layerId]) {
           layers[layerId] = current.layers[layerId]
           selections[layerId] = target
         } else if (target) {

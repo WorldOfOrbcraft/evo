@@ -1,5 +1,5 @@
 import { useEffect, useEffectEvent, useRef, useState } from 'react'
-import { LatestFrameScheduler } from '@dajiaohuang/orbcraft/render/worker'
+import { LatestFrameScheduler, WorkerSceneEncoder } from '@dajiaohuang/orbcraft/render/worker'
 import type { MapShape, MapPoint } from '../components/map/mapScene'
 import type { MapViewState } from '../types'
 import type { MapProjectionId, MapViewport } from '../utils/mapProjection'
@@ -23,10 +23,34 @@ interface Engine {
   hit: (x: number, y: number, hover: boolean) => Promise<MapShape | null>
 }
 
-function encodeShapes(shapes: MapShape[], previous: Map<MapShape['geometry'], number>): WorkerShape[] {
-  return shapes.map(({ point: _point, geometry, ...style }) => ({
-    ...style, geometry: previous.get(geometry) ?? geometry,
-  }))
+function coordinateCount(coordinates: unknown[]): number {
+  if (typeof coordinates[0] === 'number') return 1
+  let count = 0
+  for (const children of coordinates) count += coordinateCount(children as unknown[])
+  return count
+}
+
+function geometryWeight(object: MapShape['geometry'] | null): number {
+  if (!object) return 0
+  if ('features' in object) return 1 + object.features.reduce((count, feature) => count + geometryWeight(feature), 0)
+  if ('geometry' in object) return 1 + geometryWeight(object.geometry)
+  if ('geometries' in object) return 1 + object.geometries.reduce((count, geometry) => count + geometryWeight(geometry), 0)
+  return 'coordinates' in object ? 1 + coordinateCount(object.coordinates) : 1
+}
+
+export function createVectorSceneEncoder() {
+  const geometryWeights = new WeakMap<MapShape['geometry'], number>()
+  // Limit inactive worker history by both distinct scenes and source vertices.
+  return new WorkerSceneEncoder<WorkerShape>({
+    maxWeight: 650_000,
+    weight(geometry) {
+      const cached = geometryWeights.get(geometry)
+      if (cached !== undefined) return cached
+      const count = geometryWeight(geometry)
+      geometryWeights.set(geometry, count)
+      return count
+    },
+  })
 }
 
 /** One in-flight render and one replaceable latest request, never a camera backlog. */
@@ -44,7 +68,7 @@ export function useMapVectorWorker(enabled: boolean, onFrame: (frame: VectorFram
     try { worker = new Worker(new URL('../workers/mapVectors.worker.ts', import.meta.url), { type: 'module' }) }
     catch { queueMicrotask(() => setFailed(true)); return }
     let scene: MapShape[] | undefined
-    let geometrySlots = new Map<MapShape['geometry'], number>()
+    const scenes = createVectorSceneEncoder()
     let displayed: { id: number; shapes: MapShape[] } | undefined
     let hitId = 0
     const pendingHits = new Map<number, PendingHit>()
@@ -59,16 +83,12 @@ export function useMapVectorWorker(enabled: boolean, onFrame: (frame: VectorFram
     }
     const frames = new LatestFrameScheduler<VectorSnapshot, VectorReply>({
       send(id, request) {
-        // Reuse geometry objects from the previous worker scene in their new draw order.
         const changed = scene !== request.shapes
-        const nextShapes = changed ? encodeShapes(request.shapes, geometrySlots) : undefined
+        const nextScene = changed ? scenes.encode(request.shapes.map(({ point: _point, ...shape }) => shape)) : undefined
         worker.postMessage({ type: 'render', id, camera: request.camera, size: request.size,
           projectionId: request.projectionId, ratio: request.ratio, preview: request.preview,
-          shapes: nextShapes } satisfies VectorRequest)
-        if (changed) {
-          scene = request.shapes
-          geometrySlots = new Map(scene.map(({ geometry }, index) => [geometry, index]))
-        }
+          scene: nextScene } satisfies VectorRequest)
+        scene = request.shapes
       },
       canPresent(snapshot, target) {
         return snapshot.preview && target.preview && snapshot.shapes === target.shapes
