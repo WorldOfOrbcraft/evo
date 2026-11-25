@@ -1,21 +1,22 @@
 import { MapGeometryPathCache } from '@dajiaohuang/orbcraft/canvas'
 import { pickMapPath } from '@dajiaohuang/orbcraft/overlays'
+import { WorkerSceneDecoder, type WorkerSceneUpdate } from '@dajiaohuang/orbcraft/render/worker'
 import { createMapProjection, type MapProjectionId, type MapViewport } from '../utils/mapProjection'
 import { paintMapGeometry, type VectorHit } from '../utils/mapVectorRendering'
 import type { MapViewState } from '../types'
 import type { MapShape } from '../components/map/mapScene'
 
-export type WorkerShape = Omit<MapShape, 'geometry' | 'point'> & { geometry: MapShape['geometry'] | number }
+export type WorkerShape = Omit<MapShape, 'point'>
 interface VectorViewport { camera: MapViewState; projectionId: MapProjectionId; size: MapViewport }
 export type VectorRequest =
-  | ({ type: 'render'; id: number; shapes?: WorkerShape[]; ratio: number; preview: boolean } & VectorViewport)
+  | ({ type: 'render'; id: number; scene?: WorkerSceneUpdate<WorkerShape>; ratio: number; preview: boolean } & VectorViewport)
   | { type: 'display'; frameId: number }
   | { type: 'hit'; id: number; frameId: number; x: number; y: number }
 
 interface PickFrame { id: number; hits: (VectorHit & { line: boolean; fill: boolean; width: number })[] }
 let rendered: PickFrame | undefined
 let displayed: PickFrame | undefined
-let shapes: MapShape[] = []
+const scenes = new WorkerSceneDecoder<WorkerShape>()
 let viewport: VectorViewport | undefined
 let projection: ReturnType<typeof createMapProjection>
 const pathCache = new MapGeometryPathCache()
@@ -35,9 +36,7 @@ self.onmessage = (event: MessageEvent<VectorRequest>) => {
     return
   }
   try {
-    if (request.shapes) shapes = request.shapes.map(shape => ({
-      ...shape, geometry: typeof shape.geometry === 'number' ? shapes[shape.geometry].geometry : shape.geometry,
-    }))
+    const shapes = scenes.decode(request.scene)
     const started = performance.now()
     const { camera, projectionId, size } = request
     if (viewport?.projectionId !== projectionId || viewport.size.width !== size.width || viewport.size.height !== size.height
@@ -52,7 +51,8 @@ self.onmessage = (event: MessageEvent<VectorRequest>) => {
     })) }
     const bitmap = canvas.transferToImageBitmap()
     self.postMessage({ type: 'frame', id: request.id, bitmap, renderMs: performance.now() - started,
-      gridMs: result.gridMs, shapeMs: result.shapeMs, geometryMs: result.geometryMs, drawingMs: result.drawingMs }, { transfer: [bitmap] })
+      gridMs: result.gridMs, shapeMs: result.shapeMs, geometryMs: result.geometryMs, drawingMs: result.drawingMs,
+      reusedPaths: result.reusedPaths, projectedPaths: result.projectedPaths }, { transfer: [bitmap] })
   } catch (error) {
     self.postMessage({ type: 'error', id: request.id, message: String(error) })
   }
