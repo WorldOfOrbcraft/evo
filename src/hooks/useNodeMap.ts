@@ -26,7 +26,7 @@ export function useNodeMap(coastline: { ageMa: number; sha256: string } | null, 
   const frame = manifest?.frames.find(item => item.ageMa === coastline?.ageMa && item.coastlineSha256 === coastline?.sha256)
   const nodeId = selection && manifest ? manifest.aliases?.[selection.id] ?? selection.id : null
   const frameKey = frame && manifest ? `${manifest.revision}:${frame.url}:${frame.sha256}:${nodeId}` : null
-  const node = manifest?.nodes.find(item => item.id === nodeId)
+  const node = useMemo(() => nodeId === null ? undefined : manifest?.nodes.find(item => item.id === nodeId), [manifest, nodeId])
   useEffect(() => {
     if (!frame || !manifest || !node || !visible) return
     let active = true

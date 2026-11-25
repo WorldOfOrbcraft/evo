@@ -60,3 +60,23 @@ it('keeps an unmapped node visible as unknown without fetching arbitrary fossils
   expect(result.current.node).toBeUndefined()
   expect(loadNodeMapFrame).not.toHaveBeenCalled()
 })
+it('reuses the manifest node lookup across coastline and grid updates', async () => {
+  useNodeMapStore.getState().select('taxon', 'Taxon')
+  const find = vi.spyOn(manifest.nodes, 'find')
+  try {
+    const { result, rerender } = renderHook(({ age, columns }) => useNodeMap({ ageMa: age, sha256: `coast-${age}` }, true, columns),
+      { initialProps: { age: 10, columns: 36 } })
+    await act(async () => {})
+    for (let update = 0; update < 24; update++) {
+      rerender({ age: update % 2 ? 10 : 20, columns: 36 + 2 * update })
+      await act(async () => {})
+    }
+    expect(find).toHaveBeenCalledTimes(1)
+    expect(result.current.node?.id).toBe('taxon')
+    await act(async () => useNodeMapStore.getState().select('COL:unmapped', 'Unknown'))
+    expect(find).toHaveBeenCalledTimes(2)
+    expect(result.current.node).toBeUndefined()
+  } finally {
+    find.mockRestore()
+  }
+})
