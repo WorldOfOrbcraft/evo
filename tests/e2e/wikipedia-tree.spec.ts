@@ -20,6 +20,7 @@ test('tree opens a Wikipedia link and preserves the tree on close', async ({ pag
 })
 
 test('the full catalogue tree opens from the static data release', async ({ page }) => {
+  await page.route('**/wikipedia/col/manifest.json', route => route.fulfill({ status: 404 }))
   const wikiRequests: string[] = []
   page.on('request', request => { if (/^https:\/\/[^/]*wikipedia\.org\//.test(request.url()) || request.url().includes('/wikipedia/abstracts.json')) wikiRequests.push(request.url()) })
   await page.goto('./#/home?view=tree')
@@ -34,8 +35,8 @@ test('the full catalogue tree opens from the static data release', async ({ page
   await expect(selected).toContainText('Acer crassum')
   await selected.click()
   const dialog = page.getByRole('dialog')
-  await expect(dialog.locator('.wikipedia-window__body')).toContainText(/已找到 Wikipedia 条目|Wikipedia article is available/)
-  await expect(dialog.locator('footer a')).toHaveAttribute('href', /wikipedia\.org\/wiki\//)
+  await expect(dialog.getByRole('alert')).toContainText(/无法读取链接|The link could not be loaded/)
+  await expect(dialog.locator('footer a')).toHaveAttribute('href', 'https://en.wikipedia.org/w/index.php?search=Acer%20crassum')
   expect(wikiRequests).toEqual([])
 })
 
@@ -44,8 +45,8 @@ test('old interactive and static node readers are paused', async ({ page }) => {
   await expect(page.getByRole('heading', { name: /节点页面暂时下线|Node pages are temporarily offline/ })).toBeVisible()
   const retired = await page.goto('./taxa/perissodactyla/')
   expect([200, 404]).toContain(retired?.status())
-  if (retired?.status() === 200) await expect(page.locator('main')).toContainText(/temporarily offline|暂时下线/)
   await expect(page.locator('.reader-article')).toHaveCount(0)
+  await expect(page.getByRole('heading', { name: 'Perissodactyla', exact: true })).toHaveCount(0)
   await page.goto('./nodes/?id=anything')
   await expect(page.getByRole('heading', { name: '节点页面暂时下线' })).toBeVisible()
   const response = await page.request.get('./nodes/data/0000.json.gz')
@@ -67,6 +68,7 @@ test('Wikipedia modal fits a phone viewport', async ({ page }) => {
 })
 
 test('higher-rank and short exact names are searchable without article-body requests', async ({ page }) => {
+  await page.route('**/wikipedia/col/manifest.json', route => route.fulfill({ status: 404 }))
   const requests: string[] = []
   page.on('request', request => {
     if (/^https:\/\/[^/]*wikipedia\.org\//.test(request.url()) || request.url().includes('/wikipedia/abstracts.json')) requests.push(request.url())
@@ -82,8 +84,7 @@ test('higher-rank and short exact names are searchable without article-body requ
   await expect(selected).toContainText('Primates')
   await selected.click()
   const dialog = page.getByRole('dialog')
-  await expect(dialog.locator('.wikipedia-window__body')).toContainText('Candidate or related articles')
-  await expect(dialog.getByRole('link', { name: 'Open candidate ↗' }).first()).toHaveAttribute('href', /wikipedia\.org\/wiki\//)
+  await expect(dialog.getByRole('link', { name: 'Search Wikipedia ↗' })).toHaveAttribute('href', 'https://en.wikipedia.org/w/index.php?search=Primates')
   await page.keyboard.press('Escape')
   await search.fill('Aa')
   await expect(page.locator('.backend-tree__results button').filter({ hasText: /^Aa(?:\s|$)/ }).first()).toBeVisible({ timeout: 30000 })

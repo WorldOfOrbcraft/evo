@@ -40,6 +40,7 @@ export default defineConfig(({ mode }) => {
           skipWaiting: true,
           clientsClaim: true,
           importScripts: ['cache-lifecycle.js'],
+          maximumFileSizeToCacheInBytes: Number.MAX_SAFE_INTEGER,
           globPatterns: ['**/*.{html,css,svg}', 'assets/index-*.js', 'assets/rolldown-runtime-*.js', 'assets/vendor~index-*.js', 'assets/vendor~index~*.js', 'assets/vendor~workbox-window*.js', `data/releases/${datasetVersion}/core/*.json.gz`],
           navigateFallback: '/evo/index.html',
           navigateFallbackDenylist: [/^\/evo\/.+/],

@@ -1,45 +1,23 @@
 import { expect, test } from '@playwright/test'
 
-test('the paleomap opens a sourced chapter beside the retained map and continues to its detail page', async ({ page }) => {
-  await page.addInitScript(() => { window.localStorage.setItem('evo-atlas-language', 'en'); window.localStorage.setItem('evo-explorer-guide-v2', 'dismissed') })
-  await page.goto('./#/home')
-  await expect(page.locator('.projected-map__vectors')).toBeVisible()
-  await page.getByRole('button', {name: 'Read', exact: true}).click()
-  await expect(page.locator('.reading-card')).toHaveCount(5)
-  await expect(page.locator('.explorer-stage')).toHaveCount(1)
-  await page.getByRole('link', { name: /What can a fossil tell us about fins and limbs/ }).click()
-  await expect(page.getByRole('heading', { name: 'Start with the body, not an ancestor label' })).toBeVisible()
-  await expect(page.locator('.reading-term')).toContainText('Mosaic of features')
-  await expect(page.locator('.reading-sources a')).toHaveCount(2)
-  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', 'https://dajiaohuang.github.io/evo/read/fins-and-limbs/')
-  await page.getByRole('button', { name: 'Read the group or species details' }).click()
-  await expect(page).toHaveURL(/#\/taxa\?id=tiktaalik$/)
-  await expect(page.getByRole('heading', {name:'Tiktaalik', exact:true})).toBeVisible()
-  await expect(page.locator('.projected-map__vectors')).toBeVisible()
-  await expect(page.locator('.node-reading')).toContainText('fin rays')
-})
-
-test('Chinese mobile reading keeps prose, sources and onward reading inside the viewport', async ({ page }) => {
-  await page.addInitScript(() => window.localStorage.setItem('evo-atlas-language', 'zh'))
+test('a retired reading link returns Chinese mobile visitors to the map', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 })
+  await page.addInitScript(() => {
+    localStorage.setItem('evo-atlas-language', 'zh')
+    localStorage.setItem('evo-explorer-guide-v2', 'dismissed')
+  })
   await page.goto('./#/stories?reading=chimpanzees-in-place')
-  await expect(page.locator('h1')).toHaveText('一群黑猩猩，能告诉我们怎样的栖地故事？')
-  await expect(page.locator('.reading-prose')).toContainText('成熟林是这个群体选择比例最高的栖地')
-  await expect(page.locator('.reading-prose')).toContainText('200 米')
-  await expect(page.locator('.reading-term')).toContainText('重点观察个体')
-  await expect(page.locator('.reading-sources a')).toHaveCount(1)
-  expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1)).toBe(true)
-  await page.getByRole('button', { name: '阅读类群或物种详情' }).click()
-  await expect(page.locator('.taxon-reader')).toBeVisible()
-  await expect(page.locator('.taxon-query-details')).not.toHaveAttribute('open')
+  await expect(page.getByRole('heading', { name: '专题暂时下线' })).toBeVisible()
+  await page.getByRole('button', { name: '返回古地图' }).click()
+  await expect(page).toHaveURL(/#\/home(?:\?|$)/)
+  await expect(page.locator('.projected-map__vectors')).toBeVisible()
 })
 
-test('the static chapter retains the same prose and working detail and language links', async ({ page }) => {
-  await page.goto('./read/hoofed-branches/')
-  await expect(page.locator('h1')).toHaveText('Why read about horses, tapirs and rhinos together?')
-  await expect(page.locator('.reader-guide-prose')).toContainText('dental and cranial features')
-  await page.getByRole('link', { name: '中文', exact: true }).click()
-  await expect(page.locator('h1')).toHaveText('马、貘和犀牛，为什么要放在一起读？')
-  await page.getByRole('link', { name: /阅读类群或物种详情/ }).click()
-  await expect(page.locator('h1')).toContainText('Perissodactyla')
+test('static publication excludes former English and Chinese reading chapters', async ({ request }) => {
+  for (const path of ['./read/hoofed-branches/', './zh/read/hoofed-branches/']) {
+    const response = await request.get(path)
+    // Vite can serve the SPA shell at an absent route; the public host can return 404.
+    expect([200, 404]).toContain(response.status())
+    if (response.ok()) expect(await response.text()).toContain('<div id="root"></div>')
+  }
 })

@@ -4,7 +4,7 @@ async function expectNoHorizontalOverflow(page: import('@playwright/test').Page)
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1)).toBe(true)
 }
 
-test('desktop home keeps the dashboard focused and places time-matched scenes on the map', async ({ page }) => {
+test('desktop home keeps map details collapsed until opened', async ({ page }) => {
   await page.addInitScript(() => window.localStorage.removeItem('evo-explorer-guide-v2'))
   await page.setViewportSize({ width: 1440, height: 900 })
   await page.goto('./#/home?age=66')
@@ -12,38 +12,34 @@ test('desktop home keeps the dashboard focused and places time-matched scenes on
   await expect(welcome).toHaveCount(0)
   await expect(page.locator('.explorer-stage')).toBeVisible()
   await expect(page.locator('.dashboard-presets')).toHaveCount(0)
-  await expect(page.getByRole('region', { name: 'Reading for this time' })).toBeVisible()
   await expect(page.locator('.explorer-nav')).toHaveCount(0)
   await expect(page.locator('.explorer-inspector')).toHaveCount(0)
-  await page.getByRole('button', { name: 'Open detailed tools' }).last().click()
+  await page.getByText('Views & tools', { exact: true }).click()
+  await page.getByRole('button', { name: 'Open detailed tools', exact: true }).click()
+  await page.getByText('Views & tools', { exact: true }).click()
   await expect(page.locator('.explorer-nav')).toBeVisible()
   await expect(page.locator('.explorer-inspector')).toBeVisible()
   await expectNoHorizontalOverflow(page)
 })
 
-test('mobile static dossier keeps content and actions inside the viewport', async ({ page }) => {
+test('mobile static event keeps content and actions inside the viewport', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 })
-  await page.goto('./taxa/perissodactyla/')
-  await expect(page.getByRole('heading', { name: 'Perissodactyla', exact: true })).toBeVisible()
+  await page.goto('./events/dapingian-cryptospores/')
+  await expect(page.getByRole('heading', { name: 'Dapingian spores record plants on emerged land', exact: true })).toBeVisible()
   await expect(page.locator('.dek')).not.toBeEmpty()
   await expect(page.locator('.actions .button')).toHaveCount(2)
   await expectNoHorizontalOverflow(page)
 })
 
-test('static dossier links preserve a taxonomy ID containing a colon', async ({ page }) => {
-  await page.goto('./taxa/txn~3A371114/')
-  await expect(page.getByRole('heading', { name: 'Tethydraco', exact: true })).toBeVisible()
-  const explorer = new URL(await page.getByRole('link', { name: 'Open in Explorer' }).getAttribute('href') ?? '', page.url())
-  expect(new URLSearchParams(explorer.hash.split('?')[1]).get('taxon')).toBe('txn:371114')
-  const report = new URL(await page.locator('.actions a').last().getAttribute('href') ?? '')
-  expect(report.searchParams.get('body')).toContain('Entity: txn:371114')
-})
 
 test('first Explorer visit walks through time, map, tree and evidence once', async ({ page }) => {
   await page.addInitScript(() => window.localStorage.removeItem('evo-explorer-guide-v2'))
   await page.setViewportSize({ width: 390, height: 844 })
   await page.goto('./#/home?age=66')
-  await page.getByRole('button', { name: 'Tutorial' }).click()
+  await expect(page.getByRole('dialog', { name: 'Start with the dashboard or take the quick tour?' })).toHaveCount(0)
+  await page.getByText('Views & tools', { exact: true }).click()
+  await page.getByRole('button', { name: 'Tutorial', exact: true }).click()
+  await page.getByText('Views & tools', { exact: true }).click()
   const guide = page.getByRole('complementary', { name: 'Explorer quick guide' })
   await expect(guide).toBeVisible()
   await expect(guide.getByRole('listitem')).toHaveCount(4)
@@ -52,10 +48,10 @@ test('first Explorer visit walks through time, map, tree and evidence once', asy
 
   await guide.getByRole('button', { name: 'Next' }).click()
   await expect(guide.getByRole('heading', { name: 'Read the map as a reconstruction' })).toBeVisible()
-  await expect(page.getByRole('button', { name: 'Map', exact: true })).toHaveClass(/is-active/)
+  await expect(page.locator('.projected-map__vectors')).toBeVisible()
   await guide.getByRole('button', { name: 'Next' }).click()
   await expect(guide.getByRole('heading', { name: 'Switch to the tree without changing context' })).toBeVisible()
-  await expect(page.getByRole('button', { name: 'Tree', exact: true })).toHaveClass(/is-active/)
+  await expect(page.getByRole('button', { name: 'Return to the paleomap', exact: true })).toBeVisible()
   await guide.getByRole('button', { name: 'Next' }).click()
   await expect(guide.getByRole('heading', { name: 'Check evidence before drawing a conclusion' })).toBeVisible()
   await expect(page.locator('.explorer-inspector')).toBeVisible()
@@ -64,32 +60,5 @@ test('first Explorer visit walks through time, map, tree and evidence once', asy
   await expect(page.locator('.explorer-inspector')).toHaveCount(0)
   await page.reload()
   await expect(page.getByRole('complementary', { name: 'Explorer quick guide' })).toHaveCount(0)
-  await expectNoHorizontalOverflow(page)
-})
-
-test('direct Explorer routes do not show the dashboard first-run choice', async ({ page }) => {
-  await page.addInitScript(() => window.localStorage.removeItem('evo-explorer-guide-v2'))
-  await page.goto('./#/explore?age=66')
-  await expect(page.getByRole('dialog', { name: 'Start with the dashboard or take the quick tour?' })).toHaveCount(0)
-  await expect(page.locator('.explorer-nav')).toHaveCount(0)
-  await expect(page.locator('.explorer-inspector')).toHaveCount(0)
-  await page.getByRole('button', { name: 'Tutorial' }).click()
-  await expect(page.getByRole('complementary', { name: 'Explorer quick guide' })).toBeVisible()
-  await expect(page.getByRole('dialog', { name: 'Start with the dashboard or take the quick tour?' })).toHaveCount(0)
-  await expect(page.getByRole('complementary', { name: 'Explorer quick guide' }).getByRole('listitem')).toHaveCount(4)
-})
-
-test('map evidence cards follow range and claim links as geological time changes', async ({ page }) => {
-  await page.addInitScript(() => window.localStorage.setItem('evo-explorer-guide-v2', 'dismissed'))
-  await page.goto('./#/home?age=507')
-  const cards = page.getByRole('region', { name: 'Reading for this time' })
-  await expect(cards).toBeVisible()
-  await cards.getByRole('button', { name: /^Show \d+ more scenes$/ }).click()
-  await expect(cards).toContainText('Olenoides serratus')
-  await expect(cards.getByRole('link', {name: 'Continue reading →'}).first()).toBeVisible()
-
-  await page.locator('.explorer-timeline input[type="number"]').fill('10')
-  await expect(cards).not.toContainText('Olenoides serratus')
-  await expect(cards).toContainText('Perissodactyla')
   await expectNoHorizontalOverflow(page)
 })
