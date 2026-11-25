@@ -193,6 +193,8 @@ optional; missing tags do not justify inferred source assessments. Preserve a
 recorded cited-text URL and locator when it differs from the published item, along
 with the actual source version and item-level rights evidence.
 
+### Catalogue previews
+
 Catalogue authored previews use an optional bilingual `catalogue-profile.summary`
 (page section pointers in raw evidence) and `summarySourceIds: string[]`. When
 authored, both locales must be nonempty and the source list must be nonempty,
