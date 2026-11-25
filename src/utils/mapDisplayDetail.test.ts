@@ -1,8 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import type { Feature, Polygon } from 'geojson'
-import { mapDisplayDetail } from './mapDisplayDetail'
+import { mapDisplayDetail, sphericalMapCollection } from '@dajiaohuang/orbcraft'
 import { geoContains } from 'd3'
-import { sphericalMapCollection } from './projectionGeometry'
 import type { PaleogeographyFeatureCollection } from '../types'
 import { geoArea } from 'd3'
 

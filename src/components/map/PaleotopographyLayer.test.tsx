@@ -1,3 +1,4 @@
+import type { ElevationGridView } from '@dajiaohuang/orbcraft/terrain'
 import { act, render } from '@testing-library/react'
 import { afterEach, expect, it, vi } from 'vitest'
 import { PaleotopographyLayer } from './PaleotopographyLayer'
@@ -39,7 +40,7 @@ it('keeps terrain visible and aligned during drag while a worker frame is pendin
   const props = { collection, frame, viewport: { width: 800, height: 500 }, interacting: false }
   const { container, rerender } = render(<PaleotopographyLayer {...props} projectionId="mercator" camera={{ center: [0, 0], zoom: 2 }} />)
   const canvas = container.querySelector('canvas')!
-  const grid = { values: new Int16Array([0, 300, 1000, 2000]), width: 2, height: 2 }
+  const grid: ElevationGridView = { bounds: [-180, -90, 180, 90], values: new Int16Array([0, 300, 1000, 2000]), width: 2, height: 2 }
   act(() => { message!({ data: { type: 'ready', grid } }) })
   const initial = postMessage.mock.calls.at(-1)![0]
   act(() => { message!({ data: { type: 'frame', id: initial.id, width: 1, height: 1, rgba: new ArrayBuffer(4) } }) })

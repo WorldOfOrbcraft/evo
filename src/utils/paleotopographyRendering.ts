@@ -1,3 +1,4 @@
+import { sampleElevation, type ElevationGridView } from "@dajiaohuang/orbcraft/terrain"
 import { createMapProjection, invertMapPoint, type MapProjectionId, type MapViewport } from "./mapProjection"
 import type { MapViewState } from "../types"
 
@@ -7,12 +8,6 @@ export interface ProjectedGridRequest {
   projectionId: MapProjectionId
   camera: MapViewState
   viewport: MapViewport
-  width: number
-  height: number
-}
-
-export interface PaleotopographyGrid {
-  values: Int16Array
   width: number
   height: number
 }
@@ -49,21 +44,7 @@ function writeColor(elevation: number, rgba: Uint8ClampedArray, offset: number):
   rgba[offset] = rgb[0]; rgba[offset + 1] = rgb[1]; rgba[offset + 2] = rgb[2]; rgba[offset + 3] = 255
 }
 
-function sample(values: Int16Array, width: number, height: number, latitude: number, longitude: number): number {
-  const row = Math.max(0, Math.min(height - 1, (90 - latitude) * (height - 1) / 180))
-  const column = Math.max(0, Math.min(width - 1, (longitude + 180) * (width - 1) / 360))
-  const row0 = Math.floor(row)
-  const column0 = Math.floor(column)
-  const row1 = Math.min(height - 1, row0 + 1)
-  const column1 = Math.min(width - 1, column0 + 1)
-  const rowRatio = row - row0
-  const columnRatio = column - column0
-  const top = values[row0 * width + column0] * (1 - columnRatio) + values[row0 * width + column1] * columnRatio
-  const bottom = values[row1 * width + column0] * (1 - columnRatio) + values[row1 * width + column1] * columnRatio
-  return top * (1 - rowRatio) + bottom * rowRatio
-}
-
-export function renderProjectedGrid(grid: PaleotopographyGrid, request: ProjectedGridRequest): Uint8ClampedArray {
+export function renderProjectedGrid(grid: ElevationGridView, request: ProjectedGridRequest): Uint8ClampedArray {
   const { width, height, viewport, camera, projectionId } = request
   const rgba = new Uint8ClampedArray(width * height * 4)
   const projection = createMapProjection(projectionId, camera, viewport)
@@ -71,8 +52,8 @@ export function renderProjectedGrid(grid: PaleotopographyGrid, request: Projecte
     for (let x = 0; x < width; x += 1) {
       const point = invertMapPoint(projection, projectionId, [(x + .5) * viewport.width / width, (y + .5) * viewport.height / height])
       if (!point) continue
-      const offset = (y * width + x) * 4
-      writeColor(sample(grid.values, grid.width, grid.height, point[1], point[0]), rgba, offset)
+      const elevation = sampleElevation(grid, point[0], point[1])
+      if (elevation !== null) writeColor(elevation, rgba, (y * width + x) * 4)
     }
   }
   return rgba
