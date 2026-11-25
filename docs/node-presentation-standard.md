@@ -177,6 +177,6 @@
 | 科学范围 | 腕状关节是解剖观察；据此讨论承重与运动不能直接断言经常在陆地行走，也不指定它为直接祖先 |
 | 正文来源 | 已有主线的 `daeschler-2006-tiktaalik-body-plan` 与 `shubin-2006-tiktaalik-pectoral-fin` |
 
-示例正文与术语已有于[鱼鳍与四肢章节](../content/nodes/reading-guide-fins-and-limbs/page.zh.md)。这些来源不能自动当作地图点的精确配准依据。
+示例正文与术语见[鱼鳍与四肢章节的历史版本](https://github.com/dajiaohuang/evo/blob/fc6f1be613f6b379a4806cfe015f9bdae1c8d9a6/content/nodes/reading-guide-fins-and-limbs/page.zh.md)。这些来源不能自动当作地图点的精确配准依据。
 
-地图入口可以明确打开独立记录 `occ:568160`：鉴定名 *Tiktaalik roseae*，集合 `col:59674`，记录年龄区间 382.31–372.15 Ma，显示中点 377.23 Ma，古纬度 −0.25°、古经度 −31.8°，模型 `pbdb:gplates`。字段来自[四足动物过渡包的记录快照](../data/sources/pbdb-targeted-tetrapod-transition-occurrences-v1.json.gz)，其引用标识为 `ref:17081`。它是一个数据库化石记录场景，不自动定位正文所讨论的某件标本。
+地图入口可以明确打开独立记录 `occ:568160`：鉴定名 *Tiktaalik roseae*，集合 `col:59674`，记录年龄区间 382.31–372.15 Ma，显示中点 377.23 Ma，古纬度 −0.25°、古经度 −31.8°，模型 `pbdb:gplates`。字段来自[四足动物过渡包的历史记录快照](https://github.com/dajiaohuang/evo/blob/fc6f1be613f6b379a4806cfe015f9bdae1c8d9a6/data/sources/pbdb-targeted-tetrapod-transition-occurrences-v1.json.gz)，其引用标识为 `ref:17081`。它是一个数据库化石记录场景，不自动定位正文所讨论的某件标本。
