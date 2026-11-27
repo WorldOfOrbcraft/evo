@@ -16,11 +16,17 @@ if (source.protocol !== 'https:' || source.hostname !== 'github.com' || !source.
 }
 if (!/^[a-f0-9]{40}$/.test(artifact.sourceCommit)) throw new Error('Missing source commit')
 
+const signedAsset = process.env.EVO_RELEASE_ASSET_URL
+const downloadSource = signedAsset ? URL.parse(signedAsset) : source
+if (!downloadSource || (signedAsset && (downloadSource.origin !== 'https://release-assets.githubusercontent.com'
+  || downloadSource.username || downloadSource.password))) {
+  throw new Error('EVO_RELEASE_ASSET_URL must be a GitHub signed release asset URL')
+}
 const archive = '.vercel-site-artifact.tar'
 const output = 'site'
 if (existsSync(output) && readdirSync(output).length) throw new Error('Deployment output must start empty')
 mkdirSync(output, { recursive: true })
-const response = await fetch(source, { signal: AbortSignal.timeout(15 * 60 * 1000) })
+const response = await fetch(downloadSource, { signal: AbortSignal.timeout(15 * 60 * 1000) })
 if (!response.ok || !response.body) throw new Error(`Artifact download failed: HTTP ${response.status}`)
 const hash = createHash('sha256')
 let bytes = 0

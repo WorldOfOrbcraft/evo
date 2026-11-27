@@ -1,49 +1,14 @@
 {
   "schemaVersion": 1,
-  "url": "https://github.com/dajiaohuang/evo/releases/download/vercel-20261023-b368af3b3e65/evo-site.tar.gz",
-  "sha256": "f13e257642e2e775381d37969ed71340b8dc7347dd06c3bf487691bf611bcce3",
-  "bytes": 1384648077,
-  "sourceCommit": "d29036f229eaed13684b39cee0f942c327e986d3",
-  "releaseTargetCommit": "d29036f229eaed13684b39cee0f942c327e986d3",
+  "url": "https://github.com/dajiaohuang/evo/releases/download/vercel-orbcraft-6d007fa2ac04/evo-site.tar.gz",
+  "sha256": "5d58130673ba351f014723eaff3172b69afacab1b4b4c2b7049c638abab20cba",
+  "bytes": 932237905,
+  "sourceCommit": "6d007fa2ac0477bef9f3fa8ddda6b936bf428cbb",
+  "releaseTargetCommit": "6d007fa2ac0477bef9f3fa8ddda6b936bf428cbb",
   "datasetVersion": "2026.09-2026.10-static-v5-rc156",
   "edition": "full-web",
-  "packagedAt": "2026-11-02T17:18:07.146Z",
-  "baseSourceCommit": "b368af3b3e656d835c76199350b62b5792341ce9",
-  "baseFiles": 26035,
-  "baseUnpackedBytes": 1484675989,
   "nodePages": {
     "status": "paused",
-    "replacement": "wikipedia",
     "manifestSha256": "817d4e8cde8b82aed26f8c0d7a879cf38efac75e2deaf412d832f86652a10c06"
-  },
-  "overlay": {
-    "url": "https://github.com/dajiaohuang/evo/releases/download/vercel-integrated-20261103-d29036f229ea-76507ec6/evo-integrated-overlay.tar.gz",
-    "sha256": "76507ec62e9ee49f40230e3e319994942ec4c8555a6ff12ada256710a9d0d003",
-    "bytes": 61754162,
-    "files": 1376,
-    "unpackedBytes": 1121548759,
-    "mappingSha256": "e7036ce992eb5999ca57247da2f148319226533cadee9dadd908641262b45b85",
-    "names": 943,
-    "counts": {
-      "matched": 897,
-      "missing": 25,
-      "ambiguous": 0,
-      "not-applicable": 21
-    },
-    "catalogueManifestSha256": "49da4a4496f193a2c6b49814e12919ebef8c91f5f2633e0f94134dd2b2f82831",
-    "catalogueStats": {
-      "totalNodes": 2429092,
-      "queriedNodes": 2429092,
-      "pendingNodes": 0,
-      "matchedWithAbstract": 0,
-      "matchedAwaitingAbstract": 1550417,
-      "matchedWithoutSitelink": 174226,
-      "candidatesWithAbstract": 0,
-      "candidatesAwaitingAbstract": 376138,
-      "ambiguous": 10607,
-      "unresolved": 317704,
-      "pendingTitleCandidates": 0
-    },
-    "catalogueOrigin": "https://raw.githubusercontent.com/dajiaohuang/evo/c7c42d4abb27ce17246ca752a50f0b5e860ebd13/"
   }
 }
