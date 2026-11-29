@@ -41,6 +41,22 @@ function WikipediaLinkWindow({ name, catalogueId, atlasId, onClose, onRetry }: {
   const [genusArticle, setGenusArticle] = useState(false)
   const [errorKind, setErrorKind] = useState<'network' | 'timeout'>('network')
   const [supplement, setSupplement] = useState<AtlasSupplement | null>(null)
+  const [readingLanguages, setReadingLanguages] = useState<('en' | 'zh')[]>([])
+  useEffect(() => {
+    const kind = catalogueId ? 'catalogue' : 'atlas'
+    const id = catalogueId || atlasId
+    if (!id || id === '.' || id === '..') return
+    let active = true
+    void fetch(`${import.meta.env.BASE_URL}wikipedia-reading/manifest.json`)
+      .then(response => response.ok ? response.json() : null)
+      .then(manifest => {
+        if (!active || manifest?.formatVersion !== 1) return
+        const entries = manifest.entries?.[kind]
+        const entry = entries && Object.hasOwn(entries, id) ? entries[id] : null
+        setReadingLanguages((['en', 'zh'] as const).filter(code => entry?.[code] === true))
+      }).catch(() => {})
+    return () => { active = false }
+  }, [atlasId, catalogueId])
   useEffect(() => {
     if (!zh || !atlasId) return
     let active = true
@@ -112,6 +128,10 @@ function WikipediaLinkWindow({ name, catalogueId, atlasId, onClose, onRetry }: {
       {supplement && <section aria-label="Evo 补充阅读" lang="zh-CN">
         <h3>Evo 补充阅读</h3>
         <NodeReadingSections sections={supplement.sections} sources={supplement.sources} language="zh" />
+      </section>}
+      {readingLanguages.length > 0 && <section className="wikipedia-reading-links" aria-label={zh ? '站内完整阅读' : 'Read on this site'}>
+        <h3>{zh ? '站内完整阅读' : 'Read on this site'}</h3>
+        {readingLanguages.map(code => <a key={code} href={`${import.meta.env.BASE_URL}wikipedia-reading/${catalogueId ? 'catalogue' : 'atlas'}/${encodeURIComponent((catalogueId || atlasId)!)}/${code}/index.html`} lang={code}>{code === 'zh' ? '中文全文' : 'Read in English'}</a>)}
       </section>}
       {genusArticle && <p>{zh ? '该物种在属级条目中有记录，链接指向对应的属。' : 'This species is mentioned in the linked genus article.'}</p>}
       {status === 'loading' && <p role="status">{zh ? '正在读取链接…' : 'Loading link…'}</p>}
