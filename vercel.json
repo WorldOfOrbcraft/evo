@@ -9,6 +9,46 @@
   "outputDirectory": "site",
   "redirects": [
     {
+      "source": "/evo/zh/events/:id([a-z0-9-]+)",
+      "destination": "/evo/?lang=zh#/events?id=:id",
+      "permanent": false
+    },
+    {
+      "source": "/evo/zh/events/:id([a-z0-9-]+)/",
+      "destination": "/evo/?lang=zh#/events?id=:id",
+      "permanent": false
+    },
+    {
+      "source": "/evo/zh/events",
+      "destination": "/evo/?lang=zh#/events",
+      "permanent": false
+    },
+    {
+      "source": "/evo/zh/events/",
+      "destination": "/evo/?lang=zh#/events",
+      "permanent": false
+    },
+    {
+      "source": "/evo/events/:id([a-z0-9-]+)",
+      "destination": "/evo/?lang=en#/events?id=:id",
+      "permanent": false
+    },
+    {
+      "source": "/evo/events/:id([a-z0-9-]+)/",
+      "destination": "/evo/?lang=en#/events?id=:id",
+      "permanent": false
+    },
+    {
+      "source": "/evo/events",
+      "destination": "/evo/?lang=en#/events",
+      "permanent": false
+    },
+    {
+      "source": "/evo/events/",
+      "destination": "/evo/?lang=en#/events",
+      "permanent": false
+    },
+    {
       "source": "/evo/nodes/:path*",
       "destination": "/evo/#/home?view=tree",
       "permanent": false
