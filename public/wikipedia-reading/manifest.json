@@ -65,8 +65,37 @@
       "mollisonia": {
         "en": true,
         "zh": true
+      },
+      "parioscorpio": {
+        "en": true,
+        "zh": true
+      },
+      "aglaophyton": {
+        "en": true,
+        "zh": true
+      },
+      "medusozoa": {
+        "en": true,
+        "zh": true
+      },
+      "hexacorallia": {
+        "en": true,
+        "zh": true
       }
     },
-    "catalogue": {}
+    "catalogue": {
+      "D3NX": {
+        "en": true,
+        "zh": true
+      },
+      "3V2WC": {
+        "en": true,
+        "zh": true
+      },
+      "B8V43": {
+        "en": true,
+        "zh": true
+      }
+    }
   }
 }
