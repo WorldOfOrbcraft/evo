@@ -177,9 +177,12 @@ export function PaleoMap() {
   const visibleLayerErrors = requestedPaleogeographyLayers.flatMap((layerId) => layerErrors[layerId] ? [[layerId, layerErrors[layerId]] as const] : [])
   const primaryMapSelection = mapSelections.coastlines ?? mapSelections.platePolygons ?? mapSelections.plateBoundaries
   const coastlineSelection = mapSelections.coastlines
+  const nodeMapLayerBlock = !showContinents ? 'coastlines-off'
+    : coordinateMode !== 'paleo' ? 'modern-coordinates'
+      : showPaleotopography ? 'independent-terrain' : null
   const nodeMap = useNodeMap(coastlineSelection?.frame.sha256 ? {
     ageMa: coastlineSelection.selectedAgeMa, sha256: coastlineSelection.frame.sha256,
-  } : null, showContinents && coordinateMode === 'paleo' && !showPaleotopography && Boolean(layers.coastlines), nodeGridColumns)
+  } : null, !nodeMapLayerBlock && Boolean(layers.coastlines), nodeGridColumns)
   const paleotopographyCollection = mapManifest?.paleotopography
   const paleotopographyFrame = useMemo(
     () => paleotopographyCollection ? resolvePaleotopographyFrame(paleotopographyCollection, currentAge) : null,
@@ -244,7 +247,7 @@ export function PaleoMap() {
         onTerrainStatus={handlePaleotopographyStatus}
       />
 
-      <NodeMapPanel model={nodeMap} requestedAge={currentAge} gridColumns={nodeGridColumns} setGridColumns={setNodeGridColumns}
+      <NodeMapPanel model={nodeMap} requestedAge={currentAge} gridColumns={nodeGridColumns} setGridColumns={setNodeGridColumns} layerBlock={nodeMapLayerBlock}
         picked={pickedNodePoint?.result === nodeMap.result ? pickedNodePoint?.point ?? null : null} />
 
       <div hidden={!showMapPanels}>
