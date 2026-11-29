@@ -56,15 +56,14 @@ it.each([
 
 it('shows a Chinese supplement by Atlas ID while retaining the Wikipedia link', async () => {
   const path = `${'a'.repeat(64)}.json`
-  const fetchSupplement = vi.fn().mockResolvedValueOnce(
-    new Response(JSON.stringify({ schemaVersion: 1, entries: { tiktaalik: path } })),
-  ).mockResolvedValueOnce(
-    new Response(JSON.stringify({
+  const fetchSupplement = vi.fn((url: string) => Promise.resolve(url.includes('wikipedia-reading/')
+    ? new Response('', { status: 404 })
+    : url.endsWith('manifest.json') ? new Response(JSON.stringify({ schemaVersion: 1, entries: { tiktaalik: path } }))
+    : new Response(JSON.stringify({
       atlasId: 'tiktaalik',
       sections: [{ id: 'pelvic-fin', title: { zh: '发达的骨盆带与腹鳍' }, text: { zh: '标本保存了部分腹鳍。' }, sourceIds: ['original'] }],
       sources: [{ id: 'original', title: 'Pelvic girdle and fin of Tiktaalik roseae', url: 'https://pubmed.ncbi.nlm.nih.gov/24449831/' }],
-    })),
-  )
+    }))))
   vi.stubGlobal('fetch', fetchSupplement)
   vi.mocked(loadWikipediaMapping).mockResolvedValue({ entries: { Tiktaalik: { status: 'matched', title: 'Tiktaalik', url: 'https://en.wikipedia.org/wiki/Tiktaalik' } } })
 
@@ -151,4 +150,52 @@ it('restores focus on close and ignores an unfinished response', async () => {
   await act(async () => { resolve({ entries: {} }) })
   expect(screen.queryByRole('dialog')).toBeNull()
   opener.remove()
+})
+
+it('links only published catalogue languages using the encoded ID and keeps the external link', async () => {
+  const fetchManifest = vi.fn().mockResolvedValue(new Response(JSON.stringify({ formatVersion: 1, entries: { atlas: {}, catalogue: { 'id/空 格': { en: true, zh: true } } } })))
+  vi.stubGlobal('fetch', fetchManifest)
+  vi.mocked(loadCatalogueWikipedia).mockResolvedValue({ status: 'matched', url: 'https://en.wikipedia.org/wiki/Example' })
+  render(<WikipediaWindow name="Example" catalogueId="id/空 格" onClose={vi.fn()} />)
+  expect((await screen.findByRole('link', { name: 'Read in English' })).getAttribute('href')).toBe(`${import.meta.env.BASE_URL}wikipedia-reading/catalogue/id%2F%E7%A9%BA%20%E6%A0%BC/en/index.html`)
+  expect(screen.getByRole('link', { name: '中文全文' }).getAttribute('href')).toContain('/zh/index.html')
+  expect((await screen.findByRole('link', { name: /打开完整/ })).getAttribute('href')).toBe('https://en.wikipedia.org/wiki/Example')
+  expect(fetchManifest).toHaveBeenCalledWith(`${import.meta.env.BASE_URL}wikipedia-reading/manifest.json`)
+})
+
+it('uses the atlas namespace and omits an unpublished language', async () => {
+  vi.stubGlobal('fetch', vi.fn((url: string) => Promise.resolve(url.includes('wikipedia-reading/')
+    ? new Response(JSON.stringify({ formatVersion: 1, entries: { atlas: { example: { zh: true, en: false } }, catalogue: {} } }))
+    : new Response('', { status: 404 }))))
+  render(<WikipediaWindow name="Example" atlasId="example" onClose={vi.fn()} />)
+  expect((await screen.findByRole('link', { name: '中文全文' })).getAttribute('href')).toBe(`${import.meta.env.BASE_URL}wikipedia-reading/atlas/example/zh/index.html`)
+  expect(screen.queryByRole('link', { name: 'Read in English' })).toBeNull()
+  expect(screen.getByRole('link', { name: /在 Wikipedia 搜索/ })).toBeTruthy()
+})
+
+it.each(['missing', 'offline', 'invalid', 'unpublished'])('keeps the original window when the reading manifest is %s', async scenario => {
+  const fetchManifest = scenario === 'offline' ? vi.fn().mockRejectedValue(new Error('offline')) : vi.fn().mockResolvedValue(
+    scenario === 'missing' ? new Response('', { status: 404 }) : new Response(JSON.stringify(scenario === 'invalid'
+      ? { formatVersion: 2, entries: { catalogue: { one: { en: true } } } }
+      : { formatVersion: 1, entries: { atlas: {}, catalogue: {} } })),
+  )
+  vi.stubGlobal('fetch', fetchManifest)
+  render(<WikipediaWindow name="Example" catalogueId="one" onClose={vi.fn()} />)
+  expect(await screen.findByText(/链接尚未确认/)).toBeTruthy()
+  await act(async () => { await Promise.resolve() })
+  expect(screen.queryByRole('region', { name: '站内完整阅读' })).toBeNull()
+  expect(screen.getByRole('link', { name: /在 Wikipedia 搜索/ })).toBeTruthy()
+})
+
+it('ignores a late reading manifest for the previous node', async () => {
+  let resolveFirst!: (response: Response) => void
+  vi.stubGlobal('fetch', vi.fn().mockReturnValueOnce(new Promise<Response>(done => { resolveFirst = done })).mockResolvedValueOnce(
+    new Response(JSON.stringify({ formatVersion: 1, entries: { atlas: {}, catalogue: { two: { zh: true } } } })),
+  ))
+  const view = render(<WikipediaWindow name="First" catalogueId="one" onClose={vi.fn()} />)
+  view.rerender(<WikipediaWindow name="Second" catalogueId="two" onClose={vi.fn()} />)
+  expect((await screen.findByRole('link', { name: '中文全文' })).getAttribute('href')).toContain('/catalogue/two/')
+  await act(async () => { resolveFirst(new Response(JSON.stringify({ formatVersion: 1, entries: { catalogue: { one: { en: true } } } }))) })
+  expect(screen.queryByRole('link', { name: 'Read in English' })).toBeNull()
+  expect(screen.getByRole('link', { name: '中文全文' }).getAttribute('href')).toContain('/catalogue/two/')
 })
