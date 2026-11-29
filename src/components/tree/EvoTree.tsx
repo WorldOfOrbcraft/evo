@@ -83,7 +83,7 @@ function downloadTree(node: TreeNode, format: 'newick' | 'nexus') {
 
 export function EvoTree({ scopeNodeId, selectionId, onSelectNode, displayMode, onModeChange, focusRequest }: EvoTreeProps = {}) {
   const { language, t } = useI18n()
-  const [wikipediaName, setWikipediaName] = useState<string | null>(null)
+  const [wikipediaNode, setWikipediaNode] = useState<{ id: string; name: string } | null>(null)
   const [clickedNodeId, setClickedNodeId] = useState<string | null>(null)
   const svgRef = useRef<SVGSVGElement>(null)
   const cameras = useRef(new Map<TreeMode, d3.ZoomTransform>())
@@ -154,7 +154,7 @@ export function EvoTree({ scopeNodeId, selectionId, onSelectNode, displayMode, o
     const node = findNode([sourceTree], nodeId)
       ?? findNode([treeData as TreeNode], nodeId)
       ?? findNode([perissodactylHypothesisData.root as TreeNode], nodeId)
-    if (node) setWikipediaName(node.name)
+    if (node) setWikipediaNode({ id: node.id, name: node.name })
     setClickedNodeId(nodeId)
     if (onSelectNode) onSelectNode(nodeId)
   }
@@ -487,9 +487,9 @@ export function EvoTree({ scopeNodeId, selectionId, onSelectNode, displayMode, o
   useEffect(() => { updateAppearance() }, [currentAge, selectedNodeId, traceLineage, traitOverlay, eventOverlay, evolutionEvents])
 
   if (graphOpen) {
-    return <section className="evo-tree" aria-label="Catalogue of Life">
+    return <section className="evo-tree" aria-label={language === 'zh' ? 'COL 分类图谱' : 'Catalogue of Life'}>
       <button type="button" onClick={() => setGraphOpen(false)}>{language === 'zh' ? '返回原树视图' : 'Back to tree'}</button>
-      <iframe title="Catalogue of Life · Orbcraft" src="https://orbcraft-gamma.vercel.app/graph.html?view=evo" style={{ width: '100%', height: 'min(74vh, 850px)', border: 0 }} />
+      <iframe title={language === 'zh' ? 'COL 分类图谱 · Orbcraft' : 'Catalogue of Life · Orbcraft'} src="https://orbcraft-gamma.vercel.app/graph.html?view=evo" style={{ width: '100%', height: 'min(74vh, 850px)', border: 0 }} />
     </section>
   }
   if (backendTreeView && fullCatalogueAvailable) {
@@ -498,7 +498,7 @@ export function EvoTree({ scopeNodeId, selectionId, onSelectNode, displayMode, o
 
   return (
     <div className={`evo-tree evo-tree--${mode}${scopeNodeId ? ' evo-tree--local' : ''}`}>
-      {wikipediaName && <WikipediaWindow key={wikipediaName} name={wikipediaName} onClose={() => setWikipediaName(null)} />}
+      {wikipediaNode && <WikipediaWindow key={wikipediaNode.id} name={wikipediaNode.name} atlasId={wikipediaNode.id} onClose={() => setWikipediaNode(null)} />}
       {!scopeNodeId && fullCatalogueAvailable && <button type="button" className="tree-backend-control" onClick={() => setBackendTreeView(true)}>{language === 'zh' ? '打开全量分类树' : 'Open full catalogue tree'}</button>}
       <div className="tree-mode-control" role="group" aria-label={t('Tree time model')}>
         <span>{t('Tree model')}</span>

@@ -88,7 +88,7 @@ export function BackendCatalogueTree({ onExit, source = 'backend' }: { onExit?: 
     return () => { active = false }
   }, [])
   const wikipediaUrl = (name: string) => `https://en.wikipedia.org/w/index.php?search=${encodeURIComponent(name)}`
-  const { language } = useI18n()
+  const { language, t } = useI18n()
   const zh = language === 'zh'
   const scrollRef = useRef<HTMLDivElement>(null)
   const [status, setStatus] = useState<'loading' | 'ready' | 'error'>('loading')
@@ -278,7 +278,7 @@ export function BackendCatalogueTree({ onExit, source = 'backend' }: { onExit?: 
           {searchStatus === 'error' && <p role="alert">{zh ? '名称搜索失败。' : 'Name search failed.'}</p>}
           {searchStatus === 'ready' && !searchResults.length && <p>{zh ? '没有匹配名称。' : 'No matching names.'}</p>}
           {searchResults.map((record) => <button type="button" key={`${record.kind}:${record.id}`} onClick={() => revealSearchResult(record)} className={selectedId === (record.acceptedId || record.id) ? 'is-selected' : ''}>
-            <strong>{record.title}</strong><small>{record.status ?? record.kind} · {record.id}</small>
+            <strong>{record.title}</strong><small>{t(record.status ?? record.kind)} · {record.id}</small>
           </button>)}
         </div>}
       </div>
@@ -299,7 +299,7 @@ export function BackendCatalogueTree({ onExit, source = 'backend' }: { onExit?: 
               </button>
               <a className="backend-tree__name" href={wikipediaUrl(displayedName(row.node))} onClick={(event) => { event.preventDefault(); setWikipediaSelection({ name: displayedName(row.node), id: row.node.id }); pathRequestGeneration.current += 1; pathRequestTarget.current = null; setPath([]); setSelectedId(row.node.id) }}>
                 <span><i>{displayedName(row.node)}</i>{row.node.authorship && <small>{row.node.authorship}</small>}</span>
-                <small>{row.node.rank} · {number(row.node.childCount)} {zh ? '子级' : 'children'}</small>
+                <small>{t(row.node.rank)} · {number(row.node.childCount)} {zh ? '子级' : 'children'}</small>
               </a>
               <button type="button" className="backend-tree__map" onClick={() => useNodeMapStore.getState().select(row.node.id, displayedName(row.node))} aria-label={`${zh ? '在古地图查看' : 'View on ancient map'} ${displayedName(row.node)}`}>{zh ? '地图' : 'Map'}</button>
             </div>

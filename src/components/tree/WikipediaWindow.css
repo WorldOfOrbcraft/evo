@@ -1,9 +1,26 @@
 .wikipedia-window { width: min(680px, calc(100vw - 24px)); max-height: 85dvh; box-sizing: border-box; padding: 0; border: 1px solid #657383; border-radius: 16px; background: #151d28; color: #eef3f8; box-shadow: 0 24px 80px #0009; overflow: auto; }
 .wikipedia-window::backdrop { background: #0007; }
-.wikipedia-window header { display: flex; justify-content: space-between; gap: 16px; padding: 24px; border-bottom: 1px solid #657383; }
+.wikipedia-window header { position: sticky; top: 0; z-index: 1; background: #151d28; display: flex; justify-content: space-between; gap: 16px; padding: 24px; border-bottom: 1px solid #657383; }
 .wikipedia-window h2 { margin: 6px 0; overflow-wrap: anywhere; }
 .wikipedia-window header button { min-width: 44px; height: 44px; font-size: 24px; }
 .wikipedia-window__body { padding: 12px 24px 24px; line-height: 1.8; white-space: pre-line; overflow-wrap: anywhere; }
 .wikipedia-window small { color: #b6c6d6; }
-.wikipedia-window footer { padding: 16px 24px; border-top: 1px solid #657383; }
+.wikipedia-window footer { position: sticky; bottom: 0; background: #151d28; padding: 16px 24px; border-top: 1px solid #657383; }
 .wikipedia-window a { color: #8cc9ff; display: inline-flex; align-items: center; min-height: 44px; }
+.wikipedia-window button, .wikipedia-window summary { min-height: 44px; }
+.wikipedia-window :focus-visible { outline: 2px solid #8cc9ff; outline-offset: 3px; }
+.wikipedia-link-list { list-style: none; padding: 0; margin: 20px 0 0; display: grid; gap: 14px; }
+.wikipedia-link-card { border: 1px solid #435367; border-radius: 10px; padding: 16px; min-width: 0; }
+.wikipedia-link-card h3 { margin: 10px 0; font-size: 1.1rem; line-height: 1.5; overflow-wrap: anywhere; }
+.wikipedia-link-card__labels { display: flex; flex-wrap: wrap; gap: 6px 12px; font-size: .8rem; color: #b6c6d6; }
+.wikipedia-link-card__context { margin: 8px 0; font-size: .9rem; }
+.wikipedia-link-card details { margin-top: 8px; font-size: .8rem; color: #b6c6d6; }
+.wikipedia-link-card summary { cursor: pointer; align-content: center; }
+.wikipedia-link-card code { overflow-wrap: anywhere; word-break: break-word; }
+.wikipedia-window__error button { border: 1px solid #8cc9ff; border-radius: 6px; padding: 8px 16px; background: transparent; color: #eef3f8; cursor: pointer; }
+@media (max-width: 480px) {
+  .wikipedia-window header { padding: 16px; gap: 8px; }
+  .wikipedia-window__body { padding: 12px 16px 20px; }
+  .wikipedia-window footer { padding: 12px 16px; }
+  .wikipedia-link-card { padding: 12px; }
+}
