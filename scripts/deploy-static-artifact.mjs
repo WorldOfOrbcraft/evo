@@ -1,4 +1,5 @@
 import { createHash } from 'node:crypto'
+import assert from 'node:assert/strict'
 import { createWriteStream, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, unlinkSync, writeFileSync } from 'node:fs'
 import { dirname, join, resolve, relative } from 'node:path'
 import { execFileSync } from 'node:child_process'
@@ -20,7 +21,16 @@ const archive = '.vercel-site-artifact.tar'
 const output = 'site'
 if (existsSync(output) && readdirSync(output).length) throw new Error('Deployment output must start empty')
 mkdirSync(output, { recursive: true })
-const response = await fetch(source, { signal: AbortSignal.timeout(15 * 60 * 1000) })
+// If anonymous release downloads are unavailable, the deployer can provide a
+// short-lived GitHub release-asset URL scoped to this build. Keep the permanent
+// URL in the descriptor and verify the bytes against its recorded digest.
+const signedDownload = process.env.EVO_RELEASE_ASSET_URL
+const downloadSource = signedDownload ? new URL(signedDownload) : source
+if (signedDownload && (downloadSource.protocol !== 'https:' || downloadSource.hostname !== 'release-assets.githubusercontent.com'
+  || downloadSource.username || downloadSource.password || downloadSource.port || !downloadSource.pathname.startsWith('/github-production-release-asset/'))) {
+  throw new Error('Invalid signed release asset origin')
+}
+const response = await fetch(downloadSource, { signal: AbortSignal.timeout(15 * 60 * 1000) })
 if (!response.ok || !response.body) throw new Error(`Artifact download failed: HTTP ${response.status}`)
 const hash = createHash('sha256')
 let bytes = 0
@@ -55,7 +65,7 @@ if (artifact.overlay) {
   const overlay = artifact.overlay
   const url = new URL(overlay.url)
   if (url.protocol !== 'https:' || url.hostname !== 'github.com' || !url.pathname.startsWith('/dajiaohuang/evo/releases/download/')
-    || !/^[a-f0-9]{64}$/.test(overlay.sha256) || !Number.isSafeInteger(overlay.bytes) || overlay.bytes <= 0) throw new Error('Invalid Wikipedia overlay descriptor')
+    || !/^[a-f0-9]{64}$/.test(overlay.sha256) || !Number.isSafeInteger(overlay.bytes) || overlay.bytes <= 0 || overlay.bytes > 1024 * 1024 * 1024) throw new Error('Invalid Wikipedia overlay descriptor')
   const response = await fetch(url, { signal: AbortSignal.timeout(180000) })
   if (!response.ok || !response.body) throw new Error('Wikipedia overlay download failed')
   const digest = createHash('sha256')
@@ -139,6 +149,34 @@ if (hostname) {
 }
 const publicationScope = enforcePublicationScope(join(output, 'evo'))
 console.log(`Publication scope excluded ${publicationScope.removedFilesOrTrees} retired files or trees.`)
+for (const [path, expected] of [
+  ['data/current.json', artifact.currentSha256],
+  ['node-map/manifest.json', artifact.nodeMapManifestSha256],
+  ['wikipedia/mapping.json', artifact.mappingSha256],
+  ['wikipedia/col/manifest.json', artifact.catalogueManifestSha256],
+  ['node-supplements/zh/manifest.json', artifact.zhSupplementManifestSha256],
+]) {
+  if (expected === undefined) continue
+  const actual = createHash('sha256').update(readFileSync(join(output, 'evo', path))).digest('hex')
+  if (actual !== expected) throw new Error(`Published artifact checksum mismatch: ${path}`)
+}
+const supplementPath = join(output, 'evo/node-supplements/zh')
+if (artifact.zhSupplementManifestSha256 !== undefined || existsSync(supplementPath)) {
+  assert.match(artifact.zhSupplementManifestSha256 ?? '', /^[a-f0-9]{64}$/, 'The supplement manifest must be pinned')
+  const manifest = JSON.parse(readFileSync(join(supplementPath, 'manifest.json'), 'utf8'))
+  const supplements = Object.entries(manifest.entries)
+  assert.equal(manifest.schemaVersion, 1)
+  assert.ok(supplements.length, 'Expected at least one reviewed supplement')
+  const files = new Set(['manifest.json'])
+  for (const [atlasId, path] of supplements) {
+    assert.match(path, /^[a-f0-9]{64}\.json$/)
+    const bytes = readFileSync(join(supplementPath, path))
+    assert.equal(createHash('sha256').update(bytes).digest('hex') + '.json', path, `Supplement bytes differ for ${atlasId}`)
+    assert.equal(JSON.parse(bytes).atlasId, atlasId, 'Supplement is bound to a different Atlas node')
+    files.add(path)
+  }
+  assert.deepEqual(readdirSync(supplementPath).sort(), [...files].sort(), 'Unexpected files in supplement output')
+}
 const proofPath = join(output, 'evo/deployment.json')
 mkdirSync(dirname(proofPath), { recursive: true })
 writeFileSync(proofPath, JSON.stringify({ ...artifact, deployedAt: new Date().toISOString() }, null, 2) + '\n')
