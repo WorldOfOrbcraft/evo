@@ -157,7 +157,7 @@ it('links only published catalogue languages using the encoded ID and keeps the 
   vi.stubGlobal('fetch', fetchManifest)
   vi.mocked(loadCatalogueWikipedia).mockResolvedValue({ status: 'matched', url: 'https://en.wikipedia.org/wiki/Example' })
   render(<WikipediaWindow name="Example" catalogueId="id/空 格" onClose={vi.fn()} />)
-  expect((await screen.findByRole('link', { name: 'Read in English' })).getAttribute('href')).toBe(`${import.meta.env.BASE_URL}wikipedia-reading/catalogue/id%2F%E7%A9%BA%20%E6%A0%BC/en/index.html`)
+  expect((await screen.findByRole('link', { name: 'Read in English' })).getAttribute('href')).toBe(`${import.meta.env.BASE_URL}wikipedia-reading/catalogue/~00690064002f7a7a0020683c/en/index.html`)
   expect(screen.getByRole('link', { name: '中文全文' }).getAttribute('href')).toContain('/zh/index.html')
   expect((await screen.findByRole('link', { name: /打开完整/ })).getAttribute('href')).toBe('https://en.wikipedia.org/wiki/Example')
   expect(fetchManifest).toHaveBeenCalledWith(`${import.meta.env.BASE_URL}wikipedia-reading/manifest.json`)
@@ -171,6 +171,12 @@ it('uses the atlas namespace and omits an unpublished language', async () => {
   expect((await screen.findByRole('link', { name: '中文全文' })).getAttribute('href')).toBe(`${import.meta.env.BASE_URL}wikipedia-reading/atlas/example/zh/index.html`)
   expect(screen.queryByRole('link', { name: 'Read in English' })).toBeNull()
   expect(screen.getByRole('link', { name: /在 Wikipedia 搜索/ })).toBeTruthy()
+})
+
+it('links a published colon-bearing node ID to its portable path', async () => {
+  vi.stubGlobal('fetch', vi.fn().mockResolvedValue(new Response(JSON.stringify({ formatVersion: 1, entries: { atlas: {}, catalogue: { 'txn:157112': { en: true } } } }))))
+  render(<WikipediaWindow name="Example" catalogueId="txn:157112" onClose={vi.fn()} />)
+  expect((await screen.findByRole('link', { name: 'Read in English' })).getAttribute('href')).toBe(`${import.meta.env.BASE_URL}wikipedia-reading/catalogue/~00740078006e003a003100350037003100310032/en/index.html`)
 })
 
 it.each(['missing', 'offline', 'invalid', 'unpublished'])('keeps the original window when the reading manifest is %s', async scenario => {

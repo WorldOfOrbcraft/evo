@@ -6,6 +6,7 @@ import { loadCatalogueWikipedia, loadWikipediaMapping } from '../../services/wik
 import { isRelatedWikipediaContext, wikipediaArticle, wikipediaContext, wikipediaLanguage } from '../../services/wikipediaPresentation'
 import { NodeReadingSections } from '../reading/NodeReadingSections'
 import { loadAtlasSupplement, type AtlasSupplement } from '../../services/atlasSupplement'
+import { wikipediaReadingPath } from '../../utils/wikipediaReadingPath.mjs'
 
 interface ArticleLink {
   item: string
@@ -45,7 +46,7 @@ function WikipediaLinkWindow({ name, catalogueId, atlasId, onClose, onRetry }: {
   useEffect(() => {
     const kind = catalogueId ? 'catalogue' : 'atlas'
     const id = catalogueId || atlasId
-    if (!id || id === '.' || id === '..') return
+    if (!id) return
     let active = true
     void fetch(`${import.meta.env.BASE_URL}wikipedia-reading/manifest.json`)
       .then(response => response.ok ? response.json() : null)
@@ -131,7 +132,7 @@ function WikipediaLinkWindow({ name, catalogueId, atlasId, onClose, onRetry }: {
       </section>}
       {readingLanguages.length > 0 && <section className="wikipedia-reading-links" aria-label={zh ? '站内完整阅读' : 'Read on this site'}>
         <h3>{zh ? '站内完整阅读' : 'Read on this site'}</h3>
-        {readingLanguages.map(code => <a key={code} href={`${import.meta.env.BASE_URL}wikipedia-reading/${catalogueId ? 'catalogue' : 'atlas'}/${encodeURIComponent((catalogueId || atlasId)!)}/${code}/index.html`} lang={code}>{code === 'zh' ? '中文全文' : 'Read in English'}</a>)}
+        {readingLanguages.map(code => <a key={code} href={`${import.meta.env.BASE_URL}wikipedia-reading/${catalogueId ? 'catalogue' : 'atlas'}/${wikipediaReadingPath((catalogueId || atlasId)!)}/${code}/index.html`} lang={code}>{code === 'zh' ? '中文全文' : 'Read in English'}</a>)}
       </section>}
       {genusArticle && <p>{zh ? '该物种在属级条目中有记录，链接指向对应的属。' : 'This species is mentioned in the linked genus article.'}</p>}
       {status === 'loading' && <p role="status">{zh ? '正在读取链接…' : 'Loading link…'}</p>}

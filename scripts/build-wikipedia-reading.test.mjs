@@ -4,6 +4,7 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import test from 'node:test'
 import { buildWikipediaReading } from './build-wikipedia-reading.mjs'
+import { wikipediaReadingPath } from '../src/utils/wikipediaReadingPath.mjs'
 
 const page = {
   namespace: 'atlas',
@@ -36,8 +37,27 @@ test('publishes the bilingual provenance, local citations and manifest entry', t
 })
 
 test('rejects invalid identities and duplicate pages before writing', () => {
-  assert.throws(() => buildWikipediaReading([{ ...page, id: '../outside' }]), /Invalid Wikipedia reading page/)
+  assert.throws(() => buildWikipediaReading([{ ...page, id: '' }]), /Invalid Wikipedia reading page/)
+  assert.throws(() => buildWikipediaReading([{ ...page, id: 'Example' }, { ...page, id: 'example' }], tmpdir()), /Conflicting Wikipedia reading paths/)
   assert.throws(() => buildWikipediaReading([page, page], tmpdir()), /Duplicate Wikipedia reading page/)
   assert.throws(() => buildWikipediaReading([{ ...page, sources: [{ language: 'en', title: 'Example', revisionId: 0 }] }]), /source identity/)
   assert.throws(() => buildWikipediaReading([{ ...page, html: '<p><a href="#missing">Text</a></p>' }]), /Missing anchor #missing/)
+})
+
+test('publishes portable disjoint paths while preserving original manifest IDs', t => {
+  const out = mkdtempSync(join(tmpdir(), 'evo-reading-path-'))
+  t.after(() => rmSync(out, { recursive: true }))
+  const ids = ['txn:157112', 'a/b', '../outside', 'CON', '~0078', '空', '__proto__']
+  const pages = ids.flatMap(id => ['en', 'zh'].map(language => ({ ...page, id, language })))
+  const manifest = buildWikipediaReading(pages, out)
+  assert.equal(wikipediaReadingPath('example-1'), 'example-1')
+  assert.equal(wikipediaReadingPath('txn:157112'), '~00740078006e003a003100350037003100310032')
+  assert.equal(new Set(ids.map(wikipediaReadingPath)).size, ids.length)
+  for (const id of ids) {
+    const segment = wikipediaReadingPath(id)
+    assert.match(segment, /^[a-z0-9_~-]+$/i)
+    assert.equal(manifest.entries.atlas[id].en, true)
+    assert.match(readFileSync(join(out, 'atlas', segment, 'zh', 'index.html'), 'utf8'), /href="..\/en\/index.html"/)
+  }
+  assert.throws(() => wikipediaReadingPath('a/'.repeat(128)), /portable path length/)
 })
