@@ -81,6 +81,30 @@
       "hexacorallia": {
         "en": true,
         "zh": true
+      },
+      "pan": {
+        "en": true,
+        "zh": true
+      },
+      "horneophyton": {
+        "en": true,
+        "zh": true
+      },
+      "calcarea": {
+        "en": true,
+        "zh": true
+      },
+      "lissamphibia": {
+        "en": true,
+        "zh": true
+      },
+      "megachelicerax": {
+        "en": true,
+        "zh": true
+      },
+      "urokodia": {
+        "en": true,
+        "zh": true
       }
     },
     "catalogue": {
@@ -93,6 +117,10 @@
         "zh": true
       },
       "B8V43": {
+        "en": true,
+        "zh": true
+      },
+      "6D2G": {
         "en": true,
         "zh": true
       }
