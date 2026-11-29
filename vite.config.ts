@@ -4,18 +4,24 @@ import react from '@vitejs/plugin-react'
 import { VitePWA } from 'vite-plugin-pwa'
 import { applicationDataPlugin } from './scripts/application-data.mjs'
 
-const datasetVersion = (JSON.parse(readFileSync(new URL('./data/manifest.json', import.meta.url), 'utf8')) as { datasetVersion: string }).datasetVersion
+import { hostedApplicationData } from './scripts/hosted-application-data.mjs'
+
+function datasetVersionFor(hosted: boolean): string {
+  return JSON.parse(readFileSync(hosted ? 'hosted-data.json' : 'data/manifest.json', 'utf8')).datasetVersion
+}
 
 export default defineConfig(({ mode }) => {
   const nativeBuild = mode === 'mobile'
+  const hosted = mode === 'hosted'
+  const datasetVersion = datasetVersionFor(hosted)
 
   return {
     define: {
       'import.meta.env.VITE_DATASET_VERSION': JSON.stringify(datasetVersion),
     },
-    publicDir: nativeBuild ? false : 'public',
+    publicDir: nativeBuild || hosted ? false : 'public',
     plugins: [
-      applicationDataPlugin(process.cwd()),
+      hosted ? hostedApplicationData(process.cwd()) : applicationDataPlugin(process.cwd()),
       react(),
       VitePWA({
         disable: nativeBuild,
@@ -41,11 +47,17 @@ export default defineConfig(({ mode }) => {
           clientsClaim: true,
           importScripts: ['cache-lifecycle.js'],
           maximumFileSizeToCacheInBytes: Number.MAX_SAFE_INTEGER,
-          globPatterns: ['**/*.{html,css,svg}', 'assets/index-*.js', 'assets/rolldown-runtime-*.js', 'assets/vendor~index-*.js', 'assets/vendor~index~*.js', 'assets/vendor~workbox-window*.js', `data/releases/${datasetVersion}/core/*.json.gz`],
+          additionalManifestEntries: hosted ? JSON.parse(readFileSync('hosted-data.json', 'utf8')).offlineCore : [],
+          globPatterns: ['**/*.{html,css,svg}', 'assets/index-*.js', 'assets/rolldown-runtime-*.js', 'assets/vendor~index-*.js', 'assets/vendor~index~*.js', 'assets/vendor~workbox-window*.js', ...(hosted ? [] : [`data/releases/${datasetVersion}/core/*.json.gz`])],
           navigateFallback: '/evo/index.html',
           navigateFallbackDenylist: [/^\/evo\/.+/],
           cleanupOutdatedCaches: true,
           runtimeCaching: [
+            {
+              urlPattern: ({ url, sameOrigin }) => sameOrigin && url.pathname.startsWith('/evo/application-data/'),
+              handler: 'NetworkFirst',
+              options: { cacheName: `evo-application-data-${datasetVersion}`, networkTimeoutSeconds: 4 },
+            },
             {
               urlPattern: ({ url, sameOrigin }) => sameOrigin && url.pathname === '/evo/data/current.json',
               handler: 'NetworkFirst',
@@ -86,6 +98,7 @@ export default defineConfig(({ mode }) => {
       },
     },
     build: {
+      ...(hosted ? { target: 'esnext' } : {}),
       manifest: true,
       rolldownOptions: {
         output: {

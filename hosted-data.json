@@ -1,0 +1,42 @@
+{
+  "origin": "https://evo-atlas-data.vercel.app",
+  "url": "https://github.com/dajiaohuang/evo/releases/download/atlas-data-d2f928250cfe0d85/data.tar.gz",
+  "sha256": "d2f928250cfe0d85b12e660b5c8885e74578fee82e215879e9675208abf830b4",
+  "bytes": 932846741,
+  "sourceCommit": "fe63384298f3d7f5ee03cb1a167e50761b72dc81",
+  "datasetVersion": "2026.09-2026.10-static-v5-rc156",
+  "offlineCore": [
+    {
+      "url": "/evo/data/releases/2026.09-2026.10-static-v5-rc156/core/entity-index.json.gz",
+      "revision": "ba495af3b1b54ef2c8963b1ac7797553bdb6c34443b9431bb8c42bdc895d434b"
+    },
+    {
+      "url": "/evo/data/releases/2026.09-2026.10-static-v5-rc156/core/entity-linkage-coverage.json.gz",
+      "revision": "01ec889ee65fa73fba40c1d3ca3864a387d86ae7458f1862b7d771b893c4786d"
+    },
+    {
+      "url": "/evo/data/releases/2026.09-2026.10-static-v5-rc156/core/geological-time.json.gz",
+      "revision": "ce2e7b3a284cb621fe663323a50bb21a3ba1368ceab7928007b1b9d816ba2f85"
+    },
+    {
+      "url": "/evo/data/releases/2026.09-2026.10-static-v5-rc156/core/locale-zh.json.gz",
+      "revision": "7cb1c059d65f68061aa03585187f16ddfc15609d5deec51c394dddaf200f7c63"
+    },
+    {
+      "url": "/evo/data/releases/2026.09-2026.10-static-v5-rc156/core/navigation-tree.json.gz",
+      "revision": "8e96dec0d56821d89331bd05cc9879a860084ac5ce01e0b90d81075059f62df9"
+    },
+    {
+      "url": "/evo/data/releases/2026.09-2026.10-static-v5-rc156/core/package-registry.json.gz",
+      "revision": "112b57371bacd528eded3a8533fa1e08c94762717fdcd9181d837ce5497d4a75"
+    },
+    {
+      "url": "/evo/data/releases/2026.09-2026.10-static-v5-rc156/core/references.json.gz",
+      "revision": "11bfa67026aededa451450c7477f1afbc45721845ba5ebdc7a1f232b56b771c2"
+    },
+    {
+      "url": "/evo/data/releases/2026.09-2026.10-static-v5-rc156/core/search-index.json.gz",
+      "revision": "dbba015d92485e4a0b977ed3b382baff730baa27a9d2263dcbc8c35e614e3d11"
+    }
+  ]
+}
