@@ -257,6 +257,46 @@
       "notharctus": {
         "en": true,
         "zh": true
+      },
+      "chaohusaurus": {
+        "en": true,
+        "zh": true
+      },
+      "darwinius": {
+        "en": true,
+        "zh": true
+      },
+      "coelodonta": {
+        "en": true,
+        "zh": true
+      },
+      "txn:371114": {
+        "en": true,
+        "zh": true
+      },
+      "txn:140492": {
+        "en": true,
+        "zh": true
+      },
+      "txn:38498": {
+        "en": true,
+        "zh": true
+      },
+      "txn:478712": {
+        "en": true,
+        "zh": true
+      },
+      "txn:174001": {
+        "en": true,
+        "zh": true
+      },
+      "txn:399803": {
+        "en": true,
+        "zh": true
+      },
+      "stenopterygius": {
+        "en": true,
+        "zh": true
       }
     },
     "catalogue": {
@@ -289,6 +329,10 @@
         "zh": true
       },
       "84JMY": {
+        "en": true,
+        "zh": true
+      },
+      "3FM4": {
         "en": true,
         "zh": true
       }
