@@ -209,6 +209,54 @@
       "homo": {
         "en": true,
         "zh": true
+      },
+      "asteroidea": {
+        "en": true,
+        "zh": true
+      },
+      "ophiuroidea": {
+        "en": true,
+        "zh": true
+      },
+      "palaeotherium": {
+        "en": true,
+        "zh": true
+      },
+      "rhaeticosaurus": {
+        "en": true,
+        "zh": true
+      },
+      "polycotylus": {
+        "en": true,
+        "zh": true
+      },
+      "hamipterus": {
+        "en": true,
+        "zh": true
+      },
+      "eosimias": {
+        "en": true,
+        "zh": true
+      },
+      "callithrix": {
+        "en": true,
+        "zh": true
+      },
+      "txn:492614": {
+        "en": true,
+        "zh": true
+      },
+      "pakicetus": {
+        "en": true,
+        "zh": true
+      },
+      "purgatorius": {
+        "en": true,
+        "zh": true
+      },
+      "notharctus": {
+        "en": true,
+        "zh": true
       }
     },
     "catalogue": {
