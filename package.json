@@ -8,6 +8,8 @@
     "predev": "npm run data:stage",
     "dev": "vite",
     "build": "node scripts/build-site.mjs",
+    "build:app": "node scripts/build-hosted-app.mjs",
+    "build:data": "node scripts/build-hosted-data.mjs",
     "mobile:build": "npm run release:metadata && npm run data:stage:mobile && vite build --mode mobile --outDir dist-mobile && node scripts/finalize-mobile-build.mjs",
     "mobile:sync": "npm run mobile:build && cap sync && npm run mobile:normalize:spm",
     "mobile:normalize:spm": "node scripts/normalize-capacitor-spm.mjs",

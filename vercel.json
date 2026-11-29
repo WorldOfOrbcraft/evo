@@ -4,8 +4,8 @@
     "deploymentEnabled": false
   },
   "framework": null,
-  "installCommand": "node --version",
-  "buildCommand": "node scripts/deploy-static-artifact.mjs",
+  "installCommand": "npm ci --no-fund --no-audit",
+  "buildCommand": "node scripts/build-hosted-app.mjs",
   "outputDirectory": "site",
   "redirects": [
     {
@@ -83,6 +83,98 @@
     {
       "source": "/evo/wikipedia/col/:path*",
       "destination": "https://raw.githubusercontent.com/dajiaohuang/evo/evo-wikipedia-data/:path*"
+    },
+    {
+      "source": "/evo/404.html",
+      "destination": "https://evo-atlas-data.vercel.app/404.html"
+    },
+    {
+      "source": "/evo/application-data/:path*",
+      "destination": "https://evo-atlas-data.vercel.app/application-data/:path*"
+    },
+    {
+      "source": "/evo/catalogue-changes/:path*",
+      "destination": "https://evo-atlas-data.vercel.app/catalogue-changes/:path*"
+    },
+    {
+      "source": "/evo/data/:path*",
+      "destination": "https://evo-atlas-data.vercel.app/data/:path*"
+    },
+    {
+      "source": "/evo/datasets/:path*",
+      "destination": "https://evo-atlas-data.vercel.app/datasets/:path*"
+    },
+    {
+      "source": "/evo/events/:path*",
+      "destination": "https://evo-atlas-data.vercel.app/events/:path*"
+    },
+    {
+      "source": "/evo/feed.xml",
+      "destination": "https://evo-atlas-data.vercel.app/feed.xml"
+    },
+    {
+      "source": "/evo/formations/:path*",
+      "destination": "https://evo-atlas-data.vercel.app/formations/:path*"
+    },
+    {
+      "source": "/evo/higher-search/:path*",
+      "destination": "https://evo-atlas-data.vercel.app/higher-search/:path*"
+    },
+    {
+      "source": "/evo/intervals/:path*",
+      "destination": "https://evo-atlas-data.vercel.app/intervals/:path*"
+    },
+    {
+      "source": "/evo/localities/:path*",
+      "destination": "https://evo-atlas-data.vercel.app/localities/:path*"
+    },
+    {
+      "source": "/evo/media/:path*",
+      "destination": "https://evo-atlas-data.vercel.app/media/:path*"
+    },
+    {
+      "source": "/evo/methods/:path*",
+      "destination": "https://evo-atlas-data.vercel.app/methods/:path*"
+    },
+    {
+      "source": "/evo/node-map/:path*",
+      "destination": "https://evo-atlas-data.vercel.app/node-map/:path*"
+    },
+    {
+      "source": "/evo/nodes/:path*",
+      "destination": "https://evo-atlas-data.vercel.app/nodes/:path*"
+    },
+    {
+      "source": "/evo/references/:path*",
+      "destination": "https://evo-atlas-data.vercel.app/references/:path*"
+    },
+    {
+      "source": "/evo/robots.txt",
+      "destination": "https://evo-atlas-data.vercel.app/robots.txt"
+    },
+    {
+      "source": "/evo/sitemap.xml",
+      "destination": "https://evo-atlas-data.vercel.app/sitemap.xml"
+    },
+    {
+      "source": "/evo/static-pages-manifest.json",
+      "destination": "https://evo-atlas-data.vercel.app/static-pages-manifest.json"
+    },
+    {
+      "source": "/evo/static.css",
+      "destination": "https://evo-atlas-data.vercel.app/static.css"
+    },
+    {
+      "source": "/evo/traits/:path*",
+      "destination": "https://evo-atlas-data.vercel.app/traits/:path*"
+    },
+    {
+      "source": "/evo/wikipedia/:path*",
+      "destination": "https://evo-atlas-data.vercel.app/wikipedia/:path*"
+    },
+    {
+      "source": "/evo/zh/:path*",
+      "destination": "https://evo-atlas-data.vercel.app/zh/:path*"
     }
   ],
   "headers": [
