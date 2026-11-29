@@ -177,6 +177,38 @@
       "belemnitida": {
         "en": true,
         "zh": true
+      },
+      "chalicotherium": {
+        "en": true,
+        "zh": true
+      },
+      "teleoceras": {
+        "en": true,
+        "zh": true
+      },
+      "vulpavus": {
+        "en": true,
+        "zh": true
+      },
+      "hesperocyon": {
+        "en": true,
+        "zh": true
+      },
+      "jaekelopterus": {
+        "en": true,
+        "zh": true
+      },
+      "meganeura": {
+        "en": true,
+        "zh": true
+      },
+      "metamynodon": {
+        "en": true,
+        "zh": true
+      },
+      "homo": {
+        "en": true,
+        "zh": true
       }
     },
     "catalogue": {
