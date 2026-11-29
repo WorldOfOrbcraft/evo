@@ -79,12 +79,6 @@
       "permanent": false
     }
   ],
-  "rewrites": [
-    {
-      "source": "/evo/wikipedia/col/:path*",
-      "destination": "https://raw.githubusercontent.com/dajiaohuang/evo/evo-wikipedia-data/:path*"
-    }
-  ],
   "headers": [
     {
       "source": "/evo/node-map/manifest.json",

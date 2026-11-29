@@ -8,7 +8,7 @@ export interface WikipediaEntry {
   scope?: string
 }
 interface WikipediaMapping { entries: Record<string, WikipediaEntry> }
-interface CatalogueOption { item: string; parentNames?: string[]; url: string }
+export interface CatalogueOption { item: string; parentNames?: string[]; url: string }
 interface CatalogueEntry { status: string; url?: string; scope?: string; options?: CatalogueOption[] }
 interface CatalogueManifest { schemaVersion: 1; releaseAlias: string; status: string; stats: { totalNodes: number; queriedNodes: number; pendingNodes: number; matchedWithAbstract: number; matchedAwaitingAbstract: number; candidatesWithAbstract: number; candidatesAwaitingAbstract: number }; shards: Record<string, { path: string; sha256: string; bytes: number; sourceSha256: string; sourceBytes: number }> }
 interface CatalogueShard { schemaVersion: 1; releaseAlias: string; entries: Record<string, CatalogueEntry> }
@@ -17,10 +17,31 @@ let catalogueManifestPromise: Promise<CatalogueManifest> | undefined
 const catalogueShards = new Map<string, Promise<CatalogueShard>>()
 const base = () => `${import.meta.env.BASE_URL}wikipedia/`
 
+export const WIKIPEDIA_REQUEST_TIMEOUT_MS = 12000
+
+// A deadline belongs to the shared download, not an individual dialog. Closing
+// one consumer must not cancel another consumer's request.
+async function request<T>(read: (signal: AbortSignal) => Promise<T>): Promise<T> {
+  const controller = new AbortController()
+  let timer: ReturnType<typeof setTimeout> | undefined
+  const deadline = new Promise<never>((_, reject) => {
+    timer = setTimeout(() => {
+      const error = new Error('Wikipedia link data request timed out')
+      error.name = 'TimeoutError'
+      reject(error)
+      controller.abort()
+    }, WIKIPEDIA_REQUEST_TIMEOUT_MS)
+  })
+  try { return await Promise.race([read(controller.signal), deadline]) }
+  finally { clearTimeout(timer) }
+}
+
 async function jsonFile<T>(path: string): Promise<T> {
-  const response = await fetch(base() + path)
-  if (!response.ok) throw new Error(`Local Wikipedia data unavailable (${response.status})`)
-  return response.json() as Promise<T>
+  return request(async signal => {
+    const response = await fetch(base() + path, { signal })
+    if (!response.ok) throw new Error(`Local Wikipedia data unavailable (${response.status})`)
+    return response.json() as Promise<T>
+  })
 }
 
 export function loadWikipediaMapping() {
@@ -29,10 +50,11 @@ export function loadWikipediaMapping() {
 }
 
 export async function loadCatalogueWikipediaManifest(): Promise<CatalogueManifest> {
-  if (!catalogueManifestPromise) catalogueManifestPromise = jsonFile<CatalogueManifest>('col/manifest.json').catch(error => { catalogueManifestPromise = undefined; throw error })
-  const manifest = await catalogueManifestPromise
-  if (manifest.schemaVersion !== 1 || manifest.releaseAlias !== 'COL26.8') throw new Error('Wrong catalogue Wikipedia release')
-  return manifest
+  if (!catalogueManifestPromise) catalogueManifestPromise = jsonFile<CatalogueManifest>('col/manifest.json').then(manifest => {
+    if (manifest.schemaVersion !== 1 || manifest.releaseAlias !== 'COL26.8' || !manifest.shards) throw new Error('Wrong catalogue Wikipedia release')
+    return manifest
+  }).catch(error => { catalogueManifestPromise = undefined; throw error })
+  return catalogueManifestPromise
 }
 
 export async function loadCatalogueWikipedia(id: string): Promise<CatalogueEntry | null> {
@@ -40,10 +62,12 @@ export async function loadCatalogueWikipedia(id: string): Promise<CatalogueEntry
   const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(id))
   const prefix = new Uint8Array(digest)[0].toString(16).padStart(2, '0')
   const file = manifest.shards[prefix]
-  if (!file || file.path !== `id-${prefix}-${file.sha256.slice(0, 16)}.json.gz` || !/^[0-9a-f]{64}$/.test(file.sha256)) return null
-  let pending = catalogueShards.get(prefix)
+  if (!file || typeof file.sha256 !== 'string' || file.path !== `id-${prefix}-${file.sha256.slice(0, 16)}.json.gz` || !/^[0-9a-f]{64}$/.test(file.sha256)) throw new Error('Invalid catalogue Wikipedia descriptor')
+  const key = file.path
+  let pending = catalogueShards.get(key)
   if (!pending) {
-    pending = fetch(base() + 'col/' + file.path).then(async response => {
+    pending = request(async signal => {
+      const response = await fetch(base() + 'col/' + file.path, { signal })
       if (!response.ok) throw new Error('Catalogue Wikipedia shard unavailable')
       const bytes = new Uint8Array(await response.arrayBuffer())
       const compressed = bytes[0] === 0x1f && bytes[1] === 0x8b
@@ -54,10 +78,10 @@ export async function loadCatalogueWikipedia(id: string): Promise<CatalogueEntry
       if (hash !== expectedHash) throw new Error('Catalogue Wikipedia shard hash mismatch')
       const decoded = compressed ? gunzipSync(bytes) : bytes
       const shard = JSON.parse(new TextDecoder().decode(decoded)) as CatalogueShard
-      if (shard.schemaVersion !== 1 || shard.releaseAlias !== 'COL26.8') throw new Error('Invalid catalogue Wikipedia shard')
+      if (shard.schemaVersion !== 1 || shard.releaseAlias !== 'COL26.8' || !shard.entries || Array.isArray(shard.entries)) throw new Error('Invalid catalogue Wikipedia shard')
       return shard
-    }).catch(error => { catalogueShards.delete(prefix); throw error })
-    catalogueShards.set(prefix, pending)
+    }).catch(error => { catalogueShards.delete(key); throw error })
+    catalogueShards.set(key, pending)
     if (catalogueShards.size > 8) catalogueShards.delete(catalogueShards.keys().next().value!)
   }
   return (await pending).entries[id] ?? null
