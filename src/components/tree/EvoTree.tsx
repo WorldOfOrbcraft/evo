@@ -90,6 +90,7 @@ export function EvoTree({ scopeNodeId, selectionId, onSelectNode, displayMode, o
   const scene = useRef<{ mode: TreeMode; rootId: string; zoom: d3.ZoomBehavior<SVGSVGElement, unknown>; points: Map<string, [number, number]>; width: number; height: number; fit: d3.ZoomTransform } | null>(null)
   const pendingFocus = useRef<string | null>(null)
   const appliedFocus = useRef<TreeFocusRequest | null>(null)
+  const [graphOpen, setGraphOpen] = useState(false)
   const [collapsedIds, setCollapsedIds] = useState<Set<string>>(() => new Set())
   const [traceLineage, setTraceLineage] = useState(false)
   const [traitOverlay, setTraitOverlay] = useState('')
@@ -482,9 +483,15 @@ export function EvoTree({ scopeNodeId, selectionId, onSelectNode, displayMode, o
     const observer = new ResizeObserver(draw)
     observer.observe(parent)
     return () => observer.disconnect()
-  }, [collapsedIds, mode, sourceTree, language, presentLabel, unavailableLabel, backendTreeView, focusNode])
+  }, [collapsedIds, mode, sourceTree, language, presentLabel, unavailableLabel, backendTreeView, graphOpen, focusNode])
   useEffect(() => { updateAppearance() }, [currentAge, selectedNodeId, traceLineage, traitOverlay, eventOverlay, evolutionEvents])
 
+  if (graphOpen) {
+    return <section className="evo-tree" aria-label="Catalogue of Life">
+      <button type="button" onClick={() => setGraphOpen(false)}>{language === 'zh' ? '返回原树视图' : 'Back to tree'}</button>
+      <iframe title="Catalogue of Life · Orbcraft" src="https://orbcraft-gamma.vercel.app/graph.html?view=evo" style={{ width: '100%', height: 'min(74vh, 850px)', border: 0 }} />
+    </section>
+  }
   if (backendTreeView && fullCatalogueAvailable) {
     return <div className="evo-tree evo-tree--backend"><BackendCatalogueTree source={isBackendConfigured() ? 'backend' : 'static'} onExit={() => setBackendTreeView(false)} /></div>
   }
@@ -495,6 +502,7 @@ export function EvoTree({ scopeNodeId, selectionId, onSelectNode, displayMode, o
       {!scopeNodeId && fullCatalogueAvailable && <button type="button" className="tree-backend-control" onClick={() => setBackendTreeView(true)}>{language === 'zh' ? '打开全量分类树' : 'Open full catalogue tree'}</button>}
       <div className="tree-mode-control" role="group" aria-label={t('Tree time model')}>
         <span>{t('Tree model')}</span>
+        {!scopeNodeId && fullCatalogueAvailable && <button type="button" onClick={() => setGraphOpen(true)}>{language === 'zh' ? '浏览 COL 分类图谱' : 'Explore COL graph'}</button>}
         {([
           ['navigation', 'Navigation ontology'],
           ['cladogram', 'Periss. topology'],
