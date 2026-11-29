@@ -24,6 +24,7 @@ test('publishes the bilingual provenance, local citations and manifest entry', t
   t.after(() => rmSync(out, { recursive: true }))
   const manifest = buildWikipediaReading([page, {
     ...page, language: 'en', title: 'Example', sources: [page.sources[1]],
+    relatedSources: [{ language: 'zh', title: '相关条目', revisionId: 789, reason: 'Species-level article' }],
   }], out)
   assert.equal(manifest.entries.atlas.example.zh, true)
   assert.equal(manifest.entries.atlas.example.en, true)
@@ -34,6 +35,8 @@ test('publishes the bilingual provenance, local citations and manifest entry', t
     assert.ok(html.includes(marker), marker)
   }
   assert.doesNotMatch(html, /<script|bad\(\)/)
+  const english = readFileSync(join(out, 'atlas', 'example', 'en', 'index.html'), 'utf8')
+  assert.match(english, /Related Wikipedia articles[\s\S]*oldid=789[\s\S]*Species-level article/)
 })
 
 test('rejects invalid identities and duplicate pages before writing', () => {

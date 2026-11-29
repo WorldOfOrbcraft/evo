@@ -29,11 +29,11 @@ export function buildWikipediaReading(pages, out) {
   const files = new Map()
   const paths = new Map()
   for (const page of pages) {
-    const { namespace, id, language, title, sources, html, changes, additionalAttribution } = page
+    const { namespace, id, language, title, sources, html, changes, additionalAttribution, relatedSources = [] } = page
     if (!Object.hasOwn(manifest.entries, namespace) || !['en', 'zh'].includes(language)
       || typeof id !== 'string' || !id.length
       || typeof title !== 'string' || !title.trim() || typeof changes !== 'string' || !changes.trim()
-      || !Array.isArray(sources) || !sources.length || typeof html !== 'string') {
+      || !Array.isArray(sources) || !sources.length || !Array.isArray(relatedSources) || typeof html !== 'string') {
       throw new Error('Invalid Wikipedia reading page')
     }
     const segment = wikipediaReadingPath(id)
@@ -46,6 +46,11 @@ export function buildWikipediaReading(pages, out) {
     const zh = language === 'zh'
     const firstSource = sources[0]
     const links = sources.map(source => sourceLinks(source, zh)).join('')
+    const relatedLinks = relatedSources.map(source => {
+      if (typeof source.reason !== 'string' || !source.reason.trim()) throw new Error('Related Wikipedia source needs a scope reason')
+      return sourceLinks(source, zh).replace('</li>', ` <small>${escape(source.reason)}</small></li>`)
+    }).join('')
+    const related = relatedLinks ? `<p>${zh ? '维基百科相关阅读' : 'Related Wikipedia articles'}</p><ul>${relatedLinks}</ul>` : ''
     const content = new JSDOM(cleanHtml(html, `https://${firstSource.language}.wikipedia.org`)).window.document.body
     if (!content.textContent.trim()) throw new Error(`Empty Wikipedia reading page: ${id}/${language}`)
     const anchors = new Set()
@@ -86,6 +91,7 @@ th, td { padding: .25rem .5rem; text-align: start; }
 <h1>${escape(title)}</h1>
 <p>${zh ? '来源：维基百科贡献者' : 'Source: Wikipedia contributors'} · <a href="${licenseUrl}">CC BY-SA 4.0</a></p>
 <ul>${links}</ul>
+${related}
 ${attribution}
 <p>${escape(changes)}</p>
 </header>

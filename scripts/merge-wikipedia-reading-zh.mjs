@@ -4,7 +4,7 @@ import { cleanHtml } from './fetch-wikipedia-reading.mjs'
 const enOrigin = 'https://en.wikipedia.org'
 const zhOrigin = 'https://zh.wikipedia.org'
 
-// The translation editor cites the displayed numbers of this exact English revision.
+// The translation editor cites displayed reference labels from this exact English revision.
 export function mergeWikipediaReadingZh({ chineseHtml, englishHtml, englishRevision, sections }) {
   if (!Number.isSafeInteger(englishRevision) || englishRevision < 1 || !sections.length) {
     throw new Error('An English revision and reviewed Chinese sections are required')
@@ -13,12 +13,12 @@ export function mergeWikipediaReadingZh({ chineseHtml, englishHtml, englishRevis
   const english = new JSDOM(cleanHtml(englishHtml, enOrigin)).window.document
   const citations = new Map()
   for (const link of english.querySelectorAll('a[href^="#cite_note"]')) {
-    const number = /^\[(\d+)\]$/.exec(link.textContent.trim())?.[1]
-    if (!number) continue
+    const label = /^\[([a-z0-9]+(?: [a-z0-9]+)*)\]$/i.exec(link.textContent.trim())?.[1]
+    if (!label) continue
     const target = english.getElementById(decodeURIComponent(link.getAttribute('href').slice(1)))
     if (!target) continue
-    if (citations.has(number) && citations.get(number) !== target) throw new Error(`Ambiguous English citation ${number}`)
-    citations.set(number, target)
+    if (citations.has(label) && citations.get(label) !== target) throw new Error(`Ambiguous English citation ${label}`)
+    citations.set(label, target)
   }
   const citationsUsed = new Map()
   const revisionUrl = `${enOrigin}/w/index.php?oldid=${englishRevision}`
@@ -46,14 +46,14 @@ export function mergeWikipediaReadingZh({ chineseHtml, englishHtml, englishRevis
         offset = match.index + match[0].length
       }
       paragraph.append(text.slice(offset))
-      for (const number of new Set(references.map(String))) {
-        const source = citations.get(number)
-        if (!source) throw new Error(`English citation ${number} is absent from revision ${englishRevision}`)
-        citationsUsed.set(number, source)
+      for (const label of new Set(references.map(String))) {
+        const source = citations.get(label)
+        if (!source) throw new Error(`English citation ${label} is absent from revision ${englishRevision}`)
+        citationsUsed.set(label, source)
         const superscript = document.createElement('sup')
         const anchor = document.createElement('a')
-        anchor.href = `#evo-en-cite-${number}`
-        anchor.textContent = `[英 ${number}]`
+        anchor.href = `#evo-en-cite-${encodeURIComponent(label)}`
+        anchor.textContent = `[英 ${label}]`
         superscript.append(anchor)
         paragraph.append(superscript)
       }
@@ -64,11 +64,13 @@ export function mergeWikipediaReadingZh({ chineseHtml, englishHtml, englishRevis
   if (citationsUsed.size) {
     const heading = document.createElement('h2')
     heading.textContent = '英文补译的参考文献'
-    const list = document.createElement('ol')
-    for (const [number, source] of [...citationsUsed].sort(([left], [right]) => Number(left) - Number(right))) {
+    const usesNonNumericLabels = [...citationsUsed.keys()].some(label => !/^\d+$/.test(label))
+    const list = document.createElement(usesNonNumericLabels ? 'ul' : 'ol')
+    for (const [label, source] of [...citationsUsed].sort(([left], [right]) => left.localeCompare(right, 'en', { numeric: true }))) {
       const entry = document.importNode(source, true)
-      entry.id = `evo-en-cite-${number}`
-      entry.value = Number(number)
+      entry.id = `evo-en-cite-${label}`
+      if (usesNonNumericLabels) entry.prepend(`[英 ${label}] `)
+      else entry.value = Number(label)
       for (const tagged of entry.querySelectorAll('[id]')) tagged.removeAttribute('id')
       for (const link of entry.querySelectorAll('a[href^="#"]')) {
         // Drop reference backlinks into the original English prose; retain other source anchors.

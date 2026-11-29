@@ -25,3 +25,17 @@ test('rejects references missing from the pinned English revision', () => {
     ...fixture, sections: [{ heading: '补充', paragraphs: [{ text: '补译内容', references: [3] }] }],
   }), /English citation 3 is absent from revision 42/)
 })
+
+test('keeps letter and grouped note references distinct from numbered references', () => {
+  const content = mergeWikipediaReadingZh({
+    ...fixture,
+    englishHtml: fixture.englishHtml + '<p><a href="#cite_note-note-a">[a]</a> <a href="#cite_note-lower-roman">[note 1]</a></p>'
+      + '<ol><li id="cite_note-note-a">Letter note</li><li id="cite_note-lower-roman">Grouped note</li></ol>',
+    sections: [{ heading: '补充', paragraphs: [{ text: '补译内容', references: [2, 'a', 'note 1'] }] }],
+  })
+  const doc = new JSDOM(content).window.document
+  assert.match(doc.getElementById('evo-en-cite-a').textContent, /\[英 a\] Letter note/)
+  assert.ok(doc.querySelector('a[href="#evo-en-cite-note%201"]'))
+  assert.ok(doc.getElementById('evo-en-cite-note 1'))
+  assert.ok(doc.getElementById('evo-en-cite-2'))
+})

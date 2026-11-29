@@ -41,6 +41,30 @@
       "ichthyostega": {
         "en": true,
         "zh": true
+      },
+      "amphimedon_queenslandica": {
+        "en": true,
+        "zh": true
+      },
+      "lingula-anatina": {
+        "en": true,
+        "zh": true
+      },
+      "micrina": {
+        "en": true,
+        "zh": true
+      },
+      "staurozoa": {
+        "en": true,
+        "zh": true
+      },
+      "olenoides": {
+        "en": true,
+        "zh": true
+      },
+      "mollisonia": {
+        "en": true,
+        "zh": true
       }
     },
     "catalogue": {}
