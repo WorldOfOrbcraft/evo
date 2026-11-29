@@ -47,6 +47,17 @@ test('rejects invalid identities and duplicate pages before writing', () => {
   assert.throws(() => buildWikipediaReading([{ ...page, html: '<p><a href="#missing">Text</a></p>' }]), /Missing anchor #missing/)
 })
 
+test('rejects damaged Chinese text before publishing a bilingual batch', t => {
+  const out = mkdtempSync(join(tmpdir(), 'evo-reading-encoding-'))
+  t.after(() => rmSync(out, { recursive: true }))
+  const zh = { ...page, language: 'zh' }
+  for (const damaged of [{ title: '????' }, { changes: '????' }, { html: '<p>\uFFFD</p>' },
+    { html: '<p>&#63;&#63;&#63;&#63;</p>' }, { additionalAttribution: '??\uFFFD' }]) {
+    assert.throws(() => buildWikipediaReading([{ ...page, language: 'en' }, { ...zh, ...damaged }], out), /Corrupted Chinese text/)
+  }
+  assert.throws(() => readFileSync(join(out, 'manifest.json')), { code: 'ENOENT' })
+})
+
 test('publishes portable disjoint paths while preserving original manifest IDs', t => {
   const out = mkdtempSync(join(tmpdir(), 'evo-reading-path-'))
   t.after(() => rmSync(out, { recursive: true }))

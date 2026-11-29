@@ -26,6 +26,23 @@ test('rejects references missing from the pinned English revision', () => {
   }), /English citation 3 is absent from revision 42/)
 })
 
+test('keeps paragraph source links that occur in the verified English source', () => {
+  const url = 'https://doi.org/10.0000/example'
+  const html = mergeWikipediaReadingZh({
+    ...fixture,
+    sections: [{ heading: '补充', paragraphs: [{ text: '补译内容', sourceLinks: [
+      { label: '来源研究', url },
+      { label: '重复', url },
+      { label: '错误链接', url: 'https://example.org/absent' },
+      { label: '固定版本', url: 'https://en.wikipedia.org/w/index.php?oldid=42' },
+    ] }] }],
+  })
+  const section = new JSDOM(html).window.document.querySelector('section')
+  assert.deepEqual([...section.querySelectorAll('small a')].map(link => [link.textContent, link.href]), [
+    ['来源研究', url], ['固定版本', 'https://en.wikipedia.org/w/index.php?oldid=42'],
+  ])
+})
+
 test('keeps letter and grouped note references distinct from numbered references', () => {
   const content = mergeWikipediaReadingZh({
     ...fixture,

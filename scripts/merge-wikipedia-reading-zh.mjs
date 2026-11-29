@@ -22,6 +22,9 @@ export function mergeWikipediaReadingZh({ chineseHtml, englishHtml, englishRevis
   }
   const citationsUsed = new Map()
   const revisionUrl = `${enOrigin}/w/index.php?oldid=${englishRevision}`
+  const sourceUrls = new Set([revisionUrl, ...[...english.querySelectorAll('a[href]')]
+    .map(link => link.getAttribute('href'))
+    .filter(href => /^https?:\/\//i.test(href))])
   for (const [index, { heading, paragraphs }] of sections.entries()) {
     if (typeof heading !== 'string' || !heading.trim() || !Array.isArray(paragraphs) || !paragraphs.length) {
       throw new Error('Every translated section needs a heading and paragraphs')
@@ -31,8 +34,8 @@ export function mergeWikipediaReadingZh({ chineseHtml, englishHtml, englishRevis
     title.id = `evo-english-translation-${index + 1}`
     title.textContent = heading
     section.append(title)
-    for (const { text, references = [] } of paragraphs) {
-      if (typeof text !== 'string' || !text.trim() || !Array.isArray(references)) {
+    for (const { text, references = [], sourceLinks = [] } of paragraphs) {
+      if (typeof text !== 'string' || !text.trim() || !Array.isArray(references) || !Array.isArray(sourceLinks)) {
         throw new Error(`Invalid translation paragraph in ${heading}`)
       }
       const paragraph = document.createElement('p')
@@ -58,6 +61,19 @@ export function mergeWikipediaReadingZh({ chineseHtml, englishHtml, englishRevis
         paragraph.append(superscript)
       }
       section.append(paragraph)
+      const sourceList = document.createElement('small')
+      const linked = new Set([...paragraph.querySelectorAll('a')].map(link => link.getAttribute('href')))
+      for (const source of sourceLinks) {
+        const { label, url } = source ?? {}
+        if (!sourceUrls.has(url) || linked.has(url) || typeof label !== 'string' || !label.trim()) continue
+        sourceList.append(sourceList.childNodes.length ? ' · ' : '英文原文链接：')
+        const link = document.createElement('a')
+        link.href = url
+        link.textContent = label
+        sourceList.append(link)
+        linked.add(url)
+      }
+      if (sourceList.childNodes.length) section.append(sourceList)
     }
     document.body.append(section)
   }

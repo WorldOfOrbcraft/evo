@@ -105,6 +105,18 @@
       "urokodia": {
         "en": true,
         "zh": true
+      },
+      "hexactinellida": {
+        "en": true,
+        "zh": true
+      },
+      "demospongiae": {
+        "en": true,
+        "zh": true
+      },
+      "anura": {
+        "en": true,
+        "zh": true
       }
     },
     "catalogue": {
@@ -121,6 +133,22 @@
         "zh": true
       },
       "6D2G": {
+        "en": true,
+        "zh": true
+      },
+      "84JNH": {
+        "en": true,
+        "zh": true
+      },
+      "84JN8": {
+        "en": true,
+        "zh": true
+      },
+      "9THH7": {
+        "en": true,
+        "zh": true
+      },
+      "84JMY": {
         "en": true,
         "zh": true
       }
