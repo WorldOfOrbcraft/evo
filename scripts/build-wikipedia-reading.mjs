@@ -53,6 +53,9 @@ export function buildWikipediaReading(pages, out) {
     const related = relatedLinks ? `<p>${zh ? '维基百科相关阅读' : 'Related Wikipedia articles'}</p><ul>${relatedLinks}</ul>` : ''
     const content = new JSDOM(cleanHtml(html, `https://${firstSource.language}.wikipedia.org`)).window.document.body
     if (!content.textContent.trim()) throw new Error(`Empty Wikipedia reading page: ${id}/${language}`)
+    if (zh && [title, changes, content.textContent, additionalAttribution].some(value => /\?{4,}|\uFFFD/u.test(value ?? ''))) {
+      throw new Error(`Corrupted Chinese text in Wikipedia reading page: ${id}/${language}`)
+    }
     const anchors = new Set()
     for (const element of content.querySelectorAll('[id]')) {
       // Repeated citation templates can carry the same id in the original revision.
