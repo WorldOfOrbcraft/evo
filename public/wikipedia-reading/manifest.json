@@ -9,6 +9,38 @@
       "spinosaurus": {
         "en": true,
         "zh": true
+      },
+      "txn:294081": {
+        "en": true,
+        "zh": true
+      },
+      "txn:186110": {
+        "en": true,
+        "zh": true
+      },
+      "txn:156748": {
+        "en": true,
+        "zh": true
+      },
+      "gigoutella": {
+        "en": true,
+        "zh": true
+      },
+      "txn:254448": {
+        "en": true,
+        "zh": true
+      },
+      "txn:38483": {
+        "en": true,
+        "zh": true
+      },
+      "triarthrus": {
+        "en": true,
+        "zh": true
+      },
+      "ichthyostega": {
+        "en": true,
+        "zh": true
       }
     },
     "catalogue": {}

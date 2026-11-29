@@ -3,6 +3,7 @@ import { dirname, join } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { JSDOM } from 'jsdom'
 import { cleanHtml } from './fetch-wikipedia-reading.mjs'
+import { wikipediaReadingPath } from '../src/utils/wikipediaReadingPath.mjs'
 
 const licenseUrl = 'https://creativecommons.org/licenses/by-sa/4.0/'
 const escape = value => String(value).replace(/[&<>"']/g, char => ({
@@ -26,14 +27,19 @@ function sourceLinks(source, zh) {
 export function buildWikipediaReading(pages, out) {
   const manifest = { formatVersion: 1, entries: { atlas: Object.create(null), catalogue: Object.create(null) } }
   const files = new Map()
+  const paths = new Map()
   for (const page of pages) {
     const { namespace, id, language, title, sources, html, changes, additionalAttribution } = page
     if (!Object.hasOwn(manifest.entries, namespace) || !['en', 'zh'].includes(language)
-      || typeof id !== 'string' || !/^[a-z\d][a-z\d_-]*$/i.test(id) || /^(?:con|prn|aux|nul|com\d|lpt\d)$/i.test(id)
+      || typeof id !== 'string' || !id.length
       || typeof title !== 'string' || !title.trim() || typeof changes !== 'string' || !changes.trim()
       || !Array.isArray(sources) || !sources.length || typeof html !== 'string') {
       throw new Error('Invalid Wikipedia reading page')
     }
+    const segment = wikipediaReadingPath(id)
+    const pathKey = `${namespace}/${segment.toLowerCase()}`
+    if (paths.has(pathKey) && paths.get(pathKey) !== id) throw new Error(`Conflicting Wikipedia reading paths: ${paths.get(pathKey)} and ${id}`)
+    paths.set(pathKey, id)
     const languages = manifest.entries[namespace][id] ??= {}
     if (languages[language]) throw new Error(`Duplicate Wikipedia reading page: ${namespace}/${id}/${language}`)
     languages[language] = true
@@ -56,7 +62,7 @@ export function buildWikipediaReading(pages, out) {
     }
     const attribution = additionalAttribution ? `<p>${escape(additionalAttribution)}</p>` : ''
     const translatedLanguage = zh ? 'zh-Hans' : 'en'
-    const file = join(out, namespace, encodeURIComponent(id), language, 'index.html')
+    const file = join(out, namespace, segment, language, 'index.html')
     files.set(file, `<!doctype html>
 <html lang="${translatedLanguage}">
 <head>
@@ -93,7 +99,7 @@ ${attribution}
   for (const { namespace, id, language } of pages) {
     const other = language === 'en' ? 'zh' : 'en'
     if (!manifest.entries[namespace][id][other]) continue
-    const file = join(out, namespace, encodeURIComponent(id), language, 'index.html')
+    const file = join(out, namespace, wikipediaReadingPath(id), language, 'index.html')
     const link = ` · <a href="../${other}/index.html" lang="${other === 'zh' ? 'zh-Hans' : 'en'}">${other === 'zh' ? '中文全文' : 'Read in English'}</a>`
     files.set(file, files.get(file).replace('</nav>', link + '</nav>'))
   }
