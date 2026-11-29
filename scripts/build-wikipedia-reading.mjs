@@ -1,0 +1,112 @@
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { dirname, join } from 'node:path'
+import { pathToFileURL } from 'node:url'
+import { JSDOM } from 'jsdom'
+import { cleanHtml } from './fetch-wikipedia-reading.mjs'
+
+const licenseUrl = 'https://creativecommons.org/licenses/by-sa/4.0/'
+const escape = value => String(value).replace(/[&<>"']/g, char => ({
+  '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
+})[char])
+
+function sourceLinks(source, zh) {
+  const { language, title, revisionId } = source
+  if (!['en', 'zh'].includes(language) || typeof title !== 'string' || !title.trim()
+    || !Number.isSafeInteger(revisionId) || revisionId < 1) {
+    throw new Error('Missing verified Wikipedia source identity')
+  }
+  const origin = `https://${language}.wikipedia.org`
+  const key = encodeURIComponent(title.replaceAll(' ', '_'))
+  const history = `${origin}/w/index.php?title=${key}&action=history`
+  return `<li><a href="${origin}/wiki/${key}">${escape(title)} (${language})</a> ·
+    <a href="${origin}/w/index.php?oldid=${revisionId}">${zh ? '固定版本' : 'Revision'} ${revisionId}</a> ·
+    <a href="${escape(history)}">${zh ? '编辑历史与贡献者' : 'History and contributors'}</a></li>`
+}
+
+export function buildWikipediaReading(pages, out) {
+  const manifest = { formatVersion: 1, entries: { atlas: Object.create(null), catalogue: Object.create(null) } }
+  const files = new Map()
+  for (const page of pages) {
+    const { namespace, id, language, title, sources, html, changes, additionalAttribution } = page
+    if (!Object.hasOwn(manifest.entries, namespace) || !['en', 'zh'].includes(language)
+      || typeof id !== 'string' || !/^[a-z\d][a-z\d_-]*$/i.test(id) || /^(?:con|prn|aux|nul|com\d|lpt\d)$/i.test(id)
+      || typeof title !== 'string' || !title.trim() || typeof changes !== 'string' || !changes.trim()
+      || !Array.isArray(sources) || !sources.length || typeof html !== 'string') {
+      throw new Error('Invalid Wikipedia reading page')
+    }
+    const languages = manifest.entries[namespace][id] ??= {}
+    if (languages[language]) throw new Error(`Duplicate Wikipedia reading page: ${namespace}/${id}/${language}`)
+    languages[language] = true
+    const zh = language === 'zh'
+    const firstSource = sources[0]
+    const links = sources.map(source => sourceLinks(source, zh)).join('')
+    const content = new JSDOM(cleanHtml(html, `https://${firstSource.language}.wikipedia.org`)).window.document.body
+    if (!content.textContent.trim()) throw new Error(`Empty Wikipedia reading page: ${id}/${language}`)
+    const anchors = new Set()
+    for (const element of content.querySelectorAll('[id]')) {
+      // Repeated citation templates can carry the same id in the original revision.
+      if (anchors.has(element.id)) element.removeAttribute('id')
+      else anchors.add(element.id)
+    }
+    for (const link of content.querySelectorAll('a[href^="#"]')) {
+      const fragment = decodeURIComponent(link.getAttribute('href').slice(1))
+      if (fragment && !anchors.has(fragment)) {
+        throw new Error(`Missing anchor #${fragment} in ${id}/${language}`)
+      }
+    }
+    const attribution = additionalAttribution ? `<p>${escape(additionalAttribution)}</p>` : ''
+    const translatedLanguage = zh ? 'zh-Hans' : 'en'
+    const file = join(out, namespace, encodeURIComponent(id), language, 'index.html')
+    files.set(file, `<!doctype html>
+<html lang="${translatedLanguage}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<title>${escape(title)} · Evo</title>
+<style>
+:root { color-scheme: light dark; font: 100%/1.65 system-ui, sans-serif; }
+body { max-width: 72ch; margin: auto; padding: 1.5rem 1rem 3rem; overflow-wrap: anywhere; }
+article { margin: 2rem 0; overflow-x: auto; }
+header { border-block-end: 1px solid; padding-bottom: 1rem; }
+h1 { line-height: 1.2; }
+a { text-underline-offset: .18em; }
+th, td { padding: .25rem .5rem; text-align: start; }
+</style>
+</head>
+<body>
+<header>
+<nav><a href="../../../../?lang=${language}">Evo</a></nav>
+<h1>${escape(title)}</h1>
+<p>${zh ? '来源：维基百科贡献者' : 'Source: Wikipedia contributors'} · <a href="${licenseUrl}">CC BY-SA 4.0</a></p>
+<ul>${links}</ul>
+${attribution}
+<p>${escape(changes)}</p>
+</header>
+<main><article>${content.innerHTML}</article></main>
+</body>
+</html>
+`)
+  }
+  if (!files.size) throw new Error('No Wikipedia reading pages supplied')
+  // Only advertise the other language when both pages are included in this publication.
+  for (const { namespace, id, language } of pages) {
+    const other = language === 'en' ? 'zh' : 'en'
+    if (!manifest.entries[namespace][id][other]) continue
+    const file = join(out, namespace, encodeURIComponent(id), language, 'index.html')
+    const link = ` · <a href="../${other}/index.html" lang="${other === 'zh' ? 'zh-Hans' : 'en'}">${other === 'zh' ? '中文全文' : 'Read in English'}</a>`
+    files.set(file, files.get(file).replace('</nav>', link + '</nav>'))
+  }
+  for (const [file, html] of files) {
+    mkdirSync(dirname(file), { recursive: true })
+    writeFileSync(file, html)
+  }
+  writeFileSync(join(out, 'manifest.json'), JSON.stringify(manifest, null, 2) + '\n')
+  return manifest
+}
+
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  const [input, output] = process.argv.slice(2)
+  if (!input || !output) throw new Error('Usage: node scripts/build-wikipedia-reading.mjs <pages.json> <output-directory>')
+  buildWikipediaReading(JSON.parse(readFileSync(input, 'utf8')), output)
+}

@@ -1,0 +1,27 @@
+import assert from 'node:assert/strict'
+import test from 'node:test'
+import { JSDOM } from 'jsdom'
+import { mergeWikipediaReadingZh } from './merge-wikipedia-reading-zh.mjs'
+
+const fixture = {
+  chineseHtml: '<p>原有中文<a href="#cite_note-1">[1]</a></p><ol><li id="cite_note-1">中文来源</li></ol>',
+  englishHtml: '<p>English text<sup id="cite_ref-2"><a href="#cite_note-English-2">[2]</a></sup></p>'
+    + '<ol><li id="cite_note-English-2"><a href="#cite_ref-2">↑</a><cite id="bib"><a href="https://doi.org/10.0000/example">English paper</a></cite></li></ol>',
+  englishRevision: 42,
+  sections: [{ heading: '补充', paragraphs: [{ text: '补译内容', references: [2, 2] }] }],
+}
+
+test('keeps Chinese citations and connects translated paragraphs to the English bibliography', () => {
+  const doc = new JSDOM(mergeWikipediaReadingZh(fixture)).window.document
+  assert.equal(doc.getElementById('cite_note-1').textContent, '中文来源')
+  assert.equal(doc.querySelectorAll('a[href="#evo-en-cite-2"]').length, 1)
+  assert.equal(doc.getElementById('evo-en-cite-2').value, 2)
+  assert.equal(doc.querySelector('#evo-en-cite-2 cite a').href, 'https://doi.org/10.0000/example')
+  assert.equal(doc.querySelector('a[href="#cite_ref-2"]'), null)
+})
+
+test('rejects references missing from the pinned English revision', () => {
+  assert.throws(() => mergeWikipediaReadingZh({
+    ...fixture, sections: [{ heading: '补充', paragraphs: [{ text: '补译内容', references: [3] }] }],
+  }), /English citation 3 is absent from revision 42/)
+})

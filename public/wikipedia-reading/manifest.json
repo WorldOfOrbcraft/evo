@@ -1,0 +1,12 @@
+{
+  "formatVersion": 1,
+  "entries": {
+    "atlas": {
+      "tiktaalik": {
+        "en": true,
+        "zh": true
+      }
+    },
+    "catalogue": {}
+  }
+}

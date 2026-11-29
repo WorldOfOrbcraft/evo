@@ -16,3 +16,5 @@ await writeFile(output + '/deployment.json', JSON.stringify({ sourceCommit: comm
 
 await cp('public/node-supplements', output + '/node-supplements', { recursive: true })
 await cp('public/catalogue-wikipedia', output + '/catalogue-wikipedia', { recursive: true })
+
+await cp('public/wikipedia-reading', output + '/wikipedia-reading', { recursive: true })
