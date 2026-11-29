@@ -5,6 +5,7 @@ import { AppShell } from './components/shell/AppShell'
 import { buildRouteHash, parseRouteHash, type AppRoute } from './utils/routing'
 import { useI18n } from './i18n'
 import { isPbdbTaxonId } from './utils/pbdbIdentity.mjs'
+import { PbdbWikipediaLinks } from './components/catalogue/PbdbWikipediaLinks'
 import { isBackendConfigured } from './data-client/backendClient'
 import { isNativeCore, isPagesPreview, isPreviewRouteLocked } from './config/pagesPreview'
 import { PagesPreviewGate } from './components/common/PagesPreviewGate'
@@ -156,6 +157,7 @@ export default function App() {
     <a href={`https://paleobiodb.org/data1.2/taxa/single.json?id=${encodeURIComponent(pbdbId)}`} target="_blank" rel="noopener noreferrer">
       {language === 'zh' ? '查看 PBDB 原始分类记录（JSON）' : 'Open the original PBDB taxon record (JSON)'}
     </a>
+    <PbdbWikipediaLinks key={pbdbId} id={pbdbId} zh={language === 'zh'} />
     <p><button type="button" onClick={() => navigate('home', { view: 'tree' })}>{language === 'zh' ? '打开物种树' : 'Open species tree'}</button></p>
   </section>
   else if (route === 'registry' || route === 'taxa' || route === 'pbdb') page = <section style={{ padding: 24 }}>
