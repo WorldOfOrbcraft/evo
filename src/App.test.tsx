@@ -29,7 +29,7 @@ vi.mock('./components/workbench/WorkbenchPages', () => ({ ComparePage: ({ onNavi
   <button onClick={() => onNavigate('compare', { left: 'changed' })}>Change comparison</button>
 </div> }))
 
-afterEach(() => { cleanup(); window.history.replaceState(null, '', '#/home') })
+afterEach(() => { cleanup(); vi.unstubAllGlobals(); window.history.replaceState(null, '', '#/home') })
 
 it.each(['events'])('returns from comparison to the originating %s route', async route => {
   const origin = `#/${route}?id=metamynodon&context=retained`
@@ -63,6 +63,17 @@ it('opens the source behind a valid PBDB search result while preserving the map'
   expect(source).toHaveAttribute('href', 'https://paleobiodb.org/data1.2/taxa/single.json?id=txn%3A100018')
   expect(source).toHaveAttribute('target', '_blank')
   expect(screen.getByText('Persistent map')).toBeVisible()
+})
+
+it('links a bound PBDB record to each published language while keeping its source', async () => {
+  vi.stubGlobal('fetch', vi.fn().mockResolvedValue(new Response(JSON.stringify({
+    formatVersion: 1, entries: { atlas: { 'txn:38483': { en: true, zh: true } } },
+  }))))
+  window.history.replaceState(null, '', '#/pbdb?id=txn%3A38483')
+  render(<App />)
+  expect(await screen.findByRole('link', { name: 'Read in English' })).toHaveAttribute('href', expect.stringMatching(/\/wikipedia-reading\/atlas\/~[a-f0-9]+\/en\/index\.html$/))
+  expect(screen.getByRole('link', { name: '中文全文' })).toHaveAttribute('hreflang', 'zh-Hans')
+  expect(screen.getByRole('link', { name: /original PBDB taxon record/ })).toHaveAttribute('href', 'https://paleobiodb.org/data1.2/taxa/single.json?id=txn%3A38483')
 })
 
 it('closes a direct comparison link to the map', async () => {
