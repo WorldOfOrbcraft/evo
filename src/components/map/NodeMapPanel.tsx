@@ -7,13 +7,20 @@ import type { MapPoint } from './mapScene'
 import './NodeMapPanel.css'
 
 type Model = ReturnType<typeof useNodeMap>
+type NodeMapLayerBlock = 'coastlines-off' | 'modern-coordinates' | 'independent-terrain' | null
 
-export function NodeMapPanel({ model, requestedAge, gridColumns, setGridColumns, picked }: {
+export function NodeMapPanel({ model, requestedAge, gridColumns, setGridColumns, picked, layerBlock }: {
   model: Model; requestedAge: number; gridColumns: number; setGridColumns: (value: number) => void
   picked: MapPoint['nodeMap'] | null
+  layerBlock: NodeMapLayerBlock
 }) {
   const { language } = useI18n()
   const zh = language === 'zh'
+  const blockedMessage = layerBlock && {
+    'coastlines-off': zh ? '开启古地理海岸线后可叠加类群坐标。' : 'Enable paleogeographic coastlines to display taxon coordinates.',
+    'modern-coordinates': zh ? '切换到古坐标模式后可叠加类群坐标。' : 'Switch to paleocoordinates to display taxon coordinates.',
+    'independent-terrain': zh ? '关闭独立地形后可叠加类群坐标。' : 'Turn off independent terrain to display taxon coordinates.',
+  }[layerBlock]
   const state = useNodeMapStore()
   const setTime = useAppStore(value => value.setTime)
   const [search, setSearch] = useState('')
@@ -76,10 +83,14 @@ export function NodeMapPanel({ model, requestedAge, gridColumns, setGridColumns,
           </div>
           <label>{zh ? '网格精度' : 'Grid resolution'}<select value={gridColumns} onChange={event => setGridColumns(Number(event.target.value))}><option value={36}>{zh ? '粗' : 'Coarse'}</option><option value={72}>{zh ? '中' : 'Medium'}</option><option value={144}>{zh ? '细' : 'Fine'}</option></select></label>
           <label className="node-map-check"><input type="checkbox" checked={state.exactTime} onChange={event => state.setExactTime(event.target.checked)} />{zh ? '仅纳入年代范围包含底图时刻的记录' : 'Only records whose age range includes the map age'}</label>
-          {!model.compatible && <p role="status">{zh ? '当前底图尚无匹配的类群坐标；请开启古地理海岸线并关闭独立地形图层。' : 'No matching taxon coordinates for this map. Enable paleogeographic coastlines and turn off the independent terrain layer.'}</p>}
+          {model.node.olderMa != null && model.node.youngerMa != null && (requestedAge > model.node.olderMa || requestedAge < model.node.youngerMa) && <p>{zh ? '所选年代超出已收录记录的年代范围。' : 'The requested age is outside the range of the included records.'}</p>}
+          {!model.compatible && !model.loading && !model.error && <p role="status">{blockedMessage ?? (zh ? '当前底图没有可匹配的类群坐标重建。' : 'No taxon coordinate reconstruction matches the current basemap.')}</p>}
           {model.frame && <p>{zh ? '所选年代 / 实际底图' : 'Requested / map age'}: {requestedAge} / {model.frame.ageMa} Ma</p>}
           {model.result && <>
             <p role="status" className="node-map-count">{model.result.counts.plotted} {zh ? '条可绘制记录' : 'plottable records'} · {model.result.query.time.olderMa}–{model.result.query.time.youngerMa} Ma</p>
+            <p className="node-map-note">{state.exactTime
+              ? (zh ? `仅纳入年代范围包含底图时刻（${model.result.query.frame.ageMa} Ma）的记录。` : `Only records whose age range includes the map age (${model.result.query.frame.ageMa} Ma) are included.`)
+              : (zh ? `纳入年代区间与上方时间窗相交的记录。点位统一按 ${model.result.query.frame.ageMa} Ma 重建，单条记录的年代可早于或晚于该时刻。` : `Records are included when their age ranges overlap the window above. All positions are reconstructed at ${model.result.query.frame.ageMa} Ma. Individual records can predate or postdate that age.`)}</p>
             <p className="node-map-note">{zh ? '颜色和气泡表示采样记录数，不代表生物丰度或起源。浅色到深色表示较少到较多记录；不同时间帧分别归一化。' : 'Color and bubbles count sampled records, not abundance or origins. Light to dark means fewer to more records; each frame is normalized separately.'}</p>
             <details><summary>{zh ? '覆盖与未绘制原因' : 'Coverage and excluded records'}</summary><p>{zh ? '有限、非随机来源样本；未覆盖不等于不存在。分类父链可能不完整，汇总仅含已核验关系。' : 'Bounded, non-random source sample. Absence of records is not evidence of absence. Aggregates include only verified parent links; ancestry may be incomplete.'}</p>
               <dl>{Object.entries(model.result.counts).map(([key, value]) => <div key={key}><dt>{({ matched: zh ? '范围内记录' : 'Matched', unknownAge: zh ? '年代未知' : 'Unknown age', outsideTime: zh ? '时间窗外' : 'Outside window', missingReconstruction: zh ? '无重建位置' : 'No reconstruction', incompatibleReconstruction: zh ? '重建不兼容' : 'Incompatible reconstruction', invalidCoordinates: zh ? '坐标无效' : 'Invalid coordinates', plotted: zh ? '已绘制' : 'Plotted' } as Record<string, string>)[key]}</dt><dd>{value}</dd></div>)}</dl></details>
