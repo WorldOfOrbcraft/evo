@@ -1929,6 +1929,34 @@
       "mosasauroidea": {
         "en": true,
         "zh": true
+      },
+      "ornithischia": {
+        "en": true,
+        "zh": true
+      },
+      "stegosauria": {
+        "en": true,
+        "zh": true
+      },
+      "ankylosauria": {
+        "en": true,
+        "zh": true
+      },
+      "ceratopsia": {
+        "en": true,
+        "zh": true
+      },
+      "thyreophora": {
+        "en": true,
+        "zh": true
+      },
+      "saurischia": {
+        "en": true,
+        "zh": true
+      },
+      "oviraptorosauria": {
+        "en": true,
+        "zh": true
       }
     },
     "catalogue": {
