@@ -1541,6 +1541,14 @@
       "crinoidea": {
         "en": true,
         "zh": true
+      },
+      "gymnophiona": {
+        "en": true,
+        "zh": true
+      },
+      "rhynchocephalia": {
+        "en": true,
+        "zh": true
       }
     },
     "catalogue": {
@@ -1639,6 +1647,18 @@
     }
   },
   "relatedAtlas": {
+    "ostreoida": [
+      {
+        "language": "en",
+        "title": "Ostreida",
+        "revisionId": 1382227326
+      },
+      {
+        "language": "zh",
+        "title": "牡蠣目",
+        "revisionId": 94682038
+      }
+    ],
     "txn:270558": [
       {
         "language": "en",
