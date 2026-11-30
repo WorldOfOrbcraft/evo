@@ -1757,6 +1757,26 @@
       "brachiopoda": {
         "en": true,
         "zh": true
+      },
+      "mammaliamorpha": {
+        "en": true,
+        "zh": true
+      },
+      "mammaliaformes": {
+        "en": true,
+        "zh": true
+      },
+      "agnatha": {
+        "en": true,
+        "zh": true
+      },
+      "ostracodermi": {
+        "en": true,
+        "zh": true
+      },
+      "cycadophyta": {
+        "en": true,
+        "zh": true
       }
     },
     "catalogue": {
@@ -4491,6 +4511,73 @@
         "language": "zh",
         "title": "肺魚",
         "revisionId": 94740456
+      }
+    ],
+    "plantae": [
+      {
+        "language": "en",
+        "title": "Plant",
+        "revisionId": 1382987027
+      },
+      {
+        "language": "zh",
+        "title": "植物",
+        "revisionId": 95195891
+      }
+    ],
+    "pteridophyta": [
+      {
+        "language": "en",
+        "title": "Pteridophyte",
+        "revisionId": 1379198030
+      },
+      {
+        "language": "zh",
+        "title": "蕨類植物",
+        "revisionId": 94740820
+      }
+    ],
+    "filicopsida": [
+      {
+        "language": "en",
+        "title": "Fern",
+        "revisionId": 1386543146
+      },
+      {
+        "language": "zh",
+        "title": "真蕨類",
+        "revisionId": 91228422
+      }
+    ],
+    "gymnospermae": [
+      {
+        "language": "en",
+        "title": "Gymnosperm",
+        "revisionId": 1384935628
+      },
+      {
+        "language": "zh",
+        "title": "裸子植物",
+        "revisionId": 92060589
+      }
+    ],
+    "coniferophyta": [
+      {
+        "language": "en",
+        "title": "Conifer",
+        "revisionId": 1385493657
+      },
+      {
+        "language": "zh",
+        "title": "松柏門",
+        "revisionId": 94397066
+      }
+    ],
+    "cycadophyta": [
+      {
+        "language": "zh",
+        "title": "苏铁目",
+        "revisionId": 94463522
       }
     ]
   }
