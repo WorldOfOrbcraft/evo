@@ -1861,6 +1861,26 @@
       "mammalia": {
         "en": true,
         "zh": true
+      },
+      "carnivora": {
+        "en": true,
+        "zh": true
+      },
+      "feliformia": {
+        "en": true,
+        "zh": true
+      },
+      "caniformia": {
+        "en": true,
+        "zh": true
+      },
+      "afrotheria": {
+        "en": true,
+        "zh": true
+      },
+      "xenarthra": {
+        "en": true,
+        "zh": true
       }
     },
     "catalogue": {
@@ -4864,6 +4884,30 @@
         "language": "zh",
         "title": "建昌頜翼龍屬",
         "revisionId": 85541742
+      }
+    ],
+    "tetrapoda": [
+      {
+        "language": "en",
+        "title": "Tetrapod",
+        "revisionId": 1388713595
+      },
+      {
+        "language": "zh",
+        "title": "四足類",
+        "revisionId": 89588974
+      }
+    ],
+    "amphibia": [
+      {
+        "language": "en",
+        "title": "Amphibian",
+        "revisionId": 1375261180
+      },
+      {
+        "language": "zh",
+        "title": "两栖动物",
+        "revisionId": 93808186
       }
     ]
   }
