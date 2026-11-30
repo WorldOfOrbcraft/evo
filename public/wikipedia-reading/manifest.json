@@ -1321,6 +1321,42 @@
       "myxozoa": {
         "en": true,
         "zh": true
+      },
+      "spiriferida": {
+        "en": true,
+        "zh": true
+      },
+      "terebratulida": {
+        "en": true,
+        "zh": true
+      },
+      "ceratitida": {
+        "en": true,
+        "zh": true
+      },
+      "ammonitida": {
+        "en": true,
+        "zh": true
+      },
+      "coleoidea": {
+        "en": true,
+        "zh": true
+      },
+      "monoplacophora": {
+        "en": true,
+        "zh": true
+      },
+      "phacopida": {
+        "en": true,
+        "zh": true
+      },
+      "ptychopariida": {
+        "en": true,
+        "zh": true
+      },
+      "corynexochida": {
+        "en": true,
+        "zh": true
       }
     },
     "catalogue": {
