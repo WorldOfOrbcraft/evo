@@ -1005,6 +1005,54 @@
       "pan_troglodytes": {
         "en": true,
         "zh": true
+      },
+      "callitrichidae": {
+        "en": true,
+        "zh": true
+      },
+      "txn:38469": {
+        "en": true,
+        "zh": true
+      },
+      "txn:38467": {
+        "en": true,
+        "zh": true
+      },
+      "txn:143935": {
+        "en": true,
+        "zh": true
+      },
+      "txn:92171": {
+        "en": true,
+        "zh": true
+      },
+      "txn:340919": {
+        "en": true,
+        "zh": true
+      },
+      "txn:38465": {
+        "en": true,
+        "zh": true
+      },
+      "txn:38464": {
+        "en": true,
+        "zh": true
+      },
+      "txn:378443": {
+        "en": true,
+        "zh": true
+      },
+      "txn:38475": {
+        "en": true,
+        "zh": true
+      },
+      "txn:162691": {
+        "en": true,
+        "zh": true
+      },
+      "txn:156634": {
+        "en": true,
+        "zh": true
       }
     },
     "catalogue": {
@@ -1089,6 +1137,10 @@
         "zh": true
       },
       "4C92G": {
+        "en": true,
+        "zh": true
+      },
+      "7KR": {
         "en": true,
         "zh": true
       }
