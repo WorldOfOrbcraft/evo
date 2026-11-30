@@ -42,6 +42,32 @@ it('offers search when an identity has not been confirmed', async () => {
   expect(screen.getByRole('link').getAttribute('href')).toContain('search=Unknown%20taxon')
 })
 
+it('labels scope-reviewed Atlas sources as related and links to their fixed revisions', async () => {
+  vi.stubGlobal('fetch', vi.fn(async (url: string) => url.includes('wikipedia-reading/')
+    ? new Response(JSON.stringify({
+      formatVersion: 1,
+      entries: { atlas: {} },
+      relatedAtlas: {
+        'txn:270558': [
+          { language: 'en', title: 'Lonchodectidae', revisionId: 1383843373 },
+          { language: 'zh', title: '枪嘴翼龙科', revisionId: 92097628 },
+        ],
+      },
+    }))
+    : new Response('', { status: 503 })))
+  vi.mocked(loadWikipediaMapping).mockResolvedValue({
+    entries: { Lonchodraconidae: { status: 'matched', title: 'Lonchodectidae', url: 'https://en.wikipedia.org/wiki/Lonchodectidae' } },
+  })
+
+  render(<WikipediaWindow name="Lonchodraconidae" atlasId="txn:270558" onClose={vi.fn()} />)
+
+  expect(await screen.findByRole('heading', { name: '相关维基资料' })).toBeTruthy()
+  expect(screen.getByRole('link', { name: 'Lonchodectidae' }).getAttribute('href')).toContain('oldid=1383843373')
+  expect(screen.getByRole('link', { name: '枪嘴翼龙科' }).getAttribute('href')).toContain('oldid=92097628')
+  expect(screen.queryByText('已确认链接')).toBeNull()
+  expect(screen.queryByRole('link', { name: '中文全文' })).toBeNull()
+})
+
 it.each([
   ['ambiguous', '有多个可能的分类匹配'],
   ['unresolved', '本次核对未找到可确认'],
@@ -160,7 +186,9 @@ it('links only published catalogue languages using the encoded ID and keeps the 
   expect((await screen.findByRole('link', { name: 'Read in English' })).getAttribute('href')).toBe(`${import.meta.env.BASE_URL}wikipedia-reading/catalogue/~00690064002f7a7a0020683c/en/index.html`)
   expect(screen.getByRole('link', { name: '中文全文' }).getAttribute('href')).toContain('/zh/index.html')
   expect((await screen.findByRole('link', { name: /打开完整/ })).getAttribute('href')).toBe('https://en.wikipedia.org/wiki/Example')
-  expect(fetchManifest).toHaveBeenCalledWith(`${import.meta.env.BASE_URL}wikipedia-reading/manifest.json`)
+  expect(fetchManifest).toHaveBeenCalledWith(`${import.meta.env.BASE_URL}wikipedia-reading/manifest.json`, {
+    signal: expect.any(AbortSignal),
+  })
 })
 
 it('uses the atlas namespace and omits an unpublished language', async () => {
