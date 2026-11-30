@@ -1745,6 +1745,18 @@
       "lycophyta": {
         "en": true,
         "zh": true
+      },
+      "monocotyledones": {
+        "en": true,
+        "zh": true
+      },
+      "dicynodontia": {
+        "en": true,
+        "zh": true
+      },
+      "brachiopoda": {
+        "en": true,
+        "zh": true
       }
     },
     "catalogue": {
