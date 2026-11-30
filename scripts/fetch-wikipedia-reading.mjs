@@ -9,6 +9,16 @@ const allowed = new Set('p div span section h1 h2 h3 h4 h5 h6 ul ol li dl dt dd 
 const discard = new Set('script style link meta base iframe object embed form input button select textarea video audio source track canvas svg noscript template picture'.split(' '));
 const sleep = ms => new Promise(resolveSleep => setTimeout(resolveSleep, ms));
 
+export function wikipediaFragmentId(href) {
+  const fragment = href.slice(1);
+  try {
+    return decodeURIComponent(fragment);
+  } catch (error) {
+    if (!(error instanceof URIError)) throw error;
+    return fragment;
+  }
+}
+
 // Never copy style, event handlers, remote resources, forms, or arbitrary attributes.
 export function cleanHtml(html, origin) {
   const dom = new JSDOM('<!doctype html><body></body>');

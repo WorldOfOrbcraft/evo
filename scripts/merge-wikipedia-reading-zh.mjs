@@ -1,5 +1,5 @@
 import { JSDOM } from 'jsdom'
-import { cleanHtml } from './fetch-wikipedia-reading.mjs'
+import { cleanHtml, wikipediaFragmentId } from './fetch-wikipedia-reading.mjs'
 
 const enOrigin = 'https://en.wikipedia.org'
 const zhOrigin = 'https://zh.wikipedia.org'
@@ -15,7 +15,7 @@ export function mergeWikipediaReadingZh({ chineseHtml, englishHtml, englishRevis
   for (const link of english.querySelectorAll('a[href^="#cite_note"]')) {
     const label = /^\[([a-z0-9]+(?: [a-z0-9]+)*)\]$/i.exec(link.textContent.trim())?.[1]
     if (!label) continue
-    const target = english.getElementById(decodeURIComponent(link.getAttribute('href').slice(1)))
+    const target = english.getElementById(wikipediaFragmentId(link.getAttribute('href')))
     if (!target) continue
     if (citations.has(label) && citations.get(label) !== target) throw new Error(`Ambiguous English citation ${label}`)
     citations.set(label, target)

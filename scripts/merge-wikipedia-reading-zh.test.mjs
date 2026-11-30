@@ -26,6 +26,15 @@ test('rejects references missing from the pinned English revision', () => {
   }), /English citation 3 is absent from revision 42/)
 })
 
+test('resolves a citation whose original anchor contains a literal percent sign', () => {
+  const content = mergeWikipediaReadingZh({
+    ...fixture,
+    englishHtml: fixture.englishHtml.replaceAll('cite_note-English-2', 'cite_note-Author%Author-2'),
+  })
+  const doc = new JSDOM(content).window.document
+  assert.match(doc.getElementById('evo-en-cite-2').textContent, /English paper/)
+})
+
 test('keeps paragraph source links that occur in the verified English source', () => {
   const url = 'https://doi.org/10.0000/example'
   const html = mergeWikipediaReadingZh({
