@@ -1669,6 +1669,18 @@
       "squamata": {
         "en": true,
         "zh": true
+      },
+      "holostei": {
+        "en": true,
+        "zh": true
+      },
+      "elopomorpha": {
+        "en": true,
+        "zh": true
+      },
+      "osteoglossomorpha": {
+        "en": true,
+        "zh": true
       }
     },
     "catalogue": {
