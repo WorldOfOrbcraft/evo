@@ -1393,6 +1393,14 @@
       "anthozoa": {
         "en": true,
         "zh": true
+      },
+      "myriapoda": {
+        "en": true,
+        "zh": true
+      },
+      "ostracoda": {
+        "en": true,
+        "zh": true
       }
     },
     "catalogue": {
