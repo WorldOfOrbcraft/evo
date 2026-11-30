@@ -1549,6 +1549,38 @@
       "rhynchocephalia": {
         "en": true,
         "zh": true
+      },
+      "chilopoda": {
+        "en": true,
+        "zh": true
+      },
+      "diplopoda": {
+        "en": true,
+        "zh": true
+      },
+      "graptolithina": {
+        "en": true,
+        "zh": true
+      },
+      "diprotodontia": {
+        "en": true,
+        "zh": true
+      },
+      "echinoidea": {
+        "en": true,
+        "zh": true
+      },
+      "holothuroidea": {
+        "en": true,
+        "zh": true
+      },
+      "equidae": {
+        "en": true,
+        "zh": true
+      },
+      "monotremata": {
+        "en": true,
+        "zh": true
       }
     },
     "catalogue": {
