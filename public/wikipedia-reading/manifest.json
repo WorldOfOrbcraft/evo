@@ -1889,6 +1889,14 @@
       "marsupialia": {
         "en": true,
         "zh": true
+      },
+      "mysticeti": {
+        "en": true,
+        "zh": true
+      },
+      "odontoceti": {
+        "en": true,
+        "zh": true
       }
     },
     "catalogue": {
