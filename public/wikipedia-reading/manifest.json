@@ -1417,6 +1417,26 @@
       "ambulocetidae": {
         "en": true,
         "zh": true
+      },
+      "protocetidae": {
+        "en": true,
+        "zh": true
+      },
+      "basilosauridae": {
+        "en": true,
+        "zh": true
+      },
+      "ophiacodontidae": {
+        "en": true,
+        "zh": true
+      },
+      "pakicetidae": {
+        "en": true,
+        "zh": true
+      },
+      "raoellidae": {
+        "en": true,
+        "zh": true
       }
     },
     "catalogue": {
