@@ -1613,6 +1613,10 @@
       "dromaeosauridae": {
         "en": true,
         "zh": true
+      },
+      "tyrannosauridae": {
+        "en": true,
+        "zh": true
       }
     },
     "catalogue": {
