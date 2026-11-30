@@ -1517,6 +1517,30 @@
       "diplodocidae": {
         "en": true,
         "zh": true
+      },
+      "acanthodii": {
+        "en": true,
+        "zh": true
+      },
+      "cyclostomata": {
+        "en": true,
+        "zh": true
+      },
+      "conodonta": {
+        "en": true,
+        "zh": true
+      },
+      "phorusrhacidae": {
+        "en": true,
+        "zh": true
+      },
+      "placodermi": {
+        "en": true,
+        "zh": true
+      },
+      "crinoidea": {
+        "en": true,
+        "zh": true
       }
     },
     "catalogue": {
@@ -1613,5 +1637,188 @@
         "zh": true
       }
     }
+  },
+  "relatedAtlas": {
+    "txn:270558": [
+      {
+        "language": "en",
+        "title": "Lonchodectidae",
+        "revisionId": 1383843373
+      },
+      {
+        "language": "zh",
+        "title": "枪嘴翼龙科",
+        "revisionId": 92097628
+      }
+    ],
+    "macaca_radiata": [
+      {
+        "language": "zh",
+        "title": "獼猴",
+        "revisionId": 94588863
+      }
+    ],
+    "txn:324074": [
+      {
+        "language": "en",
+        "title": "Carniadactylus",
+        "revisionId": 1380478611
+      },
+      {
+        "language": "zh",
+        "title": "卡尼亞翼龍屬",
+        "revisionId": 78571753
+      }
+    ],
+    "callitrichidae": [
+      {
+        "language": "zh",
+        "title": "狨亞科",
+        "revisionId": 94950346
+      }
+    ],
+    "ambulocetus": [
+      {
+        "language": "zh",
+        "title": "走鯨",
+        "revisionId": 83521795
+      }
+    ],
+    "mosasauridae": [
+      {
+        "language": "zh",
+        "title": "滄龍",
+        "revisionId": 94944311
+      }
+    ],
+    "txn:156880": [
+      {
+        "language": "en",
+        "title": "Brasileodactylus",
+        "revisionId": 1388331841
+      }
+    ],
+    "txn:365111": [
+      {
+        "language": "en",
+        "title": "Pterodactylus",
+        "revisionId": 1381772629
+      },
+      {
+        "language": "zh",
+        "title": "翼手龍屬",
+        "revisionId": 95165425
+      }
+    ],
+    "txn:38492": [
+      {
+        "language": "en",
+        "title": "Cycnorhamphus",
+        "revisionId": 1364647192
+      },
+      {
+        "language": "zh",
+        "title": "鵝喙翼龍屬",
+        "revisionId": 92839868
+      }
+    ],
+    "rugosa": [
+      {
+        "language": "en",
+        "title": "Rugosa",
+        "revisionId": 1371689114
+      },
+      {
+        "language": "zh",
+        "title": "皺紋珊瑚亞綱",
+        "revisionId": 94300903
+      }
+    ],
+    "tabulata": [
+      {
+        "language": "en",
+        "title": "Tabulata",
+        "revisionId": 1286632058
+      },
+      {
+        "language": "zh",
+        "title": "横板珊瑚亚纲",
+        "revisionId": 93365086
+      }
+    ],
+    "homoscleromorpha": [
+      {
+        "language": "en",
+        "title": "Homosclerophorida",
+        "revisionId": 1386665680
+      },
+      {
+        "language": "zh",
+        "title": "同骨海绵目",
+        "revisionId": 78046780
+      }
+    ],
+    "agnostina": [
+      {
+        "language": "en",
+        "title": "Agnostida",
+        "revisionId": 1367478417
+      },
+      {
+        "language": "zh",
+        "title": "球接子目",
+        "revisionId": 94843014
+      }
+    ],
+    "funcusvermis": [
+      {
+        "language": "en",
+        "title": "Funcusvermis",
+        "revisionId": 1380491069
+      },
+      {
+        "language": "zh",
+        "title": "前卫虫螈属",
+        "revisionId": 93098495
+      }
+    ],
+    "tokummia": [
+      {
+        "language": "en",
+        "title": "Tokummia",
+        "revisionId": 1340959000
+      }
+    ],
+    "stromatoporoidea": [
+      {
+        "language": "en",
+        "title": "Stromatoporoidea",
+        "revisionId": 1376012343
+      },
+      {
+        "language": "zh",
+        "title": "層孔蟲",
+        "revisionId": 94683285
+      }
+    ],
+    "aculifera": [
+      {
+        "language": "zh",
+        "title": "双神经亚门",
+        "revisionId": 69864738
+      }
+    ],
+    "txn:156881": [
+      {
+        "language": "en",
+        "title": "Brasileodactylus",
+        "revisionId": 1388331841
+      },
+      {
+        "language": "zh",
+        "title": "西阿翼龍屬",
+        "revisionId": 77596450
+      }
+    ]
   }
 }
