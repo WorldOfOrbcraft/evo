@@ -19,6 +19,18 @@ const bindings: Record<string, string> = {
   'txn:140492': 'txn:140492',
   'txn:38498': 'txn:38498',
   'txn:174001': 'txn:174001',
+  'txn:39741': 'steropodon',
+  'txn:43079': 'chalicotherium',
+  'txn:43179': 'metamynodon',
+  'txn:43161': 'paraceratherium',
+  'txn:43226': 'teleoceras',
+  'txn:41079': 'smilodon',
+  'txn:146163': 'puijila',
+  'txn:117584': 'onychonycteris',
+  'txn:42349': 'indohyus',
+  'txn:401055': 'aegicetus',
+  'txn:40901': 'homo',
+  'txn:67562': 'eomaia',
 }
 
 export function PbdbWikipediaLinks({ id, zh }: { id: string; zh: boolean }) {
