@@ -501,6 +501,22 @@
       "macaca": {
         "en": true,
         "zh": true
+      },
+      "ankylosaurus": {
+        "en": true,
+        "zh": true
+      },
+      "txn:173852": {
+        "en": true,
+        "zh": true
+      },
+      "txn:63787": {
+        "en": true,
+        "zh": true
+      },
+      "txn:270563": {
+        "en": true,
+        "zh": true
       }
     },
     "catalogue": {
