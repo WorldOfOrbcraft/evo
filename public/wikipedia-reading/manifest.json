@@ -1729,6 +1729,22 @@
       "synapsida": {
         "en": true,
         "zh": true
+      },
+      "eudicotyledones": {
+        "en": true,
+        "zh": true
+      },
+      "hemichordata": {
+        "en": true,
+        "zh": true
+      },
+      "gnathostomata": {
+        "en": true,
+        "zh": true
+      },
+      "lycophyta": {
+        "en": true,
+        "zh": true
       }
     },
     "catalogue": {
