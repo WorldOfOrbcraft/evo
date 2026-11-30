@@ -1881,6 +1881,14 @@
       "xenarthra": {
         "en": true,
         "zh": true
+      },
+      "placentalia": {
+        "en": true,
+        "zh": true
+      },
+      "marsupialia": {
+        "en": true,
+        "zh": true
       }
     },
     "catalogue": {
