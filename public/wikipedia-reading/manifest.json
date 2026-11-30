@@ -937,6 +937,30 @@
       "txn:324069": {
         "en": true,
         "zh": true
+      },
+      "simiiformes": {
+        "en": true,
+        "zh": true
+      },
+      "cercopithecinae": {
+        "en": true,
+        "zh": true
+      },
+      "papionini": {
+        "en": true,
+        "zh": true
+      },
+      "macaca_silenus": {
+        "en": true,
+        "zh": true
+      },
+      "papio_anubis": {
+        "en": true,
+        "zh": true
+      },
+      "callithrix_jacchus": {
+        "en": true,
+        "zh": true
       }
     },
     "catalogue": {
@@ -981,6 +1005,30 @@
         "zh": true
       },
       "5HYC": {
+        "en": true,
+        "zh": true
+      },
+      "4PM": {
+        "en": true,
+        "zh": true
+      },
+      "JB3": {
+        "en": true,
+        "zh": true
+      },
+      "L4C": {
+        "en": true,
+        "zh": true
+      },
+      "3WWP6": {
+        "en": true,
+        "zh": true
+      },
+      "6TM9B": {
+        "en": true,
+        "zh": true
+      },
+      "697NS": {
         "en": true,
         "zh": true
       }
