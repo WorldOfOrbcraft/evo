@@ -1489,6 +1489,34 @@
       "arthrodira": {
         "en": true,
         "zh": true
+      },
+      "polyplacophora": {
+        "en": true,
+        "zh": true
+      },
+      "scaphopoda": {
+        "en": true,
+        "zh": true
+      },
+      "haramiyida": {
+        "en": true,
+        "zh": true
+      },
+      "amiiformes": {
+        "en": true,
+        "zh": true
+      },
+      "lepisosteiformes": {
+        "en": true,
+        "zh": true
+      },
+      "brachiosauridae": {
+        "en": true,
+        "zh": true
+      },
+      "diplodocidae": {
+        "en": true,
+        "zh": true
       }
     },
     "catalogue": {
