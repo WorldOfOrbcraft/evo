@@ -389,6 +389,38 @@
       "txn:254442": {
         "en": true,
         "zh": true
+      },
+      "ichthyosaurus": {
+        "en": true,
+        "zh": true
+      },
+      "eocursor": {
+        "en": true,
+        "zh": true
+      },
+      "ledumahadi": {
+        "en": true,
+        "zh": true
+      },
+      "asteriornis": {
+        "en": true,
+        "zh": true
+      },
+      "scelidosaurus": {
+        "en": true,
+        "zh": true
+      },
+      "basilosaurus": {
+        "en": true,
+        "zh": true
+      },
+      "indohyus": {
+        "en": true,
+        "zh": true
+      },
+      "papio": {
+        "en": true,
+        "zh": true
       }
     },
     "catalogue": {
