@@ -1301,6 +1301,26 @@
       "plesiosauria": {
         "en": true,
         "zh": true
+      },
+      "cnidaria": {
+        "en": true,
+        "zh": true
+      },
+      "scleractinia": {
+        "en": true,
+        "zh": true
+      },
+      "hydrozoa": {
+        "en": true,
+        "zh": true
+      },
+      "scyphozoa": {
+        "en": true,
+        "zh": true
+      },
+      "myxozoa": {
+        "en": true,
+        "zh": true
       }
     },
     "catalogue": {
