@@ -517,6 +517,22 @@
       "txn:270563": {
         "en": true,
         "zh": true
+      },
+      "txn:270559": {
+        "en": true,
+        "zh": true
+      },
+      "txn:100411": {
+        "en": true,
+        "zh": true
+      },
+      "txn:55642": {
+        "en": true,
+        "zh": true
+      },
+      "velociraptor": {
+        "en": true,
+        "zh": true
       }
     },
     "catalogue": {
@@ -557,6 +573,10 @@
         "zh": true
       },
       "6DGR": {
+        "en": true,
+        "zh": true
+      },
+      "5HYC": {
         "en": true,
         "zh": true
       }
