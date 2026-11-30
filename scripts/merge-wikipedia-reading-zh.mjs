@@ -13,7 +13,7 @@ export function mergeWikipediaReadingZh({ chineseHtml, englishHtml, englishRevis
   const english = new JSDOM(cleanHtml(englishHtml, enOrigin)).window.document
   const citations = new Map()
   for (const link of english.querySelectorAll('a[href^="#cite_note"]')) {
-    const label = /^\[([a-z0-9]+(?: [a-z0-9]+)*)\]$/i.exec(link.textContent.trim())?.[1]
+    const label = /^\[([a-z0-9]+(?: [a-z0-9]+)*|\d+(?:\.\d+)+)\]$/i.exec(link.textContent.trim())?.[1]
     if (!label) continue
     const target = english.getElementById(wikipediaFragmentId(link.getAttribute('href')))
     if (!target) continue

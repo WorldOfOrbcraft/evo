@@ -65,3 +65,15 @@ test('keeps letter and grouped note references distinct from numbered references
   assert.ok(doc.getElementById('evo-en-cite-note 1'))
   assert.ok(doc.getElementById('evo-en-cite-2'))
 })
+
+test('links a decimal reference label to its own pinned reference entry', () => {
+  const content = mergeWikipediaReadingZh({
+    ...fixture,
+    englishHtml: fixture.englishHtml + '<p><a href="#cite_note-original-7">[1.2]</a></p>'
+      + '<ol><li id="cite_note-original-7">Page-specific reference</li></ol>',
+    sections: [{ heading: '补充', paragraphs: [{ text: '补译内容', references: ['1.2'] }] }],
+  })
+  const doc = new JSDOM(content).window.document
+  assert.ok(doc.querySelector('a[href="#evo-en-cite-1.2"]'))
+  assert.match(doc.getElementById('evo-en-cite-1.2').textContent, /Page-specific reference/)
+})
