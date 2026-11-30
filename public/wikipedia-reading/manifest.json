@@ -1897,6 +1897,18 @@
       "odontoceti": {
         "en": true,
         "zh": true
+      },
+      "cryptodira": {
+        "en": true,
+        "zh": true
+      },
+      "pleurodira": {
+        "en": true,
+        "zh": true
+      },
+      "lepidosauria": {
+        "en": true,
+        "zh": true
       }
     },
     "catalogue": {
