@@ -2017,6 +2017,22 @@
       "homo_sapiens": {
         "en": true,
         "zh": true
+      },
+      "xiushanosteus": {
+        "en": true,
+        "zh": true
+      },
+      "elpistostege": {
+        "en": true,
+        "zh": true
+      },
+      "txn:165050": {
+        "en": true,
+        "zh": true
+      },
+      "txn:96504": {
+        "en": true,
+        "zh": true
       }
     },
     "catalogue": {
@@ -5255,6 +5271,69 @@
         "language": "zh",
         "title": "吕氏翼龙属",
         "revisionId": 85324832
+      }
+    ],
+    "probainognathia": [
+      {
+        "language": "zh",
+        "title": "兽孔目列表",
+        "revisionId": 93948459
+      }
+    ],
+    "haramiyavia": [
+      {
+        "language": "zh",
+        "title": "兽孔目列表",
+        "revisionId": 93948459
+      }
+    ],
+    "liaoconodon": [
+      {
+        "language": "zh",
+        "title": "史前哺乳动物列表",
+        "revisionId": 94916280
+      }
+    ],
+    "beiyanerpeton": [
+      {
+        "language": "zh",
+        "title": "髫髻山組",
+        "revisionId": 93133913
+      }
+    ],
+    "tapiroidea": [
+      {
+        "language": "zh",
+        "title": "史前哺乳动物列表",
+        "revisionId": 94916280
+      }
+    ],
+    "dormaalocyon": [
+      {
+        "language": "zh",
+        "title": "史前哺乳动物列表",
+        "revisionId": 94916280
+      }
+    ],
+    "morganucodonta": [
+      {
+        "language": "zh",
+        "title": "兽孔目列表",
+        "revisionId": 93948459
+      }
+    ],
+    "anchitherium": [
+      {
+        "language": "zh",
+        "title": "安琪马亚科",
+        "revisionId": 75962807
+      }
+    ],
+    "hipparionini": [
+      {
+        "language": "zh",
+        "title": "史前哺乳动物列表",
+        "revisionId": 94916280
       }
     ]
   }
