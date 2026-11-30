@@ -2,7 +2,7 @@ import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { JSDOM } from 'jsdom'
-import { cleanHtml } from './fetch-wikipedia-reading.mjs'
+import { cleanHtml, wikipediaFragmentId } from './fetch-wikipedia-reading.mjs'
 import { wikipediaReadingPath } from '../src/utils/wikipediaReadingPath.mjs'
 
 const licenseUrl = 'https://creativecommons.org/licenses/by-sa/4.0/'
@@ -63,7 +63,7 @@ export function buildWikipediaReading(pages, out) {
       else anchors.add(element.id)
     }
     for (const link of content.querySelectorAll('a[href^="#"]')) {
-      const fragment = decodeURIComponent(link.getAttribute('href').slice(1))
+      const fragment = wikipediaFragmentId(link.getAttribute('href'))
       if (fragment && !anchors.has(fragment)) {
         throw new Error(`Missing anchor #${fragment} in ${id}/${language}`)
       }
