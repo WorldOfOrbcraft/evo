@@ -14,6 +14,12 @@ interface ArticleLink {
   context: string[]
 }
 
+interface RelatedReading {
+  language: 'en' | 'zh'
+  title: string
+  revisionId: number
+}
+
 function CandidateLink({ link, language }: { link: ArticleLink; language: string }) {
   const zh = language === 'zh'
   const related = isRelatedWikipediaContext(link.context)
@@ -43,19 +49,28 @@ function WikipediaLinkWindow({ name, catalogueId, atlasId, onClose, onRetry }: {
   const [errorKind, setErrorKind] = useState<'network' | 'timeout'>('network')
   const [supplement, setSupplement] = useState<AtlasSupplement | null>(null)
   const [readingLanguages, setReadingLanguages] = useState<('en' | 'zh')[]>([])
+  const [relatedReading, setRelatedReading] = useState<RelatedReading[] | null>(atlasId && !catalogueId ? null : [])
   useEffect(() => {
     const kind = catalogueId ? 'catalogue' : 'atlas'
     const id = catalogueId || atlasId
     if (!id) return
     let active = true
-    void fetch(`${import.meta.env.BASE_URL}wikipedia-reading/manifest.json`)
+    void fetch(`${import.meta.env.BASE_URL}wikipedia-reading/manifest.json`, { signal: AbortSignal.timeout(10000) })
       .then(response => response.ok ? response.json() : null)
       .then(manifest => {
         if (!active || manifest?.formatVersion !== 1) return
         const entries = manifest.entries?.[kind]
         const entry = entries && Object.hasOwn(entries, id) ? entries[id] : null
         setReadingLanguages((['en', 'zh'] as const).filter(code => entry?.[code] === true))
-      }).catch(() => {})
+        const related = manifest.relatedAtlas
+        if (kind === 'atlas' && related && Object.hasOwn(related, id) && Array.isArray(related[id])) {
+          setRelatedReading(related[id].filter((item: RelatedReading | null) =>
+            item && (item.language === 'en' || item.language === 'zh') && typeof item.title === 'string'
+            && item.title.trim() && Number.isSafeInteger(item.revisionId) && item.revisionId > 0))
+        }
+      }).catch(() => {}).finally(() => {
+        if (active) setRelatedReading(previous => previous ?? [])
+      })
     return () => { active = false }
   }, [atlasId, catalogueId])
   useEffect(() => {
@@ -122,6 +137,8 @@ function WikipediaLinkWindow({ name, catalogueId, atlasId, onClose, onRetry }: {
     }).finally(() => { active = false; window.clearTimeout(timeout) })
     return () => { active = false; window.clearTimeout(timeout) }
   }, [name, zh, language, catalogueId])
+  const mappedArticle = relatedReading?.length === 0 ? article : null
+  const displayedStatus = relatedReading?.length ? null : status
   return createPortal(<dialog className="wikipedia-window" ref={dialog} aria-labelledby="wikipedia-heading" aria-describedby="wikipedia-link-status" onCancel={onClose}>
     <header><div><small>{supplement ? '阅读资料' : 'Wikipedia'}</small><h2 id="wikipedia-heading">{name}</h2></div><button type="button" onClick={onClose} aria-label={supplement ? '关闭阅读资料' : zh ? '关闭维基百科浮窗' : 'Close Wikipedia window'}>×</button></header>
     <div className="wikipedia-window__body" aria-live="polite" id="wikipedia-link-status">
@@ -134,16 +151,24 @@ function WikipediaLinkWindow({ name, catalogueId, atlasId, onClose, onRetry }: {
         <h3>{zh ? '站内完整阅读' : 'Read on this site'}</h3>
         {readingLanguages.map(code => <a key={code} href={`${import.meta.env.BASE_URL}wikipedia-reading/${catalogueId ? 'catalogue' : 'atlas'}/${wikipediaReadingPath((catalogueId || atlasId)!)}/${code}/index.html`} lang={code}>{code === 'zh' ? '中文全文' : 'Read in English'}</a>)}
       </section>}
-      {genusArticle && <p>{zh ? '该物种在属级条目中有记录，链接指向对应的属。' : 'This species is mentioned in the linked genus article.'}</p>}
-      {status === 'loading' && <p role="status">{zh ? '正在读取链接…' : 'Loading link…'}</p>}
-      {status === 'ready' && article && <><p>{zh ? '已找到 Wikipedia 条目，点击下方链接查看。' : 'A Wikipedia article is available through the link below.'}</p><div className="wikipedia-link-card"><div className="wikipedia-link-card__labels"><span>{wikipediaLanguage(article.language, language)}</span><span>{genusArticle ? (zh ? '属级关联条目' : 'Related genus article') : (zh ? '已确认链接' : 'Confirmed link')}</span></div><h3>{article.title}</h3></div></>}
-      {status === 'candidates' && <><p>{zh ? '发现候选或关联条目，分类身份尚未确认。请核对条目说明。' : 'Candidate or related articles were found; taxonomic identity is unverified. Check each description.'}</p><ul className="wikipedia-link-list">{options.map(link => <CandidateLink key={`${link.item}:${link.article.url}`} link={link} language={language} />)}</ul></>}
-      {status === 'ambiguous' && <p>{zh ? '有多个可能的分类匹配，尚无法确定对应的 Wikipedia 条目。' : 'Several taxonomic matches are possible. The corresponding Wikipedia article is uncertain.'}</p>}
-      {status === 'unresolved' && <p>{zh ? '本次核对未找到可确认的 Wikipedia 链接。' : 'This lookup did not find a confirmed Wikipedia link.'}</p>}
-      {status === 'not-applicable' && <p>{zh ? '这是项目内的研究材料或导航分组，不是独立物种条目。' : 'This is a project research item or navigation group, not a taxon article.'}</p>}
-      {status === 'not-assessed' && <p>{zh ? '该节点的 Wikipedia 链接尚未确认。' : 'The Wikipedia link for this node has not been confirmed.'}</p>}
-      {status === 'error' && <div className="wikipedia-window__error"><p role="alert">{errorKind === 'timeout' ? (zh ? '读取链接超时，请重试或在 Wikipedia 搜索。' : 'Loading the link timed out. Retry or search Wikipedia.') : (zh ? '暂时无法读取链接，请检查网络后重试，或在 Wikipedia 搜索。' : 'The link could not be loaded. Check your connection and retry, or search Wikipedia.')}</p><button type="button" onClick={onRetry}>{zh ? '重试读取链接' : 'Retry loading links'}</button></div>}
+      {!!relatedReading?.length && <section className="wikipedia-reading-links" aria-label={zh ? '相关维基资料' : 'Related Wikipedia sources'}>
+        <h3>{zh ? '相关维基资料' : 'Related Wikipedia sources'}</h3>
+        <p>{zh ? '以下固定版本讨论的是相关类群，或采用与本节点不同的分类范围。' : 'These pinned revisions cover related taxa or use a different taxonomic scope.'}</p>
+        <ul>{relatedReading.map(({ language: code, title, revisionId }) => <li key={`${code}:${revisionId}`}>
+          <a href={`https://${code}.wikipedia.org/w/index.php?title=${encodeURIComponent(title.replaceAll(' ', '_'))}&oldid=${revisionId}`} target="_blank" rel="noopener noreferrer" lang={code}>{title}</a>
+          {' · '}{wikipediaLanguage(code, language)}
+        </li>)}</ul>
+      </section>}
+      {genusArticle && mappedArticle && <p>{zh ? '该物种在属级条目中有记录，链接指向对应的属。' : 'This species is mentioned in the linked genus article.'}</p>}
+      {displayedStatus === 'loading' && <p role="status">{zh ? '正在读取链接…' : 'Loading link…'}</p>}
+      {displayedStatus === 'ready' && mappedArticle && <><p>{zh ? '已找到 Wikipedia 条目，点击下方链接查看。' : 'A Wikipedia article is available through the link below.'}</p><div className="wikipedia-link-card"><div className="wikipedia-link-card__labels"><span>{wikipediaLanguage(mappedArticle.language, language)}</span><span>{genusArticle ? (zh ? '属级关联条目' : 'Related genus article') : (zh ? '已确认链接' : 'Confirmed link')}</span></div><h3>{mappedArticle.title}</h3></div></>}
+      {displayedStatus === 'candidates' && <><p>{zh ? '发现候选或关联条目，分类身份尚未确认。请核对条目说明。' : 'Candidate or related articles were found; taxonomic identity is unverified. Check each description.'}</p><ul className="wikipedia-link-list">{options.map(link => <CandidateLink key={`${link.item}:${link.article.url}`} link={link} language={language} />)}</ul></>}
+      {displayedStatus === 'ambiguous' && <p>{zh ? '有多个可能的分类匹配，尚无法确定对应的 Wikipedia 条目。' : 'Several taxonomic matches are possible. The corresponding Wikipedia article is uncertain.'}</p>}
+      {displayedStatus === 'unresolved' && <p>{zh ? '本次核对未找到可确认的 Wikipedia 链接。' : 'This lookup did not find a confirmed Wikipedia link.'}</p>}
+      {displayedStatus === 'not-applicable' && <p>{zh ? '这是项目内的研究材料或导航分组，不是独立物种条目。' : 'This is a project research item or navigation group, not a taxon article.'}</p>}
+      {displayedStatus === 'not-assessed' && <p>{zh ? '该节点的 Wikipedia 链接尚未确认。' : 'The Wikipedia link for this node has not been confirmed.'}</p>}
+      {displayedStatus === 'error' && <div className="wikipedia-window__error"><p role="alert">{errorKind === 'timeout' ? (zh ? '读取链接超时，请重试或在 Wikipedia 搜索。' : 'Loading the link timed out. Retry or search Wikipedia.') : (zh ? '暂时无法读取链接，请检查网络后重试，或在 Wikipedia 搜索。' : 'The link could not be loaded. Check your connection and retry, or search Wikipedia.')}</p><button type="button" onClick={onRetry}>{zh ? '重试读取链接' : 'Retry loading links'}</button></div>}
     </div>
-    <footer><a href={article?.url ?? `https://${zh ? 'zh' : 'en'}.wikipedia.org/w/index.php?search=${encodeURIComponent(name)}`} target="_blank" rel="noopener noreferrer">{zh ? (article ? '打开完整 Wikipedia 条目 ↗' : '在 Wikipedia 搜索 ↗') : (article ? 'Open full Wikipedia article ↗' : 'Search Wikipedia ↗')}</a></footer>
+    <footer><a href={mappedArticle?.url ?? `https://${zh ? 'zh' : 'en'}.wikipedia.org/w/index.php?search=${encodeURIComponent(name)}`} target="_blank" rel="noopener noreferrer">{zh ? (mappedArticle ? '打开完整 Wikipedia 条目 ↗' : '在 Wikipedia 搜索 ↗') : (mappedArticle ? 'Open full Wikipedia article ↗' : 'Search Wikipedia ↗')}</a></footer>
   </dialog>, document.body)
 }
