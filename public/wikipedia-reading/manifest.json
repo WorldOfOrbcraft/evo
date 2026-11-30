@@ -1645,6 +1645,18 @@
       "coelacanthimorpha": {
         "en": true,
         "zh": true
+      },
+      "testudines": {
+        "en": true,
+        "zh": true
+      },
+      "rodentia": {
+        "en": true,
+        "zh": true
+      },
+      "mammuthus": {
+        "en": true,
+        "zh": true
       }
     },
     "catalogue": {
@@ -1743,6 +1755,78 @@
     }
   },
   "relatedAtlas": {
+    "txn:148853": [
+      {
+        "language": "en",
+        "title": "Siroccopteryx",
+        "revisionId": 1369899989
+      },
+      {
+        "language": "zh",
+        "title": "焚风翼龙属",
+        "revisionId": 88968129
+      }
+    ],
+    "txn:95829": [
+      {
+        "language": "en",
+        "title": "Aerodraco",
+        "revisionId": 1350091926
+      },
+      {
+        "language": "zh",
+        "title": "天龙属",
+        "revisionId": 86008397
+      }
+    ],
+    "txn:164544": [
+      {
+        "language": "en",
+        "title": "Anhanguera",
+        "revisionId": 1388164947
+      },
+      {
+        "language": "zh",
+        "title": "古魔翼龍屬",
+        "revisionId": 88968053
+      }
+    ],
+    "txn:173853": [
+      {
+        "language": "en",
+        "title": "Kunpengopterus",
+        "revisionId": 1363668681
+      },
+      {
+        "language": "zh",
+        "title": "鯤鵬翼龍屬",
+        "revisionId": 85542058
+      }
+    ],
+    "txn:435924": [
+      {
+        "language": "en",
+        "title": "Kunpengopterus",
+        "revisionId": 1363668681
+      },
+      {
+        "language": "zh",
+        "title": "鯤鵬翼龍屬",
+        "revisionId": 85542058
+      }
+    ],
+    "txn:340925": [
+      {
+        "language": "en",
+        "title": "Ikrandraco",
+        "revisionId": 1388278212
+      },
+      {
+        "language": "zh",
+        "title": "伊卡兰翼龙属",
+        "revisionId": 93186588
+      }
+    ],
     "coelacanthimorpha": [
       {
         "language": "zh",
