@@ -1909,6 +1909,18 @@
       "lepidosauria": {
         "en": true,
         "zh": true
+      },
+      "crocodylomorpha": {
+        "en": true,
+        "zh": true
+      },
+      "sauropsida": {
+        "en": true,
+        "zh": true
+      },
+      "archosauria": {
+        "en": true,
+        "zh": true
       }
     },
     "catalogue": {
