@@ -1665,6 +1665,10 @@
       "chiroptera": {
         "en": true,
         "zh": true
+      },
+      "squamata": {
+        "en": true,
+        "zh": true
       }
     },
     "catalogue": {
