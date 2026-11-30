@@ -1997,6 +1997,18 @@
       "acari": {
         "en": true,
         "zh": true
+      },
+      "dinosauria": {
+        "en": true,
+        "zh": true
+      },
+      "neornithes": {
+        "en": true,
+        "zh": true
+      },
+      "neoaves": {
+        "en": true,
+        "zh": true
       }
     },
     "catalogue": {
