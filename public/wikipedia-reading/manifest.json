@@ -1841,6 +1841,14 @@
       "vertebrata": {
         "en": true,
         "zh": true
+      },
+      "elasmobranchii": {
+        "en": true,
+        "zh": true
+      },
+      "osteichthyes": {
+        "en": true,
+        "zh": true
       }
     },
     "catalogue": {
