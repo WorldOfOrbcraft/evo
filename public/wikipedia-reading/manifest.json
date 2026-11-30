@@ -2221,6 +2221,26 @@
       "carnufex": {
         "en": true,
         "zh": true
+      },
+      "lepidodendron": {
+        "en": true,
+        "zh": true
+      },
+      "myxini": {
+        "en": true,
+        "zh": true
+      },
+      "equisetopsida": {
+        "en": true,
+        "zh": true
+      },
+      "tokummia": {
+        "en": true,
+        "zh": true
+      },
+      "txn:156880": {
+        "en": true,
+        "zh": true
       }
     },
     "catalogue": {
@@ -6742,6 +6762,56 @@
         "language": "zh",
         "title": "黎鐮蟲屬",
         "revisionId": 91742717
+      }
+    ],
+    "nectocaris": [
+      {
+        "language": "en",
+        "title": "Nectocaris",
+        "revisionId": 1385827520
+      },
+      {
+        "language": "zh",
+        "title": "泳虾属",
+        "revisionId": 94622884
+      }
+    ],
+    "priscomyzon": [
+      {
+        "language": "en",
+        "title": "Priscomyzon",
+        "revisionId": 1317603589
+      }
+    ],
+    "txn:254450": [
+      {
+        "language": "en",
+        "title": "Aurorazhdarcho",
+        "revisionId": 1352609007
+      },
+      {
+        "language": "zh",
+        "title": "黎明神龍翼龍屬",
+        "revisionId": 78595192
+      }
+    ],
+    "txn:437513": [
+      {
+        "language": "en",
+        "title": "List of dinosaur genera",
+        "revisionId": 1385826163
+      },
+      {
+        "language": "zh",
+        "title": "非正式命名恐龍列表",
+        "revisionId": 93688969
+      }
+    ],
+    "txn:471773": [
+      {
+        "language": "en",
+        "title": "Pteranodontia",
+        "revisionId": 1374690000
       }
     ]
   }
