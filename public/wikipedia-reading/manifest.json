@@ -1969,6 +1969,34 @@
       "theropoda": {
         "en": true,
         "zh": true
+      },
+      "eutriconodonta": {
+        "en": true,
+        "zh": true
+      },
+      "ancylopoda": {
+        "en": true,
+        "zh": true
+      },
+      "rhinocerotoidea": {
+        "en": true,
+        "zh": true
+      },
+      "whippomorpha": {
+        "en": true,
+        "zh": true
+      },
+      "glires": {
+        "en": true,
+        "zh": true
+      },
+      "anthropoidea": {
+        "en": true,
+        "zh": true
+      },
+      "acari": {
+        "en": true,
+        "zh": true
       }
     },
     "catalogue": {
@@ -5027,6 +5055,42 @@
         "language": "zh",
         "title": "恐龙",
         "revisionId": 95560810
+      }
+    ],
+    "aves": [
+      {
+        "language": "en",
+        "title": "Bird",
+        "revisionId": 1388526241
+      },
+      {
+        "language": "zh",
+        "title": "鸟",
+        "revisionId": 95475117
+      }
+    ],
+    "tyrannosaurus": [
+      {
+        "language": "en",
+        "title": "Tyrannosaurus",
+        "revisionId": 1388615971
+      },
+      {
+        "language": "zh",
+        "title": "暴龍屬",
+        "revisionId": 95882452
+      }
+    ],
+    "primates": [
+      {
+        "language": "en",
+        "title": "Primate",
+        "revisionId": 1387277133
+      },
+      {
+        "language": "zh",
+        "title": "灵长目",
+        "revisionId": 95586085
       }
     ]
   }
