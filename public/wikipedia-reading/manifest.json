@@ -1657,6 +1657,10 @@
       "mammuthus": {
         "en": true,
         "zh": true
+      },
+      "cetacea": {
+        "en": true,
+        "zh": true
       }
     },
     "catalogue": {
@@ -1755,6 +1759,66 @@
     }
   },
   "relatedAtlas": {
+    "txn:371115": [
+      {
+        "language": "en",
+        "title": "Tethydraco",
+        "revisionId": 1387579776
+      },
+      {
+        "language": "zh",
+        "title": "特提斯翼龙属",
+        "revisionId": 83583017
+      }
+    ],
+    "txn:372109": [
+      {
+        "language": "en",
+        "title": "Maaradactylus",
+        "revisionId": 1369815328
+      },
+      {
+        "language": "zh",
+        "title": "河怪翼龙属",
+        "revisionId": 83578925
+      }
+    ],
+    "txn:397943": [
+      {
+        "language": "en",
+        "title": "Seazzadactylus",
+        "revisionId": 1358338508
+      },
+      {
+        "language": "zh",
+        "title": "席札翼龙属",
+        "revisionId": 83606416
+      }
+    ],
+    "txn:511123": [
+      {
+        "language": "en",
+        "title": "Eotephradactylus",
+        "revisionId": 1342487071
+      },
+      {
+        "language": "zh",
+        "title": "始灰翼龙属",
+        "revisionId": 90332427
+      }
+    ],
+    "txn:138755": [
+      {
+        "language": "en",
+        "title": "Sinopterus",
+        "revisionId": 1380747179
+      },
+      {
+        "language": "zh",
+        "title": "中國翼龍屬",
+        "revisionId": 85542109
+      }
+    ],
     "txn:148853": [
       {
         "language": "en",
