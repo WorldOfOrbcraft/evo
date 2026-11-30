@@ -533,6 +533,14 @@
       "velociraptor": {
         "en": true,
         "zh": true
+      },
+      "paraceratherium": {
+        "en": true,
+        "zh": true
+      },
+      "dunkleosteus": {
+        "en": true,
+        "zh": true
       }
     },
     "catalogue": {
