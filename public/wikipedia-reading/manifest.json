@@ -1681,6 +1681,26 @@
       "osteoglossomorpha": {
         "en": true,
         "zh": true
+      },
+      "nautiloidea": {
+        "en": true,
+        "zh": true
+      },
+      "osteostraci": {
+        "en": true,
+        "zh": true
+      },
+      "therapsida": {
+        "en": true,
+        "zh": true
+      },
+      "rudistae": {
+        "en": true,
+        "zh": true
+      },
+      "neopterygii": {
+        "en": true,
+        "zh": true
       }
     },
     "catalogue": {
@@ -4389,6 +4409,32 @@
         "language": "zh",
         "title": "羽王龙属",
         "revisionId": 95547217
+      }
+    ],
+    "aplacophora": [
+      {
+        "language": "en",
+        "title": "Aplacophora",
+        "revisionId": 1340518892
+      },
+      {
+        "language": "zh",
+        "title": "无板纲",
+        "revisionId": 95807478
+      }
+    ],
+    "teleosteomorpha": [
+      {
+        "language": "zh",
+        "title": "真骨型類",
+        "revisionId": 86843956
+      }
+    ],
+    "dipnoi": [
+      {
+        "language": "zh",
+        "title": "肺魚",
+        "revisionId": 94740456
       }
     ]
   }
