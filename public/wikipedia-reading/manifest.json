@@ -1809,6 +1809,14 @@
       "trilobita": {
         "en": true,
         "zh": true
+      },
+      "arachnida": {
+        "en": true,
+        "zh": true
+      },
+      "araneae": {
+        "en": true,
+        "zh": true
       }
     },
     "catalogue": {
