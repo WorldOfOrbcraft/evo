@@ -1581,6 +1581,30 @@
       "monotremata": {
         "en": true,
         "zh": true
+      },
+      "rhinocerotidae": {
+        "en": true,
+        "zh": true
+      },
+      "petromyzontida": {
+        "en": true,
+        "zh": true
+      },
+      "perissodactyla": {
+        "en": true,
+        "zh": true
+      },
+      "hadrosauridae": {
+        "en": true,
+        "zh": true
+      },
+      "proboscidea": {
+        "en": true,
+        "zh": true
+      },
+      "ursidae": {
+        "en": true,
+        "zh": true
       }
     },
     "catalogue": {
