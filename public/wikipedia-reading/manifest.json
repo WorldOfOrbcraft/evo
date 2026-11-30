@@ -1477,6 +1477,18 @@
       "goniatitida": {
         "en": true,
         "zh": true
+      },
+      "blastoidea": {
+        "en": true,
+        "zh": true
+      },
+      "pterobranchia": {
+        "en": true,
+        "zh": true
+      },
+      "arthrodira": {
+        "en": true,
+        "zh": true
       }
     },
     "catalogue": {
