@@ -1777,6 +1777,14 @@
       "cycadophyta": {
         "en": true,
         "zh": true
+      },
+      "porifera": {
+        "en": true,
+        "zh": true
+      },
+      "arthropoda": {
+        "en": true,
+        "zh": true
       }
     },
     "catalogue": {
