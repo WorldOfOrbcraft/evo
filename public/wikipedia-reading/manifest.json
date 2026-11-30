@@ -1405,6 +1405,18 @@
       "pycnogonida": {
         "en": true,
         "zh": true
+      },
+      "cubozoa": {
+        "en": true,
+        "zh": true
+      },
+      "octopus-bimaculoides": {
+        "en": true,
+        "zh": true
+      },
+      "ambulocetidae": {
+        "en": true,
+        "zh": true
       }
     },
     "catalogue": {
