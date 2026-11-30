@@ -1377,6 +1377,14 @@
       "araucariaceae": {
         "en": true,
         "zh": true
+      },
+      "bivalvia": {
+        "en": true,
+        "zh": true
+      },
+      "xiphosura": {
+        "en": true,
+        "zh": true
       }
     },
     "catalogue": {
