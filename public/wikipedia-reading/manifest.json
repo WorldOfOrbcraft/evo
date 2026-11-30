@@ -2009,6 +2009,14 @@
       "neoaves": {
         "en": true,
         "zh": true
+      },
+      "homo_neanderthalensis": {
+        "en": true,
+        "zh": true
+      },
+      "homo_sapiens": {
+        "en": true,
+        "zh": true
       }
     },
     "catalogue": {
@@ -5103,6 +5111,150 @@
         "language": "zh",
         "title": "灵长目",
         "revisionId": 95586085
+      }
+    ],
+    "txn:174749": [
+      {
+        "language": "en",
+        "title": "Chaoyangopteridae",
+        "revisionId": 1387572819
+      },
+      {
+        "language": "zh",
+        "title": "朝陽翼龍科",
+        "revisionId": 80216062
+      }
+    ],
+    "txn:153804": [
+      {
+        "language": "en",
+        "title": "Huaxiadraco",
+        "revisionId": 1387572831
+      },
+      {
+        "language": "zh",
+        "title": "华夏飞龙属",
+        "revisionId": 92423385
+      }
+    ],
+    "txn:153806": [
+      {
+        "language": "en",
+        "title": "Huaxiadraco",
+        "revisionId": 1387572831
+      },
+      {
+        "language": "zh",
+        "title": "华夏飞龙属",
+        "revisionId": 92423385
+      }
+    ],
+    "txn:153805": [
+      {
+        "language": "en",
+        "title": "Sinopterus",
+        "revisionId": 1380747179
+      },
+      {
+        "language": "zh",
+        "title": "中國翼龍屬",
+        "revisionId": 85542109
+      }
+    ],
+    "txn:131698": [
+      {
+        "language": "en",
+        "title": "Carniadactylus",
+        "revisionId": 1380478611
+      },
+      {
+        "language": "zh",
+        "title": "卡尼亞翼龍屬",
+        "revisionId": 78571753
+      }
+    ],
+    "txn:324075": [
+      {
+        "language": "en",
+        "title": "Carniadactylus",
+        "revisionId": 1380478611
+      },
+      {
+        "language": "zh",
+        "title": "卡尼亞翼龍屬",
+        "revisionId": 78571753
+      }
+    ],
+    "txn:156752": [
+      {
+        "language": "en",
+        "title": "Altmuehlopterus",
+        "revisionId": 1388350901
+      },
+      {
+        "language": "zh",
+        "title": "阿尔特米尔河翼龙属",
+        "revisionId": 88043843
+      }
+    ],
+    "txn:163716": [
+      {
+        "language": "en",
+        "title": "Cycnorhamphus",
+        "revisionId": 1364647192
+      },
+      {
+        "language": "zh",
+        "title": "鵝喙翼龍屬",
+        "revisionId": 92839868
+      }
+    ],
+    "txn:163229": [
+      {
+        "language": "en",
+        "title": "Ikrandraco",
+        "revisionId": 1388278212
+      },
+      {
+        "language": "zh",
+        "title": "伊卡兰翼龙属",
+        "revisionId": 93186588
+      }
+    ],
+    "txn:95831": [
+      {
+        "language": "en",
+        "title": "Cimoliopterus",
+        "revisionId": 1376208210
+      },
+      {
+        "language": "zh",
+        "title": "白垩翼龙属",
+        "revisionId": 95246214
+      }
+    ],
+    "txn:159638": [
+      {
+        "language": "en",
+        "title": "Targaryendraco",
+        "revisionId": 1299882913
+      },
+      {
+        "language": "zh",
+        "title": "坦格利安翼龙属",
+        "revisionId": 93726536
+      }
+    ],
+    "txn:255637": [
+      {
+        "language": "en",
+        "title": "Luopterus",
+        "revisionId": 1387572839
+      },
+      {
+        "language": "zh",
+        "title": "吕氏翼龙属",
+        "revisionId": 85324832
       }
     ]
   }
