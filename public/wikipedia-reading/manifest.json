@@ -1617,6 +1617,26 @@
       "tyrannosauridae": {
         "en": true,
         "zh": true
+      },
+      "crocodylia": {
+        "en": true,
+        "zh": true
+      },
+      "actinopterygii": {
+        "en": true,
+        "zh": true
+      },
+      "sarcopterygii": {
+        "en": true,
+        "zh": true
+      },
+      "chondrichthyes": {
+        "en": true,
+        "zh": true
+      },
+      "felidae": {
+        "en": true,
+        "zh": true
       }
     },
     "catalogue": {
