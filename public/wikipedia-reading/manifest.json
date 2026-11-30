@@ -1957,6 +1957,18 @@
       "oviraptorosauria": {
         "en": true,
         "zh": true
+      },
+      "sauropodomorpha": {
+        "en": true,
+        "zh": true
+      },
+      "titanosauria": {
+        "en": true,
+        "zh": true
+      },
+      "theropoda": {
+        "en": true,
+        "zh": true
       }
     },
     "catalogue": {
@@ -4984,6 +4996,37 @@
         "language": "zh",
         "title": "两栖动物",
         "revisionId": 93808186
+      }
+    ],
+    "acari": [
+      {
+        "language": "en",
+        "title": "Mite",
+        "revisionId": 1381130488
+      },
+      {
+        "language": "zh",
+        "title": "螨",
+        "revisionId": 95391869
+      }
+    ],
+    "articulata": [
+      {
+        "language": "en",
+        "title": "Rhynchonelliformea",
+        "revisionId": 1356037104
+      },
+      {
+        "language": "zh",
+        "title": "小嘴貝型亞門",
+        "revisionId": 95260097
+      }
+    ],
+    "dinosauria": [
+      {
+        "language": "zh",
+        "title": "恐龙",
+        "revisionId": 95560810
       }
     ]
   }
