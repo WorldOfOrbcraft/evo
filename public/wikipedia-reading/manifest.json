@@ -1401,6 +1401,10 @@
       "ostracoda": {
         "en": true,
         "zh": true
+      },
+      "pycnogonida": {
+        "en": true,
+        "zh": true
       }
     },
     "catalogue": {
