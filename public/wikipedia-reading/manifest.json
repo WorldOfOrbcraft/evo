@@ -1469,6 +1469,14 @@
       "odonata": {
         "en": true,
         "zh": true
+      },
+      "chelicerata": {
+        "en": true,
+        "zh": true
+      },
+      "goniatitida": {
+        "en": true,
+        "zh": true
       }
     },
     "catalogue": {
