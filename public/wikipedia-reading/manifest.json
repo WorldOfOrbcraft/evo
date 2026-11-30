@@ -1849,6 +1849,14 @@
       "osteichthyes": {
         "en": true,
         "zh": true
+      },
+      "teleostei": {
+        "en": true,
+        "zh": true
+      },
+      "amniota": {
+        "en": true,
+        "zh": true
       }
     },
     "catalogue": {
