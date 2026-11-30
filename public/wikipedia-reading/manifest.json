@@ -2069,6 +2069,62 @@
       "hipparionini": {
         "en": true,
         "zh": true
+      },
+      "helicolocellus": {
+        "en": true,
+        "zh": true
+      },
+      "eocyathispongia": {
+        "en": true,
+        "zh": true
+      },
+      "auroralumina": {
+        "en": true,
+        "zh": true
+      },
+      "uintacyon": {
+        "en": true,
+        "zh": true
+      },
+      "lycophocyon": {
+        "en": true,
+        "zh": true
+      },
+      "gustafsonia": {
+        "en": true,
+        "zh": true
+      },
+      "angelarctocyon": {
+        "en": true,
+        "zh": true
+      },
+      "magericyon": {
+        "en": true,
+        "zh": true
+      },
+      "kretzoiarctos": {
+        "en": true,
+        "zh": true
+      },
+      "peregocetus": {
+        "en": true,
+        "zh": true
+      },
+      "heterostraci": {
+        "en": true,
+        "zh": true
+      },
+      "caudata": {
+        "en": true,
+        "zh": true
+      },
+      "pinnipedimorpha": {
+        "en": true,
+        "zh": true
+      },
+      "cetaceamorpha": {
+        "en": true,
+        "zh": true
       }
     },
     "catalogue": {
@@ -5370,6 +5426,41 @@
         "language": "zh",
         "title": "史前哺乳动物列表",
         "revisionId": 94916280
+      }
+    ],
+    "helicolocellus": [
+      {
+        "language": "zh",
+        "title": "埃迪卡拉纪生物列表",
+        "revisionId": 95865186
+      }
+    ],
+    "eocyathispongia": [
+      {
+        "language": "zh",
+        "title": "埃迪卡拉纪生物列表",
+        "revisionId": 95865186
+      }
+    ],
+    "auroralumina": [
+      {
+        "language": "zh",
+        "title": "埃迪卡拉纪生物列表",
+        "revisionId": 95865186
+      }
+    ],
+    "heterostraci": [
+      {
+        "language": "zh",
+        "title": "魚類分類表",
+        "revisionId": 87970367
+      }
+    ],
+    "caudata": [
+      {
+        "language": "zh",
+        "title": "有尾目",
+        "revisionId": 89599832
       }
     ]
   }
