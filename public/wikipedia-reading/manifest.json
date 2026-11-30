@@ -1289,6 +1289,18 @@
       "txn:38462": {
         "en": true,
         "zh": true
+      },
+      "ichthyosauria": {
+        "en": true,
+        "zh": true
+      },
+      "elasmosauridae": {
+        "en": true,
+        "zh": true
+      },
+      "plesiosauria": {
+        "en": true,
+        "zh": true
       }
     },
     "catalogue": {
