@@ -2125,6 +2125,62 @@
       "cetaceamorpha": {
         "en": true,
         "zh": true
+      },
+      "panthera-blytheae": {
+        "en": true,
+        "zh": true
+      },
+      "clupeocephala": {
+        "en": true,
+        "zh": true
+      },
+      "txn:452553": {
+        "en": true,
+        "zh": true
+      },
+      "txn:95399": {
+        "en": true,
+        "zh": true
+      },
+      "txn:371116": {
+        "en": true,
+        "zh": true
+      },
+      "txn:96505": {
+        "en": true,
+        "zh": true
+      },
+      "txn:392811": {
+        "en": true,
+        "zh": true
+      },
+      "txn:103983": {
+        "en": true,
+        "zh": true
+      },
+      "txn:52940": {
+        "en": true,
+        "zh": true
+      },
+      "txn:401907": {
+        "en": true,
+        "zh": true
+      },
+      "txn:161805": {
+        "en": true,
+        "zh": true
+      },
+      "txn:139626": {
+        "en": true,
+        "zh": true
+      },
+      "txn:455552": {
+        "en": true,
+        "zh": true
+      },
+      "txn:455551": {
+        "en": true,
+        "zh": true
       }
     },
     "catalogue": {
@@ -5461,6 +5517,95 @@
         "language": "zh",
         "title": "有尾目",
         "revisionId": 89599832
+      }
+    ],
+    "panthera-blytheae": [
+      {
+        "language": "en",
+        "title": "Palaeopanthera",
+        "revisionId": 1328269715
+      }
+    ],
+    "clupeocephala": [
+      {
+        "language": "en",
+        "title": "Teleost",
+        "revisionId": 1385153706
+      },
+      {
+        "language": "zh",
+        "title": "真骨类",
+        "revisionId": 95383272
+      }
+    ],
+    "txn:52940": [
+      {
+        "language": "zh",
+        "title": "翼龙列表",
+        "revisionId": 92973274
+      }
+    ],
+    "txn:96505": [
+      {
+        "language": "zh",
+        "title": "翼龙列表",
+        "revisionId": 92973274
+      }
+    ],
+    "txn:103983": [
+      {
+        "language": "zh",
+        "title": "翼龙列表",
+        "revisionId": 92973274
+      }
+    ],
+    "txn:139626": [
+      {
+        "language": "zh",
+        "title": "雙型齒翼龍屬",
+        "revisionId": 87162823
+      }
+    ],
+    "txn:161805": [
+      {
+        "language": "zh",
+        "title": "喬斯坦伯格翼龍屬",
+        "revisionId": 83162238
+      }
+    ],
+    "txn:392811": [
+      {
+        "language": "zh",
+        "title": "翼龙列表",
+        "revisionId": 92973274
+      }
+    ],
+    "txn:401907": [
+      {
+        "language": "zh",
+        "title": "翼龙列表",
+        "revisionId": 92973274
+      }
+    ],
+    "txn:455551": [
+      {
+        "language": "zh",
+        "title": "翼龙列表",
+        "revisionId": 92973274
+      }
+    ],
+    "txn:455552": [
+      {
+        "language": "zh",
+        "title": "翼龙列表",
+        "revisionId": 92973274
+      }
+    ],
+    "plesiadapiformes": [
+      {
+        "language": "zh",
+        "title": "靈長形上目",
+        "revisionId": 93130321
       }
     ]
   }
