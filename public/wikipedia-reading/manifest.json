@@ -961,6 +961,50 @@
       "callithrix_jacchus": {
         "en": true,
         "zh": true
+      },
+      "primatomorpha": {
+        "en": true,
+        "zh": true
+      },
+      "adapiformes": {
+        "en": true,
+        "zh": true
+      },
+      "strepsirrhini": {
+        "en": true,
+        "zh": true
+      },
+      "haplorhini": {
+        "en": true,
+        "zh": true
+      },
+      "cercopithecidae": {
+        "en": true,
+        "zh": true
+      },
+      "macaca_mulatta": {
+        "en": true,
+        "zh": true
+      },
+      "catarrhini": {
+        "en": true,
+        "zh": true
+      },
+      "hominoidea": {
+        "en": true,
+        "zh": true
+      },
+      "hominidae": {
+        "en": true,
+        "zh": true
+      },
+      "homininae": {
+        "en": true,
+        "zh": true
+      },
+      "pan_troglodytes": {
+        "en": true,
+        "zh": true
       }
     },
     "catalogue": {
@@ -1029,6 +1073,22 @@
         "zh": true
       },
       "697NS": {
+        "en": true,
+        "zh": true
+      },
+      "7X9": {
+        "en": true,
+        "zh": true
+      },
+      "3WWNQ": {
+        "en": true,
+        "zh": true
+      },
+      "JPH": {
+        "en": true,
+        "zh": true
+      },
+      "4C92G": {
         "en": true,
         "zh": true
       }
