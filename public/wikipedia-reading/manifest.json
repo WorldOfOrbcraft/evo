@@ -1445,6 +1445,14 @@
       "hippopotamidae": {
         "en": true,
         "zh": true
+      },
+      "malacostraca": {
+        "en": true,
+        "zh": true
+      },
+      "amphicyonidae": {
+        "en": true,
+        "zh": true
       }
     },
     "catalogue": {
