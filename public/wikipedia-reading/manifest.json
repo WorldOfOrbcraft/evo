@@ -549,6 +549,14 @@
       "triceratops": {
         "en": true,
         "zh": true
+      },
+      "archaeopteryx": {
+        "en": true,
+        "zh": true
+      },
+      "edmontosaurus": {
+        "en": true,
+        "zh": true
       }
     },
     "catalogue": {
