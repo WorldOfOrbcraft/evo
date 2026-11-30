@@ -1637,6 +1637,14 @@
       "felidae": {
         "en": true,
         "zh": true
+      },
+      "canidae": {
+        "en": true,
+        "zh": true
+      },
+      "coelacanthimorpha": {
+        "en": true,
+        "zh": true
       }
     },
     "catalogue": {
@@ -1735,6 +1743,13 @@
     }
   },
   "relatedAtlas": {
+    "coelacanthimorpha": [
+      {
+        "language": "zh",
+        "title": "腔棘魚",
+        "revisionId": 92994232
+      }
+    ],
     "ostreoida": [
       {
         "language": "en",
