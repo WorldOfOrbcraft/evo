@@ -1701,6 +1701,34 @@
       "neopterygii": {
         "en": true,
         "zh": true
+      },
+      "teleosteomorpha": {
+        "en": true,
+        "zh": true
+      },
+      "holocephali": {
+        "en": true,
+        "zh": true
+      },
+      "pelycosauria": {
+        "en": true,
+        "zh": true
+      },
+      "tetrapodomorpha": {
+        "en": true,
+        "zh": true
+      },
+      "dipnoi": {
+        "en": true,
+        "zh": true
+      },
+      "cynodontia": {
+        "en": true,
+        "zh": true
+      },
+      "synapsida": {
+        "en": true,
+        "zh": true
       }
     },
     "catalogue": {
