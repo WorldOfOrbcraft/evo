@@ -1785,6 +1785,18 @@
       "arthropoda": {
         "en": true,
         "zh": true
+      },
+      "angiospermae": {
+        "en": true,
+        "zh": true
+      },
+      "poaceae": {
+        "en": true,
+        "zh": true
+      },
+      "fabaceae": {
+        "en": true,
+        "zh": true
       }
     },
     "catalogue": {
@@ -4586,6 +4598,208 @@
         "language": "zh",
         "title": "苏铁目",
         "revisionId": 94463522
+      }
+    ],
+    "kutorgina-chengjiangensis": [
+      {
+        "language": "en",
+        "title": "Kutorginata",
+        "revisionId": 1298805884
+      },
+      {
+        "language": "zh",
+        "title": "顾脱贝属",
+        "revisionId": 90687907
+      }
+    ],
+    "protolenus": [
+      {
+        "language": "en",
+        "title": "List of trilobite genera",
+        "revisionId": 1374208599
+      }
+    ],
+    "bohemolichas": [
+      {
+        "language": "en",
+        "title": "List of trilobite genera",
+        "revisionId": 1374208599
+      }
+    ],
+    "myxinikela": [
+      {
+        "language": "en",
+        "title": "Myxinikela",
+        "revisionId": 1345040677
+      },
+      {
+        "language": "zh",
+        "title": "盲鰻科",
+        "revisionId": 93107587
+      }
+    ],
+    "qianodus": [
+      {
+        "language": "en",
+        "title": "Qianodus",
+        "revisionId": 1332565608
+      },
+      {
+        "language": "zh",
+        "title": "黔齿鱼属",
+        "revisionId": 91891239
+      }
+    ],
+    "maghriboselache": [
+      {
+        "language": "en",
+        "title": "Maghriboselache",
+        "revisionId": 1388676673
+      },
+      {
+        "language": "zh",
+        "title": "马格里布鲨属",
+        "revisionId": 84422974
+      }
+    ],
+    "cheirolepis-trailli": [
+      {
+        "language": "en",
+        "title": "Cheirolepis",
+        "revisionId": 1352853612
+      },
+      {
+        "language": "zh",
+        "title": "鳕鳞鱼属",
+        "revisionId": 92849820
+      }
+    ],
+    "fukangichthys": [
+      {
+        "language": "en",
+        "title": "Fukangichthys",
+        "revisionId": 1331399437
+      },
+      {
+        "language": "zh",
+        "title": "阜康鱼属",
+        "revisionId": 85541665
+      }
+    ],
+    "pseudopholidoctenus-germanicus": [
+      {
+        "language": "en",
+        "title": "2024 in paleoichthyology",
+        "revisionId": 1388829272
+      }
+    ],
+    "barschichthys-ruedersdorfensis": [
+      {
+        "language": "en",
+        "title": "2024 in paleoichthyology",
+        "revisionId": 1388829272
+      }
+    ],
+    "ruedersdorfia-berlinensis": [
+      {
+        "language": "en",
+        "title": "2024 in paleoichthyology",
+        "revisionId": 1388829272
+      }
+    ],
+    "mimolagus": [
+      {
+        "language": "en",
+        "title": "List of prehistoric mammals",
+        "revisionId": 1379681075
+      },
+      {
+        "language": "zh",
+        "title": "史前哺乳动物列表",
+        "revisionId": 95760382
+      }
+    ],
+    "txn:437515": [
+      {
+        "language": "zh",
+        "title": "非正式命名恐龍列表",
+        "revisionId": 93688969
+      }
+    ],
+    "txn:437514": [
+      {
+        "language": "zh",
+        "title": "非正式命名恐龍列表",
+        "revisionId": 93688969
+      }
+    ],
+    "txn:437516": [
+      {
+        "language": "zh",
+        "title": "非正式命名恐龍列表",
+        "revisionId": 93688969
+      }
+    ],
+    "txn:159636": [
+      {
+        "language": "en",
+        "title": "Draigwenia",
+        "revisionId": 1369517920
+      },
+      {
+        "language": "zh",
+        "title": "白龙翼龙属",
+        "revisionId": 84121172
+      }
+    ],
+    "txn:163233": [
+      {
+        "language": "en",
+        "title": "Lonchodraco",
+        "revisionId": 1388165094
+      },
+      {
+        "language": "zh",
+        "title": "枪翼龙属",
+        "revisionId": 84370497
+      }
+    ],
+    "txn:156509": [
+      {
+        "language": "en",
+        "title": "Cerin Lagerstätte",
+        "revisionId": 1351314317
+      }
+    ],
+    "txn:312911": [
+      {
+        "language": "en",
+        "title": "Orientognathus",
+        "revisionId": 1375836925
+      },
+      {
+        "language": "zh",
+        "title": "东方颌翼龙属",
+        "revisionId": 93847851
+      }
+    ],
+    "txn:156252": [
+      {
+        "language": "en",
+        "title": "Dolicorhamphus",
+        "revisionId": 1367379481
+      }
+    ],
+    "txn:289552": [
+      {
+        "language": "en",
+        "title": "Jianchangnathus",
+        "revisionId": 1387236174
+      },
+      {
+        "language": "zh",
+        "title": "建昌頜翼龍屬",
+        "revisionId": 85541742
       }
     ]
   }
