@@ -1797,6 +1797,18 @@
       "fabaceae": {
         "en": true,
         "zh": true
+      },
+      "cephalopoda": {
+        "en": true,
+        "zh": true
+      },
+      "gastropoda": {
+        "en": true,
+        "zh": true
+      },
+      "trilobita": {
+        "en": true,
+        "zh": true
       }
     },
     "catalogue": {
