@@ -1825,6 +1825,14 @@
       "hymenoptera": {
         "en": true,
         "zh": true
+      },
+      "coleoptera": {
+        "en": true,
+        "zh": true
+      },
+      "echinodermata": {
+        "en": true,
+        "zh": true
       }
     },
     "catalogue": {
