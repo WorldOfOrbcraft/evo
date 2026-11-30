@@ -605,6 +605,50 @@
       "txn:424517": {
         "en": true,
         "zh": true
+      },
+      "txn:156909": {
+        "en": true,
+        "zh": true
+      },
+      "txn:38486": {
+        "en": true,
+        "zh": true
+      },
+      "txn:38485": {
+        "en": true,
+        "zh": true
+      },
+      "txn:68163": {
+        "en": true,
+        "zh": true
+      },
+      "txn:149287": {
+        "en": true,
+        "zh": true
+      },
+      "txn:148348": {
+        "en": true,
+        "zh": true
+      },
+      "txn:119317": {
+        "en": true,
+        "zh": true
+      },
+      "txn:156908": {
+        "en": true,
+        "zh": true
+      },
+      "txn:103981": {
+        "en": true,
+        "zh": true
+      },
+      "txn:70294": {
+        "en": true,
+        "zh": true
+      },
+      "txn:156870": {
+        "en": true,
+        "zh": true
       }
     },
     "catalogue": {
