@@ -1053,6 +1053,58 @@
       "txn:156634": {
         "en": true,
         "zh": true
+      },
+      "macaca_radiata": {
+        "en": true,
+        "zh": true
+      },
+      "txn:68167": {
+        "en": true,
+        "zh": true
+      },
+      "txn:138743": {
+        "en": true,
+        "zh": true
+      },
+      "txn:372106": {
+        "en": true,
+        "zh": true
+      },
+      "txn:438189": {
+        "en": true,
+        "zh": true
+      },
+      "txn:38494": {
+        "en": true,
+        "zh": true
+      },
+      "txn:157945": {
+        "en": true,
+        "zh": true
+      },
+      "txn:485527": {
+        "en": true,
+        "zh": true
+      },
+      "txn:379278": {
+        "en": true,
+        "zh": true
+      },
+      "txn:501174": {
+        "en": true,
+        "zh": true
+      },
+      "txn:157359": {
+        "en": true,
+        "zh": true
+      },
+      "txn:153897": {
+        "en": true,
+        "zh": true
+      },
+      "txn:205279": {
+        "en": true,
+        "zh": true
       }
     },
     "catalogue": {
@@ -1141,6 +1193,10 @@
         "zh": true
       },
       "7KR": {
+        "en": true,
+        "zh": true
+      },
+      "3WWP2": {
         "en": true,
         "zh": true
       }
