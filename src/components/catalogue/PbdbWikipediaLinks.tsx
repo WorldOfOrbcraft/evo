@@ -8,6 +8,17 @@ const bindings: Record<string, string> = {
   'txn:294081': 'txn:294081',
   'txn:254448': 'txn:254448',
   'txn:186110': 'txn:186110',
+  'txn:49711': 'palaeotherium',
+  'txn:92597': 'eosimias',
+  'txn:42935': 'pakicetus',
+  'txn:40704': 'purgatorius',
+  'txn:40764': 'notharctus',
+  'txn:147599': 'darwinius',
+  'txn:43197': 'coelodonta',
+  'txn:371114': 'txn:371114',
+  'txn:140492': 'txn:140492',
+  'txn:38498': 'txn:38498',
+  'txn:174001': 'txn:174001',
 }
 
 export function PbdbWikipediaLinks({ id, zh }: { id: string; zh: boolean }) {
