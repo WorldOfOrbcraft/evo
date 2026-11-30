@@ -1833,6 +1833,10 @@
       "echinodermata": {
         "en": true,
         "zh": true
+      },
+      "crustacea": {
+        "en": true,
+        "zh": true
       }
     },
     "catalogue": {
