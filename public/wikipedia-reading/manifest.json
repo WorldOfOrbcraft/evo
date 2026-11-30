@@ -1605,6 +1605,14 @@
       "ursidae": {
         "en": true,
         "zh": true
+      },
+      "spinosauridae": {
+        "en": true,
+        "zh": true
+      },
+      "dromaeosauridae": {
+        "en": true,
+        "zh": true
       }
     },
     "catalogue": {
