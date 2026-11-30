@@ -421,6 +421,38 @@
       "papio": {
         "en": true,
         "zh": true
+      },
+      "txn:180301": {
+        "en": true,
+        "zh": true
+      },
+      "txn:148387": {
+        "en": true,
+        "zh": true
+      },
+      "yinlong": {
+        "en": true,
+        "zh": true
+      },
+      "vegavis": {
+        "en": true,
+        "zh": true
+      },
+      "smilodon": {
+        "en": true,
+        "zh": true
+      },
+      "txn:67354": {
+        "en": true,
+        "zh": true
+      },
+      "txn:138750": {
+        "en": true,
+        "zh": true
+      },
+      "txn:138744": {
+        "en": true,
+        "zh": true
       }
     },
     "catalogue": {
@@ -457,6 +489,10 @@
         "zh": true
       },
       "3FM4": {
+        "en": true,
+        "zh": true
+      },
+      "6DGR": {
         "en": true,
         "zh": true
       }
