@@ -541,6 +541,14 @@
       "dunkleosteus": {
         "en": true,
         "zh": true
+      },
+      "dimetrodon": {
+        "en": true,
+        "zh": true
+      },
+      "triceratops": {
+        "en": true,
+        "zh": true
       }
     },
     "catalogue": {
