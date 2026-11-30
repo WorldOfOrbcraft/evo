@@ -1661,6 +1661,10 @@
       "cetacea": {
         "en": true,
         "zh": true
+      },
+      "chiroptera": {
+        "en": true,
+        "zh": true
       }
     },
     "catalogue": {
@@ -2089,6 +2093,2286 @@
         "language": "zh",
         "title": "西阿翼龍屬",
         "revisionId": 77596450
+      }
+    ],
+    "txn:340923": [
+      {
+        "language": "en",
+        "title": "Linlongopterus",
+        "revisionId": 1376208300
+      },
+      {
+        "language": "zh",
+        "title": "林龙翼龙属",
+        "revisionId": 85542186
+      }
+    ],
+    "txn:378440": [
+      {
+        "language": "en",
+        "title": "Cimoliopterus",
+        "revisionId": 1376208210
+      },
+      {
+        "language": "zh",
+        "title": "白垩翼龙属",
+        "revisionId": 95246214
+      }
+    ],
+    "txn:334111": [
+      {
+        "language": "en",
+        "title": "Cimoliopterus",
+        "revisionId": 1376208210
+      },
+      {
+        "language": "zh",
+        "title": "白垩翼龙属",
+        "revisionId": 95246214
+      }
+    ],
+    "txn:321016": [
+      {
+        "language": "en",
+        "title": "Camposipterus",
+        "revisionId": 1388165016
+      },
+      {
+        "language": "zh",
+        "title": "坎波斯翼龙属",
+        "revisionId": 86008405
+      }
+    ],
+    "txn:392813": [
+      {
+        "language": "en",
+        "title": "Iberodactylus",
+        "revisionId": 1369336560
+      },
+      {
+        "language": "zh",
+        "title": "伊比利亚翼龙属",
+        "revisionId": 85324879
+      }
+    ],
+    "txn:180302": [
+      {
+        "language": "en",
+        "title": "Aussiedraco",
+        "revisionId": 1386773918
+      },
+      {
+        "language": "zh",
+        "title": "澳洲翼龙属",
+        "revisionId": 84382180
+      }
+    ],
+    "txn:148388": [
+      {
+        "language": "en",
+        "title": "Tendaguripterus",
+        "revisionId": 1387102356
+      },
+      {
+        "language": "zh",
+        "title": "敦達古魯翼龍",
+        "revisionId": 92844451
+      }
+    ],
+    "txn:52936": [
+      {
+        "language": "en",
+        "title": "Nyctosaurus",
+        "revisionId": 1360141816
+      },
+      {
+        "language": "zh",
+        "title": "夜翼龍屬",
+        "revisionId": 71558078
+      }
+    ],
+    "txn:63755": [
+      {
+        "language": "en",
+        "title": "Nyctosaurus",
+        "revisionId": 1360141816
+      },
+      {
+        "language": "zh",
+        "title": "夜翼龍屬",
+        "revisionId": 71558078
+      }
+    ],
+    "txn:161803": [
+      {
+        "language": "en",
+        "title": "Nyctosaurus",
+        "revisionId": 1360141816
+      },
+      {
+        "language": "zh",
+        "title": "夜翼龍屬",
+        "revisionId": 71558078
+      }
+    ],
+    "txn:162919": [
+      {
+        "language": "en",
+        "title": "Nyctosaurus",
+        "revisionId": 1360141816
+      },
+      {
+        "language": "zh",
+        "title": "夜翼龍屬",
+        "revisionId": 71558078
+      }
+    ],
+    "txn:279359": [
+      {
+        "language": "en",
+        "title": "Wenupteryx",
+        "revisionId": 1323417738
+      },
+      {
+        "language": "zh",
+        "title": "天翼龙属",
+        "revisionId": 83517411
+      }
+    ],
+    "txn:312947": [
+      {
+        "language": "en",
+        "title": "Boreopterus",
+        "revisionId": 1368792050
+      },
+      {
+        "language": "zh",
+        "title": "北方翼龍屬",
+        "revisionId": 93861950
+      }
+    ],
+    "txn:138761": [
+      {
+        "language": "en",
+        "title": "Boreopterus",
+        "revisionId": 1368792050
+      },
+      {
+        "language": "zh",
+        "title": "北方翼龍屬",
+        "revisionId": 93861950
+      }
+    ],
+    "txn:233485": [
+      {
+        "language": "en",
+        "title": "Moganopterus",
+        "revisionId": 1380958529
+      },
+      {
+        "language": "zh",
+        "title": "莫干翼龍屬",
+        "revisionId": 93862015
+      }
+    ],
+    "txn:165049": [
+      {
+        "language": "en",
+        "title": "Zhenyuanopterus",
+        "revisionId": 1368934478
+      },
+      {
+        "language": "zh",
+        "title": "振元翼龍屬",
+        "revisionId": 93856445
+      }
+    ],
+    "txn:157390": [
+      {
+        "language": "en",
+        "title": "Lonchodraco",
+        "revisionId": 1388165094
+      },
+      {
+        "language": "zh",
+        "title": "枪翼龙属",
+        "revisionId": 93726526
+      }
+    ],
+    "txn:163714": [
+      {
+        "language": "en",
+        "title": "Ardeadactylus",
+        "revisionId": 1367935447
+      },
+      {
+        "language": "zh",
+        "title": "鹭翼龙属",
+        "revisionId": 85598413
+      }
+    ],
+    "txn:63788": [
+      {
+        "language": "en",
+        "title": "Mesadactylus",
+        "revisionId": 1352781386
+      },
+      {
+        "language": "zh",
+        "title": "買薩翼龍屬",
+        "revisionId": 82309413
+      }
+    ],
+    "txn:156750": [
+      {
+        "language": "en",
+        "title": "Germanodactylus",
+        "revisionId": 1363070323
+      },
+      {
+        "language": "zh",
+        "title": "德國翼龍屬",
+        "revisionId": 92840791
+      }
+    ],
+    "txn:67355": [
+      {
+        "language": "en",
+        "title": "Kepodactylus",
+        "revisionId": 1377529904
+      },
+      {
+        "language": "zh",
+        "title": "花园翼龙属",
+        "revisionId": 69892641
+      }
+    ],
+    "txn:138759": [
+      {
+        "language": "en",
+        "title": "Beipiaopterus",
+        "revisionId": 1368791856
+      },
+      {
+        "language": "zh",
+        "title": "北票翼龍屬",
+        "revisionId": 93844528
+      }
+    ],
+    "txn:477219": [
+      {
+        "language": "en",
+        "title": "Petrodactyle",
+        "revisionId": 1347853711
+      },
+      {
+        "language": "zh",
+        "title": "砾手龙属",
+        "revisionId": 83517354
+      }
+    ],
+    "txn:202638": [
+      {
+        "language": "en",
+        "title": "Gladocephaloideus",
+        "revisionId": 1347853682
+      },
+      {
+        "language": "zh",
+        "title": "劍頭翼龍屬",
+        "revisionId": 93845310
+      }
+    ],
+    "txn:174080": [
+      {
+        "language": "en",
+        "title": "Unwindia",
+        "revisionId": 1388351041
+      },
+      {
+        "language": "zh",
+        "title": "安文翼龍屬",
+        "revisionId": 67051520
+      }
+    ],
+    "txn:173994": [
+      {
+        "language": "en",
+        "title": "Prejanopterus",
+        "revisionId": 1387599808
+      },
+      {
+        "language": "zh",
+        "title": "普雷哈诺翼龙属",
+        "revisionId": 84124480
+      }
+    ],
+    "txn:159620": [
+      {
+        "language": "en",
+        "title": "Serradraco",
+        "revisionId": 1368851691
+      },
+      {
+        "language": "zh",
+        "title": "锯翼龙属",
+        "revisionId": 83517674
+      }
+    ],
+    "txn:158941": [
+      {
+        "language": "en",
+        "title": "Yixianopterus",
+        "revisionId": 1368851947
+      },
+      {
+        "language": "zh",
+        "title": "义县翼龙属",
+        "revisionId": 93851360
+      }
+    ],
+    "txn:384500": [
+      {
+        "language": "en",
+        "title": "Forfexopterus",
+        "revisionId": 1370547542
+      },
+      {
+        "language": "zh",
+        "title": "剪嘴翼龙属",
+        "revisionId": 94200477
+      }
+    ],
+    "txn:138760": [
+      {
+        "language": "en",
+        "title": "Cathayopterus",
+        "revisionId": 1387576427
+      },
+      {
+        "language": "zh",
+        "title": "華夏翼龍屬 (梳頜翼龍科)",
+        "revisionId": 93119563
+      }
+    ],
+    "txn:379281": [
+      {
+        "language": "en",
+        "title": "Liaodactylus",
+        "revisionId": 1347853703
+      },
+      {
+        "language": "zh",
+        "title": "辽翼龙属",
+        "revisionId": 91955512
+      }
+    ],
+    "txn:322722": [
+      {
+        "language": "en",
+        "title": "Pterofiltrus",
+        "revisionId": 1378615361
+      },
+      {
+        "language": "zh",
+        "title": "濾齒翼龍屬",
+        "revisionId": 69613877
+      }
+    ],
+    "txn:477223": [
+      {
+        "language": "en",
+        "title": "Balaenognathus",
+        "revisionId": 1388350929
+      },
+      {
+        "language": "zh",
+        "title": "鲸颌翼龙属",
+        "revisionId": 93134087
+      }
+    ],
+    "txn:455711": [
+      {
+        "language": "en",
+        "title": "Tacuadactylus",
+        "revisionId": 1347853730
+      },
+      {
+        "language": "zh",
+        "title": "塔夸翼龙属",
+        "revisionId": 94760734
+      }
+    ],
+    "txn:163712": [
+      {
+        "language": "en",
+        "title": "Cycnorhamphus",
+        "revisionId": 1364647192
+      },
+      {
+        "language": "zh",
+        "title": "鵝喙翼龍屬",
+        "revisionId": 92839868
+      }
+    ],
+    "txn:120628": [
+      {
+        "language": "en",
+        "title": "Elanodactylus",
+        "revisionId": 1347853661
+      },
+      {
+        "language": "zh",
+        "title": "鳶翼龍屬",
+        "revisionId": 69943820
+      }
+    ],
+    "txn:159470": [
+      {
+        "language": "en",
+        "title": "Gnathosaurus",
+        "revisionId": 1347853687
+      },
+      {
+        "language": "zh",
+        "title": "頜翼龍屬",
+        "revisionId": 67051930
+      }
+    ],
+    "txn:164689": [
+      {
+        "language": "en",
+        "title": "Gnathosaurus",
+        "revisionId": 1347853687
+      },
+      {
+        "language": "zh",
+        "title": "頜翼龍屬",
+        "revisionId": 67051930
+      }
+    ],
+    "txn:156857": [
+      {
+        "language": "en",
+        "title": "Pterodaustro",
+        "revisionId": 1384651460
+      },
+      {
+        "language": "zh",
+        "title": "南翼龍屬",
+        "revisionId": 93870948
+      }
+    ],
+    "txn:52768": [
+      {
+        "language": "en",
+        "title": "Huanhepterus",
+        "revisionId": 1347853690
+      },
+      {
+        "language": "zh",
+        "title": "環河翼龍屬",
+        "revisionId": 86077538
+      }
+    ],
+    "txn:156651": [
+      {
+        "language": "en",
+        "title": "Ctenochasma",
+        "revisionId": 1347853659
+      },
+      {
+        "language": "zh",
+        "title": "梳頜翼龍屬",
+        "revisionId": 88043851
+      }
+    ],
+    "txn:156652": [
+      {
+        "language": "en",
+        "title": "Ctenochasma",
+        "revisionId": 1347853659
+      },
+      {
+        "language": "zh",
+        "title": "梳頜翼龍屬",
+        "revisionId": 88043851
+      }
+    ],
+    "txn:156640": [
+      {
+        "language": "en",
+        "title": "Ctenochasma",
+        "revisionId": 1347853659
+      },
+      {
+        "language": "zh",
+        "title": "梳頜翼龍屬",
+        "revisionId": 88043851
+      }
+    ],
+    "txn:148349": [
+      {
+        "language": "en",
+        "title": "Normannognathus",
+        "revisionId": 1388166807
+      },
+      {
+        "language": "zh",
+        "title": "諾曼第翼龍屬",
+        "revisionId": 67051986
+      }
+    ],
+    "txn:119319": [
+      {
+        "language": "en",
+        "title": "Feilongus",
+        "revisionId": 1349353826
+      },
+      {
+        "language": "zh",
+        "title": "飛龍 (爬蟲類)",
+        "revisionId": 92848991
+      }
+    ],
+    "txn:159480": [
+      {
+        "language": "en",
+        "title": "Plataleorhynchus",
+        "revisionId": 1378054497
+      },
+      {
+        "language": "zh",
+        "title": "匙喙翼龍屬",
+        "revisionId": 87798672
+      }
+    ],
+    "txn:103982": [
+      {
+        "language": "en",
+        "title": "Gegepterus",
+        "revisionId": 1383097105
+      },
+      {
+        "language": "zh",
+        "title": "格格翼龍屬",
+        "revisionId": 69405195
+      }
+    ],
+    "txn:68164": [
+      {
+        "language": "en",
+        "title": "Eosipterus",
+        "revisionId": 1347853664
+      },
+      {
+        "language": "zh",
+        "title": "東方翼龍屬",
+        "revisionId": 69360243
+      }
+    ],
+    "txn:149288": [
+      {
+        "language": "en",
+        "title": "Montanazhdarcho",
+        "revisionId": 1336458256
+      },
+      {
+        "language": "zh",
+        "title": "蒙大拿神翼龍屬",
+        "revisionId": 67051598
+      }
+    ],
+    "txn:70295": [
+      {
+        "language": "en",
+        "title": "Azhdarcho",
+        "revisionId": 1381469765
+      },
+      {
+        "language": "zh",
+        "title": "神龍翼龍屬",
+        "revisionId": 92843597
+      }
+    ],
+    "txn:67873": [
+      {
+        "language": "en",
+        "title": "Bennettazhia",
+        "revisionId": 1388164489
+      },
+      {
+        "language": "zh",
+        "title": "班尼特翼龍",
+        "revisionId": 89220086
+      }
+    ],
+    "txn:167135": [
+      {
+        "language": "en",
+        "title": "Alanqa",
+        "revisionId": 1382861606
+      },
+      {
+        "language": "zh",
+        "title": "不死鸟翼龙属",
+        "revisionId": 91828112
+      }
+    ],
+    "txn:157950": [
+      {
+        "language": "en",
+        "title": "Eoazhdarcho",
+        "revisionId": 1375834028
+      },
+      {
+        "language": "zh",
+        "title": "始神龍翼龍屬",
+        "revisionId": 93845491
+      }
+    ],
+    "txn:156654": [
+      {
+        "language": "en",
+        "title": "Zhejiangopterus",
+        "revisionId": 1371174385
+      },
+      {
+        "language": "zh",
+        "title": "浙江翼龍屬",
+        "revisionId": 84927472
+      }
+    ],
+    "txn:97855": [
+      {
+        "language": "en",
+        "title": "Aralazhdarcho",
+        "revisionId": 1341939287
+      },
+      {
+        "language": "zh",
+        "title": "鹹海神翼龍屬",
+        "revisionId": 69858659
+      }
+    ],
+    "txn:138762": [
+      {
+        "language": "en",
+        "title": "Chaoyangopterus",
+        "revisionId": 1384632830
+      },
+      {
+        "language": "zh",
+        "title": "朝陽翼龍屬",
+        "revisionId": 85542168
+      }
+    ],
+    "txn:256929": [
+      {
+        "language": "en",
+        "title": "Eurazhdarcho",
+        "revisionId": 1341941226
+      },
+      {
+        "language": "zh",
+        "title": "欧洲神龙翼龙属",
+        "revisionId": 91990518
+      }
+    ],
+    "txn:256478": [
+      {
+        "language": "en",
+        "title": "Navajodactylus",
+        "revisionId": 1388161242
+      },
+      {
+        "language": "zh",
+        "title": "纳瓦霍翼龙属",
+        "revisionId": 83580124
+      }
+    ],
+    "txn:148381": [
+      {
+        "language": "en",
+        "title": "Hatzegopteryx",
+        "revisionId": 1352273204
+      },
+      {
+        "language": "zh",
+        "title": "哈采格翼龙属",
+        "revisionId": 93617160
+      }
+    ],
+    "txn:156656": [
+      {
+        "language": "en",
+        "title": "Arambourgiania",
+        "revisionId": 1379033366
+      },
+      {
+        "language": "zh",
+        "title": "阿氏翼龍屬",
+        "revisionId": 67051805
+      }
+    ],
+    "txn:424518": [
+      {
+        "language": "en",
+        "title": "Cryodrakon",
+        "revisionId": 1384036876
+      },
+      {
+        "language": "zh",
+        "title": "寒翼龙属",
+        "revisionId": 92849814
+      }
+    ],
+    "txn:472031": [
+      {
+        "language": "en",
+        "title": "Wellnhopterus",
+        "revisionId": 1363962169
+      },
+      {
+        "language": "zh",
+        "title": "韦氏翼龙属",
+        "revisionId": 90645377
+      }
+    ],
+    "txn:505139": [
+      {
+        "language": "en",
+        "title": "Infernodrakon",
+        "revisionId": 1374995197
+      },
+      {
+        "language": "zh",
+        "title": "地狱翼龙属",
+        "revisionId": 91898357
+      }
+    ],
+    "txn:133904": [
+      {
+        "language": "en",
+        "title": "Quetzalcoatlus",
+        "revisionId": 1386630230
+      },
+      {
+        "language": "zh",
+        "title": "風神翼龍屬",
+        "revisionId": 94358430
+      }
+    ],
+    "txn:472029": [
+      {
+        "language": "en",
+        "title": "Quetzalcoatlus",
+        "revisionId": 1386630230
+      },
+      {
+        "language": "zh",
+        "title": "風神翼龍屬",
+        "revisionId": 94358430
+      }
+    ],
+    "txn:455536": [
+      {
+        "language": "en",
+        "title": "Thanatosdrakon",
+        "revisionId": 1367513594
+      },
+      {
+        "language": "zh",
+        "title": "死神翼龙属",
+        "revisionId": 86845063
+      }
+    ],
+    "txn:249579": [
+      {
+        "language": "en",
+        "title": "Aerotitan",
+        "revisionId": 1341938878
+      },
+      {
+        "language": "zh",
+        "title": "风巨神翼龙属",
+        "revisionId": 93870851
+      }
+    ],
+    "txn:157113": [
+      {
+        "language": "en",
+        "title": "Bogolubovia",
+        "revisionId": 1354607147
+      },
+      {
+        "language": "zh",
+        "title": "波氏翼龍屬",
+        "revisionId": 69858866
+      }
+    ],
+    "txn:378236": [
+      {
+        "language": "en",
+        "title": "Mistralazhdarcho",
+        "revisionId": 1368472168
+      },
+      {
+        "language": "zh",
+        "title": "西北风神翼龙属",
+        "revisionId": 83579674
+      }
+    ],
+    "txn:424522": [
+      {
+        "language": "en",
+        "title": "Albadraco",
+        "revisionId": 1313101389
+      },
+      {
+        "language": "zh",
+        "title": "阿尔巴翼龙属",
+        "revisionId": 79384815
+      }
+    ],
+    "txn:156769": [
+      {
+        "language": "en",
+        "title": "Phosphatodraco",
+        "revisionId": 1385915730
+      },
+      {
+        "language": "zh",
+        "title": "磷礦翼龍屬",
+        "revisionId": 92832574
+      }
+    ],
+    "txn:156755": [
+      {
+        "language": "en",
+        "title": "Bakonydraco",
+        "revisionId": 1369636263
+      },
+      {
+        "language": "zh",
+        "title": "包科尼翼龍",
+        "revisionId": 70258219
+      }
+    ],
+    "txn:241003": [
+      {
+        "language": "en",
+        "title": "Europejara",
+        "revisionId": 1387267030
+      },
+      {
+        "language": "zh",
+        "title": "欧洲神翼龙属",
+        "revisionId": 93186210
+      }
+    ],
+    "txn:401469": [
+      {
+        "language": "en",
+        "title": "Keresdrakon",
+        "revisionId": 1388165075
+      },
+      {
+        "language": "zh",
+        "title": "夺魂翼龙属",
+        "revisionId": 87197463
+      }
+    ],
+    "txn:159349": [
+      {
+        "language": "en",
+        "title": "Eopteranodon",
+        "revisionId": 1369336540
+      },
+      {
+        "language": "zh",
+        "title": "始无齿翼龙属",
+        "revisionId": 95068112
+      }
+    ],
+    "txn:319841": [
+      {
+        "language": "en",
+        "title": "Cretornis",
+        "revisionId": 1367809351
+      },
+      {
+        "language": "zh",
+        "title": "白垩鸟龙属",
+        "revisionId": 93653760
+      }
+    ],
+    "txn:118071": [
+      {
+        "language": "en",
+        "title": "Nemicolopterus",
+        "revisionId": 1369381513
+      },
+      {
+        "language": "zh",
+        "title": "森林翼龍屬",
+        "revisionId": 85542191
+      }
+    ],
+    "txn:516837": [
+      {
+        "language": "en",
+        "title": "Inabtanin",
+        "revisionId": 1320790169
+      },
+      {
+        "language": "zh",
+        "title": "葡翼龙属",
+        "revisionId": 91898329
+      }
+    ],
+    "txn:254447": [
+      {
+        "language": "en",
+        "title": "Aurorazhdarcho",
+        "revisionId": 1352609007
+      },
+      {
+        "language": "zh",
+        "title": "黎明神龍翼龍屬",
+        "revisionId": 78595192
+      }
+    ],
+    "txn:426086": [
+      {
+        "language": "en",
+        "title": "Leptostomia",
+        "revisionId": 1341944475
+      },
+      {
+        "language": "zh",
+        "title": "细嘴翼龙属",
+        "revisionId": 91828101
+      }
+    ],
+    "txn:159371": [
+      {
+        "language": "en",
+        "title": "Jidapterus",
+        "revisionId": 1320098498
+      },
+      {
+        "language": "zh",
+        "title": "吉大翼龍屬",
+        "revisionId": 92847976
+      }
+    ],
+    "txn:138765": [
+      {
+        "language": "en",
+        "title": "Sinopterus",
+        "revisionId": 1380747179
+      },
+      {
+        "language": "zh",
+        "title": "中國翼龍屬",
+        "revisionId": 85542109
+      }
+    ],
+    "txn:138766": [
+      {
+        "language": "en",
+        "title": "Sinopterus",
+        "revisionId": 1380747179
+      },
+      {
+        "language": "zh",
+        "title": "中國翼龍屬",
+        "revisionId": 85542109
+      }
+    ],
+    "txn:278901": [
+      {
+        "language": "en",
+        "title": "Caupedactylus",
+        "revisionId": 1387254765
+      },
+      {
+        "language": "zh",
+        "title": "美神翼龙属",
+        "revisionId": 85913111
+      }
+    ],
+    "txn:302538": [
+      {
+        "language": "en",
+        "title": "Caiuajara",
+        "revisionId": 1349561878
+      },
+      {
+        "language": "zh",
+        "title": "凯瓦神翼龙属",
+        "revisionId": 84445037
+      }
+    ],
+    "txn:376125": [
+      {
+        "language": "en",
+        "title": "Aymberedactylus",
+        "revisionId": 1369694167
+      },
+      {
+        "language": "zh",
+        "title": "小蜥翼龙属",
+        "revisionId": 92831810
+      }
+    ],
+    "txn:454212": [
+      {
+        "language": "en",
+        "title": "Kariridraco",
+        "revisionId": 1349534749
+      },
+      {
+        "language": "zh",
+        "title": "卡里里翼龙属",
+        "revisionId": 93162714
+      }
+    ],
+    "txn:414550": [
+      {
+        "language": "en",
+        "title": "Afrotapejara",
+        "revisionId": 1388350895
+      },
+      {
+        "language": "zh",
+        "title": "非洲古神翼龙属",
+        "revisionId": 88968530
+      }
+    ],
+    "txn:95397": [
+      {
+        "language": "en",
+        "title": "Tupuxuara",
+        "revisionId": 1384642160
+      },
+      {
+        "language": "zh",
+        "title": "妖精翼龍屬",
+        "revisionId": 95063011
+      }
+    ],
+    "txn:164542": [
+      {
+        "language": "en",
+        "title": "Tupuxuara",
+        "revisionId": 1384642160
+      },
+      {
+        "language": "zh",
+        "title": "妖精翼龍屬",
+        "revisionId": 95063011
+      }
+    ],
+    "txn:156664": [
+      {
+        "language": "en",
+        "title": "Tupuxuara",
+        "revisionId": 1384642160
+      },
+      {
+        "language": "zh",
+        "title": "妖精翼龍屬",
+        "revisionId": 95063011
+      }
+    ],
+    "txn:134890": [
+      {
+        "language": "en",
+        "title": "Thalassodromeus",
+        "revisionId": 1388165222
+      },
+      {
+        "language": "zh",
+        "title": "掠海翼龍屬",
+        "revisionId": 85418144
+      }
+    ],
+    "txn:363920": [
+      {
+        "language": "en",
+        "title": "Xericeps",
+        "revisionId": 1388351063
+      },
+      {
+        "language": "zh",
+        "title": "旱捕翼龙属",
+        "revisionId": 88968136
+      }
+    ],
+    "txn:378437": [
+      {
+        "language": "en",
+        "title": "Radiodactylus",
+        "revisionId": 1379773305
+      },
+      {
+        "language": "zh",
+        "title": "辐射翼龙属",
+        "revisionId": 84252519
+      }
+    ],
+    "txn:157952": [
+      {
+        "language": "en",
+        "title": "Shenzhoupterus",
+        "revisionId": 1368838676
+      },
+      {
+        "language": "zh",
+        "title": "神州翼龍屬",
+        "revisionId": 93849871
+      }
+    ],
+    "txn:426088": [
+      {
+        "language": "en",
+        "title": "Apatorhamphus",
+        "revisionId": 1388319343
+      },
+      {
+        "language": "zh",
+        "title": "迷喙翼龙属",
+        "revisionId": 88968096
+      }
+    ],
+    "txn:163711": [
+      {
+        "language": "en",
+        "title": "Lacusovagus",
+        "revisionId": 1369774602
+      },
+      {
+        "language": "zh",
+        "title": "湖氓翼龍屬",
+        "revisionId": 69943853
+      }
+    ],
+    "txn:163254": [
+      {
+        "language": "en",
+        "title": "Ornithostoma",
+        "revisionId": 1385951477
+      },
+      {
+        "language": "zh",
+        "title": "鳥嘴翼龍屬",
+        "revisionId": 92552973
+      }
+    ],
+    "txn:263098": [
+      {
+        "language": "en",
+        "title": "Vectidraco",
+        "revisionId": 1372216471
+      },
+      {
+        "language": "zh",
+        "title": "怀特岛翼龙属",
+        "revisionId": 95553615
+      }
+    ],
+    "txn:68080": [
+      {
+        "language": "en",
+        "title": "Noripterus",
+        "revisionId": 1334270148
+      },
+      {
+        "language": "zh",
+        "title": "湖翼龍屬",
+        "revisionId": 92845136
+      }
+    ],
+    "txn:65713": [
+      {
+        "language": "en",
+        "title": "Noripterus",
+        "revisionId": 1334270148
+      },
+      {
+        "language": "zh",
+        "title": "湖翼龍屬",
+        "revisionId": 92845136
+      }
+    ],
+    "txn:148386": [
+      {
+        "language": "en",
+        "title": "Lonchognathosaurus",
+        "revisionId": 1379759067
+      },
+      {
+        "language": "zh",
+        "title": "槍頜翼龍屬",
+        "revisionId": 78730040
+      }
+    ],
+    "txn:156749": [
+      {
+        "language": "en",
+        "title": "Domeykodactylus",
+        "revisionId": 1388350957
+      },
+      {
+        "language": "zh",
+        "title": "都迷科翼龍屬",
+        "revisionId": 75205589
+      }
+    ],
+    "txn:294082": [
+      {
+        "language": "en",
+        "title": "Banguela",
+        "revisionId": 1369351423
+      },
+      {
+        "language": "zh",
+        "title": "齳媪翼龙属",
+        "revisionId": 95748337
+      }
+    ],
+    "txn:100403": [
+      {
+        "language": "en",
+        "title": "Dsungaripterus",
+        "revisionId": 1384626550
+      },
+      {
+        "language": "zh",
+        "title": "準噶爾翼龍屬",
+        "revisionId": 87262961
+      }
+    ],
+    "txn:254449": [
+      {
+        "language": "en",
+        "title": "Microtuban",
+        "revisionId": 1319811366
+      },
+      {
+        "language": "zh",
+        "title": "小龙翼龙属",
+        "revisionId": 92429036
+      }
+    ],
+    "txn:149958": [
+      {
+        "language": "en",
+        "title": "Caulkicephalus",
+        "revisionId": 1369336446
+      },
+      {
+        "language": "zh",
+        "title": "捻船頭翼龍屬",
+        "revisionId": 69159082
+      }
+    ],
+    "txn:186112": [
+      {
+        "language": "en",
+        "title": "Barbosania",
+        "revisionId": 1381048867
+      },
+      {
+        "language": "zh",
+        "title": "巴博薩翼龍屬",
+        "revisionId": 80509051
+      }
+    ],
+    "txn:162693": [
+      {
+        "language": "en",
+        "title": "Aetodactylus",
+        "revisionId": 1373624209
+      },
+      {
+        "language": "zh",
+        "title": "鷹翼龍屬",
+        "revisionId": 71653983
+      }
+    ],
+    "txn:163696": [
+      {
+        "language": "en",
+        "title": "Arthurdactylus",
+        "revisionId": 1388350917
+      },
+      {
+        "language": "zh",
+        "title": "亞氏翼龍屬",
+        "revisionId": 67051473
+      }
+    ],
+    "txn:157949": [
+      {
+        "language": "en",
+        "title": "Ningchengopterus",
+        "revisionId": 1368820115
+      },
+      {
+        "language": "zh",
+        "title": "寧城翼龍屬",
+        "revisionId": 93847844
+      }
+    ],
+    "txn:371119": [
+      {
+        "language": "en",
+        "title": "Simurghia",
+        "revisionId": 1387579756
+      },
+      {
+        "language": "zh",
+        "title": "神鸟翼龙属",
+        "revisionId": 95414435
+      }
+    ],
+    "txn:156937": [
+      {
+        "language": "en",
+        "title": "Muzquizopteryx",
+        "revisionId": 1317530166
+      },
+      {
+        "language": "zh",
+        "title": "穆氏翼龍屬",
+        "revisionId": 69943830
+      }
+    ],
+    "txn:371121": [
+      {
+        "language": "en",
+        "title": "Barbaridactylus",
+        "revisionId": 1387579643
+      },
+      {
+        "language": "zh",
+        "title": "巴巴里翼龙属",
+        "revisionId": 87611429
+      }
+    ],
+    "txn:471772": [
+      {
+        "language": "en",
+        "title": "Epapatelo",
+        "revisionId": 1299878978
+      },
+      {
+        "language": "zh",
+        "title": "翅翼龙属",
+        "revisionId": 95414419
+      }
+    ],
+    "txn:138764": [
+      {
+        "language": "en",
+        "title": "Liaoningopterus",
+        "revisionId": 1387576450
+      },
+      {
+        "language": "zh",
+        "title": "遼寧翼龍屬",
+        "revisionId": 85542183
+      }
+    ],
+    "txn:95832": [
+      {
+        "language": "en",
+        "title": "Lonchodectes",
+        "revisionId": 1386961002
+      },
+      {
+        "language": "zh",
+        "title": "槍嘴翼龍屬",
+        "revisionId": 93726518
+      }
+    ],
+    "txn:158340": [
+      {
+        "language": "en",
+        "title": "Longchengpterus",
+        "revisionId": 1374577518
+      },
+      {
+        "language": "zh",
+        "title": "龍城翼龍屬",
+        "revisionId": 82937690
+      }
+    ],
+    "txn:119322": [
+      {
+        "language": "en",
+        "title": "Nurhachius",
+        "revisionId": 1376547109
+      },
+      {
+        "language": "zh",
+        "title": "努爾哈赤翼龍屬",
+        "revisionId": 86453843
+      }
+    ],
+    "txn:401471": [
+      {
+        "language": "en",
+        "title": "Nurhachius",
+        "revisionId": 1376547109
+      },
+      {
+        "language": "zh",
+        "title": "努爾哈赤翼龍屬",
+        "revisionId": 86453843
+      }
+    ],
+    "txn:164408": [
+      {
+        "language": "en",
+        "title": "Brasileodactylus",
+        "revisionId": 1388331841
+      },
+      {
+        "language": "zh",
+        "title": "巴西翼龍屬",
+        "revisionId": 95748326
+      }
+    ],
+    "txn:80899": [
+      {
+        "language": "en",
+        "title": "Piksi",
+        "revisionId": 1367469783
+      },
+      {
+        "language": "zh",
+        "title": "大鸟翼龙属",
+        "revisionId": 85737924
+      }
+    ],
+    "txn:163698": [
+      {
+        "language": "en",
+        "title": "Ludodactylus",
+        "revisionId": 1369518988
+      },
+      {
+        "language": "zh",
+        "title": "玩具翼龍屬",
+        "revisionId": 72498059
+      }
+    ],
+    "txn:95395": [
+      {
+        "language": "en",
+        "title": "Anhanguera",
+        "revisionId": 1388164947
+      },
+      {
+        "language": "zh",
+        "title": "古魔翼龍屬",
+        "revisionId": 88968053
+      }
+    ],
+    "txn:164412": [
+      {
+        "language": "en",
+        "title": "Anhanguera",
+        "revisionId": 1388164947
+      },
+      {
+        "language": "zh",
+        "title": "古魔翼龍屬",
+        "revisionId": 88968053
+      }
+    ],
+    "txn:156883": [
+      {
+        "language": "en",
+        "title": "Anhanguera",
+        "revisionId": 1388164947
+      },
+      {
+        "language": "zh",
+        "title": "古魔翼龍屬",
+        "revisionId": 88968053
+      }
+    ],
+    "txn:156885": [
+      {
+        "language": "en",
+        "title": "Anhanguera",
+        "revisionId": 1388164947
+      },
+      {
+        "language": "zh",
+        "title": "古魔翼龍屬",
+        "revisionId": 88968053
+      }
+    ],
+    "txn:164409": [
+      {
+        "language": "en",
+        "title": "Anhanguera",
+        "revisionId": 1388164947
+      },
+      {
+        "language": "zh",
+        "title": "古魔翼龍屬",
+        "revisionId": 88968053
+      }
+    ],
+    "txn:249681": [
+      {
+        "language": "en",
+        "title": "Guidraco",
+        "revisionId": 1384637520
+      },
+      {
+        "language": "zh",
+        "title": "鬼龙属",
+        "revisionId": 92883906
+      }
+    ],
+    "txn:66728": [
+      {
+        "language": "en",
+        "title": "Ornithodesmus",
+        "revisionId": 1383347813
+      },
+      {
+        "language": "zh",
+        "title": "聯鳥龍屬",
+        "revisionId": 66116862
+      }
+    ],
+    "txn:401909": [
+      {
+        "language": "en",
+        "title": "Mimodactylus",
+        "revisionId": 1388372648
+      },
+      {
+        "language": "zh",
+        "title": "矿博翼龙属",
+        "revisionId": 85202079
+      }
+    ],
+    "txn:138758": [
+      {
+        "language": "en",
+        "title": "Haopterus",
+        "revisionId": 1368802466
+      },
+      {
+        "language": "zh",
+        "title": "郝氏翼龍屬",
+        "revisionId": 94621184
+      }
+    ],
+    "txn:158338": [
+      {
+        "language": "en",
+        "title": "Hongshanopterus",
+        "revisionId": 1366558223
+      },
+      {
+        "language": "zh",
+        "title": "红山翼龙属",
+        "revisionId": 85542177
+      }
+    ],
+    "txn:138763": [
+      {
+        "language": "en",
+        "title": "Liaoxipterus",
+        "revisionId": 1368812007
+      },
+      {
+        "language": "zh",
+        "title": "遼西翼龍屬",
+        "revisionId": 93846846
+      }
+    ],
+    "txn:177316": [
+      {
+        "language": "en",
+        "title": "Archaeoistiodactylus",
+        "revisionId": 1368790625
+      },
+      {
+        "language": "zh",
+        "title": "古帆翼龍屬",
+        "revisionId": 93844501
+      }
+    ],
+    "txn:95830": [
+      {
+        "language": "en",
+        "title": "Ornithocheirus",
+        "revisionId": 1388164001
+      },
+      {
+        "language": "zh",
+        "title": "鳥掌翼龍屬",
+        "revisionId": 92845192
+      }
+    ],
+    "txn:135363": [
+      {
+        "language": "en",
+        "title": "Istiodactylus",
+        "revisionId": 1388351001
+      },
+      {
+        "language": "zh",
+        "title": "帆翼龍屬",
+        "revisionId": 67051502
+      }
+    ],
+    "txn:135365": [
+      {
+        "language": "en",
+        "title": "Istiodactylus",
+        "revisionId": 1388351001
+      },
+      {
+        "language": "zh",
+        "title": "帆翼龍屬",
+        "revisionId": 67051502
+      }
+    ],
+    "txn:52932": [
+      {
+        "language": "en",
+        "title": "Pteranodon",
+        "revisionId": 1388046801
+      },
+      {
+        "language": "zh",
+        "title": "無齒翼龍屬",
+        "revisionId": 95027812
+      }
+    ],
+    "txn:378439": [
+      {
+        "language": "en",
+        "title": "Alamodactylus",
+        "revisionId": 1381068913
+      },
+      {
+        "language": "zh",
+        "title": "阿拉摩翼龙属",
+        "revisionId": 93726539
+      }
+    ],
+    "txn:139628": [
+      {
+        "language": "en",
+        "title": "Herbstosaurus",
+        "revisionId": 1299875383
+      },
+      {
+        "language": "zh",
+        "title": "赫伯斯翼龍屬",
+        "revisionId": 73436378
+      }
+    ],
+    "txn:294077": [
+      {
+        "language": "en",
+        "title": "Kryptodrakon",
+        "revisionId": 1388156767
+      },
+      {
+        "language": "zh",
+        "title": "藏龙属",
+        "revisionId": 91304817
+      }
+    ],
+    "txn:143938": [
+      {
+        "language": "en",
+        "title": "Arcticodactylus",
+        "revisionId": 1388164980
+      },
+      {
+        "language": "zh",
+        "title": "北极翼龙属",
+        "revisionId": 83614432
+      }
+    ],
+    "txn:156110": [
+      {
+        "language": "en",
+        "title": "Campylognathoides",
+        "revisionId": 1354013622
+      },
+      {
+        "language": "zh",
+        "title": "曲頜形翼龍屬",
+        "revisionId": 87262896
+      }
+    ],
+    "txn:156111": [
+      {
+        "language": "en",
+        "title": "Campylognathoides",
+        "revisionId": 1354013622
+      },
+      {
+        "language": "zh",
+        "title": "曲頜形翼龍屬",
+        "revisionId": 87262896
+      }
+    ],
+    "txn:131614": [
+      {
+        "language": "en",
+        "title": "Eudimorphodon",
+        "revisionId": 1358693982
+      },
+      {
+        "language": "zh",
+        "title": "真双型齿翼龙属",
+        "revisionId": 77589640
+      }
+    ],
+    "txn:214996": [
+      {
+        "language": "en",
+        "title": "Samrukia",
+        "revisionId": 1315083631
+      },
+      {
+        "language": "zh",
+        "title": "魔鸟翼龙属",
+        "revisionId": 83517478
+      }
+    ],
+    "txn:138757": [
+      {
+        "language": "en",
+        "title": "Jeholopterus",
+        "revisionId": 1387225686
+      },
+      {
+        "language": "zh",
+        "title": "熱河翼龍屬",
+        "revisionId": 94738154
+      }
+    ],
+    "txn:372107": [
+      {
+        "language": "en",
+        "title": "Vesperopterylus",
+        "revisionId": 1368848218
+      },
+      {
+        "language": "zh",
+        "title": "黄昏翼龙属",
+        "revisionId": 93850808
+      }
+    ],
+    "txn:438190": [
+      {
+        "language": "en",
+        "title": "Sinomacrops",
+        "revisionId": 1314787449
+      },
+      {
+        "language": "zh",
+        "title": "中華大眼翼龍屬",
+        "revisionId": 85938632
+      }
+    ],
+    "txn:170084": [
+      {
+        "language": "en",
+        "title": "Pterodactylus",
+        "revisionId": 1381772629
+      },
+      {
+        "language": "zh",
+        "title": "翼手龍屬",
+        "revisionId": 95165425
+      }
+    ],
+    "txn:365104": [
+      {
+        "language": "en",
+        "title": "Pterodactylus",
+        "revisionId": 1381772629
+      },
+      {
+        "language": "zh",
+        "title": "翼手龍屬",
+        "revisionId": 95165425
+      }
+    ],
+    "txn:202485": [
+      {
+        "language": "en",
+        "title": "Darwinopterus",
+        "revisionId": 1378503540
+      },
+      {
+        "language": "zh",
+        "title": "達爾文翼龍屬",
+        "revisionId": 93861985
+      }
+    ],
+    "txn:173851": [
+      {
+        "language": "en",
+        "title": "Darwinopterus",
+        "revisionId": 1378503540
+      },
+      {
+        "language": "zh",
+        "title": "達爾文翼龍屬",
+        "revisionId": 93861985
+      }
+    ],
+    "txn:157946": [
+      {
+        "language": "en",
+        "title": "Darwinopterus",
+        "revisionId": 1378503540
+      },
+      {
+        "language": "zh",
+        "title": "達爾文翼龍屬",
+        "revisionId": 93861985
+      }
+    ],
+    "txn:485528": [
+      {
+        "language": "en",
+        "title": "Ceoptera",
+        "revisionId": 1369636995
+      },
+      {
+        "language": "zh",
+        "title": "雾翼龙属",
+        "revisionId": 86363106
+      }
+    ],
+    "txn:379279": [
+      {
+        "language": "en",
+        "title": "Douzhanopterus",
+        "revisionId": 1369638119
+      },
+      {
+        "language": "zh",
+        "title": "斗战翼龙属",
+        "revisionId": 86080733
+      }
+    ],
+    "txn:501175": [
+      {
+        "language": "en",
+        "title": "Melkamter",
+        "revisionId": 1387595988
+      },
+      {
+        "language": "zh",
+        "title": "翅龙属",
+        "revisionId": 92429038
+      }
+    ],
+    "txn:157360": [
+      {
+        "language": "en",
+        "title": "Wukongopterus",
+        "revisionId": 1378546182
+      },
+      {
+        "language": "zh",
+        "title": "悟空翼龍屬",
+        "revisionId": 93117732
+      }
+    ],
+    "txn:153898": [
+      {
+        "language": "en",
+        "title": "Changchengopterus",
+        "revisionId": 1369637028
+      },
+      {
+        "language": "zh",
+        "title": "長城翼龍屬",
+        "revisionId": 93844581
+      }
+    ],
+    "txn:205280": [
+      {
+        "language": "en",
+        "title": "Cuspicephalus",
+        "revisionId": 1388350946
+      },
+      {
+        "language": "zh",
+        "title": "尖頭翼龍屬",
+        "revisionId": 77495592
+      }
+    ],
+    "txn:65557": [
+      {
+        "language": "en",
+        "title": "Harpactognathus",
+        "revisionId": 1387102030
+      },
+      {
+        "language": "zh",
+        "title": "抓頜龍屬",
+        "revisionId": 69943837
+      }
+    ],
+    "txn:372111": [
+      {
+        "language": "en",
+        "title": "Allkaruen",
+        "revisionId": 1360652876
+      },
+      {
+        "language": "zh",
+        "title": "古脑翼龙属",
+        "revisionId": 87093094
+      }
+    ],
+    "txn:241006": [
+      {
+        "language": "en",
+        "title": "Bellubrunnus",
+        "revisionId": 1341983544
+      },
+      {
+        "language": "zh",
+        "title": "布爾諾美麗翼龍屬",
+        "revisionId": 79565548
+      }
+    ],
+    "txn:216790": [
+      {
+        "language": "en",
+        "title": "Qinglongopterus",
+        "revisionId": 1336965359
+      },
+      {
+        "language": "zh",
+        "title": "青龍翼龍屬",
+        "revisionId": 93848954
+      }
+    ],
+    "txn:454355": [
+      {
+        "language": "en",
+        "title": "Dearc",
+        "revisionId": 1332767334
+      },
+      {
+        "language": "zh",
+        "title": "蜥翼龙属",
+        "revisionId": 83470981
+      }
+    ],
+    "txn:95812": [
+      {
+        "language": "en",
+        "title": "Rhamphorhynchus",
+        "revisionId": 1374731843
+      },
+      {
+        "language": "zh",
+        "title": "喙嘴翼龍屬",
+        "revisionId": 87262911
+      }
+    ],
+    "txn:340921": [
+      {
+        "language": "en",
+        "title": "Rhamphorhynchus",
+        "revisionId": 1374731843
+      },
+      {
+        "language": "zh",
+        "title": "喙嘴翼龍屬",
+        "revisionId": 87262911
+      }
+    ],
+    "txn:136467": [
+      {
+        "language": "en",
+        "title": "Angustinaripterus",
+        "revisionId": 1367462015
+      },
+      {
+        "language": "zh",
+        "title": "狹鼻翼龍屬",
+        "revisionId": 85542212
+      }
+    ],
+    "txn:138756": [
+      {
+        "language": "en",
+        "title": "Pterorhynchus",
+        "revisionId": 1379877266
+      },
+      {
+        "language": "zh",
+        "title": "翼手喙龍屬",
+        "revisionId": 67052028
+      }
+    ],
+    "txn:152527": [
+      {
+        "language": "en",
+        "title": "Cacibupteryx",
+        "revisionId": 1299876984
+      },
+      {
+        "language": "zh",
+        "title": "天王翼龙属",
+        "revisionId": 92846364
+      }
+    ],
+    "txn:139629": [
+      {
+        "language": "en",
+        "title": "Nesodactylus",
+        "revisionId": 1299885612
+      },
+      {
+        "language": "zh",
+        "title": "島翼龍屬",
+        "revisionId": 86090336
+      }
+    ],
+    "txn:92103": [
+      {
+        "language": "en",
+        "title": "Dorygnathus",
+        "revisionId": 1332793448
+      },
+      {
+        "language": "zh",
+        "title": "矛頜翼龍屬",
+        "revisionId": 88043863
+      }
+    ],
+    "txn:162686": [
+      {
+        "language": "en",
+        "title": "Sericipterus",
+        "revisionId": 1299883459
+      },
+      {
+        "language": "zh",
+        "title": "絲綢翼龍屬",
+        "revisionId": 85541907
+      }
+    ],
+    "txn:95819": [
+      {
+        "language": "en",
+        "title": "Scaphognathus",
+        "revisionId": 1341987401
+      },
+      {
+        "language": "zh",
+        "title": "船颌翼龙属",
+        "revisionId": 88043724
+      }
+    ],
+    "txn:156636": [
+      {
+        "language": "en",
+        "title": "Sordes",
+        "revisionId": 1371960396
+      },
+      {
+        "language": "zh",
+        "title": "索德斯龍屬",
+        "revisionId": 72647892
+      }
+    ],
+    "txn:202636": [
+      {
+        "language": "en",
+        "title": "Jianchangopterus",
+        "revisionId": 1300081078
+      },
+      {
+        "language": "zh",
+        "title": "建昌翼龍屬",
+        "revisionId": 93846766
+      }
+    ],
+    "txn:438188": [
+      {
+        "language": "en",
+        "title": "Klobiodon",
+        "revisionId": 1388351015
+      },
+      {
+        "language": "zh",
+        "title": "笼齿翼龙属",
+        "revisionId": 87336525
+      }
+    ],
+    "txn:131642": [
+      {
+        "language": "en",
+        "title": "Preondactylus",
+        "revisionId": 1379098008
+      },
+      {
+        "language": "zh",
+        "title": "沛溫翼龍屬",
+        "revisionId": 66587910
+      }
+    ],
+    "txn:455549": [
+      {
+        "language": "en",
+        "title": "Yelaphomte",
+        "revisionId": 1314865013
+      },
+      {
+        "language": "zh",
+        "title": "天兽翼龙属",
+        "revisionId": 78518823
+      }
+    ],
+    "txn:455530": [
+      {
+        "language": "en",
+        "title": "Pachagnathus",
+        "revisionId": 1314877962
+      },
+      {
+        "language": "zh",
+        "title": "地颌翼龙属",
+        "revisionId": 78518822
+      }
+    ],
+    "txn:68172": [
+      {
+        "language": "en",
+        "title": "Rhamphinion",
+        "revisionId": 1358031448
+      },
+      {
+        "language": "zh",
+        "title": "喙頸龍",
+        "revisionId": 71051622
+      }
+    ],
+    "txn:249687": [
+      {
+        "language": "en",
+        "title": "Jianchangnathus",
+        "revisionId": 1387236174
+      },
+      {
+        "language": "zh",
+        "title": "建昌頜翼龍屬",
+        "revisionId": 85541742
+      }
+    ],
+    "txn:166765": [
+      {
+        "language": "en",
+        "title": "Fenghuangopterus",
+        "revisionId": 1368794355
+      },
+      {
+        "language": "zh",
+        "title": "鳳凰翼龍屬",
+        "revisionId": 93844727
+      }
+    ],
+    "txn:324073": [
+      {
+        "language": "en",
+        "title": "Austriadraco",
+        "revisionId": 1388165002
+      },
+      {
+        "language": "zh",
+        "title": "奥地利龙属",
+        "revisionId": 83743183
+      }
+    ],
+    "ankylosaurus_magniventris": [
+      {
+        "language": "en",
+        "title": "Ankylosaurus",
+        "revisionId": 1387686400
+      },
+      {
+        "language": "zh",
+        "title": "甲龍屬",
+        "revisionId": 94331601
+      }
+    ],
+    "yinlong_downsi": [
+      {
+        "language": "en",
+        "title": "Yinlong",
+        "revisionId": 1317603533
+      },
+      {
+        "language": "zh",
+        "title": "隱龍屬",
+        "revisionId": 85541961
+      }
+    ],
+    "buriolestes_schultzi": [
+      {
+        "language": "en",
+        "title": "Buriolestes",
+        "revisionId": 1345555928
+      },
+      {
+        "language": "zh",
+        "title": "布氏盜龍屬",
+        "revisionId": 90065738
+      }
+    ],
+    "asteriornis_maastrichtensis": [
+      {
+        "language": "en",
+        "title": "Asteriornis",
+        "revisionId": 1385819867
+      },
+      {
+        "language": "zh",
+        "title": "阿斯忒里亚鸟属",
+        "revisionId": 91917574
+      }
+    ],
+    "yutyrannus_huali": [
+      {
+        "language": "en",
+        "title": "Yutyrannus",
+        "revisionId": 1387577544
+      },
+      {
+        "language": "zh",
+        "title": "羽王龙属",
+        "revisionId": 95547217
       }
     ]
   }
