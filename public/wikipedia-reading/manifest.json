@@ -1921,6 +1921,14 @@
       "archosauria": {
         "en": true,
         "zh": true
+      },
+      "serpentes": {
+        "en": true,
+        "zh": true
+      },
+      "mosasauroidea": {
+        "en": true,
+        "zh": true
       }
     },
     "catalogue": {
