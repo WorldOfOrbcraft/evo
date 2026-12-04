@@ -1,3 +1,4 @@
+import './require-local-data.mjs'
 import { spawnSync } from 'node:child_process'
 import { rootDir } from './data-lib.mjs'
 
