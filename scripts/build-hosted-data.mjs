@@ -1,3 +1,4 @@
+import './require-local-data.mjs'
 import { cp, mkdir, readFile, readdir, writeFile } from 'node:fs/promises'
 import { resolve, relative, dirname, sep, join } from 'node:path'
 import { execFileSync } from 'node:child_process'

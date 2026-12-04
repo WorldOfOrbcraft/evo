@@ -1,3 +1,4 @@
+import './require-local-data.mjs'
 import { writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { collectDataSummary, readJson, rootDir } from './data-lib.mjs'
