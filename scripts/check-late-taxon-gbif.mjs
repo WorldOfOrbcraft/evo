@@ -10,7 +10,7 @@ const names = [...new Set([...pairs.values()].flatMap(row => [row.source, row.ta
 const matches = {}
 for (const name of names) {
   const url = new URL('https://api.gbif.org/v1/species/match'); url.searchParams.set('name', name); url.searchParams.set('strict', 'true'); url.searchParams.set('verbose', 'true')
-  const response = await fetch(url, { headers: { 'User-Agent': 'EvoAtlas/0.21 (https://github.com/dajiaohuang/evo; taxon identity checks)' }, signal: AbortSignal.timeout(30000) })
+  const response = await fetch(url, { headers: { 'User-Agent': 'EvoAtlas/0.21 (https://github.com/WorldOfOrbcraft/evo; taxon identity checks)' }, signal: AbortSignal.timeout(30000) })
   if (!response.ok) throw new Error(`GBIF HTTP ${response.status} for ${name}`)
   matches[name] = await response.json()
 }

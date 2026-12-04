@@ -28,7 +28,7 @@ if (!staticPages && !process.argv.includes('--data-only') && !existsSync(join(di
 const origin = new URL(readJson('config/site.json').applicationUrl).origin
 const basePath = '/evo'
 const baseUrl = `${origin}${basePath}`
-const repositoryUrl = 'https://github.com/dajiaohuang/evo'
+const repositoryUrl = 'https://github.com/WorldOfOrbcraft/evo'
 const manifest = readJson('data/manifest.json')
 const pagesPreview = !staticPages && process.env.VITE_PAGES_PREVIEW === 'true'
 const coreContentEdition = staticPages || pagesPreview

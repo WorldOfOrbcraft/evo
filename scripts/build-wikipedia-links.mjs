@@ -25,7 +25,7 @@ for (let offset = 0; offset < names.length; offset += 25) {
   for (let attempt = 0; attempt < 3; attempt++) {
     try {
       const response = await fetch('https://en.wikipedia.org/w/api.php?' + query, {
-        headers: { 'User-Agent': 'EvoAtlas/0.21 (https://github.com/dajiaohuang/evo; Wikipedia link mapping)' },
+        headers: { 'User-Agent': 'EvoAtlas/0.21 (https://github.com/WorldOfOrbcraft/evo; Wikipedia link mapping)' },
         signal: AbortSignal.timeout(30000),
       })
       if (!response.ok) throw new Error('Wikipedia HTTP ' + response.status)

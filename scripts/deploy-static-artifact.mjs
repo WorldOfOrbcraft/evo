@@ -11,8 +11,8 @@ if (!/^[a-f0-9]{64}$/.test(artifact.sha256) || !Number.isSafeInteger(artifact.by
   throw new Error('The deployment artifact needs its exact byte count and SHA-256')
 }
 const source = new URL(artifact.url)
-if (source.protocol !== 'https:' || source.hostname !== 'github.com' || !source.pathname.startsWith('/dajiaohuang/evo/releases/download/')) {
-  throw new Error('The deployment artifact must be a release asset of dajiaohuang/evo')
+if (source.protocol !== 'https:' || source.hostname !== 'github.com' || !source.pathname.startsWith('/WorldOfOrbcraft/evo/releases/download/')) {
+  throw new Error('The deployment artifact must be a release asset of WorldOfOrbcraft/evo')
 }
 if (!/^[a-f0-9]{40}$/.test(artifact.sourceCommit)) throw new Error('Missing source commit')
 
@@ -60,7 +60,7 @@ if (runtime.edition !== 'full-web' || runtime.datasetVersion !== artifact.datase
 if (artifact.overlay) {
   const overlay = artifact.overlay
   const url = new URL(overlay.url)
-  if (url.protocol !== 'https:' || url.hostname !== 'github.com' || !url.pathname.startsWith('/dajiaohuang/evo/releases/download/')
+  if (url.protocol !== 'https:' || url.hostname !== 'github.com' || !url.pathname.startsWith('/WorldOfOrbcraft/evo/releases/download/')
     || !/^[a-f0-9]{64}$/.test(overlay.sha256) || !Number.isSafeInteger(overlay.bytes) || overlay.bytes <= 0) throw new Error('Invalid Wikipedia overlay descriptor')
   const response = await fetch(url, { signal: AbortSignal.timeout(180000) })
   if (!response.ok || !response.body) throw new Error('Wikipedia overlay download failed')
@@ -92,7 +92,7 @@ if (artifact.overlay) {
     const localManifest = join(output, 'evo/wikipedia/col/manifest.json')
     const manifestBytes = existsSync(localManifest) ? readFileSync(localManifest) : Buffer.from(await (async () => {
       const source = new URL(overlay.catalogueOrigin + 'manifest.json')
-      if (!/^https:\/\/raw\.githubusercontent\.com\/dajiaohuang\/evo\/(?:evo-wikipedia-data|[a-f0-9]{40})\/manifest\.json$/.test(source.href)) throw new Error('Invalid catalogue data origin')
+      if (!/^https:\/\/raw\.githubusercontent\.com\/WorldOfOrbcraft\/evo\/(?:evo-wikipedia-data|[a-f0-9]{40})\/manifest\.json$/.test(source.href)) throw new Error('Invalid catalogue data origin')
       const response = await fetch(source, { signal: AbortSignal.timeout(30000) })
       if (!response.ok) throw new Error(`Catalogue data origin HTTP ${response.status}`)
       return response.arrayBuffer()

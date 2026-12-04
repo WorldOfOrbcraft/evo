@@ -25,7 +25,7 @@ try {
   assert.equal(db.prepare('SELECT 1 FROM page_audit_bad_items WHERE url=? AND item=?').get(targetUrl, item), undefined)
   const url = new URL('https://en.wikipedia.org/w/api.php')
   for (const [key, value] of Object.entries({ action: 'query', format: 'json', formatversion: '2', prop: 'pageprops', ppprop: 'wikibase_item|disambiguation', titles: 'Lipinia venemai', redirects: '1', maxlag: '5' })) url.searchParams.set(key, value)
-  const response = await fetch(url, { headers: { 'User-Agent': 'EvoAtlas/0.21 (https://github.com/dajiaohuang/evo; reptile link verification)' }, signal: AbortSignal.timeout(30000) })
+  const response = await fetch(url, { headers: { 'User-Agent': 'EvoAtlas/0.21 (https://github.com/WorldOfOrbcraft/evo; reptile link verification)' }, signal: AbortSignal.timeout(30000) })
   if (!response.ok) throw new Error(`Page metadata HTTP ${response.status}`)
   const data = await response.json(); if (data.error) throw new Error(JSON.stringify(data.error))
   const page = data.query?.pages?.[0]

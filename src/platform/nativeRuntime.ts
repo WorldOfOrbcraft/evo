@@ -5,7 +5,7 @@ import { SplashScreen } from '@capacitor/splash-screen'
 import { StatusBar, Style } from '@capacitor/status-bar'
 import { idFromStaticPathSegment } from '../utils/staticPath.mjs'
 
-const WEB_APP_ORIGINS = new Set(['https://evo-lovat.vercel.app', 'https://dajiaohuang.github.io'])
+const WEB_APP_ORIGINS = new Set(['https://evo-lovat.vercel.app', 'https://worldoforbcraft.github.io'])
 const WEB_APP_PATH = '/evo/'
 
 const normalizeHash = (value: string): string | null => {

@@ -9,7 +9,7 @@ async function fetchEntities(ids) {
   for (let offset = 0; offset < ids.length; offset += 40) {
     const url = new URL('https://www.wikidata.org/w/api.php')
     for (const [key, value] of Object.entries({ action: 'wbgetentities', format: 'json', props: 'claims', ids: ids.slice(offset, offset + 40).join('|'), maxlag: '10' })) url.searchParams.set(key, value)
-    const response = await fetch(url, { headers: { 'User-Agent': 'EvoAtlas/0.21 (https://github.com/dajiaohuang/evo; parent taxon checks)' }, signal: AbortSignal.timeout(30000) })
+    const response = await fetch(url, { headers: { 'User-Agent': 'EvoAtlas/0.21 (https://github.com/WorldOfOrbcraft/evo; parent taxon checks)' }, signal: AbortSignal.timeout(30000) })
     assert.ok(response.ok, `Wikidata HTTP ${response.status}`)
     const result = await response.json(); assert.ok(!result.error, JSON.stringify(result.error)); Object.assign(entities, result.entities)
   }

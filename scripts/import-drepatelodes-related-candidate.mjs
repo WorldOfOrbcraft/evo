@@ -6,7 +6,7 @@ import { checkPageAudit } from './wikipedia-col-audit-preflight-check.mjs'
 const root = '.git/evo-wikipedia-col26-8/', sha = bytes => createHash('sha256').update(bytes).digest('hex')
 const db = new DatabaseSync(root + 'inventory.sqlite'), audit = new DatabaseSync('C:/Users/dajiaohuang/.codex/evo-link-sources/full-page-audit.sqlite'), scan = new DatabaseSync(root + 'unlinked-live-wikipedia-scan.sqlite', { readOnly: true })
 const c = { node: '37ND4', source: 'Drepatelodes umbrillinea', sourceItem: 'Q13477639', target: 'Drepatelodes umbrilinea', targetItem: 'Q118496597', parentItem: 'Q10268772' }
-const fetchJson = async url => { const r = await fetch(url, { headers: { 'User-Agent': 'EvoAtlas/0.21 (https://github.com/dajiaohuang/evo; taxon relationship checks)' }, signal: AbortSignal.timeout(30000) }); assert.ok(r.ok); const d = await r.json(); assert.ok(!d.error); return d }
+const fetchJson = async url => { const r = await fetch(url, { headers: { 'User-Agent': 'EvoAtlas/0.21 (https://github.com/WorldOfOrbcraft/evo; taxon relationship checks)' }, signal: AbortSignal.timeout(30000) }); assert.ok(r.ok); const d = await r.json(); assert.ok(!d.error); return d }
 try {
   const exclusions = readFileSync('C:/Users/dajiaohuang/.codex/evo-link-sources/page-audit-exclusions.json'); checkPageAudit(audit, db, exclusions)
   const scanRow = scan.prepare('SELECT node,item,status,col_ids,links,checked_at FROM targets WHERE node=?').get(c.node)

@@ -47,7 +47,7 @@ try {
     let data
     for (let attempt = 0; attempt < 4; attempt++) {
       try {
-        const response = await fetch(url, { headers: { 'User-Agent': 'EvoAtlas/0.21 (https://github.com/dajiaohuang/evo; Wikipedia link inventory)' }, signal: AbortSignal.timeout(30000) })
+        const response = await fetch(url, { headers: { 'User-Agent': 'EvoAtlas/0.21 (https://github.com/WorldOfOrbcraft/evo; Wikipedia link inventory)' }, signal: AbortSignal.timeout(30000) })
         if (!response.ok) throw new Error(`Wikidata HTTP ${response.status}`)
         data = await response.json(); if (data.error) throw new Error(`Wikidata ${data.error.code}: ${data.error.info}`)
         break

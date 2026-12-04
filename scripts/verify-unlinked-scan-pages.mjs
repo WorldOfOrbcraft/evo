@@ -25,7 +25,7 @@ try {
     for (let offset = 0; offset < titles.length; offset += 40) {
       const selected = titles.slice(offset, offset + 40), url = new URL(`https://${locale}.wikipedia.org/w/api.php`)
       for (const [k, v] of Object.entries({ action: 'query', format: 'json', formatversion: '2', prop: 'pageprops', ppprop: 'wikibase_item|disambiguation', redirects: '1', titles: selected.join('|'), maxlag: '10' })) url.searchParams.set(k, v)
-      const response = await fetch(url, { headers: { 'User-Agent': 'EvoAtlas/0.21 (https://github.com/dajiaohuang/evo; current page identity checks)' }, signal: AbortSignal.timeout(30000) })
+      const response = await fetch(url, { headers: { 'User-Agent': 'EvoAtlas/0.21 (https://github.com/WorldOfOrbcraft/evo; current page identity checks)' }, signal: AbortSignal.timeout(30000) })
       assert.ok(response.ok, `${locale} HTTP ${response.status}`); const data = await response.json(); assert.ok(!data.error, JSON.stringify(data.error))
       const aliases = new Map([...(data.query.normalized ?? []), ...(data.query.redirects ?? [])].map(row => [row.from, row.to]))
       const pages = new Map(data.query.pages.map(page => [page.title, page]))

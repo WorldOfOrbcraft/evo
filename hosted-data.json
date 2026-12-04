@@ -1,6 +1,6 @@
 {
   "origin": "https://evo-atlas-data.vercel.app",
-  "url": "https://github.com/dajiaohuang/evo/releases/download/atlas-data-d2f928250cfe0d85/data.tar.gz",
+  "url": "https://github.com/WorldOfOrbcraft/evo/releases/download/atlas-data-d2f928250cfe0d85/data.tar.gz",
   "sha256": "d2f928250cfe0d85b12e660b5c8885e74578fee82e215879e9675208abf830b4",
   "bytes": 932846741,
   "sourceCommit": "fe63384298f3d7f5ee03cb1a167e50761b72dc81",

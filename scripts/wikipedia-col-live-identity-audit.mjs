@@ -33,7 +33,7 @@ for(let batch=0;batch<max;batch++){
  const rows=next.all(locale);if(!rows.length)break
  const url=new URL(`https://${locale}.wikipedia.org/w/api.php`)
  url.search=new URLSearchParams({action:'query',prop:'pageprops',ppprop:'wikibase_item|disambiguation',titles:rows.map(r=>r.title).join('|'),redirects:'1',format:'json',formatversion:'2',maxlag:'5'})
- const response=await fetch(url,{headers:{'User-Agent':'EvoAtlas/0.21 (https://github.com/dajiaohuang/evo; link identity audit)'},signal:AbortSignal.timeout(60000)})
+ const response=await fetch(url,{headers:{'User-Agent':'EvoAtlas/0.21 (https://github.com/WorldOfOrbcraft/evo; link identity audit)'},signal:AbortSignal.timeout(60000)})
  if(!response.ok)throw Error(`Wikipedia ${locale}: HTTP ${response.status}; retry-after ${response.headers.get('retry-after')??'unspecified'}, checkpoint preserved`)
  const data=await response.json();if(data.error)throw Error(`Wikipedia ${locale}: ${JSON.stringify(data.error)}; checkpoint preserved`)
  const aliases=new Map([...(data.query.normalized??[]),...(data.query.redirects??[])].map(r=>[r.from,r.to])),pages=new Map(data.query.pages.map(p=>[p.title,p]))

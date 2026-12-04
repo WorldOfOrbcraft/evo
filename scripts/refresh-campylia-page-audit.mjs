@@ -12,7 +12,7 @@ try {
   assert.equal(oldCheck?.actualPage?.item, 'Q13635288')
   const pageUrl = new URL('https://de.wikipedia.org/w/api.php')
   for (const [key, value] of Object.entries({ action: 'query', format: 'json', formatversion: '2', prop: 'pageprops', ppprop: 'wikibase_item|disambiguation', redirects: '1', titles: 'Campylia', maxlag: '10' })) pageUrl.searchParams.set(key, value)
-  const response = await fetch(pageUrl, { headers: { 'User-Agent': 'EvoAtlas/0.21 (https://github.com/dajiaohuang/evo; taxon checks)' }, signal: AbortSignal.timeout(30000) })
+  const response = await fetch(pageUrl, { headers: { 'User-Agent': 'EvoAtlas/0.21 (https://github.com/WorldOfOrbcraft/evo; taxon checks)' }, signal: AbortSignal.timeout(30000) })
   assert.ok(response.ok); const data = await response.json(); assert.ok(!data.error)
   const page = data.query.pages[0]; assert.equal(page.title, 'Campylia'); assert.equal(page.pageprops?.wikibase_item, 'Q13635288'); assert.ok(!Object.hasOwn(page.pageprops ?? {}, 'disambiguation'))
   const checkedAt = new Date().toISOString(), proof = Buffer.from(JSON.stringify({ previous, actualItem: 'Q13635288', targetTitle: page.title, checkedAt, earlierLiveChecksSha256: sha(oldProof) }))

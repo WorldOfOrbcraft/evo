@@ -13,7 +13,7 @@ try {
   const get=db.prepare('SELECT id,name,rank,parent_id FROM nodes WHERE id=?'), genus=get.get('8HFQR'), family=get.get(genus.parent_id)
   assert.equal(genus.name,'Caxia'); assert.equal(genus.rank,'genus'); assert.equal(family.name,'Cicadellidae'); assert.equal(family.rank,'family')
   const api=new URL('https://ceb.wikipedia.org/w/api.php'); for(const [k,v] of Object.entries({action:'query',format:'json',formatversion:'2',prop:'pageprops|links',ppprop:'wikibase_item|disambiguation',pllimit:'500',titles:'Caxia (insekto)',maxlag:'10'}))api.searchParams.set(k,v)
-  const response=await fetch(api,{headers:{'User-Agent':'EvoAtlas/0.21 (https://github.com/dajiaohuang/evo; unkeyed family verification)'},signal:AbortSignal.timeout(30000)}); assert.ok(response.ok)
+  const response=await fetch(api,{headers:{'User-Agent':'EvoAtlas/0.21 (https://github.com/WorldOfOrbcraft/evo; unkeyed family verification)'},signal:AbortSignal.timeout(30000)}); assert.ok(response.ok)
   const data=await response.json(); assert.ok(!data.error && !data.continue); const page=data.query.pages.find(p=>p.title==='Caxia (insekto)')
   assert.ok(page && !page.missing && !page.pageprops?.wikibase_item && !Object.hasOwn(page.pageprops??{},'disambiguation')); assert.ok(page.links?.some(l=>l.title===family.name))
   const url='https://ceb.wikipedia.org/wiki/Caxia_(insekto)'
