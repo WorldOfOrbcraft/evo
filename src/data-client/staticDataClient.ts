@@ -49,6 +49,8 @@ const mapJsonCache = new Map<string, unknown>()
 const mapInFlight = new Map<string, Promise<unknown>>()
 const MAP_CACHE_LIMIT = 18
 const WINDOW_CACHE_LIMIT = 12
+// Generous: the cache only has to stop growing over a long session.
+const JSON_CACHE_LIMIT = 256
 let worker: Worker | null = null
 let requestId = 0
 let cacheGeneration = 0
@@ -186,14 +188,34 @@ async function loadWithWorker<T>(file: RuntimeFile, query?: RuntimeRowQuery, sig
   }).then(stillCurrent)
 }
 
+function recallJson(key: string): unknown {
+  const cached = jsonCache.get(key)
+  if (cached !== undefined) {
+    jsonCache.delete(key)
+    jsonCache.set(key, cached)
+  }
+  return cached
+}
+
+/** Least recently used entries leave first. Requests still in flight are shared through inFlight, not this cache. */
+function rememberJson(key: string, data: unknown) {
+  jsonCache.delete(key)
+  jsonCache.set(key, data)
+  while (jsonCache.size > JSON_CACHE_LIMIT) {
+    const oldest = jsonCache.keys().next().value
+    if (oldest === undefined) break
+    jsonCache.delete(oldest)
+  }
+}
+
 export async function loadRuntimeFile<T>(file: RuntimeFile): Promise<T> {
   const key = cacheKey(file)
-  const cached = jsonCache.get(key)
+  const cached = recallJson(key)
   if (cached !== undefined) return cached as T
   const pending = inFlight.get(key)
   if (pending) return pending as Promise<T>
   const request = loadWithWorker<T>(file).then((data) => {
-    jsonCache.set(key, data)
+    rememberJson(key, data)
     if (inFlight.get(key) === request) inFlight.delete(key)
     return data
   }, (error) => {
@@ -275,14 +297,14 @@ export function loadCurrentManifest(): Promise<CurrentRuntimeManifest> {
 async function loadBootstrapJson<T>(relativeUrl: string, validate?: (data: T) => void): Promise<T> {
   const generation = cacheGeneration
   const key = `${relativeUrl}#bootstrap`
-  const cached = jsonCache.get(key)
+  const cached = recallJson(key)
   if (cached !== undefined) return cached as T
   const pending = inFlight.get(key)
   if (pending) return pending as Promise<T>
   const request = fetchBootstrapResponse(relativeUrl).then(response => response.json()).then((data: T) => {
     if (generation !== cacheGeneration) throw new DOMException('Runtime cache was cleared', 'AbortError')
     validate?.(data)
-    jsonCache.set(key, data)
+    rememberJson(key, data)
     return data
   }).finally(() => {
     if (inFlight.get(key) === request) inFlight.delete(key)

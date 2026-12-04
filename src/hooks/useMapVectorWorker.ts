@@ -7,7 +7,7 @@ import type { VectorRequest, WorkerShape } from '../workers/mapVectors.worker'
 
 export interface VectorSnapshot {
   camera: MapViewState; projectionId: MapProjectionId; size: MapViewport; ratio: number; preview: boolean;
-  shapes: MapShape[]; observations: MapPoint[]; nodePoints: MapPoint[]; inputTime: number;
+  shapes: MapShape[]; observations: MapPoint[]; nodePoints: MapPoint[];
 }
 export interface VectorFrame {
   type: 'frame'; id: number; bitmap: ImageBitmap; renderMs: number; gridMs: number; shapeMs: number; geometryMs: number; drawingMs: number;

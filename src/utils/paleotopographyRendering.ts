@@ -29,6 +29,6 @@ const projectionCache = new RasterProjectionCache()
 export function renderProjectedGrid(grid: ElevationGridView, request: ProjectedGridRequest): Uint8ClampedArray {
   const { width, height, viewport, camera, projectionId } = request
   const projection = createMapProjection(projectionId, camera, viewport)
-  const key = JSON.stringify([camera.center[0],camera.center[1],camera.zoom])
+  const key = `${camera.center[0]},${camera.center[1]},${camera.zoom}`
   return renderElevationPalette(grid, { projection, projectionId, viewport, width, height }, palette, projectionCache, key)
 }

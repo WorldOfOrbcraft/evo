@@ -11,6 +11,7 @@ import { useI18n } from '../../i18n'
 import { PaleotopographyLayer } from './PaleotopographyLayer'
 import type { MapPoint, MapShape } from './mapScene'
 import './ProjectedMap.css'
+import { MapGeometryPathCache } from '@dajiaohuang/orbcraft/canvas'
 import { paintMapGeometry } from '../../utils/mapVectorRendering'
 import { paintMapPoints, type ScreenPoint } from '../../utils/mapCanvasPoints'
 import { useMapVectorWorker } from '../../hooks/useMapVectorWorker'
@@ -41,6 +42,22 @@ function sameView(left: MapViewState, right: MapViewState) {
   return left.zoom === right.zoom && left.center[0] === right.center[0] && left.center[1] === right.center[1]
 }
 
+/** Whether two cameras produce the same controls: the centre readout and the zoom-limit buttons. */
+function sameControls(left: MapViewState, right: MapViewState) {
+  return left.center[0].toFixed(2) === right.center[0].toFixed(2) && left.center[1].toFixed(2) === right.center[1].toFixed(2)
+    && (left.zoom >= ATLAS_ZOOM_LIMITS.max) === (right.zoom >= ATLAS_ZOOM_LIMITS.max)
+    && (left.zoom <= ATLAS_ZOOM_LIMITS.min) === (right.zoom <= ATLAS_ZOOM_LIMITS.min)
+}
+
+/** Paths projected on the main thread, valid for one projection snapshot. */
+interface MainVectors {
+  cache: MapGeometryPathCache
+  projection: MapViewFrame['projection']
+  projectionId: MapProjectionId
+  camera: MapViewState
+  size: MapViewFrame['viewport']
+}
+
 export function ProjectedMap({ timeInteracting = false, projectionId, view, onViewChange, onProjectionChange, panelsVisible, onTogglePanels, shapes, observations, nodePoints = NO_NODE_POINTS, onSelect, terrain, onTerrainStatus }: Props) {
   const { t, number, language } = useI18n()
   const hostRef = useRef<HTMLDivElement>(null)
@@ -54,15 +71,13 @@ export function ProjectedMap({ timeInteracting = false, projectionId, view, onVi
   const cameraRef = useRef(view)
   const [tooltip, setTooltip] = useState<{ x: number; y: number; label: string } | null>(null)
   const hitsRef = useRef<{ points: ScreenPoint[]; shapes: ShapeHit[] }>({ points: [], shapes: [] })
-  const paintCount = useRef(0)
-  const latestInputTime = useRef(0)
+  const mainVectors = useRef<MainVectors | null>(null)
   const hoverSequence = useRef(0)
   const hasTerrain = Boolean(terrain)
   const vectorWorker = useMapVectorWorker(!hasTerrain, (frame, snapshot) => {
     const canvas = canvasRef.current
     const context = canvas?.getContext('2d')
     if (!canvas || !context) { frame.bitmap.close(); return false }
-    const started = performance.now()
     resizeViewportCanvas(canvas, { viewport: snapshot.size, pixelRatio: snapshot.ratio })
     context.resetTransform()
     context.clearRect(0, 0, canvas.width, canvas.height)
@@ -71,14 +86,6 @@ export function ProjectedMap({ timeInteracting = false, projectionId, view, onVi
     const projection = createMapProjection(snapshot.projectionId, snapshot.camera, snapshot.size)
     const points = paintMapPoints(context, projection, snapshot.observations, snapshot.nodePoints)
     hitsRef.current = { points, shapes: [] }
-    const elapsed = performance.now() - started
-    recordFrame(canvas, snapshot.camera, snapshot.projectionId, points.length, snapshot.nodePoints.length, elapsed,
-      [0, 0, elapsed, 0], snapshot.inputTime)
-    canvas.dataset.workerMs = frame.renderMs.toFixed(2)
-    canvas.dataset.geometryMs = frame.geometryMs.toFixed(2)
-    canvas.dataset.drawingMs = frame.drawingMs.toFixed(2)
-    canvas.dataset.renderer = 'worker'
-    canvas.dataset.renderQuality = snapshot.preview ? 'preview' : 'full'
     return true
   })
 
@@ -88,52 +95,42 @@ export function ProjectedMap({ timeInteracting = false, projectionId, view, onVi
     onViewChange(cameraRef.current)
   }
 
-  function recordFrame(canvas: HTMLCanvasElement, camera: MapViewState, projectionId: MapProjectionId,
-    pointCount: number, nodeCount: number, elapsed: number, phases: number[], inputTime: number) {
-    canvas.dataset.renderCount = String(++paintCount.current)
-    canvas.dataset.projection = projectionId
-    canvas.dataset.center = camera.center.join(',')
-    canvas.dataset.zoom = String(camera.zoom)
-    canvas.dataset.pointCount = String(pointCount)
-    canvas.dataset.nodePointCount = String(nodeCount)
-    canvas.dataset.renderMs = elapsed.toFixed(2)
-    canvas.dataset.phases = phases.map(value => value.toFixed(2)).join(',')
-    canvas.dataset.inputLatencyMs = inputTime ? (performance.now() - inputTime).toFixed(2) : '0'
-  }
-
   const drawFrame = useEffectEvent((frame: MapViewFrame) => {
     const canvas = canvasRef.current
-    const { projection, viewport: size, pixelRatio: ratio, interacting } = frame
+    const { viewport: size, pixelRatio: ratio, interacting } = frame
     if (!canvas || size.width < 2 || size.height < 2) return
     const camera = toLegacyView(frame.camera)
     const last = displayRef.current
-    if (!sameView(last.camera, camera) || last.interacting !== interacting || last.size.width !== size.width || last.size.height !== size.height) {
+    // The terrain layer repaints from the exact camera. Without it React only
+    // renders the controls, which change far less often than the camera does.
+    const cameraShown = hasTerrain ? sameView(last.camera, camera) : sameControls(last.camera, camera)
+    if (!cameraShown || last.interacting !== interacting || last.size.width !== size.width || last.size.height !== size.height) {
       displayRef.current = { camera, size, interacting }
       setDisplay(displayRef.current)
     }
     const preview = interacting || timeInteracting
-    canvas.dataset.requestedCenter = camera.center.join(',')
-    canvas.dataset.requestedZoom = String(camera.zoom)
     if (vectorWorker.active) {
-      vectorWorker.render({ camera, projectionId, size, ratio, preview, shapes, observations, nodePoints, inputTime: latestInputTime.current })
+      mainVectors.current = null
+      vectorWorker.render({ camera, projectionId, size, ratio, preview, shapes, observations, nodePoints })
       return
     }
     const context = canvas.getContext('2d')
     if (!context) return
-    const started = performance.now()
-    const geometry = paintMapGeometry(context, shapes, projection, size, ratio, preview ? Math.ceil(camera.zoom) : null, hasTerrain)
-    const pointStart = performance.now()
+    // Every frame brings a new projection object. Keeping the first one for an
+    // unchanged view lets repaints at rest reuse the paths already projected.
+    let vectors = mainVectors.current
+    if (!vectors || vectors.projectionId !== projectionId || !sameView(vectors.camera, camera)
+      || vectors.size.width !== size.width || vectors.size.height !== size.height) {
+      vectors = { cache: vectors?.cache ?? new MapGeometryPathCache(), projection: frame.projection, projectionId, camera, size }
+      mainVectors.current = vectors
+    }
+    const { projection } = vectors
+    const geometry = paintMapGeometry(context, shapes, projection, size, ratio, preview ? Math.ceil(camera.zoom) : null, hasTerrain, vectors.cache)
     const points = paintMapPoints(context, projection, observations, nodePoints)
     hitsRef.current = { points, shapes: geometry.hits.map(hit => {
       const shape = shapes[hit.index]
       return { path: hit.path, shape, line: true, fill: Boolean(shape.fill), width: shape.width }
     }) }
-    recordFrame(canvas, camera, projectionId, points.length, nodePoints.length, performance.now() - started,
-      [geometry.gridMs, geometry.shapeMs, performance.now() - pointStart, 0], latestInputTime.current)
-    canvas.dataset.geometryMs = geometry.geometryMs.toFixed(2)
-    canvas.dataset.drawingMs = geometry.drawingMs.toFixed(2)
-    canvas.dataset.renderer = 'main'
-    canvas.dataset.renderQuality = preview ? 'preview' : 'full'
   })
 
   function hitAt(x: number, y: number): { point?: MapPoint; label: string } | null {
@@ -193,9 +190,8 @@ export function ProjectedMap({ timeInteracting = false, projectionId, view, onVi
       input,
       getState: () => mapState(),
       render: (frame) => drawFrame(frame),
-      onCameraChange(next, inputTime) {
+      onCameraChange(next) {
         cameraRef.current = toLegacyView(next)
-        latestInputTime.current = inputTime ?? 0
       },
       onCameraCommit: next => commitCamera(next),
       onInteractionChange: active => { if (active) hover(null) },
@@ -216,6 +212,12 @@ export function ProjectedMap({ timeInteracting = false, projectionId, view, onVi
       mapViewRef.current?.setCamera(fromLegacyView(next))
     }
   }, [view, projectionId])
+  useLayoutEffect(() => {
+    // Enabling terrain needs the exact camera at once, not the coarser one the controls were given.
+    if (!hasTerrain || sameView(displayRef.current.camera, cameraRef.current)) return
+    displayRef.current = { ...displayRef.current, camera: cameraRef.current }
+    setDisplay(displayRef.current)
+  }, [hasTerrain])
   useLayoutEffect(() => {
     mapViewRef.current?.invalidate()
   }, [projectionId, shapes, timeInteracting, observations, nodePoints, hasTerrain, vectorWorker.active, quality])

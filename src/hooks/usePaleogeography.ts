@@ -51,10 +51,20 @@ export function usePaleogeography(ageMa: number | null, requestedLayers: readonl
 
   // A data clock has a deadline even while the interaction clock keeps moving.
   // Debouncing every cursor change can starve frame loading during playback.
+  // The deadline starts with the first uncommitted change and is not extended
+  // by later ones; no timer runs while the cursor rests on the settled age.
   const commitAge = useEffectEvent(() => setSettledAgeMa(ageMa))
+  const commitTimer = useRef<number | null>(null)
   useEffect(() => {
-    const timer = window.setInterval(commitAge, 120)
-    return () => window.clearInterval(timer)
+    if (ageMa === settledAgeMa || commitTimer.current !== null) return
+    commitTimer.current = window.setTimeout(() => {
+      commitTimer.current = null
+      commitAge()
+    }, 120)
+  }, [ageMa, settledAgeMa])
+  useEffect(() => () => {
+    if (commitTimer.current !== null) window.clearTimeout(commitTimer.current)
+    commitTimer.current = null
   }, [])
 
   const requestedKey = [...new Set(requestedLayers)].sort().join('|')
