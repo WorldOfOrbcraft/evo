@@ -8,7 +8,7 @@ const expected=candidate.item.split('/').at(-1),checks=[]
 for(const original of candidate.articles){
  const u=new URL(original),title=decodeURIComponent(u.pathname.slice(6)).replaceAll('_',' '),api=new URL(`https://${u.hostname}/w/api.php`)
  api.search=new URLSearchParams({action:'query',prop:'pageprops',ppprop:'wikibase_item',titles:title,redirects:'1',format:'json',formatversion:'2',maxlag:'5'})
- const response=await fetch(api,{headers:{'User-Agent':'EvoAtlas/0.21 (https://github.com/dajiaohuang/evo; link identity verification)'},signal:AbortSignal.timeout(30000)})
+ const response=await fetch(api,{headers:{'User-Agent':'EvoAtlas/0.21 (https://github.com/WorldOfOrbcraft/evo; link identity verification)'},signal:AbortSignal.timeout(30000)})
  if(!response.ok)throw Error(`${u.hostname}: HTTP ${response.status}`)
  const data=await response.json();if(data.error)throw Error(JSON.stringify(data.error))
  const page=data.query?.pages?.[0],actual=page?.pageprops?.wikibase_item

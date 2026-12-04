@@ -42,7 +42,7 @@ const hash = createHash('sha256')
 for await (const chunk of createReadStream(archive)) hash.update(chunk)
 const tag = `vercel-${new Date().toISOString().slice(0, 10).replaceAll('-', '')}-${sha.slice(0, 12)}`
 const descriptor = {
-  schemaVersion: 1, url: `https://github.com/dajiaohuang/evo/releases/download/${tag}/evo-site.tar.gz`,
+  schemaVersion: 1, url: `https://github.com/WorldOfOrbcraft/evo/releases/download/${tag}/evo-site.tar.gz`,
   sha256: hash.digest('hex'), bytes: statSync(archive).size, sourceCommit: sha, releaseTargetCommit,
   datasetVersion: current.datasetVersion, edition: current.edition, files, unpackedBytes,
   packagedAt: new Date().toISOString(),

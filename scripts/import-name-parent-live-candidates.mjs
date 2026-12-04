@@ -18,7 +18,7 @@ try {
     for (let offset = 0; offset < ids.length; offset += 40) {
       const url = new URL('https://www.wikidata.org/w/api.php')
       for (const [key, value] of Object.entries({ action: 'wbgetentities', format: 'json', props: 'claims', ids: ids.slice(offset, offset + 40).join('|'), maxlag: '10' })) url.searchParams.set(key, value)
-      const response = await fetch(url, { headers: { 'User-Agent': 'EvoAtlas/0.21 (https://github.com/dajiaohuang/evo; name and parent verification)' }, signal: AbortSignal.timeout(30000) })
+      const response = await fetch(url, { headers: { 'User-Agent': 'EvoAtlas/0.21 (https://github.com/WorldOfOrbcraft/evo; name and parent verification)' }, signal: AbortSignal.timeout(30000) })
       assert.ok(response.ok); const data = await response.json(); assert.ok(!data.error, JSON.stringify(data.error)); Object.assign(entities, data.entities)
     }
   }

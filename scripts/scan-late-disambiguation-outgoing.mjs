@@ -18,7 +18,7 @@ try {
       for(const [k,v] of Object.entries({action:'query',format:'json',formatversion:'2',prop:'links',plnamespace:'0',pllimit:'500',titles:row.canonicalTitle,maxlag:'10',...(continuation??{})}))u.searchParams.set(k,v)
       let data
       for(let attempt=0;attempt<4;attempt++){
-        try {const response=await fetch(u,{headers:{'User-Agent':'EvoAtlas/0.21 (https://github.com/dajiaohuang/evo; disambiguation link verification)'},signal:AbortSignal.timeout(30000)});assert.ok(response.ok);data=await response.json();assert.ok(!data.error,JSON.stringify(data.error));break}
+        try {const response=await fetch(u,{headers:{'User-Agent':'EvoAtlas/0.21 (https://github.com/WorldOfOrbcraft/evo; disambiguation link verification)'},signal:AbortSignal.timeout(30000)});assert.ok(response.ok);data=await response.json();assert.ok(!data.error,JSON.stringify(data.error));break}
         catch(error){if(attempt===3)throw error;await new Promise(resolve=>setTimeout(resolve,(attempt+1)*2500))}
       }
       const page=data.query.pages.find(p=>p.title===row.canonicalTitle);assert.ok(page&&!page.missing)

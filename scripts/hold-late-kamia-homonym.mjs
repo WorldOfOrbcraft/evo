@@ -13,7 +13,7 @@ try {
   const node = db.prepare('SELECT id,name,rank FROM nodes WHERE id=?').get('8NT45')
   assert.equal(node.name, 'Kamia'); assert.equal(node.rank, 'genus')
   const url = 'https://hr.wikipedia.org/wiki/Kamia'
-  const response = await fetch('https://hr.wikipedia.org/w/api.php?action=query&format=json&formatversion=2&prop=pageprops%7Ccategories&cllimit=100&redirects=1&titles=Kamia', { headers: { 'User-Agent': 'EvoAtlas/0.21 (https://github.com/dajiaohuang/evo; taxon identity check)' }, signal: AbortSignal.timeout(30000) })
+  const response = await fetch('https://hr.wikipedia.org/w/api.php?action=query&format=json&formatversion=2&prop=pageprops%7Ccategories&cllimit=100&redirects=1&titles=Kamia', { headers: { 'User-Agent': 'EvoAtlas/0.21 (https://github.com/WorldOfOrbcraft/evo; taxon identity check)' }, signal: AbortSignal.timeout(30000) })
   assert.ok(response.ok)
   const result = await response.json(); assert.ok(!result.error && !result.continue)
   const page = result.query.pages[0]

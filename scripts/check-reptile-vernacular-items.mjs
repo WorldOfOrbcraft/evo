@@ -8,7 +8,7 @@ const ids = [...new Set(checks.filter(row => row.status === 'available' && row.i
 assert.ok(ids.every(id => /^Q\d+$/.test(id)))
 const url = new URL('https://www.wikidata.org/w/api.php')
 for (const [key, value] of Object.entries({ action: 'wbgetentities', format: 'json', props: 'claims', ids: ids.join('|'), maxlag: '5' })) url.searchParams.set(key, value)
-const response = await fetch(url, { headers: { 'User-Agent': 'EvoAtlas/0.21 (https://github.com/dajiaohuang/evo; reptile vernacular identity verification)' }, signal: AbortSignal.timeout(30000) })
+const response = await fetch(url, { headers: { 'User-Agent': 'EvoAtlas/0.21 (https://github.com/WorldOfOrbcraft/evo; reptile vernacular identity verification)' }, signal: AbortSignal.timeout(30000) })
 if (!response.ok) throw new Error(`Wikidata HTTP ${response.status}`)
 const data = await response.json(); if (data.error) throw new Error(JSON.stringify(data.error))
 const db = new DatabaseSync(root + 'inventory.sqlite', { readOnly: true }), node = db.prepare('SELECT id,name,rank,parent_id FROM nodes WHERE id=?'), items = {}

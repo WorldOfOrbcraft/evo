@@ -23,7 +23,7 @@ for(let batch=0;batch<max;batch++){
  const query=`SELECT ?id ?item ?rank ?col ?name ?article WHERE { VALUES ?id { ${rows.map(r=>JSON.stringify(r.id)).join(' ')} } ?item wdt:P850 ?id. ?article schema:about ?item; schema:isPartOf ?site. FILTER(REGEX(STR(?site), '^https://[a-z0-9-]+[.]wikipedia[.]org/$')) OPTIONAL { ?item wdt:P105 ?rank } OPTIONAL { ?item wdt:P10585 ?col } OPTIONAL { ?item wdt:P225 ?name } }`
  let response
  for(let attempt=0;attempt<4;attempt++){
-  response=await fetch('https://query.wikidata.org/sparql',{method:'POST',body:new URLSearchParams({format:'json',query}),headers:{'User-Agent':'EvoAtlas/0.21 (https://github.com/dajiaohuang/evo; WoRMS identifier link audit)'},signal:AbortSignal.timeout(65000)})
+  response=await fetch('https://query.wikidata.org/sparql',{method:'POST',body:new URLSearchParams({format:'json',query}),headers:{'User-Agent':'EvoAtlas/0.21 (https://github.com/WorldOfOrbcraft/evo; WoRMS identifier link audit)'},signal:AbortSignal.timeout(65000)})
   if(response.ok||![500,502,503,504].includes(response.status)||attempt===3)break
   await response.body?.cancel();await new Promise(resolve=>setTimeout(resolve,5000*2**attempt))
  }

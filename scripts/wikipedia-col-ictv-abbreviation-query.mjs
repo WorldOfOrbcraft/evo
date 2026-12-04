@@ -44,7 +44,7 @@ for (; requests < limit; requests++) {
     try {
       response = await fetch('https://query.wikidata.org/sparql', {
         method: 'POST', body: new URLSearchParams({ format: 'json', query }),
-        signal: AbortSignal.timeout(65000), headers: { 'User-Agent': 'EvoAtlas/0.21 (https://github.com/dajiaohuang/evo; taxonomy Wikipedia matching)' },
+        signal: AbortSignal.timeout(65000), headers: { 'User-Agent': 'EvoAtlas/0.21 (https://github.com/WorldOfOrbcraft/evo; taxonomy Wikipedia matching)' },
       })
     } catch (error) {
       if (attempt === 3) throw error

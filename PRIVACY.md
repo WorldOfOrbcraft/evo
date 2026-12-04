@@ -7,7 +7,7 @@
 ## 网站与网络
 
 - 正式应用从 `evo-lovat.vercel.app/evo/` 读取应用与公开科学数据。
-- `dajiaohuang.github.io/evo/` 只提供项目介绍和 Vercel 入口。
+- `worldoforbcraft.github.io/evo/` 只提供项目介绍和 Vercel 入口。
 - Wikipedia 对应表由站内数据接口提供；用户点击原文链接时前往 Wikipedia。当前不获取或转载摘要正文。
 - DOI、论文、数据来源和其他外部链接由用户主动打开。已配置的可选查询服务按其实际端点处理请求。
 
@@ -19,6 +19,6 @@
 
 原生工程保留现有权限声明。Web 更新不代表新原生安装包已发布。现有移动工程不要求位置、相机、麦克风、通讯录、照片、健康或广告跟踪权限；网络用于读取公开数据及主动访问来源。
 
-清除站点存储或卸载应用可能移除本地内容，请先导出需要保留的笔记和文件。隐私问题可通过 [GitHub Issues](https://github.com/dajiaohuang/evo/issues)反馈，避免附上敏感信息或未公开研究材料。
+清除站点存储或卸载应用可能移除本地内容，请先导出需要保留的笔记和文件。隐私问题可通过 [GitHub Issues](https://github.com/WorldOfOrbcraft/evo/issues)反馈，避免附上敏感信息或未公开研究材料。
 
 English: the Vercel application and GitHub Pages introduction require no account and include no advertising or analytics SDK. Reader notes and imports stay on the device. Wikipedia delivery contains links only. The local Turso authoring database and its credentials are not website payloads.

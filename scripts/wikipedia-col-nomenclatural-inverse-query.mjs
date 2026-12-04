@@ -22,7 +22,7 @@ for(let batch=0;batch<max;batch++){
  const rows=next.all();if(!rows.length)break
  const values=rows.map(r=>'wd:'+r.item.split('/').at(-1)).join(' ')
  const query=`SELECT ?source ?target ?name ?rank ?targetCol ?article WHERE { VALUES ?source { ${values} } ?target wdt:P566 ?source. ?article schema:about ?target; schema:isPartOf ?site. FILTER(REGEX(STR(?site), '^https://[a-z0-9-]+[.]wikipedia[.]org/$')) OPTIONAL { ?target wdt:P225 ?name } OPTIONAL { ?target wdt:P105 ?rank } OPTIONAL { ?target wdt:P10585 ?targetCol } }`
- const response=await fetch('https://query.wikidata.org/sparql',{method:'POST',body:new URLSearchParams({format:'json',query}),headers:{'User-Agent':'EvoAtlas/0.21 (https://github.com/dajiaohuang/evo; taxonomy synonym link audit)'},signal:AbortSignal.timeout(65000)})
+ const response=await fetch('https://query.wikidata.org/sparql',{method:'POST',body:new URLSearchParams({format:'json',query}),headers:{'User-Agent':'EvoAtlas/0.21 (https://github.com/WorldOfOrbcraft/evo; taxonomy synonym link audit)'},signal:AbortSignal.timeout(65000)})
  if(!response.ok){if(response.status===429){const seconds=Number(response.headers.get('retry-after')),until=Date.now()+Math.max(3600000,Number.isFinite(seconds)?seconds*1000:0);db.prepare("INSERT OR REPLACE INTO meta VALUES('not_before',?)").run(new Date(until).toISOString())}throw Error(`Wikidata HTTP ${response.status}; checkpoint preserved`)}
  const data=await response.json();assert.ok(Array.isArray(data.results?.bindings));const result=new Map(rows.map(r=>[r.item,[]]))
  for(const row of data.results.bindings){const key=row.source.value.replace('http://','https://');assert.ok(result.has(key));result.get(key).push(row)}

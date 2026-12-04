@@ -23,7 +23,7 @@ try {
     {locale:'pl',title:'Speculator',item:'Q951712',type:'Q55237813',description:'village of New York'}]
   for(const page of pages){assert.ok(values(entities[page.item],'P31').includes(page.type));assert.ok(!values(entities[page.item],'P31').includes('Q16521'));assert.equal(values(entities[page.item],'P225').length,0)
     const api=new URL(`https://${page.locale}.wikipedia.org/w/api.php`);api.search=new URLSearchParams({action:'query',format:'json',formatversion:'2',prop:'pageprops',ppprop:'wikibase_item|disambiguation',redirects:'1',titles:page.title,maxlag:'5'})
-    const response=await fetch(api,{headers:{'User-Agent':'EvoAtlas/0.21 (https://github.com/dajiaohuang/evo; link identity checks)'},signal:AbortSignal.timeout(30000)});assert.ok(response.ok,`${page.locale} HTTP ${response.status}`);const data=await response.json();assert.ok(!data.error,JSON.stringify(data.error))
+    const response=await fetch(api,{headers:{'User-Agent':'EvoAtlas/0.21 (https://github.com/WorldOfOrbcraft/evo; link identity checks)'},signal:AbortSignal.timeout(30000)});assert.ok(response.ok,`${page.locale} HTTP ${response.status}`);const data=await response.json();assert.ok(!data.error,JSON.stringify(data.error))
     const result=classifyPage(data.query,page.title,`https://www.wikidata.org/entity/${page.item}`);assert.equal(result.status,'matched');page.url=`https://${page.locale}.wikipedia.org/wiki/${encodeURIComponent(page.title)}`;page.result=result
     await new Promise(resolve=>setTimeout(resolve,2000))
   }

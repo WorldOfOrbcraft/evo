@@ -9,7 +9,7 @@ const entities = {}
 for (let i = 0; i < ids.length; i += 40) {
   const url = new URL('https://www.wikidata.org/w/api.php')
   for (const [key, value] of Object.entries({ action: 'wbgetentities', format: 'json', ids: ids.slice(i, i + 40).join('|'), props: 'claims|labels', languages: 'en', maxlag: '5' })) url.searchParams.set(key, value)
-  const response = await fetch(url, { headers: { 'User-Agent': 'EvoAtlas/0.21 (https://github.com/dajiaohuang/evo; taxon identity checks)' }, signal: AbortSignal.timeout(30000) })
+  const response = await fetch(url, { headers: { 'User-Agent': 'EvoAtlas/0.21 (https://github.com/WorldOfOrbcraft/evo; taxon identity checks)' }, signal: AbortSignal.timeout(30000) })
   assert.ok(response.ok, `Wikidata HTTP ${response.status}`)
   const data = await response.json(); assert.ok(!data.error, JSON.stringify(data.error))
   for (const [id, entity] of Object.entries(data.entities)) entities[id] = { label: entity.labels?.en?.value ?? null, instances: (entity.claims?.P31 ?? []).filter(c => c.rank !== 'deprecated').map(c => c.mainsnak?.datavalue?.value?.id).filter(Boolean), taxonNames: (entity.claims?.P225 ?? []).filter(c => c.rank !== 'deprecated').map(c => c.mainsnak?.datavalue?.value).filter(Boolean) }

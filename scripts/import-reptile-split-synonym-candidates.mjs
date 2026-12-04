@@ -18,7 +18,7 @@ try {
   const inventory = JSON.parse(inventoryBytes), getNode = db.prepare('SELECT id,name,rank,parent_id FROM nodes WHERE id=?')
   const url = new URL('https://www.wikidata.org/w/api.php')
   for (const [key, value] of Object.entries({ action: 'wbgetentities', format: 'json', props: 'claims', ids: candidates.map(c => c.item).join('|'), maxlag: '10' })) url.searchParams.set(key, value)
-  const response = await fetch(url, { headers: { 'User-Agent': 'EvoAtlas/0.21 (https://github.com/dajiaohuang/evo; taxon identity verification)' }, signal: AbortSignal.timeout(30000) })
+  const response = await fetch(url, { headers: { 'User-Agent': 'EvoAtlas/0.21 (https://github.com/WorldOfOrbcraft/evo; taxon identity verification)' }, signal: AbortSignal.timeout(30000) })
   if (!response.ok) throw new Error(`Wikidata HTTP ${response.status}`)
   const data = await response.json(); if (data.error) throw new Error(JSON.stringify(data.error))
   for (const c of candidates) {

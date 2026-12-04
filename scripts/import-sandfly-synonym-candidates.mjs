@@ -28,7 +28,7 @@ try {
     c.url = `https://sv.wikipedia.org/wiki/${encodeURIComponent(c.synonym.replaceAll(' ', '_'))}`
     const url = new URL('https://sv.wikipedia.org/w/api.php')
     for (const [key, value] of Object.entries({ action: 'query', format: 'json', formatversion: '2', prop: 'pageprops', ppprop: 'wikibase_item|disambiguation', titles: c.synonym, redirects: '1', maxlag: '10' })) url.searchParams.set(key, value)
-    const response = await fetch(url, { headers: { 'User-Agent': 'EvoAtlas/0.21 (https://github.com/dajiaohuang/evo; synonym identity verification)' }, signal: AbortSignal.timeout(30000) })
+    const response = await fetch(url, { headers: { 'User-Agent': 'EvoAtlas/0.21 (https://github.com/WorldOfOrbcraft/evo; synonym identity verification)' }, signal: AbortSignal.timeout(30000) })
     if (!response.ok) throw new Error(`Page metadata HTTP ${response.status}`)
     const data = await response.json(); if (data.error) throw new Error(JSON.stringify(data.error))
     const page = data.query?.pages?.[0]

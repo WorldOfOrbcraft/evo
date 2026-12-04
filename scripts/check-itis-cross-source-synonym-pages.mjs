@@ -19,7 +19,7 @@ for (const locale of locales) {
     const selected = titles.slice(offset, offset + 40)
     const url = new URL(`https://${locale}.wikipedia.org/w/api.php`)
     for (const [key, value] of Object.entries({ action: 'query', format: 'json', formatversion: '2', prop: 'pageprops', ppprop: 'wikibase_item|disambiguation', titles: selected.join('|'), redirects: '1', maxlag: '5' })) url.searchParams.set(key, value)
-    const response = await fetch(url, { headers: { 'User-Agent': 'EvoAtlas/0.21 (https://github.com/dajiaohuang/evo; reptile vernacular link identity verification)' }, signal: AbortSignal.timeout(30000) })
+    const response = await fetch(url, { headers: { 'User-Agent': 'EvoAtlas/0.21 (https://github.com/WorldOfOrbcraft/evo; reptile vernacular link identity verification)' }, signal: AbortSignal.timeout(30000) })
     if (!response.ok) throw new Error(`${locale} HTTP ${response.status}`)
     const data = await response.json(); if (data.error) throw new Error(JSON.stringify(data.error))
     const aliases = new Map([...(data.query.normalized ?? []), ...(data.query.redirects ?? [])].map(row => [row.from, row.to]))

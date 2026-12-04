@@ -28,7 +28,7 @@ try {
   const titles = [targetTitle, ...rows.map(row => `${row.name} (artundergrupp)`)]
   const url = new URL('https://sv.wikipedia.org/w/api.php')
   for (const [key, value] of Object.entries({ action: 'query', format: 'json', formatversion: '2', prop: 'pageprops', ppprop: 'wikibase_item|disambiguation', redirects: '1', titles: titles.join('|'), maxlag: '5' })) url.searchParams.set(key, value)
-  const response = await fetch(url, { headers: { 'User-Agent': 'EvoAtlas/0.21 (https://github.com/dajiaohuang/evo; taxon link verification)' }, signal: AbortSignal.timeout(30000) })
+  const response = await fetch(url, { headers: { 'User-Agent': 'EvoAtlas/0.21 (https://github.com/WorldOfOrbcraft/evo; taxon link verification)' }, signal: AbortSignal.timeout(30000) })
   if (!response.ok) throw new Error(`Page metadata HTTP ${response.status}`)
   const data = await response.json()
   if (data.error) throw new Error(JSON.stringify(data.error))

@@ -15,7 +15,7 @@ try {
   assert.equal(genus.name, 'Lolia'); assert.equal(genus.rank, 'genus'); assert.equal(species.name, 'Lolia aquatica'); assert.equal(species.parent_id, genus.id)
   const api = new URL('https://ceb.wikipedia.org/w/api.php')
   for (const [key, value] of Object.entries({ action:'query', format:'json', formatversion:'2', prop:'pageprops|categories', ppprop:'wikibase_item|disambiguation', cllimit:'100', redirects:'1', titles:'Lolia (uhong)', maxlag:'10' })) api.searchParams.set(key,value)
-  const response = await fetch(api, { headers:{'User-Agent':'EvoAtlas/0.21 (https://github.com/dajiaohuang/evo; unkeyed child page verification)'}, signal:AbortSignal.timeout(30000) }); assert.ok(response.ok)
+  const response = await fetch(api, { headers:{'User-Agent':'EvoAtlas/0.21 (https://github.com/WorldOfOrbcraft/evo; unkeyed child page verification)'}, signal:AbortSignal.timeout(30000) }); assert.ok(response.ok)
   const data = await response.json(); assert.ok(!data.error); assert.ok(data.query.redirects.some(r => r.from === 'Lolia (uhong)' && r.to === species.name))
   const page = data.query.pages.find(p => p.title === species.name); assert.ok(page && !page.missing && !page.pageprops?.wikibase_item && !Object.hasOwn(page.pageprops ?? {}, 'disambiguation'))
   assert.ok(page.categories?.some(c => c.title === 'Kategoriya:Lolia'))

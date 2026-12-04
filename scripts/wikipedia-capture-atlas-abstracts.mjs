@@ -20,7 +20,7 @@ for (const locale of ['en', 'zh']) {
       titles: batch.map(([, value]) => value.title).join('|'), prop: 'extracts|info|revisions|pageprops', inprop: 'url',
       rvprop: 'ids|timestamp', exintro: '1', explaintext: '1', exlimit: '20' })
     const response = await fetch(`https://${locale}.wikipedia.org/w/api.php?${query}`, { signal: AbortSignal.timeout(30000),
-      headers: { 'User-Agent': 'EvoAtlas/0.21 (https://github.com/dajiaohuang/evo; local Wikipedia abstract snapshots)' } })
+      headers: { 'User-Agent': 'EvoAtlas/0.21 (https://github.com/WorldOfOrbcraft/evo; local Wikipedia abstract snapshots)' } })
     if (!response.ok) throw new Error(`Wikipedia ${locale} HTTP ${response.status}; batch remains pending`)
     const data = await response.json()
     if (!Array.isArray(data.query?.pages) || data.continue) throw new Error(`Incomplete Wikipedia batch response: ${JSON.stringify({ continuation: data.continue, error: data.error, warnings: data.warnings })}`)

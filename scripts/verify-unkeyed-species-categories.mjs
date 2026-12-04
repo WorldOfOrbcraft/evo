@@ -19,7 +19,7 @@ try{
   const rows=[...candidates.values()],accepted=[]
   for(let offset=0;offset<rows.length;offset+=10){
     const selected=rows.slice(offset,offset+10),url=new URL('https://ceb.wikipedia.org/w/api.php');for(const [k,v] of Object.entries({action:'query',format:'json',formatversion:'2',prop:'pageprops|categories',ppprop:'wikibase_item|disambiguation',cllimit:'500',titles:selected.map(x=>x.node.name).join('|'),maxlag:'10'}))url.searchParams.set(k,v)
-    const response=await fetch(url,{headers:{'User-Agent':'EvoAtlas/0.21 (https://github.com/dajiaohuang/evo; unkeyed species category verification)'},signal:AbortSignal.timeout(30000)});assert.ok(response.ok);const data=await response.json();assert.ok(!data.error&&!data.continue,JSON.stringify(data.error??data.continue))
+    const response=await fetch(url,{headers:{'User-Agent':'EvoAtlas/0.21 (https://github.com/WorldOfOrbcraft/evo; unkeyed species category verification)'},signal:AbortSignal.timeout(30000)});assert.ok(response.ok);const data=await response.json();assert.ok(!data.error&&!data.continue,JSON.stringify(data.error??data.continue))
     for(const r of selected){const page=data.query.pages.find(p=>p.title===r.node.name);if(!page||page.missing||page.pageprops?.wikibase_item||Object.hasOwn(page.pageprops??{},'disambiguation'))continue
       const expected=[`Kategoriya:${r.parent.name}`];if(r.family?.rank==='family')expected.push(`Kategoriya:${r.parent.name} (${r.family.name})`)
       const category=page.categories?.find(c=>expected.includes(c.title))?.title;if(category)accepted.push({...r,category})

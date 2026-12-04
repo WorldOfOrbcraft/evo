@@ -19,7 +19,7 @@ try {
   assert.equal(lookup.get(node)?.parent_id, lookup.get(other)?.parent_id)
   const query = new URL('https://www.wikidata.org/w/api.php')
   for (const [key, value] of Object.entries({ action: 'wbgetentities', format: 'json', props: 'claims', ids: qid })) query.searchParams.set(key, value)
-  const response = await fetch(query, { headers: { 'User-Agent': 'EvoAtlas/0.21 (https://github.com/dajiaohuang/evo; taxon link verification)' }, signal: AbortSignal.timeout(30000) })
+  const response = await fetch(query, { headers: { 'User-Agent': 'EvoAtlas/0.21 (https://github.com/WorldOfOrbcraft/evo; taxon link verification)' }, signal: AbortSignal.timeout(30000) })
   assert.ok(response.ok)
   const data = await response.json(), claims = data.entities?.[qid]?.claims
   const values = property => (claims?.[property] ?? []).filter(c => c.rank !== 'deprecated' && c.mainsnak?.snaktype === 'value').map(c => c.mainsnak.datavalue.value)

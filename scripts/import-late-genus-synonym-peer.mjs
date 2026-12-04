@@ -18,7 +18,7 @@ try {
   const node = getNode.get('8CMPF'), sourceGenus = getNode.get(node.parent_id), targetGenus = getNode.get('BY3RW')
   assert.equal(node.rank, 'species'); assert.equal(sourceGenus.name, 'Lipsana'); assert.equal(targetGenus.name, 'Physiphora')
   assert.equal(getNode.get(sourceGenus.parent_id).parent_id, getNode.get(targetGenus.parent_id).parent_id)
-  const headers = { 'User-Agent': 'EvoAtlas/0.21 (https://github.com/dajiaohuang/evo; genus synonym verification)' }
+  const headers = { 'User-Agent': 'EvoAtlas/0.21 (https://github.com/WorldOfOrbcraft/evo; genus synonym verification)' }
   const entitiesUrl = 'https://www.wikidata.org/w/api.php?action=wbgetentities&format=json&props=claims&ids=Q21351820%7CQ14419252'
   const pageUrl = 'https://en.wikipedia.org/w/api.php?action=query&format=json&formatversion=2&prop=pageprops&ppprop=wikibase_item%7Cdisambiguation&redirects=1&titles=Lipsana_insulaepaschalis'
   const [entityResponse, pageResponse] = await Promise.all([fetch(entitiesUrl, { headers }), fetch(pageUrl, { headers })])

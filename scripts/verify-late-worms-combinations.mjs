@@ -8,7 +8,7 @@ const db=new DatabaseSync(root+'inventory.sqlite'),audit=new DatabaseSync('C:/Us
 try{
   const exclusions=readFileSync('C:/Users/dajiaohuang/.codex/evo-link-sources/page-audit-exclusions.json');checkPageAudit(audit,db,exclusions)
   const get=db.prepare('SELECT id,name,rank,parent_id FROM nodes WHERE id=?'),rows=[]
-  const headers={'User-Agent':'EvoAtlas/0.21 (https://github.com/dajiaohuang/evo; marine taxon relationship verification)'}
+  const headers={'User-Agent':'EvoAtlas/0.21 (https://github.com/WorldOfOrbcraft/evo; marine taxon relationship verification)'}
   for(const [sourceId,targetId] of [['852YT','47H73'],['852ZL','852W8']]){
     const sourceNode=get.get(sourceId),targetNode=get.get(targetId),candidate=prior.candidates.find(c=>c.node===sourceId&&c.relatedTarget?.id===targetId);assert.ok(candidate)
     const records=[]

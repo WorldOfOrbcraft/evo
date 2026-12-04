@@ -18,7 +18,7 @@ try {
   for (let offset = 0; offset < ids.length; offset += 40) {
     const url = new URL('https://www.wikidata.org/w/api.php')
     for (const [key, value] of Object.entries({ action: 'wbgetentities', format: 'json', props: 'claims', ids: ids.slice(offset, offset + 40).join('|'), maxlag: '10' })) url.searchParams.set(key, value)
-    const response = await fetch(url, { headers: { 'User-Agent': 'EvoAtlas/0.21 (https://github.com/dajiaohuang/evo; candidate parent verification)' }, signal: AbortSignal.timeout(30000) })
+    const response = await fetch(url, { headers: { 'User-Agent': 'EvoAtlas/0.21 (https://github.com/WorldOfOrbcraft/evo; candidate parent verification)' }, signal: AbortSignal.timeout(30000) })
     assert.ok(response.ok); const data = await response.json(); assert.ok(!data.error); Object.assign(entities, data.entities)
   }
   const values = (id, prop = 'P225') => (entities[id]?.claims?.[prop] ?? []).filter(c => c.rank !== 'deprecated' && c.mainsnak?.snaktype === 'value').map(c => c.mainsnak.datavalue.value?.id ?? c.mainsnak.datavalue.value)
@@ -39,7 +39,7 @@ try {
       const exclusions = readFileSync('C:/Users/dajiaohuang/.codex/evo-link-sources/page-audit-exclusions.json')
       checkPageAudit(audit, db, exclusions)
       const sha = bytes => createHash('sha256').update(bytes).digest('hex')
-      const headers = { 'User-Agent': 'EvoAtlas/0.21 (https://github.com/dajiaohuang/evo; redirect candidate verification)' }
+      const headers = { 'User-Agent': 'EvoAtlas/0.21 (https://github.com/WorldOfOrbcraft/evo; redirect candidate verification)' }
       const targetUrl = new URL('https://www.wikidata.org/w/api.php')
       for (const [key, value] of Object.entries({ action: 'wbgetentities', format: 'json', props: 'claims', ids: [...new Set(candidates.map(row => row.item))].join('|'), maxlag: '10' })) targetUrl.searchParams.set(key, value)
       const response = await fetch(targetUrl, { headers, signal: AbortSignal.timeout(30000) }); assert.ok(response.ok)

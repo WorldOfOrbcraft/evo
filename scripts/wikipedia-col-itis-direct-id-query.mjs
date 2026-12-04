@@ -21,7 +21,7 @@ for(;batches<1000;batches++){
  const query=`SELECT ?id ?item ?rank ?col ?parentName ?article WHERE { VALUES ?id { ${ids.map(id=>JSON.stringify(id)).join(' ')} } ?item wdt:P815 ?id. OPTIONAL { ?item wdt:P105 ?rank } OPTIONAL { ?item wdt:P10585 ?col } OPTIONAL { ?item wdt:P171 ?parent. ?parent wdt:P225 ?parentName } OPTIONAL { ?article schema:about ?item; schema:isPartOf ?site. FILTER(REGEX(STR(?site), '^https://[a-z0-9-]+[.]wikipedia[.]org/$')) } }`
  let response
  for(let attempt=0;attempt<4;attempt++){
-  try{response=await fetch('https://query.wikidata.org/sparql',{method:'POST',body:new URLSearchParams({format:'json',query}),signal:AbortSignal.timeout(65000),headers:{'User-Agent':'EvoAtlas/0.21 (https://github.com/dajiaohuang/evo; taxonomy Wikipedia matching)'}})}catch(e){if(attempt===3)throw e;await new Promise(r=>setTimeout(r,5000*2**attempt));continue}
+  try{response=await fetch('https://query.wikidata.org/sparql',{method:'POST',body:new URLSearchParams({format:'json',query}),signal:AbortSignal.timeout(65000),headers:{'User-Agent':'EvoAtlas/0.21 (https://github.com/WorldOfOrbcraft/evo; taxonomy Wikipedia matching)'}})}catch(e){if(attempt===3)throw e;await new Promise(r=>setTimeout(r,5000*2**attempt));continue}
   if(response.ok||![429,500,502,503,504].includes(response.status)||attempt===3)break
   const retry=Number(response.headers.get('retry-after'));if(retry>30){const deadline=new Date(Date.now()+retry*1000).toISOString();db.prepare("INSERT OR REPLACE INTO meta VALUES('wikidata_not_before',?)").run(deadline);throw Error(`Wikidata requested retry after ${retry}s, until ${deadline}`)}
   await response.body?.cancel();await new Promise(r=>setTimeout(r,Math.max(5000*2**attempt,retry*1000||0)))

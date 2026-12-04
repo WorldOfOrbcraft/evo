@@ -16,10 +16,10 @@ assert.ok(existsSync(join(build, 'higher-search/manifest.json')), 'Missing revie
 const sourceCommit = git('-C', work, 'rev-parse', 'HEAD')
 assert.match(sourceCommit, /^[a-f0-9]{40}$/)
 assert.equal(git('-C', work, 'status', '--porcelain'), '', 'UI source checkout must be clean and committed')
-assert.equal(git('ls-remote', '--heads', 'https://github.com/dajiaohuang/evo.git', 'refs/heads/evo-wikipedia-data').split(/\s+/)[0], dataCommit, 'Data branch changed')
+assert.equal(git('ls-remote', '--heads', 'https://github.com/WorldOfOrbcraft/evo.git', 'refs/heads/evo-wikipedia-data').split(/\s+/)[0], dataCommit, 'Data branch changed')
 const catalogue = readFileSync(resolve(manifestArg)), manifest = JSON.parse(catalogue)
 assert.equal(manifest.releaseAlias, 'COL26.8'); assert.equal(manifest.contentMode, 'links-only')
-const publishedManifest = await fetch(`https://raw.githubusercontent.com/dajiaohuang/evo/${dataCommit}/manifest.json`, { signal: AbortSignal.timeout(30000) })
+const publishedManifest = await fetch(`https://raw.githubusercontent.com/WorldOfOrbcraft/evo/${dataCommit}/manifest.json`, { signal: AbortSignal.timeout(30000) })
 assert.ok(publishedManifest.ok, 'Published catalogue manifest unavailable')
 assert.equal(sha(Buffer.from(await publishedManifest.arrayBuffer())), sha(catalogue), 'Published catalogue manifest differs from reviewed data')
 const prior = JSON.parse(readFileSync(join(old, 'deployment-artifact.json'), 'utf8'))
@@ -52,7 +52,7 @@ execFileSync('rtk', ['proxy', 'tar', '-czf', archive, '-C', staged, 'evo'], { st
 const data = readFileSync(archive), digest = sha(data), tag = 'vercel-ui-' + sourceCommit.slice(0, 12) + '-' + digest.slice(0, 8)
 descriptor.sourceCommit = sourceCommit; descriptor.releaseTargetCommit = sourceCommit; descriptor.packagedAt = new Date().toISOString()
 delete descriptor.deployedAt
-descriptor.overlay = { ...descriptor.overlay, url: `https://github.com/dajiaohuang/evo/releases/download/${tag}/evo-ui-overlay.tar.gz`, sha256: digest, bytes: data.length, files, unpackedBytes, catalogueManifestSha256: sha(catalogue), catalogueStats: manifest.stats, catalogueOrigin: `https://raw.githubusercontent.com/dajiaohuang/evo/${dataCommit}/` }
+descriptor.overlay = { ...descriptor.overlay, url: `https://github.com/WorldOfOrbcraft/evo/releases/download/${tag}/evo-ui-overlay.tar.gz`, sha256: digest, bytes: data.length, files, unpackedBytes, catalogueManifestSha256: sha(catalogue), catalogueStats: manifest.stats, catalogueOrigin: `https://raw.githubusercontent.com/WorldOfOrbcraft/evo/${dataCommit}/` }
 writeFileSync(join(output, 'deployment-artifact.json'), JSON.stringify(descriptor, null, 2) + '\n', { flag: 'wx' })
 writeFileSync(join(output, 'receipt.json'), JSON.stringify({ sourceCommit, dataCommit, tag, archive, sha256: digest, bytes: data.length, files, unpackedBytes, catalogueManifestSha256: sha(catalogue) }, null, 2) + '\n', { flag: 'wx' })
 console.log(JSON.stringify({ sourceCommit, dataCommit, tag, sha256: digest, bytes: data.length, files }))

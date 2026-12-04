@@ -8,7 +8,7 @@ assert.ok(['kingdom', 'phylum', 'class', 'order', 'authorship', 'inexact', 'name
 const bytes = readFileSync(root + `cross-${group}-unkeyed-candidates-evidence.json`)
 const evidence = JSON.parse(bytes), items = {}, pages = {}
 const request = async url => {
-  const response = await fetch(url, { headers: { 'User-Agent': 'EvoAtlas/0.21 (https://github.com/dajiaohuang/evo; taxon identity checks)' }, signal: AbortSignal.timeout(30000) })
+  const response = await fetch(url, { headers: { 'User-Agent': 'EvoAtlas/0.21 (https://github.com/WorldOfOrbcraft/evo; taxon identity checks)' }, signal: AbortSignal.timeout(30000) })
   assert.ok(response.ok, `${url.hostname}: HTTP ${response.status}`)
   const data = await response.json(); assert.ok(!data.error, JSON.stringify(data.error)); return data
 }

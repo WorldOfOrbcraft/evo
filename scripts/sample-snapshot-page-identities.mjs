@@ -8,7 +8,7 @@ try{
   for(const group of [keyed,unkeyed]) for(let offset=0;offset<group.length;offset+=50){
     const selected=group.slice(offset,offset+50),u=new URL('https://en.wikipedia.org/w/api.php')
     for(const [k,v] of Object.entries({action:'query',format:'json',formatversion:'2',prop:'pageprops',ppprop:'wikibase_item|disambiguation',redirects:'1',titles:[...new Set(selected.map(r=>r.title))].join('|'),maxlag:'10'}))u.searchParams.set(k,v)
-    const response=await fetch(u,{headers:{'User-Agent':'EvoAtlas/0.21 (https://github.com/dajiaohuang/evo; snapshot page identity sample)'},signal:AbortSignal.timeout(30000)});assert.ok(response.ok);const data=await response.json();assert.ok(!data.error,JSON.stringify(data.error))
+    const response=await fetch(u,{headers:{'User-Agent':'EvoAtlas/0.21 (https://github.com/WorldOfOrbcraft/evo; snapshot page identity sample)'},signal:AbortSignal.timeout(30000)});assert.ok(response.ok);const data=await response.json();assert.ok(!data.error,JSON.stringify(data.error))
     const aliases=new Map([...(data.query.normalized??[]),...(data.query.redirects??[])].map(r=>[r.from,r.to])),pages=new Map(data.query.pages.map(p=>[p.title,p]))
     for(const row of selected){let title=row.title,seen=new Set;while(aliases.has(title)&&!seen.has(title)){seen.add(title);title=aliases.get(title)}const page=pages.get(title),actual=page?.pageprops?.wikibase_item??null,status=!page||page.missing?'missing':Object.hasOwn(page.pageprops??{},'disambiguation')?'disambiguation':row.kind==='keyed'&&row.item!==`https://www.wikidata.org/entity/${actual}`?'identity-conflict':'available';results.push({...row,targetTitle:title,actualItem:actual,liveStatus:status})}
   }

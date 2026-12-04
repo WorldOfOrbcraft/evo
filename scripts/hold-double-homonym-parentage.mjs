@@ -12,7 +12,7 @@ try {
   const specs = [{ node: '5XHCQ', item: 'Q22113012', parent: 'Q659774', grandparent: 'Q386535', grandName: 'Scorpaenidae', grandCol: 'KVS3K', anchor: 'KVT2H', other: '5XHD2' }, { node: '7TBGG', item: 'Q17258493', parent: 'Q7690222', grandparent: 'Q12336690', grandName: 'Splachnaceae', grandCol: null, anchor: '9JGGL', other: '9MN9S' }]
   const url = new URL('https://www.wikidata.org/w/api.php')
   for (const [key, value] of Object.entries({ action: 'wbgetentities', format: 'json', props: 'claims', ids: specs.flatMap(s => [s.parent, s.grandparent]).join('|'), maxlag: '10' })) url.searchParams.set(key, value)
-  const response = await fetch(url, { headers: { 'User-Agent': 'EvoAtlas/0.21 (https://github.com/dajiaohuang/evo; parent taxon checks)' }, signal: AbortSignal.timeout(30000) })
+  const response = await fetch(url, { headers: { 'User-Agent': 'EvoAtlas/0.21 (https://github.com/WorldOfOrbcraft/evo; parent taxon checks)' }, signal: AbortSignal.timeout(30000) })
   assert.ok(response.ok); const data = await response.json(); assert.ok(!data.error)
   const values = (id, prop) => (data.entities[id]?.claims?.[prop] ?? []).filter(c => c.rank !== 'deprecated' && c.mainsnak?.snaktype === 'value').map(c => c.mainsnak.datavalue.value?.id ?? c.mainsnak.datavalue.value)
   const node = db.prepare('SELECT id,name,rank,parent_id FROM nodes WHERE id=?')

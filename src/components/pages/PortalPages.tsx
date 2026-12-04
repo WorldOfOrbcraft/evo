@@ -161,7 +161,7 @@ export function AboutPage({ onNavigate }: PortalPageProps) {
         <h1>{t('A small atlas that shows its seams.')}</h1>
         <p>{t('Evo Atlas is a static, bilingual, source-aware learning and research interface. It does not claim to cover all life, and it never treats missing fossil rows as biological absence.')}</p>
         <div className="portal-actions">
-          <a className="button button--primary" href="https://github.com/dajiaohuang/evo" target="_blank" rel="noreferrer">{t('View source on GitHub')} ↗</a>
+          <a className="button button--primary" href="https://github.com/WorldOfOrbcraft/evo" target="_blank" rel="noreferrer">{t('View source on GitHub')} ↗</a>
           <button className="button button--ghost" onClick={() => onNavigate('info', { tab: 'science' })}>{t('Read methods')}</button>
         </div>
       </header>
@@ -174,13 +174,13 @@ export function AboutPage({ onNavigate }: PortalPageProps) {
       <section className="portal-section portal-community">
         <div className="portal-section__heading"><span>02</span><div><small>{t('Open collaboration')}</small><h2>{t('Review, reproduce, correct')}</h2></div></div>
         <div className="community-links">
-          <a href="https://github.com/dajiaohuang/evo/blob/main/CONTRIBUTING.md" target="_blank" rel="noreferrer"><strong>{t('Contributing guide')}</strong><span>{t('Code, content and translation paths')}</span></a>
-          <a href="https://github.com/dajiaohuang/evo/blob/main/docs/species-dossier-standard.md" target="_blank" rel="noreferrer"><strong>{t('Content and source standards')}</strong><span>{t('Source identity, scope and limitations')}</span></a>
-          <a href="https://github.com/dajiaohuang/evo/blob/main/ROADMAP.md" target="_blank" rel="noreferrer"><strong>{t('Public roadmap')}</strong><span>{t('Vertical slices before breadth')}</span></a>
+          <a href="https://github.com/WorldOfOrbcraft/evo/blob/main/CONTRIBUTING.md" target="_blank" rel="noreferrer"><strong>{t('Contributing guide')}</strong><span>{t('Code, content and translation paths')}</span></a>
+          <a href="https://github.com/WorldOfOrbcraft/evo/blob/main/docs/species-dossier-standard.md" target="_blank" rel="noreferrer"><strong>{t('Content and source standards')}</strong><span>{t('Source identity, scope and limitations')}</span></a>
+          <a href="https://github.com/WorldOfOrbcraft/evo/blob/main/ROADMAP.md" target="_blank" rel="noreferrer"><strong>{t('Public roadmap')}</strong><span>{t('Vertical slices before breadth')}</span></a>
           {isPagesPreview
             ? <span className="community-link community-link--locked" aria-disabled="true"><strong>{t('Release history')}</strong><span>{language === 'zh' ? '完整发布历史请使用完整版 Web。' : 'The complete release history is available in the full Web edition.'}</span></span>
             : <a href={`${staticBase}datasets/`}><strong>{t('Release history')}</strong><span>{t('Versioned datasets and machine-readable artifacts')}</span></a>}
-          <a href="https://github.com/dajiaohuang/evo/blob/main/DATA_LICENSES.md" target="_blank" rel="noreferrer"><strong>{t('Data and content licenses')}</strong><span>{t('Source-specific rights and redistribution boundaries')}</span></a>
+          <a href="https://github.com/WorldOfOrbcraft/evo/blob/main/DATA_LICENSES.md" target="_blank" rel="noreferrer"><strong>{t('Data and content licenses')}</strong><span>{t('Source-specific rights and redistribution boundaries')}</span></a>
           <a href={buildEvidenceIssueUrl()} target="_blank" rel="noreferrer"><strong>{t('Report an evidence issue')}</strong><span>{t('Version and page context are prefilled')}</span></a>
         </div>
       </section>

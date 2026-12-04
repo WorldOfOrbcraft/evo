@@ -12,7 +12,7 @@ const nodeId = 'VPHL5', item = 'https://www.wikidata.org/entity/Q543759', target
 async function query(base, params) {
   const url = new URL(base)
   for (const [key, value] of Object.entries(params)) url.searchParams.set(key, value)
-  const response = await fetch(url, { headers: { 'User-Agent': 'EvoAtlas/0.21 (https://github.com/dajiaohuang/evo; taxon identity verification)' }, signal: AbortSignal.timeout(30000) })
+  const response = await fetch(url, { headers: { 'User-Agent': 'EvoAtlas/0.21 (https://github.com/WorldOfOrbcraft/evo; taxon identity verification)' }, signal: AbortSignal.timeout(30000) })
   if (!response.ok) throw new Error(`Metadata HTTP ${response.status}`)
   const data = await response.json(); if (data.error) throw new Error(JSON.stringify(data.error)); return data
 }

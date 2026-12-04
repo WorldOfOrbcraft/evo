@@ -31,7 +31,7 @@ try {
     for(const row of work){const observation=recent.get(row.url,locale,row.title,kind,cutoff),result=observation&&classifyCachedPage(observation,row.item);if(result)cached.set(row.rowid,{result,observation})}
     const pending=work.filter(row=>!cached.has(row.rowid));let data
     if(pending.length){const url=new URL(`https://${locale}.wikipedia.org/w/api.php`);url.search=new URLSearchParams({action:'query',prop:'pageprops',ppprop:'wikibase_item|disambiguation',titles:[...new Set(pending.map(r=>r.title))].join('|'),redirects:'1',format:'json',formatversion:'2',maxlag:'5'})
-      const response=await fetch(url,{headers:{'User-Agent':'EvoAtlas/0.21 (https://github.com/dajiaohuang/evo; link identity and availability audit)'},signal:AbortSignal.timeout(60000)})
+      const response=await fetch(url,{headers:{'User-Agent':'EvoAtlas/0.21 (https://github.com/WorldOfOrbcraft/evo; link identity and availability audit)'},signal:AbortSignal.timeout(60000)})
       if(response.status===429||response.status===503){const value=response.headers.get('retry-after'),seconds=Math.max(60,value&&/^\d+$/.test(value)?Number(value):120);console.log(JSON.stringify({status:'backoff',locale,http:response.status,seconds}));await new Promise(resolve=>setTimeout(resolve,seconds*1000));continue}
       if(!response.ok)throw new Error(`HTTP ${response.status}; retry-after ${response.headers.get('retry-after') ?? 'unknown'}; checkpoint retained`)
       data=await response.json();if(data.error?.code==='maxlag'){console.log(JSON.stringify({status:'backoff',locale,code:'maxlag',seconds:60}));await new Promise(resolve=>setTimeout(resolve,60000));continue}assert.ok(!data.error,JSON.stringify(data.error))}

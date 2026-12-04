@@ -122,7 +122,7 @@
   "rewrites": [
     {
       "source": "/evo/wikipedia/col/:path*",
-      "destination": "https://raw.githubusercontent.com/dajiaohuang/evo/evo-wikipedia-data/:path*"
+      "destination": "https://raw.githubusercontent.com/WorldOfOrbcraft/evo/evo-wikipedia-data/:path*"
     },
     {
       "source": "/evo/404.html",

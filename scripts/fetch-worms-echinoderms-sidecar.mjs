@@ -171,7 +171,7 @@ async function fetchBatch(url, expectedResults) {
       const response = await fetch(url, {
         headers: {
           accept: 'application/json',
-          'user-agent': 'Evo-Atlas-WoRMS-exact-crosswalk/1.0 (+https://github.com/dajiaohuang/evo)',
+          'user-agent': 'Evo-Atlas-WoRMS-exact-crosswalk/1.0 (+https://github.com/WorldOfOrbcraft/evo)',
         },
       })
       const bytes = Buffer.from(await response.arrayBuffer())

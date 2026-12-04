@@ -9,7 +9,7 @@ const candidates = [
   { node: '52F', source: 'Danubitaceae', sourceItem: 'Q5221281', target: 'Danubitoidea', targetItem: 'Q139499030', parentItem: 'Q1054661' },
   { node: '622P5', source: 'Otocerataceae', sourceItem: 'Q7108915', target: 'Otoceratoidea', targetItem: 'Q35075994', parentItem: 'Q7108916' },
 ]
-const fetchJson = async url => { const r = await fetch(url, { headers: { 'User-Agent': 'EvoAtlas/0.21 (https://github.com/dajiaohuang/evo; taxon relationship checks)' }, signal: AbortSignal.timeout(30000) }); assert.ok(r.ok); const d = await r.json(); assert.ok(!d.error); return d }
+const fetchJson = async url => { const r = await fetch(url, { headers: { 'User-Agent': 'EvoAtlas/0.21 (https://github.com/WorldOfOrbcraft/evo; taxon relationship checks)' }, signal: AbortSignal.timeout(30000) }); assert.ok(r.ok); const d = await r.json(); assert.ok(!d.error); return d }
 try {
   const exclusions = readFileSync('C:/Users/dajiaohuang/.codex/evo-link-sources/page-audit-exclusions.json'); checkPageAudit(audit, db, exclusions)
   const sample = readFileSync(root + 'unlinked-live-wikipedia-sitelinks-spread-sample.json'), sampled = JSON.parse(sample)
