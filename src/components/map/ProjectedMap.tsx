@@ -5,7 +5,6 @@ import { pickMapPath, pickScreenPoint } from '@dajiaohuang/orbcraft/overlays'
 import { MapPopup } from '@dajiaohuang/orbcraft/react/popup'
 import { mountMapView, resizeViewportCanvas, type MapViewFrame } from '@dajiaohuang/orbcraft/view'
 import type { MapViewState } from '../../types'
-import type { FossilMarkerMode } from '../../store/mapSlice'
 import type { RuntimePaleotopographyCollection, RuntimePaleotopographyFrame } from '../../data-client/types'
 import { ATLAS_ZOOM_LIMITS, createMapProjection, normalizeMapView, type MapProjectionId } from '../../utils/mapProjection'
 import { useI18n } from '../../i18n'
@@ -25,10 +24,8 @@ interface Props {
   panelsVisible: boolean
   onTogglePanels: () => void
   shapes: MapShape[]
-  fossils: MapPoint[]
   observations: MapPoint[]
   nodePoints?: MapPoint[]
-  markerMode: FossilMarkerMode
   onSelect: (point: MapPoint) => void
   terrain?: { collection: RuntimePaleotopographyCollection; frame: RuntimePaleotopographyFrame }
   onTerrainStatus: (status: 'loading' | 'ready' | 'error', error?: string) => void
@@ -44,7 +41,7 @@ function sameView(left: MapViewState, right: MapViewState) {
   return left.zoom === right.zoom && left.center[0] === right.center[0] && left.center[1] === right.center[1]
 }
 
-export function ProjectedMap({ timeInteracting = false, projectionId, view, onViewChange, onProjectionChange, panelsVisible, onTogglePanels, shapes, fossils, observations, nodePoints = NO_NODE_POINTS, markerMode, onSelect, terrain, onTerrainStatus }: Props) {
+export function ProjectedMap({ timeInteracting = false, projectionId, view, onViewChange, onProjectionChange, panelsVisible, onTogglePanels, shapes, observations, nodePoints = NO_NODE_POINTS, onSelect, terrain, onTerrainStatus }: Props) {
   const { t, number, language } = useI18n()
   const hostRef = useRef<HTMLDivElement>(null)
   const canvasRef = useRef<HTMLCanvasElement>(null)
@@ -61,7 +58,7 @@ export function ProjectedMap({ timeInteracting = false, projectionId, view, onVi
   const latestInputTime = useRef(0)
   const hoverSequence = useRef(0)
   const hasTerrain = Boolean(terrain)
-  const vectorWorker = useMapVectorWorker(!hasTerrain && !fossils.length, (frame, snapshot) => {
+  const vectorWorker = useMapVectorWorker(!hasTerrain, (frame, snapshot) => {
     const canvas = canvasRef.current
     const context = canvas?.getContext('2d')
     if (!canvas || !context) { frame.bitmap.close(); return false }
@@ -72,8 +69,7 @@ export function ProjectedMap({ timeInteracting = false, projectionId, view, onVi
     context.drawImage(frame.bitmap, 0, 0); frame.bitmap.close()
     context.setTransform(snapshot.ratio, 0, 0, snapshot.ratio, 0, 0)
     const projection = createMapProjection(snapshot.projectionId, snapshot.camera, snapshot.size)
-    const points = paintMapPoints(context, projection, NO_NODE_POINTS, snapshot.observations, snapshot.nodePoints, markerMode,
-      count => t('{count} sampled occurrences', { count }))
+    const points = paintMapPoints(context, projection, snapshot.observations, snapshot.nodePoints)
     hitsRef.current = { points, shapes: [] }
     const elapsed = performance.now() - started
     recordFrame(canvas, snapshot.camera, snapshot.projectionId, points.length, snapshot.nodePoints.length, elapsed,
@@ -127,8 +123,7 @@ export function ProjectedMap({ timeInteracting = false, projectionId, view, onVi
     const started = performance.now()
     const geometry = paintMapGeometry(context, shapes, projection, size, ratio, preview ? Math.ceil(camera.zoom) : null, hasTerrain)
     const pointStart = performance.now()
-    const points = paintMapPoints(context, projection, fossils, observations, nodePoints, markerMode,
-      count => t('{count} sampled occurrences', { count }))
+    const points = paintMapPoints(context, projection, observations, nodePoints)
     hitsRef.current = { points, shapes: geometry.hits.map(hit => {
       const shape = shapes[hit.index]
       return { path: hit.path, shape, line: true, fill: Boolean(shape.fill), width: shape.width }
@@ -223,7 +218,7 @@ export function ProjectedMap({ timeInteracting = false, projectionId, view, onVi
   }, [view, projectionId])
   useLayoutEffect(() => {
     mapViewRef.current?.invalidate()
-  }, [projectionId, shapes, timeInteracting, fossils, observations, nodePoints, markerMode, hasTerrain, t, vectorWorker.active, quality])
+  }, [projectionId, shapes, timeInteracting, observations, nodePoints, hasTerrain, vectorWorker.active, quality])
 
   return <div className="projected-map">
     <div className="projected-map__viewport" ref={hostRef}>

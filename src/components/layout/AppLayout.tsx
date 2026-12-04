@@ -48,12 +48,7 @@ export function AppLayout({ map, tree, timeline, details }: AppLayoutProps) {
       <div className="app-layout__details">{details}</div>
       <div
         className="app-layout__map"
-        onDoubleClick={(e) => {
-          const el = e.target as HTMLElement
-          if (!el.closest('.leaflet-interactive') && !el.closest('.leaflet-control')) {
-            setFullscreen(fullscreen === 'map' ? null : 'map')
-          }
-        }}
+        onDoubleClick={() => setFullscreen(fullscreen === 'map' ? null : 'map')}
       >
         {map}
         {fullscreen === 'map' && (

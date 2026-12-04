@@ -79,10 +79,6 @@ a:focus-visible {
   border-radius: 3px;
 }
 
-.leaflet-container {
-  background: #07171c !important;
-}
-
 @keyframes spin {
   to { transform: rotate(360deg); }
 }
