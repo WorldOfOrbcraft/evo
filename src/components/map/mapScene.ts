@@ -1,8 +1,6 @@
 import type { GeoPermissibleObjects } from 'd3'
-import type { PaleogeographyLayerId, PaleogeographyLayers, FossilOccurrence, CaoObservationRecord } from '../../types'
+import type { PaleogeographyLayerId, PaleogeographyLayers, CaoObservationRecord } from '../../types'
 import type { RuntimeMapObservationDataset } from '../../data-client/types'
-import type { CoordinateMode } from '../../utils/spatial'
-import { getSpatialPosition } from '../../utils/spatial'
 import { reconstructedObservationPosition } from '../../utils/caoObservations'
 import { sphericalMapCollection } from '@dajiaohuang/orbcraft'
 
@@ -25,7 +23,6 @@ export interface MapPoint {
   radius: number
   opacity: number
   label: string
-  occurrence?: FossilOccurrence
   observation?: { record: CaoObservationRecord; descriptor: RuntimeMapObservationDataset }
 }
 
@@ -64,22 +61,6 @@ export function vectorShapes(layers: PaleogeographyLayers | null, enabled: reado
       }
       return { geometry, ...(styles[type ?? ''] ?? { stroke: '#83969e', width: 1, dash: [3, 4] }), opacity: .9, label: [label, polarity ? t('GPlates polarity: {polarity}', { polarity: t(polarity) }) : null].filter(Boolean).join(' · ') }
     })
-  })
-}
-
-export function fossilPoints(records: FossilOccurrence[], mode: CoordinateMode, highlighted: readonly string[], t: Translate): MapPoint[] {
-  const ids = new Set(highlighted)
-  return records.flatMap((record) => {
-    const position = getSpatialPosition(record, mode)
-    if (position.mode !== mode) return []
-    const selected = ids.has(record.oid)
-    return [{
-      position: [position.lng, position.lat] as [number, number],
-      color: selected ? '#ffd700' : '#58a6ff', radius: selected ? 7 : 4,
-      opacity: selected ? 1 : ids.size ? .12 : .6,
-      label: `${record.tna || record.idn || t('Unresolved identification')} · ${record.eag.toFixed(1)}–${record.lag.toFixed(1)} Ma`,
-      occurrence: record,
-    }]
   })
 }
 
