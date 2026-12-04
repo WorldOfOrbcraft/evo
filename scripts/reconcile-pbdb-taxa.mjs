@@ -1,3 +1,4 @@
+import './require-local-data.mjs'
 import { createHash } from 'node:crypto'
 import { createReadStream, statSync, writeFileSync } from 'node:fs'
 import { createInterface } from 'node:readline'

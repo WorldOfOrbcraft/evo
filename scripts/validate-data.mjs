@@ -1,3 +1,4 @@
+import './require-local-data.mjs'
 import Ajv2020 from 'ajv/dist/2020.js'
 import { createHash } from 'node:crypto'
 import { existsSync, readFileSync } from 'node:fs'

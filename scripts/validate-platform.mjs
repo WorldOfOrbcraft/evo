@@ -1,3 +1,4 @@
+import './require-local-data.mjs'
 import { validatePlatform } from './platform-validation-lib.mjs'
 
 const scope = process.argv[2] ?? 'all'

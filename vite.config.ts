@@ -1,19 +1,45 @@
-import { readFileSync } from 'node:fs'
-import { defineConfig } from 'vite'
+import { existsSync, readFileSync } from 'node:fs'
+import { defineConfig, type ProxyOptions } from 'vite'
 import react from '@vitejs/plugin-react'
 import { VitePWA } from 'vite-plugin-pwa'
 import { applicationDataPlugin } from './scripts/application-data.mjs'
 
 import { hostedApplicationData } from './scripts/hosted-application-data.mjs'
 
-function datasetVersionFor(hosted: boolean): string {
-  return JSON.parse(readFileSync(hosted ? 'hosted-data.json' : 'data/manifest.json', 'utf8')).datasetVersion
+type HostedRelease = { origin: string; datasetVersion: string; offlineCore: { url: string; revision: string }[] }
+
+// The development server has no deployment rewrites, so the requests that
+// production forwards to the hosted data origin are proxied there instead.
+// Paths that `public/` already serves locally stay local.
+function hostedDataProxy(origin: string): Record<string, ProxyOptions> {
+  const rewrites: { source: string; destination: string }[] = JSON.parse(readFileSync('vercel.json', 'utf8')).rewrites ?? []
+  const proxy: Record<string, ProxyOptions> = {}
+  for (const { source, destination } of rewrites) {
+    if (!source.startsWith('/evo/') || !destination.startsWith(origin + '/')) continue
+    const prefix = source.split(':path*')[0]
+    const remote = destination.slice(origin.length).split(':path*')[0]
+    if (prefix.slice('/evo'.length) !== remote) continue
+    if (existsSync('public' + (remote.endsWith('/') ? remote.slice(0, -1) : remote))) continue
+    proxy[prefix] = { target: origin, changeOrigin: true, rewrite: path => path.slice('/evo'.length) }
+  }
+  return proxy
 }
 
-export default defineConfig(({ mode }) => {
+export default defineConfig(({ mode, command }) => {
   const nativeBuild = mode === 'mobile'
   const hosted = mode === 'hosted'
-  const datasetVersion = datasetVersionFor(hosted)
+  const localData = existsSync('data/manifest.json')
+  if (nativeBuild && !localData) {
+    throw new Error('Mobile builds bundle application data from data/, which is not in this checkout. Restore data/ locally, or build the hosted web application instead.')
+  }
+  // Application data is published separately. Without a local data/ directory
+  // every mode reads it from the hosted origin, exactly as `--mode hosted` does.
+  const hostedData = hosted || !localData
+  const release: HostedRelease | null = hostedData ? JSON.parse(readFileSync('hosted-data.json', 'utf8')) : null
+  const datasetVersion: string = release?.datasetVersion ?? JSON.parse(readFileSync('data/manifest.json', 'utf8')).datasetVersion
+  if (release && !hosted) {
+    console.warn(`[evo] data/ is absent: using hosted application data ${release.datasetVersion} from ${release.origin}${command === 'serve' ? ' (proxied by the development server)' : ''}.`)
+  }
 
   return {
     define: {
@@ -21,7 +47,7 @@ export default defineConfig(({ mode }) => {
     },
     publicDir: nativeBuild || hosted ? false : 'public',
     plugins: [
-      hosted ? hostedApplicationData(process.cwd()) : applicationDataPlugin(process.cwd()),
+      hostedData ? hostedApplicationData(process.cwd()) : applicationDataPlugin(process.cwd()),
       react(),
       VitePWA({
         disable: nativeBuild,
@@ -47,8 +73,8 @@ export default defineConfig(({ mode }) => {
           clientsClaim: true,
           importScripts: ['cache-lifecycle.js'],
           maximumFileSizeToCacheInBytes: Number.MAX_SAFE_INTEGER,
-          additionalManifestEntries: hosted ? JSON.parse(readFileSync('hosted-data.json', 'utf8')).offlineCore : [],
-          globPatterns: ['**/*.{html,css,svg}', 'assets/index-*.js', 'assets/rolldown-runtime-*.js', 'assets/vendor~index-*.js', 'assets/vendor~index~*.js', 'assets/vendor~workbox-window*.js', ...(hosted ? [] : [`data/releases/${datasetVersion}/core/*.json.gz`])],
+          additionalManifestEntries: release?.offlineCore ?? [],
+          globPatterns: ['**/*.{html,css,svg}', 'assets/index-*.js', 'assets/rolldown-runtime-*.js', 'assets/vendor~index-*.js', 'assets/vendor~index~*.js', 'assets/vendor~workbox-window*.js', ...(hostedData ? [] : [`data/releases/${datasetVersion}/core/*.json.gz`])],
           navigateFallback: '/evo/index.html',
           navigateFallbackDenylist: [/^\/evo\/.+/],
           cleanupOutdatedCaches: true,
@@ -91,6 +117,7 @@ export default defineConfig(({ mode }) => {
     ],
     base: nativeBuild ? './' : '/evo/',
     server: {
+      ...(release && command === 'serve' ? { proxy: hostedDataProxy(release.origin) } : {}),
       watch: {
         // Reader pages consume generated data. Watching the entire authoring
         // corpus and source archives creates hundreds of thousands of watchers.
@@ -98,7 +125,7 @@ export default defineConfig(({ mode }) => {
       },
     },
     build: {
-      ...(hosted ? { target: 'esnext' } : {}),
+      ...(hostedData ? { target: 'esnext' } : {}),
       manifest: true,
       rolldownOptions: {
         output: {

@@ -1,3 +1,4 @@
+import './require-local-data.mjs'
 import { mkdirSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { flattenTree, readJson, rootDir } from './data-lib.mjs'
