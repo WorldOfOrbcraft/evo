@@ -12,7 +12,7 @@ try{
   assert.equal(node.name,'Verbascum × divaricatum');assert.equal(parent.name,'Verbascum');assert.ok(db.prepare('SELECT 1 FROM synonym_names WHERE node_id=? AND name=?').get(node.id,'Verbascum × pseudophoeniceum'))
   const candidates=proofRows.filter(r=>r.node===node.id&&r.kind==='synonym'&&r.item==='Q17748898'&&r.status==='available')
   const urls=candidates.map(r=>`https://${r.locale}.wikipedia.org/wiki/${encodeURIComponent(r.canonicalTitle.replaceAll(' ','_'))}`),chosen=preferredUrls(urls)[0],c=candidates.find(r=>`https://${r.locale}.wikipedia.org/wiki/${encodeURIComponent(r.canonicalTitle.replaceAll(' ','_'))}`===chosen);assert.ok(c)
-  const headers={'User-Agent':'EvoAtlas/0.21 (https://github.com/dajiaohuang/evo; hybrid synonym verification)'},itemUrl=new URL('https://www.wikidata.org/w/api.php'),pageUrl=new URL(`https://${c.locale}.wikipedia.org/w/api.php`)
+  const headers={'User-Agent':'EvoAtlas/0.21 (https://github.com/WorldOfOrbcraft/evo; hybrid synonym verification)'},itemUrl=new URL('https://www.wikidata.org/w/api.php'),pageUrl=new URL(`https://${c.locale}.wikipedia.org/w/api.php`)
   for(const [k,v] of Object.entries({action:'wbgetentities',format:'json',props:'claims',ids:'Q17748898|Q57051',maxlag:'10'}))itemUrl.searchParams.set(k,v)
   for(const [k,v] of Object.entries({action:'query',format:'json',formatversion:'2',prop:'pageprops',ppprop:'wikibase_item|disambiguation',redirects:'1',titles:c.matchedTitle,maxlag:'10'}))pageUrl.searchParams.set(k,v)
   const [ir,pr]=await Promise.all([fetch(itemUrl,{headers,signal:AbortSignal.timeout(30000)}),fetch(pageUrl,{headers,signal:AbortSignal.timeout(30000)})]);assert.ok(ir.ok&&pr.ok);const [items,pageData]=await Promise.all([ir.json(),pr.json()]);assert.ok(!items.error&&!pageData.error)

@@ -24,7 +24,7 @@ try {
     for (let offset = 0; offset < ids.length; offset += 40) {
       const url = new URL('https://www.wikidata.org/w/api.php')
       for (const [key, value] of Object.entries({ action: 'wbgetentities', format: 'json', props: 'claims', ids: ids.slice(offset, offset + 40).join('|'), maxlag: '10' })) url.searchParams.set(key, value)
-      const response = await fetch(url, { headers: { 'User-Agent': 'EvoAtlas/0.21 (https://github.com/dajiaohuang/evo; genus relationship verification)' }, signal: AbortSignal.timeout(30000) })
+      const response = await fetch(url, { headers: { 'User-Agent': 'EvoAtlas/0.21 (https://github.com/WorldOfOrbcraft/evo; genus relationship verification)' }, signal: AbortSignal.timeout(30000) })
       assert.ok(response.ok); const data = await response.json(); assert.ok(!data.error, JSON.stringify(data.error)); Object.assign(parentEntities, data.entities)
     }
   }
@@ -50,7 +50,7 @@ try {
     const relation = treeRelatedRedirects ? relatedTarget ? 'same-superfamily-other-node' : null : wikidataParents ? direct && row.sourceParents.includes(row.actualItem) ? 'wikidata-direct-parent-page' : null : wikidataSameParent ? direct && row.relationship === 'same-parent-rank-review' && closePrefix && row.targetCols.every(id => id === row.node || !known.get(id)) ? 'same-parent-rank-alternate' : null : direct && row.relationship === 'tree-parent' && current.parent_id && row.targetCols.includes(current.parent_id) ? 'tree-parent' : direct && row.relationship === 'same-parent-rank-review' && row.targetNames.some(name => similarTaxonNames(current.name, name)) && row.targetCols.every(id => id === row.node || !known.get(id)) ? 'same-parent-rank-alternate' : peerGenus ? 'same-epithet-other-genus' : null
     if (!relation || existing.get(row.node, targetItem, row.url) || heldUrl.get(row.node, row.url) || heldItem.get(row.node, targetItem) || badUrl.get(row.url) || badItem.get(row.url, targetItem)) continue
     if (wikidataParents || wikidataSameParent || treeRelatedRedirects) {
-      const headers={'User-Agent':'EvoAtlas/0.21 (https://github.com/dajiaohuang/evo; Wikidata parent verification)'}, u=new URL('https://www.wikidata.org/w/api.php'), w=new URL(`https://${row.locale}.wikipedia.org/w/api.php`)
+      const headers={'User-Agent':'EvoAtlas/0.21 (https://github.com/WorldOfOrbcraft/evo; Wikidata parent verification)'}, u=new URL('https://www.wikidata.org/w/api.php'), w=new URL(`https://${row.locale}.wikipedia.org/w/api.php`)
       for(const [k,v] of Object.entries({action:'wbgetentities',format:'json',props:'claims',ids:`${row.item}|${row.actualItem}`,maxlag:'10'}))u.searchParams.set(k,v)
       for(const [k,v] of Object.entries({action:'query',format:'json',formatversion:'2',prop:'pageprops',ppprop:'wikibase_item|disambiguation',redirects:'1',titles:row.title,maxlag:'10'}))w.searchParams.set(k,v)
       const [ur,wr]=await Promise.all([fetch(u,{headers,signal:AbortSignal.timeout(30000)}),fetch(w,{headers,signal:AbortSignal.timeout(30000)})]);assert.ok(ur.ok&&wr.ok);const [live,pages]=await Promise.all([ur.json(),wr.json()]);assert.ok(!live.error&&!pages.error)

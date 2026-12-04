@@ -14,7 +14,7 @@ for (const row of source.rows) {
     url.searchParams.set('name', taxon.scientificName)
     url.searchParams.set('rank', taxon.rank.toUpperCase())
     url.searchParams.set('strict', 'true')
-    const response = await fetch(url, { headers: { 'User-Agent': 'EvoAtlas/0.21 (https://github.com/dajiaohuang/evo; taxon authorship verification)' }, signal: AbortSignal.timeout(30000) })
+    const response = await fetch(url, { headers: { 'User-Agent': 'EvoAtlas/0.21 (https://github.com/WorldOfOrbcraft/evo; taxon authorship verification)' }, signal: AbortSignal.timeout(30000) })
     assert.ok(response.ok, `GBIF HTTP ${response.status}`)
     const data = await response.json()
     const value = { node: taxon.id, requested: taxon.scientificName, matchType: data.matchType, scientificName: data.scientificName ?? null, canonicalName: data.canonicalName ?? null, status: data.status ?? null, usageKey: data.usageKey ?? null, acceptedUsageKey: data.acceptedUsageKey ?? null, confidence: data.confidence ?? null }

@@ -47,7 +47,7 @@ for group in groups.values():
     target = group['target']
     if target not in cache:
         query = urllib.parse.urlencode({'name': target, 'strict': 'true'})
-        request = urllib.request.Request('https://api.gbif.org/v1/species/match?' + query, headers={'User-Agent': 'EvoAtlas/0.21 (https://github.com/dajiaohuang/evo; taxon metadata cross-check)'})
+        request = urllib.request.Request('https://api.gbif.org/v1/species/match?' + query, headers={'User-Agent': 'EvoAtlas/0.21 (https://github.com/WorldOfOrbcraft/evo; taxon metadata cross-check)'})
         with urllib.request.urlopen(request, timeout=30) as response:
             result = json.load(response)
         cache[target] = {key: result.get(key) for key in ('usageKey', 'scientificName', 'canonicalName', 'authorship', 'rank', 'status', 'matchType', 'confidence', 'kingdom', 'family')}

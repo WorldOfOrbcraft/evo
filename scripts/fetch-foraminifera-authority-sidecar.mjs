@@ -63,7 +63,7 @@ async function fetchBytes(url, retries = 5) {
   let lastError
   for (let attempt = 0; attempt <= retries; attempt += 1) {
     try {
-      const response = await fetch(url, { headers: { accept: 'application/json', 'user-agent': 'Evo-Atlas-Foraminifera-Authority/1.0 (+https://github.com/dajiaohuang/evo)' } })
+      const response = await fetch(url, { headers: { accept: 'application/json', 'user-agent': 'Evo-Atlas-Foraminifera-Authority/1.0 (+https://github.com/WorldOfOrbcraft/evo)' } })
       const bytes = Buffer.from(await response.arrayBuffer())
       if (!response.ok) {
         if ((response.status === 429 || response.status >= 500) && attempt < retries) {

@@ -58,7 +58,7 @@ try {
     grouped.get(row.node).push({ ...row, ancestor, targetUrl: url, targetItem: `https://www.wikidata.org/entity/${row.item}` })
   }
   const proposals = [...grouped.values()].map(rows => rows.find(row => row.targetUrl === preferredUrls(rows.map(value => value.targetUrl))[0]))
-  const headers = { 'User-Agent': 'EvoAtlas/0.21 (https://github.com/dajiaohuang/evo; ancestor page verification)' }, accepted = []
+  const headers = { 'User-Agent': 'EvoAtlas/0.21 (https://github.com/WorldOfOrbcraft/evo; ancestor page verification)' }, accepted = []
   for (const c of proposals) {
     const itemUrl = new URL('https://www.wikidata.org/w/api.php')
     for (const [key, value] of Object.entries({ action: 'wbgetentities', format: 'json', props: 'claims', ids: c.item, maxlag: '10' })) itemUrl.searchParams.set(key, value)

@@ -6,7 +6,7 @@ import { resolve } from 'node:path'
 const out = resolve('.git/evo-wikipedia-col26-8/sources/wikipedia-projects.json')
 assert.ok(!existsSync(out), 'Preserve the existing project inventory')
 const url = 'https://meta.wikimedia.org/w/api.php?action=sitematrix&format=json&formatversion=2&smtype=language&smlimit=max'
-const response = await fetch(url, { signal: AbortSignal.timeout(30000), headers: { 'User-Agent': 'EvoAtlas/0.21 (https://github.com/dajiaohuang/evo; Wikipedia project inventory)' } })
+const response = await fetch(url, { signal: AbortSignal.timeout(30000), headers: { 'User-Agent': 'EvoAtlas/0.21 (https://github.com/WorldOfOrbcraft/evo; Wikipedia project inventory)' } })
 if (!response.ok) throw new Error(`Wikimedia project inventory HTTP ${response.status}`)
 const bytes = Buffer.from(await response.arrayBuffer())
 const body = JSON.parse(bytes)

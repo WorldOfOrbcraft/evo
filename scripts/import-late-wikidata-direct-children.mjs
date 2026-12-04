@@ -13,7 +13,7 @@ try {
   const exclusions = readFileSync('C:/Users/dajiaohuang/.codex/evo-link-sources/page-audit-exclusions.json'); checkPageAudit(audit, db, exclusions)
   const node = db.prepare('SELECT id,name,rank,parent_id FROM nodes WHERE id=?'), existing = db.prepare('SELECT 1 FROM primary_related_candidates WHERE node_id=?'), exact = db.prepare('SELECT 1 FROM exact_source_synonym_links WHERE node_id=?')
   const rows = data.rows.filter(r => r.status === 'available' && r.item && r.claims?.names?.length && r.claims.parents.length && r.kind === 'accepted' && r.name === r.nodeInfo.name && !existing.get(r.node) && !exact.get(r.node) && !r.claims.colIds.includes(r.node))
-  const ids = [...new Set(rows.flatMap(r => [r.item, ...r.claims.parents]))].filter(id => /^Q\d+$/.test(id)), entities = {}, headers = { 'User-Agent': 'EvoAtlas/0.21 (https://github.com/dajiaohuang/evo; direct child verification)' }
+  const ids = [...new Set(rows.flatMap(r => [r.item, ...r.claims.parents]))].filter(id => /^Q\d+$/.test(id)), entities = {}, headers = { 'User-Agent': 'EvoAtlas/0.21 (https://github.com/WorldOfOrbcraft/evo; direct child verification)' }
   for (let i = 0; i < ids.length; i += 40) {
     const url = new URL('https://www.wikidata.org/w/api.php'); for (const [k,v] of Object.entries({ action: 'wbgetentities', format: 'json', props: 'claims', ids: ids.slice(i,i+40).join('|'), maxlag: '10' })) url.searchParams.set(k,v)
     const response = await fetch(url, { headers, signal: AbortSignal.timeout(30000) }); assert.ok(response.ok); const result = await response.json(); assert.ok(!result.error); Object.assign(entities, result.entities)

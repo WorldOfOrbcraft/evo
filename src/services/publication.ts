@@ -60,7 +60,7 @@ export function buildEvidenceIssueUrl(context: EvidenceIssueContext = {}): strin
     body,
     labels: 'evidence',
   })
-  return `https://github.com/dajiaohuang/evo/issues/new?${query}`
+  return `https://github.com/WorldOfOrbcraft/evo/issues/new?${query}`
 }
 
 export const registryEntityCount = manifest.records.registryEntities

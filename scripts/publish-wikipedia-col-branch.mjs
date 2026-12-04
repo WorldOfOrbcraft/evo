@@ -18,7 +18,7 @@ const repoArg = process.argv.indexOf('--repo')
 const repo = repoArg < 0 ? join(root, 'published-data') : resolve(process.argv[repoArg + 1] ?? '')
 const repoChild = relative(root, repo)
 assert.ok(repoChild && !isAbsolute(repoChild) && repoChild !== '..' && !repoChild.startsWith('..' + sep), 'Publication workspace must be in the matching workspace')
-const remote = 'https://github.com/dajiaohuang/evo.git'
+const remote = 'https://github.com/WorldOfOrbcraft/evo.git'
 const ref = 'refs/heads/evo-wikipedia-data'
 const git = (...args) => execFileSync('rtk', ['proxy', 'git', ...args], { encoding: 'utf8', maxBuffer: 16 * 1024 * 1024 }).trim()
 if (!existsSync(repo)) {

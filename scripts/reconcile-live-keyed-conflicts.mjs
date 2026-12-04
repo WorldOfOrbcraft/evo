@@ -18,7 +18,7 @@ try {
   const original=audit.prepare('SELECT rowid,* FROM jobs WHERE url=? AND item=?').get(url,item)
   assert.equal(result?.status,'identity-conflict'); assert.equal(result.actual_item,actual); assert.equal(original?.status,'snapshot-matched'); assert.equal(original.rowid,result.source_rowid)
   const api=new URL('https://en.wikipedia.org/w/api.php'); for(const [k,v] of Object.entries({action:'query',format:'json',formatversion:'2',prop:'pageprops',ppprop:'wikibase_item|disambiguation',redirects:'1',titles:title})) api.searchParams.set(k,v)
-  const response=await fetch(api,{headers:{'User-Agent':'EvoAtlas/0.21 (https://github.com/dajiaohuang/evo; identity audit)'},signal:AbortSignal.timeout(30000)}); assert.ok(response.ok)
+  const response=await fetch(api,{headers:{'User-Agent':'EvoAtlas/0.21 (https://github.com/WorldOfOrbcraft/evo; identity audit)'},signal:AbortSignal.timeout(30000)}); assert.ok(response.ok)
   const data=await response.json(); assert.ok(!data.error); const page=data.query.pages[0]; assert.equal(page.pageprops?.wikibase_item,actual); assert.equal(page.pageprops?.disambiguation,undefined)
   records.push({url,item,original,result,page:data.query})
  }

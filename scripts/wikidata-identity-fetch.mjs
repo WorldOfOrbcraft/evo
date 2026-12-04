@@ -3,7 +3,7 @@ export async function fetchWikidata(url) {
   for (let attempt = 0; attempt < 6; attempt++) {
     let response
     try {
-      response = await fetch(url, { headers: { 'User-Agent': 'EvoAtlas/0.21 (https://github.com/dajiaohuang/evo; taxon identity checks)' }, signal: AbortSignal.timeout(30000) })
+      response = await fetch(url, { headers: { 'User-Agent': 'EvoAtlas/0.21 (https://github.com/WorldOfOrbcraft/evo; taxon identity checks)' }, signal: AbortSignal.timeout(30000) })
     } catch (error) {
       if (attempt === 5) throw error
       await new Promise(resolve => setTimeout(resolve, 10000 * (attempt + 1)))

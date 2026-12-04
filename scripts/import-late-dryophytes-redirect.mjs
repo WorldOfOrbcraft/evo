@@ -8,7 +8,7 @@ try {
   const exclusions=readFileSync('C:/Users/dajiaohuang/.codex/evo-link-sources/page-audit-exclusions.json');checkPageAudit(audit,db,exclusions)
   const get=db.prepare('SELECT id,name,rank,parent_id FROM nodes WHERE id=?'),source=get.get('V2P5V'),target=get.get('37VNM')
   assert.equal(source.name,'Dryophytes leopardus');assert.equal(target.name,'Dryophytes japonicus');assert.equal(source.rank,'species');assert.equal(target.rank,'species');assert.equal(source.parent_id,target.parent_id);assert.ok(db.prepare('SELECT 1 FROM synonym_names WHERE node_id=? AND name=?').get(target.id,'Hyla japonica'))
-  const headers={'User-Agent':'EvoAtlas/0.21 (https://github.com/dajiaohuang/evo; redirect and taxon verification)'},u=new URL('https://www.wikidata.org/w/api.php'),w=new URL('https://ja.wikipedia.org/w/api.php')
+  const headers={'User-Agent':'EvoAtlas/0.21 (https://github.com/WorldOfOrbcraft/evo; redirect and taxon verification)'},u=new URL('https://www.wikidata.org/w/api.php'),w=new URL('https://ja.wikipedia.org/w/api.php')
   for(const [k,v] of Object.entries({action:'wbgetentities',format:'json',props:'claims|sitelinks',ids:'Q133269902|Q733704',maxlag:'10'}))u.searchParams.set(k,v)
   for(const [k,v] of Object.entries({action:'query',format:'json',formatversion:'2',prop:'pageprops',ppprop:'wikibase_item|disambiguation',redirects:'1',titles:'ヒガシニホンアマガエル',maxlag:'10'}))w.searchParams.set(k,v)
   const [ur,wr]=await Promise.all([fetch(u,{headers,signal:AbortSignal.timeout(30000)}),fetch(w,{headers,signal:AbortSignal.timeout(30000)})]);assert.ok(ur.ok&&wr.ok);const [entities,pages]=await Promise.all([ur.json(),wr.json()]);assert.ok(!entities.error&&!pages.error)

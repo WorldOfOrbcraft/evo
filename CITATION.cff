@@ -4,8 +4,8 @@ title: "Evo Atlas: Deep-Time Evolution and Evidence Explorer"
 type: software
 authors:
   - name: "dajiaohuang"
-repository-code: "https://github.com/dajiaohuang/evo"
-url: "https://dajiaohuang.github.io/evo/"
+repository-code: "https://github.com/WorldOfOrbcraft/evo"
+url: "https://worldoforbcraft.github.io/evo/"
 version: "0.20.1"
 date-released: "2026-08-31"
 license: MIT

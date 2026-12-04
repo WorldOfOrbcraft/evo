@@ -14,7 +14,7 @@ try {
   assert.equal(source.name, 'Hederellidae'); assert.equal(source.parent_id, parent); assert.equal(target.name, 'Hederellida')
   const query = new URL('https://en.wikipedia.org/w/api.php')
   for (const [key, value] of Object.entries({ action: 'query', format: 'json', formatversion: '2', prop: 'pageprops', ppprop: 'wikibase_item|disambiguation', titles: 'Hederellidae', redirects: '1', maxlag: '10' })) query.searchParams.set(key, value)
-  const response = await fetch(query, { headers: { 'User-Agent': 'EvoAtlas/0.21 (https://github.com/dajiaohuang/evo; taxon parent verification)' }, signal: AbortSignal.timeout(30000) }); assert.ok(response.ok)
+  const response = await fetch(query, { headers: { 'User-Agent': 'EvoAtlas/0.21 (https://github.com/WorldOfOrbcraft/evo; taxon parent verification)' }, signal: AbortSignal.timeout(30000) }); assert.ok(response.ok)
   const data = await response.json(); assert.ok(!data.error); assert.ok(data.query.redirects.some(row => row.from === 'Hederellidae' && row.to === 'Hederellid'))
   const actual = data.query.pages[0]; assert.equal(actual.title, 'Hederellid'); assert.equal(actual.pageprops?.wikibase_item, qid); assert.ok(!Object.hasOwn(actual.pageprops ?? {}, 'disambiguation'))
   const existing = audit.prepare('SELECT status,actual_item FROM jobs WHERE url=? AND item=?').get(url, item)

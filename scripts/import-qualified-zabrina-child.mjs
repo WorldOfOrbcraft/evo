@@ -10,7 +10,7 @@ try{
   const job=db.prepare('SELECT status,claims_json FROM unlinked_qualified_higher_entity_jobs WHERE item=?').get('Q1956869'),claims=JSON.parse(job.claims_json);assert.equal(job.status,'queried');assert.ok(claims.colIds.includes(target.id)&&claims.names.includes(target.name))
   const existing=db.prepare('SELECT relations FROM primary_related_candidates WHERE node_id=? AND target_item=?').get(source.id,'https://www.wikidata.org/entity/Q1956869')
   if(existing){assert.ok(JSON.parse(existing.relations).some(r=>r==='tree-child'||r==='tree-descendant-page'));console.log(JSON.stringify({status:'already-present',node:source.id}));process.exit(0)}
-  const headers={'User-Agent':'EvoAtlas/0.21 (https://github.com/dajiaohuang/evo; qualified descendant verification)'},u=new URL('https://www.wikidata.org/w/api.php'),w=new URL('https://en.wikipedia.org/w/api.php')
+  const headers={'User-Agent':'EvoAtlas/0.21 (https://github.com/WorldOfOrbcraft/evo; qualified descendant verification)'},u=new URL('https://www.wikidata.org/w/api.php'),w=new URL('https://en.wikipedia.org/w/api.php')
   for(const [k,v] of Object.entries({action:'wbgetentities',format:'json',props:'claims',ids:'Q1956869',maxlag:'10'}))u.searchParams.set(k,v)
   for(const [k,v] of Object.entries({action:'query',format:'json',formatversion:'2',prop:'pageprops',ppprop:'wikibase_item|disambiguation',redirects:'1',titles:'Zabrina (beetle)',maxlag:'10'}))w.searchParams.set(k,v)
   const [ur,wr]=await Promise.all([fetch(u,{headers,signal:AbortSignal.timeout(30000)}),fetch(w,{headers,signal:AbortSignal.timeout(30000)})]);assert.ok(ur.ok&&wr.ok);const [entities,pages]=await Promise.all([ur.json(),wr.json()]);assert.ok(!entities.error&&!pages.error)

@@ -43,7 +43,7 @@ for (; batches < limit; batches++) {
   let response
   for (let attempt = 0; attempt < 4; attempt++) {
     try {
-      response = await fetch('https://query.wikidata.org/sparql', { method: 'POST', body: new URLSearchParams({ format: 'json', query }), signal: AbortSignal.timeout(65000), headers: { 'User-Agent': 'EvoAtlas/0.21 (https://github.com/dajiaohuang/evo; taxonomy Wikipedia matching)' } })
+      response = await fetch('https://query.wikidata.org/sparql', { method: 'POST', body: new URLSearchParams({ format: 'json', query }), signal: AbortSignal.timeout(65000), headers: { 'User-Agent': 'EvoAtlas/0.21 (https://github.com/WorldOfOrbcraft/evo; taxonomy Wikipedia matching)' } })
     } catch (error) {
       if (attempt === 3) throw error
       const waitMs = 5000 * 2 ** attempt

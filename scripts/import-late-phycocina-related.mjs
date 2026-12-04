@@ -9,7 +9,7 @@ try{
   const r=rows.find(x=>x.node==='8SSMY'&&x.item==='Q30149282'&&x.actualItem==='Q18115824');assert.ok(r)
   const get=db.prepare('SELECT id,name,rank,parent_id FROM nodes WHERE id=?'),node=get.get(r.node);assert.equal(node.name,'Phycocina');assert.equal(node.rank,'subtribe')
   let parent=node,shared=false;for(let i=0;i<10&&parent?.parent_id;i++){parent=get.get(parent.parent_id);if(parent?.name==='Scarabaeoidea'&&parent.rank==='superfamily')shared=true}assert.ok(shared)
-  const headers={'User-Agent':'EvoAtlas/0.21 (https://github.com/dajiaohuang/evo; taxonomy relationship verification)'},u=new URL('https://www.wikidata.org/w/api.php'),w=new URL('https://en.wikipedia.org/w/api.php')
+  const headers={'User-Agent':'EvoAtlas/0.21 (https://github.com/WorldOfOrbcraft/evo; taxonomy relationship verification)'},u=new URL('https://www.wikidata.org/w/api.php'),w=new URL('https://en.wikipedia.org/w/api.php')
   for(const [k,v] of Object.entries({action:'wbgetentities',format:'json',props:'claims',ids:'Q30149282|Q18115824|Q2858240|Q132379',maxlag:'10'}))u.searchParams.set(k,v)
   for(const [k,v] of Object.entries({action:'query',format:'json',formatversion:'2',prop:'pageprops',ppprop:'wikibase_item|disambiguation',redirects:'1',titles:'Phycocina',maxlag:'10'}))w.searchParams.set(k,v)
   const [ur,wr]=await Promise.all([fetch(u,{headers,signal:AbortSignal.timeout(30000)}),fetch(w,{headers,signal:AbortSignal.timeout(30000)})]);assert.ok(ur.ok&&wr.ok);const [entities,pages]=await Promise.all([ur.json(),wr.json()]);assert.ok(!entities.error&&!pages.error)
