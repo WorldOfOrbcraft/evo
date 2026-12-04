@@ -15,7 +15,6 @@ import { vectorShapes, observationPoints, type MapShape, type MapPoint } from '.
 import { useI18n } from '../../i18n'
 import { CAO_OBSERVATION_DATASET_IDS, type CaoObservationDatasetId, type CaoObservationRecord, type FossilOccurrence, type PaleogeographyLayerId } from '../../types'
 import type { RuntimeMapObservationDataset } from '../../data-client/types'
-const NO_FOSSIL_MARKERS: MapPoint[] = []
 
 interface TrajectoryBin {
   ageMa: number
@@ -91,7 +90,6 @@ export function PaleoMap() {
   const [paleotopographyError, setPaleotopographyError] = useState<string | null>(null)
   const [enabledObservationDatasets, setEnabledObservationDatasets] = useState<Set<CaoObservationDatasetId>>(() => new Set())
   const [selectedObservation, setSelectedObservation] = useState<{ record: CaoObservationRecord; descriptor: RuntimeMapObservationDataset } | null>(null)
-  const markerMode = useAppStore((s) => s.markerMode)
   const coordinateMode = useAppStore((s) => s.coordinateMode)
   const showContinents = useAppStore((s) => s.showContinents)
   const setCoordinateMode = useAppStore((s) => s.setCoordinateMode)
@@ -235,7 +233,7 @@ export function PaleoMap() {
         timeInteracting={timelineInteracting}
         projectionId={mapProjection} view={viewState} onViewChange={setViewState} onProjectionChange={setMapProjection}
         panelsVisible={showMapPanels} onTogglePanels={() => setShowMapPanels((visible) => !visible)}
-        shapes={combinedShapes} fossils={NO_FOSSIL_MARKERS} observations={mapObservations} nodePoints={nodeScene.points} markerMode={markerMode}
+        shapes={combinedShapes} observations={mapObservations} nodePoints={nodeScene.points}
         onSelect={(point) => {
           if (point.observation) setSelectedObservation(point.observation)
           if (point.nodeMap && nodeMap.result) {
