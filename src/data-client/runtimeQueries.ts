@@ -1,3 +1,4 @@
+import type { VerificationFailure } from '@dajiaohuang/orbcraft/data/verified'
 import type { CatalogueRecord, RuntimeSearchEntry } from './types'
 
 export type RuntimeRowQuery =
@@ -12,6 +13,11 @@ export interface RuntimeRowResult<T> { records: T[]; totalMatches: number }
 // release 2026.09-2026.10-static-v5-rc156); the limit leaves a wide margin for
 // larger native-full shards and only stops a runaway or hostile body.
 export const RUNTIME_FILE_MAX_BYTES = 256 * 1024 * 1024
+
+/** Evo's wording for a runtime file whose bytes do not match its descriptor. */
+export function runtimeChecksumError(failure: VerificationFailure, label: string): Error {
+  return new Error(failure.decoded ? `Decompressed checksum mismatch for ${label}` : `Checksum mismatch for ${label} after network refetch`)
+}
 
 const statusOrder: Record<CatalogueRecord['status'], number> = { accepted: 0, synonym: 1, 'ambiguous-synonym': 2, misapplied: 3 }
 export function compareCatalogueRecords(left: CatalogueRecord, right: CatalogueRecord): number {

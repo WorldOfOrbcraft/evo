@@ -1,5 +1,5 @@
 import { ByteCache } from '@dajiaohuang/orbcraft/data/cache'
-import { raceAbort } from '@dajiaohuang/orbcraft/data/concurrency'
+import { lazyOnce, raceAbort } from '@dajiaohuang/orbcraft/data/concurrency'
 import { frontendContract, FRONTEND_BACKEND_PROTOCOL_VERSION, FRONTEND_TREE_PAGE_SIZE } from '../platform/frontendContract'
 
 export interface BackendTreeNodeSummary {
@@ -95,7 +95,6 @@ const CHILD_PAGE_CACHE_LIMIT = 96
 const SEARCH_PAGE_CACHE_LIMIT = 24
 export const BACKEND_TREE_PAGE_SIZE = FRONTEND_TREE_PAGE_SIZE
 
-let capabilityPromise: Promise<BackendCapabilities> | null = null
 let cacheGeneration = 0
 // Entry-count LRUs. A shared read is cancelled only when its last caller
 // aborts, so one view unmounting never cancels another view's transfer.
@@ -175,35 +174,33 @@ function assertDataset(value: { datasetVersion: string }, capabilities: BackendC
   }
 }
 
+// Shared until it fails or the backend cache is cleared.
+const capabilities = lazyOnce((): Promise<BackendCapabilities> => {
+  const generation = cacheGeneration
+  return requestJson<BackendCapabilities>('/v1/capabilities').then((value) => {
+    if (generation !== cacheGeneration) throw abortedRead()
+    const requiredRecordFields = ['id', 'parentId', 'scientificName', 'authorship', 'rank', 'status', 'sourceDatasetId', 'childCount']
+    if (value.treeIndex?.representation !== 'packed-adjacency' || typeof value.treeIndex.releaseAlias !== 'string' || !value.treeIndex.releaseAlias
+      || value.treeIndex.paging !== 'offset-cursor' || value.treeIndex.children !== 'direct-children' || value.treeIndex.windowed !== true
+      || !Number.isInteger(value.treeIndex.nodeCount) || value.treeIndex.nodeCount < 1
+      || !Number.isInteger(value.treeIndex.rootCount) || value.treeIndex.rootCount < 1
+      || value.treeIndex.recordEndpoint !== '/v1/catalogue/taxa/{id}'
+      || value.treeIndex.childrenEndpoint !== '/v1/catalogue/taxa/{id}/children'
+      || !value.treeIndex.pageSize || !Number.isInteger(value.treeIndex.pageSize.default) || value.treeIndex.pageSize.default < 1
+      || !Number.isInteger(value.treeIndex.pageSize.max) || value.treeIndex.pageSize.max < value.treeIndex.pageSize.default
+      || !Array.isArray(value.treeIndex.recordFields) || value.treeIndex.recordFields.length !== requiredRecordFields.length
+      || value.treeIndex.recordFields.some((field, index) => field !== requiredRecordFields[index])
+      || !Array.isArray(value.treeRoots) || value.treeRoots.length !== value.treeIndex.rootCount) {
+      throw new Error('Evo backend does not advertise the current packed-adjacency tree contract')
+    }
+    const roots = value.treeRoots.map(assertNodeSummary)
+    return { ...value, treeRoots: roots }
+  })
+})
+
 export async function loadBackendCapabilities(): Promise<BackendCapabilities> {
   if (!isBackendConfigured()) throw new Error('Evo backend is not configured for this edition')
-  if (!capabilityPromise) {
-    const generation = cacheGeneration
-    const request = requestJson<BackendCapabilities>('/v1/capabilities').then((value) => {
-      if (generation !== cacheGeneration) throw abortedRead()
-      const requiredRecordFields = ['id', 'parentId', 'scientificName', 'authorship', 'rank', 'status', 'sourceDatasetId', 'childCount']
-      if (value.treeIndex?.representation !== 'packed-adjacency' || typeof value.treeIndex.releaseAlias !== 'string' || !value.treeIndex.releaseAlias
-        || value.treeIndex.paging !== 'offset-cursor' || value.treeIndex.children !== 'direct-children' || value.treeIndex.windowed !== true
-        || !Number.isInteger(value.treeIndex.nodeCount) || value.treeIndex.nodeCount < 1
-        || !Number.isInteger(value.treeIndex.rootCount) || value.treeIndex.rootCount < 1
-        || value.treeIndex.recordEndpoint !== '/v1/catalogue/taxa/{id}'
-        || value.treeIndex.childrenEndpoint !== '/v1/catalogue/taxa/{id}/children'
-        || !value.treeIndex.pageSize || !Number.isInteger(value.treeIndex.pageSize.default) || value.treeIndex.pageSize.default < 1
-        || !Number.isInteger(value.treeIndex.pageSize.max) || value.treeIndex.pageSize.max < value.treeIndex.pageSize.default
-        || !Array.isArray(value.treeIndex.recordFields) || value.treeIndex.recordFields.length !== requiredRecordFields.length
-        || value.treeIndex.recordFields.some((field, index) => field !== requiredRecordFields[index])
-        || !Array.isArray(value.treeRoots) || value.treeRoots.length !== value.treeIndex.rootCount) {
-        throw new Error('Evo backend does not advertise the current packed-adjacency tree contract')
-      }
-      const roots = value.treeRoots.map(assertNodeSummary)
-      return { ...value, treeRoots: roots }
-    }).catch(error => {
-      if (capabilityPromise === request) capabilityPromise = null
-      throw error
-    })
-    capabilityPromise = request
-  }
-  return capabilityPromise
+  return capabilities()
 }
 
 export async function loadBackendCatalogueRoots(): Promise<{
@@ -288,6 +285,6 @@ function pageLimit(value: number | undefined, fallback: number, max: number): nu
 
 export function clearBackendMemoryCache(): void {
   cacheGeneration++
-  capabilityPromise = null
+  capabilities.reset()
   for (const cache of Object.values(readCaches)) cache.clear({ abort: true, reason: abortedRead() })
 }
