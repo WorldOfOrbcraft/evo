@@ -97,44 +97,28 @@ export const BACKEND_TREE_PAGE_SIZE = FRONTEND_TREE_PAGE_SIZE
 
 let capabilityPromise: Promise<BackendCapabilities> | null = null
 let cacheGeneration = 0
-// Aborts every shared read of the current cache generation.
-let generationController = new AbortController()
 // Entry-count LRUs. A shared read is cancelled only when its last caller
 // aborts, so one view unmounting never cancels another view's transfer.
-const createReadCaches = () => ({
-  node: new ByteCache<BackendTreeNodeSummary>(NODE_CACHE_LIMIT, () => 1),
-  childPage: new ByteCache<BackendCatalogueChildrenResponse>(CHILD_PAGE_CACHE_LIMIT, () => 1),
-  searchPage: new ByteCache<BackendNameSearchResponse>(SEARCH_PAGE_CACHE_LIMIT, () => 1),
-})
-let readCaches = createReadCaches()
+const readCaches = {
+  node: new ByteCache<BackendTreeNodeSummary>(Infinity, () => 0, { maxEntries: NODE_CACHE_LIMIT }),
+  childPage: new ByteCache<BackendCatalogueChildrenResponse>(Infinity, () => 0, { maxEntries: CHILD_PAGE_CACHE_LIMIT }),
+  searchPage: new ByteCache<BackendNameSearchResponse>(Infinity, () => 0, { maxEntries: SEARCH_PAGE_CACHE_LIMIT }),
+}
 
 const abortedRead = () => new DOMException('Evo backend read cancelled', 'AbortError')
 
 function cachedRead<T>(cache: ByteCache<T>, key: string, signal: AbortSignal | undefined,
   load: (signal: AbortSignal) => Promise<T>, remember?: (value: T) => void): Promise<T> {
-  const generation = cacheGeneration
-  const cleared = generationController.signal
   return cache.get({ resource: key, version: '', part: '' }, async sharedSignal => {
-    cleared.throwIfAborted()
-    const controller = new AbortController()
-    const abort = () => controller.abort()
-    sharedSignal.addEventListener('abort', abort, { once: true })
-    cleared.addEventListener('abort', abort, { once: true })
-    try {
-      // Clearing the cache rejects every caller at once, as aborting their reads would.
-      const value = await raceAbort(load(controller.signal), cleared)
-      if (generation !== cacheGeneration || controller.signal.aborted) throw abortedRead()
-      remember?.(value)
-      return value
-    } finally {
-      sharedSignal.removeEventListener('abort', abort)
-      cleared.removeEventListener('abort', abort)
-    }
+    // Clearing the caches aborts the shared signal, which rejects every caller at once.
+    const value = await raceAbort(load(sharedSignal), sharedSignal)
+    remember?.(value)
+    return value
   }, { signal })
 }
 
 function rememberNode(record: BackendTreeNodeSummary): void {
-  readCaches.node.get({ resource: record.id, version: '', part: '' }, async () => record).catch(() => undefined)
+  readCaches.node.set({ resource: record.id, version: '', part: '' }, record)
 }
 
 export function isBackendConfigured(): boolean {
@@ -305,7 +289,5 @@ function pageLimit(value: number | undefined, fallback: number, max: number): nu
 export function clearBackendMemoryCache(): void {
   cacheGeneration++
   capabilityPromise = null
-  generationController.abort(abortedRead())
-  generationController = new AbortController()
-  readCaches = createReadCaches()
+  for (const cache of Object.values(readCaches)) cache.clear({ abort: true, reason: abortedRead() })
 }
