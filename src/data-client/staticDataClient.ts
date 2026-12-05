@@ -1,5 +1,7 @@
-import { gunzipSync, strFromU8 } from 'fflate'
-import { compareCatalogueRecords, createRuntimeRowIndex, type RuntimeRowQuery, type RuntimeRowResult } from './runtimeQueries'
+import { ByteCache } from '@dajiaohuang/orbcraft/data/cache'
+import { compareCodeUnits, findRangeShard, hashShardPrefix, nearestIndex, prefixShardKey } from '@dajiaohuang/orbcraft/data/shards'
+import { fetchVerifiedJson } from '@dajiaohuang/orbcraft/data/verified'
+import { compareCatalogueRecords, createRuntimeRowIndex, RUNTIME_FILE_MAX_BYTES, type RuntimeRowQuery, type RuntimeRowResult } from './runtimeQueries'
 import { isPbdbTaxonId, pbdbClassificationId } from '../utils/pbdbIdentity.mjs'
 import type { PbdbReaderIndexEntry, PbdbReaderManifest, PbdbReaderRecord } from './pbdbReaderTypes'
 import type {
@@ -39,18 +41,20 @@ const configuredDataRoot = import.meta.env.VITE_DATA_ROOT as string | undefined
 const dataRoot = configuredDataRoot
   ? `${configuredDataRoot.replace(/\/+$/, '')}/`
   : `${import.meta.env.BASE_URL}data/`.replace(/\/+/g, '/')
-const jsonCache = new Map<string, unknown>()
-const inFlight = new Map<string, Promise<unknown>>()
 const validatedPbdbIndexes = new Map<string, Promise<PbdbReaderIndexEntry[]>>()
-const windowJsonCache = new Map<string, unknown>()
-const windowInFlight = new Map<string, Promise<unknown>>()
 const loadedPackageSearch = new Map<string, RuntimeFile>()
-const mapJsonCache = new Map<string, unknown>()
-const mapInFlight = new Map<string, Promise<unknown>>()
 const MAP_CACHE_LIMIT = 18
 const WINDOW_CACHE_LIMIT = 12
 // Generous: the cache only has to stop growing over a long session.
 const JSON_CACHE_LIMIT = 256
+// Entry-count LRUs that also share requests still in flight. Clearing the
+// runtime cache replaces them, so loads started earlier never land in the new ones.
+const createJsonCaches = () => ({
+  json: new ByteCache<unknown>(JSON_CACHE_LIMIT, () => 1),
+  window: new ByteCache<unknown>(WINDOW_CACHE_LIMIT, () => 1),
+  map: new ByteCache<unknown>(MAP_CACHE_LIMIT, () => 1),
+})
+let jsonCaches = createJsonCaches()
 let worker: Worker | null = null
 let requestId = 0
 let cacheGeneration = 0
@@ -60,48 +64,18 @@ function cacheKey(file: RuntimeFile): string {
   return `${file.url}#${file.sha256 ?? 'unverified'}#${file.sourceSha256 ?? ''}#${file.mediaType ?? ''}`
 }
 
+function cacheEntry(key: string) {
+  return { resource: key, version: '', part: '' }
+}
+
 function dataUrl(relativeUrl: string): string {
   if (/^https?:\/\//.test(relativeUrl)) return relativeUrl
   return `${dataRoot}${relativeUrl.replace(/^\/+/, '')}`
 }
 
-async function digestHex(bytes: ArrayBuffer): Promise<string> {
-  const digest = await crypto.subtle.digest('SHA-256', bytes)
-  return [...new Uint8Array(digest)].map((value) => value.toString(16).padStart(2, '0')).join('')
-}
-
-async function evictUrlFromCaches(url: string): Promise<void> {
-  if (!('caches' in globalThis)) return
-  const cacheNames = await caches.keys()
-  await Promise.all(cacheNames.map(async (cacheName) => {
-    const cache = await caches.open(cacheName)
-    await cache.delete(url)
-  }))
-}
-
 async function cachedResponse(url: string): Promise<Response | undefined> {
   if (!('caches' in globalThis) || typeof caches.match !== 'function') return undefined
   return (await caches.match(url)) ?? undefined
-}
-
-async function fetchVerifiedBytes(file: RuntimeFile, retry = true): Promise<ArrayBuffer> {
-  const url = dataUrl(file.url)
-  const response = retry
-    ? (await cachedResponse(url)) ?? await fetch(url)
-    : await fetch(url, { cache: 'reload' })
-  if (!response.ok) throw new Error(`Static data request failed (${response.status}) for ${file.url}`)
-  const bytes = await response.arrayBuffer()
-  const byteView = new Uint8Array(bytes)
-  const isGzip = byteView[0] === 0x1f && byteView[1] === 0x8b
-  const expectedChecksum = isGzip ? file.sha256 : file.sourceSha256 ?? file.sha256
-  if (expectedChecksum && await digestHex(bytes) !== expectedChecksum) {
-    if (retry) {
-      await evictUrlFromCaches(url)
-      return fetchVerifiedBytes(file, false)
-    }
-    throw new Error(`Checksum mismatch for ${file.url} after network refetch`)
-  }
-  return bytes
 }
 
 async function fetchBootstrapResponse(relativeUrl: string): Promise<Response> {
@@ -118,18 +92,12 @@ async function fetchBootstrapResponse(relativeUrl: string): Promise<Response> {
   throw new Error(`Static data request failed for ${relativeUrl}`)
 }
 
-async function loadWithoutWorker<T>(file: RuntimeFile): Promise<T> {
-  const bytes = await fetchVerifiedBytes(file)
-  const byteView = new Uint8Array(bytes)
-  const isGzip = byteView[0] === 0x1f && byteView[1] === 0x8b
-  const jsonBytes = isGzip ? gunzipSync(byteView) : byteView
-  if (isGzip && file.sourceSha256 && await digestHex(Uint8Array.from(jsonBytes).buffer) !== file.sourceSha256) {
-    throw new Error(`Decompressed checksum mismatch for ${file.url}`)
-  }
-  const text = strFromU8(jsonBytes)
-  return (file.mediaType === 'application/x-ndjson'
-    ? text.split('\n').filter(Boolean).map((line) => JSON.parse(line) as unknown)
-    : JSON.parse(text)) as T
+// A Cache Storage copy is read first; a copy that fails its checksum is evicted and refetched once.
+function loadWithoutWorker<T>(file: RuntimeFile): Promise<T> {
+  return fetchVerifiedJson<T>(
+    { url: dataUrl(file.url), sha256: file.sha256 || undefined, sourceSha256: file.sourceSha256 || undefined, mediaType: file.mediaType },
+    { maximumBytes: RUNTIME_FILE_MAX_BYTES, cacheStorage: true },
+  )
 }
 
 function runtimeWorker(): Worker | null {
@@ -188,97 +156,16 @@ async function loadWithWorker<T>(file: RuntimeFile, query?: RuntimeRowQuery, sig
   }).then(stillCurrent)
 }
 
-function recallJson(key: string): unknown {
-  const cached = jsonCache.get(key)
-  if (cached !== undefined) {
-    jsonCache.delete(key)
-    jsonCache.set(key, cached)
-  }
-  return cached
-}
-
-/** Least recently used entries leave first. Requests still in flight are shared through inFlight, not this cache. */
-function rememberJson(key: string, data: unknown) {
-  jsonCache.delete(key)
-  jsonCache.set(key, data)
-  while (jsonCache.size > JSON_CACHE_LIMIT) {
-    const oldest = jsonCache.keys().next().value
-    if (oldest === undefined) break
-    jsonCache.delete(oldest)
-  }
-}
-
 export async function loadRuntimeFile<T>(file: RuntimeFile): Promise<T> {
-  const key = cacheKey(file)
-  const cached = recallJson(key)
-  if (cached !== undefined) return cached as T
-  const pending = inFlight.get(key)
-  if (pending) return pending as Promise<T>
-  const request = loadWithWorker<T>(file).then((data) => {
-    rememberJson(key, data)
-    if (inFlight.get(key) === request) inFlight.delete(key)
-    return data
-  }, (error) => {
-    if (inFlight.get(key) === request) inFlight.delete(key)
-    throw error
-  })
-  inFlight.set(key, request)
-  return request
+  return await jsonCaches.json.get(cacheEntry(cacheKey(file)), () => loadWithWorker<T>(file)) as T
 }
 
 async function loadWindowedRuntimeFile<T>(file: RuntimeFile): Promise<T> {
-  const key = cacheKey(file)
-  const cached = windowJsonCache.get(key)
-  if (cached !== undefined) {
-    windowJsonCache.delete(key)
-    windowJsonCache.set(key, cached)
-    return cached as T
-  }
-  const pending = windowInFlight.get(key)
-  if (pending) return pending as Promise<T>
-  const request = loadWithWorker<T>(file).then((data) => {
-    if (windowInFlight.get(key) === request) windowInFlight.delete(key)
-    windowJsonCache.delete(key)
-    windowJsonCache.set(key, data)
-    while (windowJsonCache.size > WINDOW_CACHE_LIMIT) {
-      const oldest = windowJsonCache.keys().next().value
-      if (oldest === undefined) break
-      windowJsonCache.delete(oldest)
-    }
-    return data
-  }, (error) => {
-    if (windowInFlight.get(key) === request) windowInFlight.delete(key)
-    throw error
-  })
-  windowInFlight.set(key, request)
-  return request
+  return await jsonCaches.window.get(cacheEntry(cacheKey(file)), () => loadWithWorker<T>(file)) as T
 }
 
 async function loadMapRuntimeFile<T>(file: RuntimeFile): Promise<T> {
-  const key = cacheKey(file)
-  const cached = mapJsonCache.get(key)
-  if (cached !== undefined) {
-    mapJsonCache.delete(key)
-    mapJsonCache.set(key, cached)
-    return cached as T
-  }
-  const pending = mapInFlight.get(key)
-  if (pending) return pending as Promise<T>
-  const request = loadWithWorker<T>(file).then((data) => {
-    if (mapInFlight.get(key) === request) mapInFlight.delete(key)
-    mapJsonCache.set(key, data)
-    while (mapJsonCache.size > MAP_CACHE_LIMIT) {
-      const oldest = mapJsonCache.keys().next().value
-      if (oldest === undefined) break
-      mapJsonCache.delete(oldest)
-    }
-    return data
-  }, (error) => {
-    if (mapInFlight.get(key) === request) mapInFlight.delete(key)
-    throw error
-  })
-  mapInFlight.set(key, request)
-  return request
+  return await jsonCaches.map.get(cacheEntry(cacheKey(file)), () => loadWithWorker<T>(file)) as T
 }
 
 async function loadBootstrapManifest(): Promise<CurrentRuntimeManifest> {
@@ -296,21 +183,11 @@ export function loadCurrentManifest(): Promise<CurrentRuntimeManifest> {
 
 async function loadBootstrapJson<T>(relativeUrl: string, validate?: (data: T) => void): Promise<T> {
   const generation = cacheGeneration
-  const key = `${relativeUrl}#bootstrap`
-  const cached = recallJson(key)
-  if (cached !== undefined) return cached as T
-  const pending = inFlight.get(key)
-  if (pending) return pending as Promise<T>
-  const request = fetchBootstrapResponse(relativeUrl).then(response => response.json()).then((data: T) => {
+  return await jsonCaches.json.get(cacheEntry(`${relativeUrl}#bootstrap`), () => fetchBootstrapResponse(relativeUrl).then(response => response.json()).then((data: T) => {
     if (generation !== cacheGeneration) throw new DOMException('Runtime cache was cleared', 'AbortError')
     validate?.(data)
-    rememberJson(key, data)
     return data
-  }).finally(() => {
-    if (inFlight.get(key) === request) inFlight.delete(key)
-  })
-  inFlight.set(key, request)
-  return request
+  })) as T
 }
 
 export async function loadCurrentReleaseFiles(): Promise<RuntimeReleaseFilesIndex> {
@@ -426,17 +303,26 @@ export async function loadPackageWfoPlantRecords(packageId: 'angiospermae' | 'gy
   return { collection, records }
 }
 
-function selectWfoColShard(files: import('./types').CatalogueResourcePackPayloadFile[], colId: string): import('./types').CatalogueResourcePackPayloadFile {
-  let previousMax: string | null = null
-  for (const file of files) {
-    if (!file.minColId || !file.maxColId || file.minColId.localeCompare(file.maxColId) > 0
-      || (previousMax !== null && previousMax.localeCompare(file.minColId) >= 0)) {
-      throw new Error('WFO COL shard ranges are absent, invalid or overlapping')
-    }
-    previousMax = file.maxColId
-    if (file.minColId.localeCompare(colId) <= 0 && file.maxColId.localeCompare(colId) >= 0) return file
+function selectColShard(
+  files: import('./types').CatalogueResourcePackPayloadFile[],
+  colId: string,
+  compare: (left: string, right: string) => number,
+  invalidMessage: string,
+  uncoveredMessage: string,
+): import('./types').CatalogueResourcePackPayloadFile {
+  let file: import('./types').CatalogueResourcePackPayloadFile | null
+  try {
+    file = findRangeShard(files, colId, shard => shard.minColId && shard.maxColId ? { min: shard.minColId, max: shard.maxColId } : null, compare)
+  } catch {
+    throw new Error(invalidMessage)
   }
-  throw new Error(`WFO COL shard range does not cover ${colId}`)
+  if (!file) throw new Error(uncoveredMessage)
+  return file
+}
+
+function selectWfoColShard(files: import('./types').CatalogueResourcePackPayloadFile[], colId: string): import('./types').CatalogueResourcePackPayloadFile {
+  return selectColShard(files, colId, (left, right) => left.localeCompare(right),
+    'WFO COL shard ranges are absent, invalid or overlapping', `WFO COL shard range does not cover ${colId}`)
 }
 
 async function loadWfoColRecordFromFiles(files: import('./types').CatalogueResourcePackPayloadFile[], colId: string): Promise<import('./types').WfoPlantRecord | null> {
@@ -833,26 +719,11 @@ export async function loadCatalogueIctvVirusRecord(colId: string): Promise<impor
   return records.find((record) => record.colId === colId) ?? null
 }
 
-function compareCodeUnits(left: string, right: string): number {
-  return left < right ? -1 : left > right ? 1 : 0
-}
-
 function selectAuthorityShard(files: import('./types').CatalogueResourcePackPayloadFile[], colId: string, authorityLabel: string): import('./types').CatalogueResourcePackPayloadFile {
-  let previousMax: string | null = null
-  let selected: import('./types').CatalogueResourcePackPayloadFile | null = null
-  for (const file of files) {
-    if (!file.minColId || !file.maxColId || compareCodeUnits(file.minColId, file.maxColId) > 0
-      || (previousMax !== null && compareCodeUnits(previousMax, file.minColId) >= 0)) {
-      throw new Error(`${authorityLabel} authority shard ranges are incomplete, unordered, or overlapping`)
-    }
-    if (compareCodeUnits(file.minColId, colId) <= 0 && compareCodeUnits(colId, file.maxColId) <= 0) {
-      if (selected) throw new Error(`Multiple ${authorityLabel} authority shard ranges cover ${colId}`)
-      selected = file
-    }
-    previousMax = file.maxColId
-  }
-  if (!selected) throw new Error(`${authorityLabel} authority shard range does not cover ${colId}`)
-  return selected
+  // Ordered, non-overlapping ranges admit at most one covering shard.
+  return selectColShard(files, colId, compareCodeUnits,
+    `${authorityLabel} authority shard ranges are incomplete, unordered, or overlapping`,
+    `${authorityLabel} authority shard range does not cover ${colId}`)
 }
 
 export async function loadCatalogueIndexFungorumIdentifier(colId: string): Promise<{
@@ -1160,18 +1031,12 @@ export function normalizeCatalogueQuery(value: string): string {
     .trim()
 }
 
-export async function catalogueRoutePrefix(id: string): Promise<string> {
-  const bytes = new TextEncoder().encode(id)
-  const digest = await crypto.subtle.digest('SHA-256', bytes)
-  return Array.from(new Uint8Array(digest).slice(0, 1), (byte) => byte.toString(16).padStart(2, '0')).join('')
-}
-
 async function loadCatalogueRoute<T>(
   routes: Record<string, string[]>,
   files: CatalogueRuntimeFile[],
   id: string,
 ): Promise<T[]> {
-  const prefix = await catalogueRoutePrefix(id)
+  const prefix = await hashShardPrefix(id)
   const filesByUrl = new Map(files.map((file) => [file.url, file]))
   const routedFiles = (routes[prefix] ?? [])
     .map((url) => filesByUrl.get(url))
@@ -1219,7 +1084,7 @@ export async function loadCatalogueKnowledge(id: string): Promise<import('./type
   if (collection.releaseAlias !== manifest.releaseAlias) throw new Error('Knowledge catalogue release mismatch')
   // Missing routes are corruption here: every SHA-256 prefix is present, even
   // when empty. Never report an unreadable index as confirmed missing content.
-  const prefix = await catalogueRoutePrefix(id)
+  const prefix = await hashShardPrefix(id)
   const urls = collection.routes[prefix]
   if (!urls?.length || urls.some(url => !collection.files.some(file => file.url === url))) throw new Error('Knowledge route is incomplete')
   const records = await loadCatalogueRoute<import('./types').CatalogueKnowledgeRecord>(collection.routes, collection.files, id)
@@ -1264,7 +1129,7 @@ export async function loadPbdbReader(id: string): Promise<PbdbReaderRecord | nul
   if (!manifest) return null
   const index = await loadPbdbReaderIndex()
   if (!index.some(entry => entry.pbdbTaxonId === id)) return null
-  const prefix = await catalogueRoutePrefix(id)
+  const prefix = await hashShardPrefix(id)
   const urls = manifest.routes[prefix]
   if (!urls?.length || urls.some(url => !manifest.files.some(file => file.url === url))) throw new Error('PBDB reader route is incomplete')
   const rows = await loadCatalogueRoute<PbdbReaderRecord>(manifest.routes, manifest.files, id)
@@ -1425,7 +1290,7 @@ export async function searchCatalogue(query: string, limit = 12, signal?: AbortS
   const normalized = normalizeCatalogueQuery(query)
   const compact = normalized.replaceAll(' ', '')
   if (compact.length < manifest.search.minimumQueryLength) return { manifest, records: [], totalMatches: 0, resolutionTargets: {} }
-  const basePrefix = compact.slice(0, 2).padEnd(2, '_')
+  const basePrefix = prefixShardKey(compact)
   const routedUrls = manifest.search.routes[basePrefix] ?? []
   const filesByUrl = new Map(manifest.search.files.map((file) => [file.url, file]))
   const routedFiles = routedUrls
@@ -1437,7 +1302,7 @@ export async function searchCatalogue(query: string, limit = 12, signal?: AbortS
   const exactMatches = matches.filter((record) => record.normalizedName === normalized)
   const records = exactMatches.length > limit ? exactMatches : matches.slice(0, limit)
   const targetIds = [...new Set(records.flatMap((record) => record.status === 'accepted' || !record.acceptedId ? [] : [record.acceptedId]))]
-  const targetRoutes = await Promise.all(targetIds.map(async (id) => [id, await catalogueRoutePrefix(id)] as const))
+  const targetRoutes = await Promise.all(targetIds.map(async (id) => [id, await hashShardPrefix(id)] as const))
   const targetFilesByUrl = new Map(manifest.acceptedTargets.files.map((file) => [file.url, file]))
   const routeFiles = [...new Set(targetRoutes.flatMap(([, prefix]) => manifest.acceptedTargets.routes[prefix] ?? []))]
     .map((url) => targetFilesByUrl.get(url))
@@ -1458,18 +1323,8 @@ export function resolvePaleotopographyFrame(
   const { youngest, oldest } = collection.selection.ageRangeMa
   if (!Number.isFinite(requestedAgeMa) || requestedAgeMa < youngest || requestedAgeMa > oldest) return null
   const frames = collection.frames
-  let low = 0
-  let high = frames.length
-  while (low < high) {
-    const middle = (low + high) >>> 1
-    if (frames[middle].archiveNominalAgeMa < requestedAgeMa) low = middle + 1
-    else high = middle
-  }
-  const older = frames[low]
-  const younger = low > 0 ? frames[low - 1] : undefined
-  if (!younger) return older ?? null
-  if (!older) return younger
-  return requestedAgeMa - younger.archiveNominalAgeMa <= older.archiveNominalAgeMa - requestedAgeMa ? younger : older
+  // Frames are ordered by age; an equidistant age takes the younger frame.
+  return frames[nearestIndex(frames.map(frame => frame.archiveNominalAgeMa), requestedAgeMa)] ?? null
 }
 
 export function resolvePaleogeographyFrame(
@@ -1481,20 +1336,7 @@ export function resolvePaleogeographyFrame(
   const frames = manifest.layers?.[layerId]?.frames
   if (!range || !frames?.length || !Number.isFinite(requestedAgeMa)) return null
   if (requestedAgeMa < range.youngest || requestedAgeMa > range.oldest) return null
-
-  let low = 0
-  let high = frames.length
-  while (low < high) {
-    const middle = (low + high) >>> 1
-    if (frames[middle].ageMa < requestedAgeMa) low = middle + 1
-    else high = middle
-  }
-  const older = frames[low]
-  const younger = low > 0 ? frames[low - 1] : undefined
-  let frame: RuntimeMapFrame
-  if (!younger) frame = older
-  else if (!older) frame = younger
-  else frame = requestedAgeMa - younger.ageMa <= older.ageMa - requestedAgeMa ? younger : older
+  const frame: RuntimeMapFrame | undefined = frames[nearestIndex(frames.map(candidate => candidate.ageMa), requestedAgeMa)]
   if (!frame) return null
   return {
     layerId,
@@ -1548,12 +1390,7 @@ export function clearRuntimeMemoryCache(): void {
   worker?.postMessage({ clearIndexes: true })
   for (const request of workerRequests.values()) request.reject(new DOMException('Runtime cache was cleared', 'AbortError'))
   workerRequests.clear()
-  jsonCache.clear()
-  inFlight.clear()
+  jsonCaches = createJsonCaches()
   validatedPbdbIndexes.clear()
-  windowJsonCache.clear()
-  windowInFlight.clear()
-  mapJsonCache.clear()
-  mapInFlight.clear()
   loadedPackageSearch.clear()
 }

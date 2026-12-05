@@ -1,5 +1,5 @@
 import type { ElevationGridView } from '@dajiaohuang/orbcraft/terrain'
-import { gunzipSync } from 'fflate'
+import { fetchVerified } from '@dajiaohuang/orbcraft/data/verified'
 import { renderProjectedGrid, type ProjectedGridRequest } from '../utils/paleotopographyRendering'
 
 export interface PaleotopographyInitializeMessage {
@@ -31,30 +31,17 @@ const GRID_CACHE_LIMIT = 4
 const grids = new Map<string, GridEntry>()
 let initializeSequence = 0
 
-async function sha256(bytes: ArrayBuffer | Uint8Array): Promise<string> {
-  const view = bytes instanceof Uint8Array ? bytes : new Uint8Array(bytes)
-  const digest = await crypto.subtle.digest('SHA-256', view as Uint8Array<ArrayBuffer>)
-  return Array.from(new Uint8Array(digest), (value) => value.toString(16).padStart(2, '0')).join('')
-}
-
 async function initialize(message: PaleotopographyInitializeMessage, signal: AbortSignal): Promise<ElevationGridView> {
-  const response = await fetch(message.url, { signal })
-  if (!response.ok) throw new Error(`PaleoDEM grid request failed (${response.status})`)
-  const wireBytes = new Uint8Array(await response.arrayBuffer())
-  signal.throwIfAborted()
-  const isGzip = wireBytes[0] === 0x1f && wireBytes[1] === 0x8b
-  const expectedWireSha256 = isGzip ? message.sha256 : message.decodedSha256
-  if (await sha256(wireBytes) !== expectedWireSha256) throw new Error('PaleoDEM grid checksum mismatch')
-  signal.throwIfAborted()
   // Some static hosts advertise .gz files with Content-Encoding: gzip, so
   // fetch() exposes the decoded body. Other hosts expose the stored gzip
   // bytes. Both transports must resolve to the same verified integer grid.
-  const decoded = isGzip ? gunzipSync(wireBytes) : wireBytes
-  if (decoded.byteLength !== message.decodedBytes || await sha256(decoded) !== message.decodedSha256) {
-    throw new Error('PaleoDEM decoded grid checksum mismatch')
-  }
+  // The byte limit is the advertised grid size plus room for gzip framing.
+  const decoded = await fetchVerified({ url: message.url, sha256: message.sha256, sourceSha256: message.decodedSha256 },
+    { maximumBytes: message.decodedBytes + 1024 * 1024, signal })
+  signal.throwIfAborted()
+  if (decoded.byteLength !== message.decodedBytes) throw new Error('PaleoDEM decoded grid checksum mismatch')
   if (decoded.byteLength !== message.width * message.height * 2) throw new Error('PaleoDEM decoded grid dimensions mismatch')
-  const source = new DataView(decoded.buffer, decoded.byteOffset, decoded.byteLength)
+  const source = new DataView(decoded)
   const values = new Int16Array(message.width * message.height)
   for (let index = 0; index < values.length; index += 1) values[index] = source.getInt16(index * 2, true)
   return { values, width: message.width, height: message.height, bounds: [-180, -90, 180, 90] }

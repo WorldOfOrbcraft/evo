@@ -1,3 +1,4 @@
+import { isGzip, sha256Hex } from '@dajiaohuang/orbcraft/data/verified'
 import { clearRuntimeMemoryCache, loadCatalogueManifest, loadCatalogueResourcePackManifest, loadCurrentManifest, loadCurrentReleaseFiles, loadPackageManifest, loadPackageRegistry, runtimeDataUrl } from './staticDataClient'
 import type { RuntimeFile, RuntimeReleaseFile } from './types'
 
@@ -26,12 +27,10 @@ async function verifyOfflineResponse(response: Response, file: RuntimeFile): Pro
   if (!response.ok) throw new Error(`Unable to save ${file.url} (${response.status})`)
   if (!file.sha256) return
   const bytes = await response.clone().arrayBuffer()
-  const view = new Uint8Array(bytes)
-  const gzip = view[0] === 0x1f && view[1] === 0x8b
+  const gzip = isGzip(bytes)
   const expected = gzip ? file.sha256 : file.sourceSha256 ?? file.sha256
   const expectedBytes = gzip ? file.bytes : file.sourceBytes ?? file.bytes
-  const digest = [...new Uint8Array(await crypto.subtle.digest('SHA-256', bytes))].map(value => value.toString(16).padStart(2, '0')).join('')
-  if (digest !== expected || (expectedBytes !== undefined && expectedBytes !== bytes.byteLength)) throw new Error(`Offline checksum or size mismatch for ${file.url}`)
+  if (await sha256Hex(bytes) !== expected || (expectedBytes !== undefined && expectedBytes !== bytes.byteLength)) throw new Error(`Offline checksum or size mismatch for ${file.url}`)
 }
 
 async function cacheFile(cache: Cache, file: RuntimeFile, signal?: AbortSignal): Promise<void> {

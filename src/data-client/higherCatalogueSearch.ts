@@ -1,4 +1,5 @@
-import { gunzipSync } from 'fflate'
+import { fetchVerified, parseVerifiedJson } from '@dajiaohuang/orbcraft/data/verified'
+import { prefixShardKey } from '@dajiaohuang/orbcraft/data/shards'
 import type { BackendNameSearchRecord } from './backendClient'
 import { loadCatalogueManifest, normalizeCatalogueQuery } from './staticDataClient'
 
@@ -36,14 +37,12 @@ async function shard(prefix: string, file: HigherFile): Promise<HigherShard> {
   if (!/^[a-z0-9_]{2}$/.test(prefix) || !/^[0-9a-f]{64}$/.test(file.sha256) || file.path !== `${prefix}-${file.sha256.slice(0, 16)}.json.gz`) throw new Error('Invalid higher taxon search shard')
   let pending = shards.get(file.path)
   if (!pending) {
-    pending = fetch(base() + file.path).then(async response => {
-      if (!response.ok) throw new Error('Higher taxon search shard unavailable')
-      const bytes = new Uint8Array(await response.arrayBuffer()), compressed = bytes[0] === 0x1f && bytes[1] === 0x8b
-      const expectedHash = compressed ? file.sha256 : file.sourceSha256, expectedBytes = compressed ? file.bytes : file.sourceBytes
-      if (bytes.length !== expectedBytes || !/^[0-9a-f]{64}$/.test(expectedHash)) throw new Error('Higher taxon search shard size mismatch')
-      const digest = Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256', bytes)), value => value.toString(16).padStart(2, '0')).join('')
-      if (digest !== expectedHash) throw new Error('Higher taxon search shard hash mismatch')
-      const value = JSON.parse(new TextDecoder().decode(compressed ? gunzipSync(bytes) : bytes)) as HigherShard
+    if (!/^[0-9a-f]{64}$/.test(file.sourceSha256)) throw new Error('Higher taxon search shard size mismatch')
+    // The descriptor pins both sizes, so the larger one bounds the download and the decoded shard.
+    pending = fetchVerified({ url: base() + file.path, sha256: file.sha256, sourceSha256: file.sourceSha256 },
+      { maximumBytes: Math.max(file.bytes, file.sourceBytes, 1) }).then(bytes => {
+      if (bytes.byteLength !== file.sourceBytes) throw new Error('Higher taxon search shard size mismatch')
+      const value = parseVerifiedJson<HigherShard>(bytes)
       if (value.schemaVersion !== 1 || value.releaseAlias !== 'COL26.8' || value.prefix !== prefix || !Array.isArray(value.records) || value.records.length !== file.records) throw new Error('Invalid higher taxon search data')
       return value
     }).catch(error => { shards.delete(file.path); throw error })
@@ -56,7 +55,7 @@ async function shard(prefix: string, file: HigherFile): Promise<HigherShard> {
 export async function searchHigherCatalogue(query: string, limit: number, signal: AbortSignal): Promise<BackendNameSearchRecord[]> {
   const normalized = normalizeCatalogueQuery(query), compact = normalized.replaceAll(' ', '')
   if (!compact) return []
-  const prefix = compact.slice(0, 2).padEnd(2, '_'), [index, catalogue] = await Promise.all([manifest(), loadCatalogueManifest()])
+  const prefix = prefixShardKey(compact), [index, catalogue] = await Promise.all([manifest(), loadCatalogueManifest()])
   if (signal.aborted) throw new DOMException('Search cancelled', 'AbortError')
   if (!index) return []
   const hierarchyFiles = catalogue.hierarchy.nodes.files

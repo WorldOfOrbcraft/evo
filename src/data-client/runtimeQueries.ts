@@ -7,6 +7,12 @@ export type RuntimeRowQuery =
 
 export interface RuntimeRowResult<T> { records: T[]; totalMatches: number }
 
+// Hard limit for one runtime data file, transmitted and decoded. The largest
+// published file decodes to about 21 MB (catalogue/search/name-po.jsonl.gz in
+// release 2026.09-2026.10-static-v5-rc156); the limit leaves a wide margin for
+// larger native-full shards and only stops a runaway or hostile body.
+export const RUNTIME_FILE_MAX_BYTES = 256 * 1024 * 1024
+
 const statusOrder: Record<CatalogueRecord['status'], number> = { accepted: 0, synonym: 1, 'ambiguous-synonym': 2, misapplied: 3 }
 export function compareCatalogueRecords(left: CatalogueRecord, right: CatalogueRecord): number {
   return statusOrder[left.status] - statusOrder[right.status]
