@@ -1,4 +1,6 @@
-import { isGzip, sha256Hex } from '@dajiaohuang/orbcraft/data/verified'
+import { mapBounded } from '@dajiaohuang/orbcraft/data/concurrency'
+import { isGzip, verifyResponse } from '@dajiaohuang/orbcraft/data/verified'
+import { RUNTIME_FILE_MAX_BYTES } from './runtimeQueries'
 import { clearRuntimeMemoryCache, loadCatalogueManifest, loadCatalogueResourcePackManifest, loadCurrentManifest, loadCurrentReleaseFiles, loadPackageManifest, loadPackageRegistry, runtimeDataUrl } from './staticDataClient'
 import type { RuntimeFile, RuntimeReleaseFile } from './types'
 
@@ -23,24 +25,27 @@ export interface OfflineDownloadProgress extends CompleteAtlasOfflinePlan {
   completedBytes: number
 }
 
-async function verifyOfflineResponse(response: Response, file: RuntimeFile): Promise<void> {
+/** Returns an unread response to store; the one passed in is consumed. */
+async function verifyOfflineResponse(response: Response, file: RuntimeFile, signal?: AbortSignal): Promise<Response> {
   if (!response.ok) throw new Error(`Unable to save ${file.url} (${response.status})`)
-  if (!file.sha256) return
-  const bytes = await response.clone().arrayBuffer()
-  const gzip = isGzip(bytes)
-  const expected = gzip ? file.sha256 : file.sourceSha256 ?? file.sha256
-  const expectedBytes = gzip ? file.bytes : file.sourceBytes ?? file.bytes
-  if (await sha256Hex(bytes) !== expected || (expectedBytes !== undefined && expectedBytes !== bytes.byteLength)) throw new Error(`Offline checksum or size mismatch for ${file.url}`)
+  if (!file.sha256) return response
+  try {
+    const verified = await verifyResponse(response, file, { maximumBytes: RUNTIME_FILE_MAX_BYTES, signal })
+    const expectedBytes = isGzip(verified.transmitted) ? file.bytes : file.sourceBytes ?? file.bytes
+    if (expectedBytes === undefined || expectedBytes === verified.transmitted.byteLength) return verified.response
+  } catch (error) {
+    if (signal?.aborted) throw error
+  }
+  throw new Error(`Offline checksum or size mismatch for ${file.url}`)
 }
 
 async function cacheFile(cache: Cache, file: RuntimeFile, signal?: AbortSignal): Promise<void> {
   const url = runtimeDataUrl(file.url)
   const stored = await cache.match(url)
   if (stored) {
-    try { await verifyOfflineResponse(stored, file); return } catch { await cache.delete(url) }
+    try { await verifyOfflineResponse(stored, file, signal); return } catch { await cache.delete(url) }
   }
-  const response = await fetch(url, { signal, cache: 'reload' })
-  await verifyOfflineResponse(response, file)
+  const response = await verifyOfflineResponse(await fetch(url, { signal, cache: 'reload' }), file, signal)
   signal?.throwIfAborted()
   await cache.put(url, response)
 }
@@ -150,27 +155,15 @@ export async function saveCompleteAtlasOffline(
   }
   let completedFiles = 0
   let completedBytes = 0
-  let nextFileIndex = 0
-  const controller = new AbortController()
-
-  const saveNext = async (): Promise<void> => {
-    while (!controller.signal.aborted && nextFileIndex < files.length) {
-      const file = files[nextFileIndex++]
-      await cacheFile(cache, file, controller.signal)
-      controller.signal.throwIfAborted()
-      completedFiles += 1
-      completedBytes += file.bytes
-      onProgress?.({ ...plan, completedFiles, completedBytes })
-    }
-  }
   // Wait for siblings to stop before reporting failure; no background writes or
   // progress may continue after a rejected download.
-  const results = await Promise.allSettled(Array.from({ length: Math.min(4, files.length) }, () => saveNext().catch(error => {
-    controller.abort(error)
-    throw error
-  })))
-  const failed = results.find(result => result.status === 'rejected')
-  if (failed?.status === 'rejected') throw failed.reason
+  await mapBounded(files, 4, async (file, _index, signal) => {
+    await cacheFile(cache, file, signal)
+    signal.throwIfAborted()
+    completedFiles += 1
+    completedBytes += file.bytes
+    onProgress?.({ ...plan, completedFiles, completedBytes })
+  }, undefined, { waitForRunning: true })
   // Publish startup pointers only after the advertised content was verified.
   // Match the service worker's stable bootstrap cache. Retained package caches
   // can contain older pointers and must not shadow the newly verified release.

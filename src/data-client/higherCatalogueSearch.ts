@@ -1,3 +1,4 @@
+import { ByteCache } from '@dajiaohuang/orbcraft/data/cache'
 import { fetchVerified, parseVerifiedJson } from '@dajiaohuang/orbcraft/data/verified'
 import { prefixShardKey } from '@dajiaohuang/orbcraft/data/shards'
 import type { BackendNameSearchRecord } from './backendClient'
@@ -20,7 +21,8 @@ interface HigherShard { schemaVersion: 1; releaseAlias: string; prefix: string; 
 
 const base = () => `${import.meta.env.BASE_URL}higher-search/`
 let manifestPromise: Promise<HigherManifest | null> | undefined
-const shards = new Map<string, Promise<HigherShard>>()
+// The eight most recently used verified shards; concurrent reads share one download.
+const shards = new ByteCache<HigherShard>(Infinity, () => 0, { maxEntries: 8 })
 
 async function manifest(): Promise<HigherManifest | null> {
   if (!manifestPromise) manifestPromise = fetch(`${base()}manifest.json`).then(async response => {
@@ -35,21 +37,16 @@ async function manifest(): Promise<HigherManifest | null> {
 
 async function shard(prefix: string, file: HigherFile): Promise<HigherShard> {
   if (!/^[a-z0-9_]{2}$/.test(prefix) || !/^[0-9a-f]{64}$/.test(file.sha256) || file.path !== `${prefix}-${file.sha256.slice(0, 16)}.json.gz`) throw new Error('Invalid higher taxon search shard')
-  let pending = shards.get(file.path)
-  if (!pending) {
-    if (!/^[0-9a-f]{64}$/.test(file.sourceSha256)) throw new Error('Higher taxon search shard size mismatch')
+  if (!/^[0-9a-f]{64}$/.test(file.sourceSha256)) throw new Error('Higher taxon search shard size mismatch')
+  return shards.get({ resource: file.path, version: '', part: '' }, async () => {
     // The descriptor pins both sizes, so the larger one bounds the download and the decoded shard.
-    pending = fetchVerified({ url: base() + file.path, sha256: file.sha256, sourceSha256: file.sourceSha256 },
-      { maximumBytes: Math.max(file.bytes, file.sourceBytes, 1) }).then(bytes => {
-      if (bytes.byteLength !== file.sourceBytes) throw new Error('Higher taxon search shard size mismatch')
-      const value = parseVerifiedJson<HigherShard>(bytes)
-      if (value.schemaVersion !== 1 || value.releaseAlias !== 'COL26.8' || value.prefix !== prefix || !Array.isArray(value.records) || value.records.length !== file.records) throw new Error('Invalid higher taxon search data')
-      return value
-    }).catch(error => { shards.delete(file.path); throw error })
-    shards.set(file.path, pending)
-    if (shards.size > 8) shards.delete(shards.keys().next().value!)
-  }
-  return pending
+    const bytes = await fetchVerified({ url: base() + file.path, sha256: file.sha256, sourceSha256: file.sourceSha256 },
+      { maximumBytes: Math.max(file.bytes, file.sourceBytes, 1) })
+    if (bytes.byteLength !== file.sourceBytes) throw new Error('Higher taxon search shard size mismatch')
+    const value = parseVerifiedJson<HigherShard>(bytes)
+    if (value.schemaVersion !== 1 || value.releaseAlias !== 'COL26.8' || value.prefix !== prefix || !Array.isArray(value.records) || value.records.length !== file.records) throw new Error('Invalid higher taxon search data')
+    return value
+  })
 }
 
 export async function searchHigherCatalogue(query: string, limit: number, signal: AbortSignal): Promise<BackendNameSearchRecord[]> {
