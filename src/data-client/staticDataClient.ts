@@ -48,13 +48,12 @@ const WINDOW_CACHE_LIMIT = 12
 // Generous: the cache only has to stop growing over a long session.
 const JSON_CACHE_LIMIT = 256
 // Entry-count LRUs that also share requests still in flight. Clearing the
-// runtime cache replaces them, so loads started earlier never land in the new ones.
-const createJsonCaches = () => ({
-  json: new ByteCache<unknown>(JSON_CACHE_LIMIT, () => 1),
-  window: new ByteCache<unknown>(WINDOW_CACHE_LIMIT, () => 1),
-  map: new ByteCache<unknown>(MAP_CACHE_LIMIT, () => 1),
-})
-let jsonCaches = createJsonCaches()
+// runtime cache detaches loads started earlier, so they never land in it.
+const jsonCaches = {
+  json: new ByteCache<unknown>(Infinity, () => 0, { maxEntries: JSON_CACHE_LIMIT }),
+  window: new ByteCache<unknown>(Infinity, () => 0, { maxEntries: WINDOW_CACHE_LIMIT }),
+  map: new ByteCache<unknown>(Infinity, () => 0, { maxEntries: MAP_CACHE_LIMIT }),
+}
 let worker: Worker | null = null
 let requestId = 0
 let cacheGeneration = 0
@@ -1390,7 +1389,7 @@ export function clearRuntimeMemoryCache(): void {
   worker?.postMessage({ clearIndexes: true })
   for (const request of workerRequests.values()) request.reject(new DOMException('Runtime cache was cleared', 'AbortError'))
   workerRequests.clear()
-  jsonCaches = createJsonCaches()
+  for (const cache of Object.values(jsonCaches)) cache.clear()
   validatedPbdbIndexes.clear()
   loadedPackageSearch.clear()
 }

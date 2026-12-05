@@ -1,3 +1,4 @@
+import { ByteCache } from '@dajiaohuang/orbcraft/data/cache'
 import { hashShardPrefix } from '@dajiaohuang/orbcraft/data/shards'
 import { fetchVerified, parseVerifiedJson } from '@dajiaohuang/orbcraft/data/verified'
 
@@ -15,7 +16,8 @@ interface CatalogueManifest { schemaVersion: 1; releaseAlias: string; status: st
 interface CatalogueShard { schemaVersion: 1; releaseAlias: string; entries: Record<string, CatalogueEntry> }
 let mappingPromise: Promise<WikipediaMapping> | undefined
 let catalogueManifestPromise: Promise<CatalogueManifest> | undefined
-const catalogueShards = new Map<string, Promise<CatalogueShard>>()
+// The eight most recently used verified shards; concurrent reads share one download.
+const catalogueShards = new ByteCache<CatalogueShard>(Infinity, () => 0, { maxEntries: 8 })
 const base = () => `${import.meta.env.BASE_URL}wikipedia/`
 const catalogueBase = () => import.meta.env.MODE === 'hosted'
   ? `${import.meta.env.BASE_URL}catalogue-wikipedia/`
@@ -66,20 +68,14 @@ export async function loadCatalogueWikipedia(id: string): Promise<CatalogueEntry
   const prefix = await hashShardPrefix(id)
   const file = manifest.shards[prefix]
   if (!file || typeof file.sha256 !== 'string' || file.path !== `id-${prefix}-${file.sha256.slice(0, 16)}.json.gz` || !/^[0-9a-f]{64}$/.test(file.sha256)) throw new Error('Invalid catalogue Wikipedia descriptor')
-  const key = file.path
-  let pending = catalogueShards.get(key)
-  if (!pending) {
-    pending = request(async signal => {
-      // The descriptor pins both sizes, so the larger one bounds the download and the decoded shard.
-      const decoded = await fetchVerified({ url: catalogueBase() + file.path, sha256: file.sha256, sourceSha256: file.sourceSha256 },
-        { maximumBytes: Math.max(file.bytes, file.sourceBytes, 1), signal })
-      if (decoded.byteLength !== file.sourceBytes) throw new Error('Catalogue Wikipedia shard size mismatch')
-      const shard = parseVerifiedJson<CatalogueShard>(decoded)
-      if (shard.schemaVersion !== 1 || shard.releaseAlias !== 'COL26.8' || !shard.entries || Array.isArray(shard.entries)) throw new Error('Invalid catalogue Wikipedia shard')
-      return shard
-    }).catch(error => { catalogueShards.delete(key); throw error })
-    catalogueShards.set(key, pending)
-    if (catalogueShards.size > 8) catalogueShards.delete(catalogueShards.keys().next().value!)
-  }
-  return (await pending).entries[id] ?? null
+  const shard = await catalogueShards.get({ resource: file.path, version: '', part: '' }, () => request(async signal => {
+    // The descriptor pins both sizes, so the larger one bounds the download and the decoded shard.
+    const decoded = await fetchVerified({ url: catalogueBase() + file.path, sha256: file.sha256, sourceSha256: file.sourceSha256 },
+      { maximumBytes: Math.max(file.bytes, file.sourceBytes, 1), signal })
+    if (decoded.byteLength !== file.sourceBytes) throw new Error('Catalogue Wikipedia shard size mismatch')
+    const value = parseVerifiedJson<CatalogueShard>(decoded)
+    if (value.schemaVersion !== 1 || value.releaseAlias !== 'COL26.8' || !value.entries || Array.isArray(value.entries)) throw new Error('Invalid catalogue Wikipedia shard')
+    return value
+  }))
+  return shard.entries[id] ?? null
 }
