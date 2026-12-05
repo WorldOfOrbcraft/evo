@@ -1,3 +1,4 @@
+import { lazyOnce } from '@dajiaohuang/orbcraft/data/concurrency'
 import type { NodeReadingSection } from '../utils/nodeReading.mjs'
 import type { NodeReadingSource } from '../components/reading/NodeReadingSections'
 
@@ -10,27 +11,21 @@ export interface AtlasSupplement {
 type SupplementIndex = { schemaVersion: number; entries: Record<string, string> }
 
 const root = () => `${import.meta.env.BASE_URL}node-supplements/zh/`
-let indexRequest: Promise<SupplementIndex | null> | undefined
 
 async function read(path: string): Promise<Response> {
   return fetch(root() + path, { signal: AbortSignal.timeout(8000) })
 }
 
-function loadIndex(): Promise<SupplementIndex | null> {
-  indexRequest ??= read('manifest.json').then(async response => {
-    if (response.status === 404) return null
-    if (!response.ok) throw new Error('Cannot load the atlas supplement index')
-    const index: SupplementIndex = await response.json()
-    if (index.schemaVersion !== 1 || !index.entries || typeof index.entries !== 'object') {
-      throw new Error('Invalid atlas supplement index')
-    }
-    return index
-  }).catch(error => {
-    indexRequest = undefined
-    throw error
-  })
-  return indexRequest
-}
+// Loaded once; a failed load is retried by the next call.
+const loadIndex = lazyOnce((): Promise<SupplementIndex | null> => read('manifest.json').then(async response => {
+  if (response.status === 404) return null
+  if (!response.ok) throw new Error('Cannot load the atlas supplement index')
+  const index: SupplementIndex = await response.json()
+  if (index.schemaVersion !== 1 || !index.entries || typeof index.entries !== 'object') {
+    throw new Error('Invalid atlas supplement index')
+  }
+  return index
+}))
 
 export async function loadAtlasSupplement(atlasId: string): Promise<AtlasSupplement | null> {
   const index = await loadIndex()

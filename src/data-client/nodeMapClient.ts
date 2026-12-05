@@ -1,4 +1,5 @@
 import { ByteCache } from '@dajiaohuang/orbcraft/data/cache'
+import { lazyOnce } from '@dajiaohuang/orbcraft/data/concurrency'
 import { hashShardPrefix } from '@dajiaohuang/orbcraft/data/shards'
 import { fetchVerifiedJson } from '@dajiaohuang/orbcraft/data/verified'
 import type { NodeMapDataset, NodeMapManifest } from '../types/nodeMap'
@@ -12,7 +13,6 @@ const frames = count<NodeMapDataset>(4)
 const frameRecords = count<Omit<NodeMapDataset, 'members'>>(2)
 const memberBuckets = count<NodeMapDataset['members']>(8)
 const memberFiles = count<NodeMapDataset['members']>(2)
-let manifestPromise: Promise<NodeMapManifest> | undefined
 // Hard limit for one node map file. The largest published file (members.json)
 // is about 2.3 MB; the limit only stops a runaway or hostile body.
 const NODE_MAP_FILE_MAX_BYTES = 64 * 1024 * 1024
@@ -24,7 +24,8 @@ function validFile(file: { url: string; sha256: string }): boolean {
 
 async function readVerifiedJson(file: { url: string; sha256: string }): Promise<unknown> {
   if (!validFile(file)) throw new Error('Invalid node map file')
-  return fetchVerifiedJson({ url: `${root}${file.url}`, sha256: file.sha256 }, { maximumBytes: NODE_MAP_FILE_MAX_BYTES })
+  return fetchVerifiedJson({ url: `${root}${file.url}`, sha256: file.sha256 },
+    { maximumBytes: NODE_MAP_FILE_MAX_BYTES, createError: () => new Error('Node map file checksum mismatch') })
 }
 
 async function loadMembers(manifest: NodeMapManifest, nodeId?: string): Promise<NodeMapDataset['members'] | undefined> {
@@ -62,49 +63,47 @@ async function loadMembers(manifest: NodeMapManifest, nodeId?: string): Promise<
   }))
 }
 
-export function loadNodeMapManifest(): Promise<NodeMapManifest> {
-  if (!manifestPromise) manifestPromise = fetch(`${root}manifest.json`, { cache: 'no-cache' }).then(async response => {
-    if (!response.ok) throw new Error(`Node map manifest: HTTP ${response.status}`)
-    const value = await response.json() as NodeMapManifest
-    if (value.schemaVersion !== 1 || !value.revision || !value.treeRevision || !value.modelRevision
-      || !value.referenceFrame || !Number.isInteger(value.anchorPlateId)
-      || !Array.isArray(value.nodes) || !Array.isArray(value.frames)
-      || !['bounded-sample', 'complete-snapshot'].includes(value.coverage)) throw new Error('Invalid node map manifest')
-    const ids = new Set<string>()
-    for (const node of value.nodes) {
-      if (!node.id || !node.name || ids.has(node.id) || !Number.isInteger(node.recordCount) || node.recordCount < 0) {
-        throw new Error('Invalid node map identity')
-      }
-      ids.add(node.id)
+// Loaded once; a failed load is retried by the next call.
+export const loadNodeMapManifest = lazyOnce((): Promise<NodeMapManifest> => fetch(`${root}manifest.json`, { cache: 'no-cache' }).then(async response => {
+  if (!response.ok) throw new Error(`Node map manifest: HTTP ${response.status}`)
+  const value = await response.json() as NodeMapManifest
+  if (value.schemaVersion !== 1 || !value.revision || !value.treeRevision || !value.modelRevision
+    || !value.referenceFrame || !Number.isInteger(value.anchorPlateId)
+    || !Array.isArray(value.nodes) || !Array.isArray(value.frames)
+    || !['bounded-sample', 'complete-snapshot'].includes(value.coverage)) throw new Error('Invalid node map manifest')
+  const ids = new Set<string>()
+  for (const node of value.nodes) {
+    if (!node.id || !node.name || ids.has(node.id) || !Number.isInteger(node.recordCount) || node.recordCount < 0) {
+      throw new Error('Invalid node map identity')
     }
-    const ages = new Set<number>()
-    if (value.members && !validFile(value.members)) throw new Error('Invalid node map membership file')
-    if (value.memberBuckets) {
-      if (Object.keys(value.memberBuckets).length !== 256 || Object.entries(value.memberBuckets).some(([key, files]) =>
-        !/^[a-f0-9]{2}$/.test(key) || !Array.isArray(files) || !files.length || files.some(file => !validFile(file)))) {
-        throw new Error('Invalid node map membership buckets')
-      }
+    ids.add(node.id)
+  }
+  const ages = new Set<number>()
+  if (value.members && !validFile(value.members)) throw new Error('Invalid node map membership file')
+  if (value.memberBuckets) {
+    if (Object.keys(value.memberBuckets).length !== 256 || Object.entries(value.memberBuckets).some(([key, files]) =>
+      !/^[a-f0-9]{2}$/.test(key) || !Array.isArray(files) || !files.length || files.some(file => !validFile(file)))) {
+      throw new Error('Invalid node map membership buckets')
     }
-    for (const frame of value.frames) {
-      if (!Number.isFinite(frame.ageMa) || frame.ageMa < 0 || ages.has(frame.ageMa)
-        || !/^[a-f0-9]{64}$/.test(frame.coastlineSha256) || !validFile(frame)) {
-        throw new Error('Invalid node map frame')
-      }
-      ages.add(frame.ageMa)
-      if (frame.parts && (!Array.isArray(frame.parts)
-        || typeof frame.truncated !== 'boolean'
-        || frame.parts.some(part => !validFile(part) || !Number.isInteger(part.records) || part.records < 0)
-        || !Number.isInteger(frame.recordCount) || frame.parts.reduce((sum, part) => sum + part.records, 0) !== frame.recordCount)) {
-        throw new Error('Invalid node map frame parts')
-      }
+  }
+  for (const frame of value.frames) {
+    if (!Number.isFinite(frame.ageMa) || frame.ageMa < 0 || ages.has(frame.ageMa)
+      || !/^[a-f0-9]{64}$/.test(frame.coastlineSha256) || !validFile(frame)) {
+      throw new Error('Invalid node map frame')
     }
-    if (value.frameWindowHalfWidthMa !== undefined && (!Number.isFinite(value.frameWindowHalfWidthMa) || value.frameWindowHalfWidthMa < 0)) {
-      throw new Error('Invalid node map time window')
+    ages.add(frame.ageMa)
+    if (frame.parts && (!Array.isArray(frame.parts)
+      || typeof frame.truncated !== 'boolean'
+      || frame.parts.some(part => !validFile(part) || !Number.isInteger(part.records) || part.records < 0)
+      || !Number.isInteger(frame.recordCount) || frame.parts.reduce((sum, part) => sum + part.records, 0) !== frame.recordCount)) {
+      throw new Error('Invalid node map frame parts')
     }
-    return value
-  }).catch(error => { manifestPromise = undefined; throw error })
-  return manifestPromise
-}
+  }
+  if (value.frameWindowHalfWidthMa !== undefined && (!Number.isFinite(value.frameWindowHalfWidthMa) || value.frameWindowHalfWidthMa < 0)) {
+    throw new Error('Invalid node map time window')
+  }
+  return value
+}))
 
 export function loadNodeMapFrame(manifest: NodeMapManifest, frame: NodeMapManifest['frames'][number], nodeId?: string): Promise<NodeMapDataset> {
   const frameKey = `${manifest.revision}:${frame.url}:${frame.sha256}`
