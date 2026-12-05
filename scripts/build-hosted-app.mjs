@@ -4,6 +4,8 @@ import { build } from 'vite'
 import release from '../hosted-data.json' with { type: 'json' }
 import metadata from '../package.json' with { type: 'json' }
 
+// The hosted site reads the full catalogue tree from the same-origin Neon-backed API.
+process.env.VITE_EVO_API_BASE_URL ??= '/api'
 const output = 'site/evo'
 await mkdir(output, { recursive: true })
 await build({ mode: 'hosted', build: { outDir: output, emptyOutDir: true } })
