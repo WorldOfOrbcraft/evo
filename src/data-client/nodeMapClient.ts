@@ -1,3 +1,5 @@
+import { hashShardPrefix } from '@dajiaohuang/orbcraft/data/shards'
+import { fetchVerifiedJson } from '@dajiaohuang/orbcraft/data/verified'
 import type { NodeMapDataset, NodeMapManifest } from '../types/nodeMap'
 
 const root = `${import.meta.env.BASE_URL}node-map/`
@@ -5,6 +7,9 @@ const pending = new Map<string, Promise<NodeMapDataset>>()
 const memberships = new Map<string, Promise<NodeMapDataset['members']>>()
 const frameRecords = new Map<string, Promise<Omit<NodeMapDataset, 'members'>>>()
 let manifestPromise: Promise<NodeMapManifest> | undefined
+// Hard limit for one node map file. The largest published file (members.json)
+// is about 2.3 MB; the limit only stops a runaway or hostile body.
+const NODE_MAP_FILE_MAX_BYTES = 64 * 1024 * 1024
 
 function validFile(file: { url: string; sha256: string }): boolean {
   return /^[a-f0-9]{64}$/.test(file.sha256) && /^[a-zA-Z0-9_./-]+\.json$/.test(file.url)
@@ -13,19 +18,13 @@ function validFile(file: { url: string; sha256: string }): boolean {
 
 async function readVerifiedJson(file: { url: string; sha256: string }): Promise<unknown> {
   if (!validFile(file)) throw new Error('Invalid node map file')
-  const response = await fetch(`${root}${file.url}`)
-  if (!response.ok) throw new Error(`Node map file: HTTP ${response.status}`)
-  const bytes = await response.arrayBuffer()
-  const hash = [...new Uint8Array(await crypto.subtle.digest('SHA-256', bytes))].map(value => value.toString(16).padStart(2, '0')).join('')
-  if (hash !== file.sha256) throw new Error('Node map file checksum mismatch')
-  return JSON.parse(new TextDecoder().decode(bytes))
+  return fetchVerifiedJson({ url: `${root}${file.url}`, sha256: file.sha256 }, { maximumBytes: NODE_MAP_FILE_MAX_BYTES })
 }
 
 async function loadMembers(manifest: NodeMapManifest, nodeId?: string): Promise<NodeMapDataset['members'] | undefined> {
   if (manifest.memberBuckets) {
     if (!nodeId) throw new Error('Node ID required for bucket membership')
-    const digest = new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(nodeId)))
-    const bucket = digest[0].toString(16).padStart(2, '0')
+    const bucket = await hashShardPrefix(nodeId)
     const files = manifest.memberBuckets[bucket]
     if (!files?.length) throw new Error('Missing node map membership bucket')
     const key = `${manifest.revision}:${bucket}:${files.map(file => file.sha256).join(':')}`

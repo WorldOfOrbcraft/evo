@@ -1,3 +1,5 @@
+import { ByteCache } from '@dajiaohuang/orbcraft/data/cache'
+import { raceAbort } from '@dajiaohuang/orbcraft/data/concurrency'
 import { frontendContract, FRONTEND_BACKEND_PROTOCOL_VERSION, FRONTEND_TREE_PAGE_SIZE } from '../platform/frontendContract'
 
 export interface BackendTreeNodeSummary {
@@ -95,65 +97,44 @@ export const BACKEND_TREE_PAGE_SIZE = FRONTEND_TREE_PAGE_SIZE
 
 let capabilityPromise: Promise<BackendCapabilities> | null = null
 let cacheGeneration = 0
-interface PendingRead<T> {
-  controller: AbortController
-  promise: Promise<T>
-  subscribers: number
-}
-const nodeCache = new Map<string, BackendTreeNodeSummary>()
-const nodeInFlight = new Map<string, PendingRead<BackendTreeNodeSummary>>()
-const childPageCache = new Map<string, BackendCatalogueChildrenResponse>()
-const childPageInFlight = new Map<string, PendingRead<BackendCatalogueChildrenResponse>>()
-const searchPageCache = new Map<string, BackendNameSearchResponse>()
-const searchPageInFlight = new Map<string, PendingRead<BackendNameSearchResponse>>()
+// Aborts every shared read of the current cache generation.
+let generationController = new AbortController()
+// Entry-count LRUs. A shared read is cancelled only when its last caller
+// aborts, so one view unmounting never cancels another view's transfer.
+const createReadCaches = () => ({
+  node: new ByteCache<BackendTreeNodeSummary>(NODE_CACHE_LIMIT, () => 1),
+  childPage: new ByteCache<BackendCatalogueChildrenResponse>(CHILD_PAGE_CACHE_LIMIT, () => 1),
+  searchPage: new ByteCache<BackendNameSearchResponse>(SEARCH_PAGE_CACHE_LIMIT, () => 1),
+})
+let readCaches = createReadCaches()
 
 const abortedRead = () => new DOMException('Evo backend read cancelled', 'AbortError')
 
-function cachedRead<T>(cache: Map<string, T>, pending: Map<string, PendingRead<T>>, key: string, limit: number,
-  signal: AbortSignal | undefined, load: (signal: AbortSignal) => Promise<T>, remember?: (value: T) => void): Promise<T> {
-  if (signal?.aborted) return Promise.reject(signal.reason ?? abortedRead())
-  const cached = cache.get(key)
-  if (cached !== undefined) return Promise.resolve(touch(cache, key, cached, limit))
-  let entry = pending.get(key)
-  if (!entry) {
-    const generation = cacheGeneration
+function cachedRead<T>(cache: ByteCache<T>, key: string, signal: AbortSignal | undefined,
+  load: (signal: AbortSignal) => Promise<T>, remember?: (value: T) => void): Promise<T> {
+  const generation = cacheGeneration
+  const cleared = generationController.signal
+  return cache.get({ resource: key, version: '', part: '' }, async sharedSignal => {
+    cleared.throwIfAborted()
     const controller = new AbortController()
-    const created: PendingRead<T> = { controller, subscribers: 0, promise: undefined! }
-    created.promise = load(controller.signal).then(value => {
+    const abort = () => controller.abort()
+    sharedSignal.addEventListener('abort', abort, { once: true })
+    cleared.addEventListener('abort', abort, { once: true })
+    try {
+      // Clearing the cache rejects every caller at once, as aborting their reads would.
+      const value = await raceAbort(load(controller.signal), cleared)
       if (generation !== cacheGeneration || controller.signal.aborted) throw abortedRead()
       remember?.(value)
-      return touch(cache, key, value, limit)
-    }).finally(() => {
-      if (pending.get(key) === created) pending.delete(key)
-    })
-    pending.set(key, created)
-    entry = created
-  }
-  const shared = entry
-  shared.subscribers++
-  return new Promise<T>((resolve, reject) => {
-    let settled = false
-    const finish = () => {
-      if (settled) return false
-      settled = true
-      signal?.removeEventListener('abort', cancel)
-      shared.controller.signal.removeEventListener('abort', cancel)
-      shared.subscribers--
-      return true
+      return value
+    } finally {
+      sharedSignal.removeEventListener('abort', abort)
+      cleared.removeEventListener('abort', abort)
     }
-    const cancel = () => {
-      if (!finish()) return
-      reject(signal?.reason ?? abortedRead())
-      // One view unmounting must not cancel another view's shared transfer.
-      if (shared.subscribers === 0) {
-        if (pending.get(key) === shared) pending.delete(key)
-        shared.controller.abort()
-      }
-    }
-    signal?.addEventListener('abort', cancel, { once: true })
-    shared.controller.signal.addEventListener('abort', cancel, { once: true })
-    shared.promise.then(value => { if (finish()) resolve(value) }, error => { if (finish()) reject(error) })
-  })
+  }, { signal })
+}
+
+function rememberNode(record: BackendTreeNodeSummary): void {
+  readCaches.node.get({ resource: record.id, version: '', part: '' }, async () => record).catch(() => undefined)
 }
 
 export function isBackendConfigured(): boolean {
@@ -163,17 +144,6 @@ export function isBackendConfigured(): boolean {
 export function backendUrl(pathname: string): string {
   if (!backendBaseUrl) throw new Error('Evo backend is not configured')
   return `${backendBaseUrl}${pathname.startsWith('/') ? pathname : `/${pathname}`}`
-}
-
-function touch<T>(cache: Map<string, T>, key: string, value: T, limit: number): T {
-  cache.delete(key)
-  cache.set(key, value)
-  while (cache.size > limit) {
-    const oldest = cache.keys().next().value
-    if (oldest === undefined) break
-    cache.delete(oldest)
-  }
-  return value
 }
 
 function assertEnvelope(value: unknown): asserts value is { schemaVersion: 1; apiVersion: 'v1'; protocolVersion: 'v1'; datasetVersion: string } {
@@ -261,7 +231,7 @@ export async function loadBackendCatalogueRoots(): Promise<{
 }
 
 export async function loadBackendCatalogueTaxon(id: string, signal?: AbortSignal): Promise<BackendTreeNodeSummary> {
-  return cachedRead(nodeCache, nodeInFlight, id, NODE_CACHE_LIMIT, signal, sharedSignal =>
+  return cachedRead(readCaches.node, id, signal, sharedSignal =>
     Promise.all([loadBackendCapabilities(), requestJson<BackendCatalogueTaxonResponse>(`/v1/catalogue/taxa/${encodeURIComponent(id)}`, sharedSignal)])
     .then(([capabilities, response]) => {
       assertDataset(response, capabilities)
@@ -280,7 +250,7 @@ export async function loadBackendCatalogueChildren(
   const key = JSON.stringify([parentId, cursor, limit])
   const query = new URLSearchParams({ limit: String(limit) })
   if (cursor) query.set('cursor', cursor)
-  return cachedRead(childPageCache, childPageInFlight, key, CHILD_PAGE_CACHE_LIMIT, options.signal, sharedSignal =>
+  return cachedRead(readCaches.childPage, key, options.signal, sharedSignal =>
     Promise.all([loadBackendCapabilities(), requestJson<BackendCatalogueChildrenResponse>(`/v1/catalogue/taxa/${encodeURIComponent(parentId)}/children?${query}`, sharedSignal)])
     .then(([capabilities, response]) => {
       assertDataset(response, capabilities)
@@ -290,7 +260,7 @@ export async function loadBackendCatalogueChildren(
       const normalized = { ...response, records: response.records.map(assertNodeSummary) }
       if (normalized.records.some(record => record.parentId !== parentId)) throw new Error(`Evo backend returned an invalid child page for ${parentId}`)
       return normalized
-    }), value => value.records.forEach(record => touch(nodeCache, record.id, record, NODE_CACHE_LIMIT)))
+    }), value => value.records.forEach(rememberNode))
 }
 
 export async function loadBackendCataloguePath(id: string, signal?: AbortSignal): Promise<BackendTreeNodeSummary[]> {
@@ -317,7 +287,7 @@ export async function searchBackendNames(
   const key = JSON.stringify([query, cursor, limit])
   const params = new URLSearchParams({ q: query, limit: String(limit) })
   if (cursor) params.set('cursor', cursor)
-  return cachedRead(searchPageCache, searchPageInFlight, key, SEARCH_PAGE_CACHE_LIMIT, options.signal, sharedSignal =>
+  return cachedRead(readCaches.searchPage, key, options.signal, sharedSignal =>
     Promise.all([loadBackendCapabilities(), requestJson<BackendNameSearchResponse>(`/v1/search/names?${params}`, sharedSignal)])
     .then(([capabilities, response]) => {
       assertDataset(response, capabilities)
@@ -335,13 +305,7 @@ function pageLimit(value: number | undefined, fallback: number, max: number): nu
 export function clearBackendMemoryCache(): void {
   cacheGeneration++
   capabilityPromise = null
-  for (const requests of [nodeInFlight, childPageInFlight, searchPageInFlight]) {
-    for (const request of requests.values()) request.controller.abort()
-  }
-  nodeCache.clear()
-  nodeInFlight.clear()
-  childPageCache.clear()
-  childPageInFlight.clear()
-  searchPageCache.clear()
-  searchPageInFlight.clear()
+  generationController.abort(abortedRead())
+  generationController = new AbortController()
+  readCaches = createReadCaches()
 }

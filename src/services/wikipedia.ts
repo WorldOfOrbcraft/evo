@@ -1,4 +1,5 @@
-import { gunzipSync } from 'fflate'
+import { hashShardPrefix } from '@dajiaohuang/orbcraft/data/shards'
+import { fetchVerified, parseVerifiedJson } from '@dajiaohuang/orbcraft/data/verified'
 
 export interface WikipediaEntry {
   status: 'matched' | 'missing' | 'ambiguous' | 'not-applicable'
@@ -62,25 +63,18 @@ export async function loadCatalogueWikipediaManifest(): Promise<CatalogueManifes
 
 export async function loadCatalogueWikipedia(id: string): Promise<CatalogueEntry | null> {
   const manifest = await loadCatalogueWikipediaManifest()
-  const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(id))
-  const prefix = new Uint8Array(digest)[0].toString(16).padStart(2, '0')
+  const prefix = await hashShardPrefix(id)
   const file = manifest.shards[prefix]
   if (!file || typeof file.sha256 !== 'string' || file.path !== `id-${prefix}-${file.sha256.slice(0, 16)}.json.gz` || !/^[0-9a-f]{64}$/.test(file.sha256)) throw new Error('Invalid catalogue Wikipedia descriptor')
   const key = file.path
   let pending = catalogueShards.get(key)
   if (!pending) {
     pending = request(async signal => {
-      const response = await fetch(catalogueBase() + file.path, { signal })
-      if (!response.ok) throw new Error('Catalogue Wikipedia shard unavailable')
-      const bytes = new Uint8Array(await response.arrayBuffer())
-      const compressed = bytes[0] === 0x1f && bytes[1] === 0x8b
-      const expectedHash = compressed ? file.sha256 : file.sourceSha256
-      const expectedBytes = compressed ? file.bytes : file.sourceBytes
-      if (bytes.length !== expectedBytes) throw new Error('Catalogue Wikipedia shard size mismatch')
-      const hash = Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256', bytes)), value => value.toString(16).padStart(2, '0')).join('')
-      if (hash !== expectedHash) throw new Error('Catalogue Wikipedia shard hash mismatch')
-      const decoded = compressed ? gunzipSync(bytes) : bytes
-      const shard = JSON.parse(new TextDecoder().decode(decoded)) as CatalogueShard
+      // The descriptor pins both sizes, so the larger one bounds the download and the decoded shard.
+      const decoded = await fetchVerified({ url: catalogueBase() + file.path, sha256: file.sha256, sourceSha256: file.sourceSha256 },
+        { maximumBytes: Math.max(file.bytes, file.sourceBytes, 1), signal })
+      if (decoded.byteLength !== file.sourceBytes) throw new Error('Catalogue Wikipedia shard size mismatch')
+      const shard = parseVerifiedJson<CatalogueShard>(decoded)
       if (shard.schemaVersion !== 1 || shard.releaseAlias !== 'COL26.8' || !shard.entries || Array.isArray(shard.entries)) throw new Error('Invalid catalogue Wikipedia shard')
       return shard
     }).catch(error => { catalogueShards.delete(key); throw error })
