@@ -106,7 +106,7 @@ export function EvoTree({ scopeNodeId, selectionId, onSelectNode, displayMode, o
     return () => { active = false }
   }, [eventOverlay])
   const fullCatalogueAvailable = frontendContract.edition === 'full-web' || isBackendConfigured()
-  const [backendTreeView, setBackendTreeView] = useState(() => !scopeNodeId && !focusRequest && isBackendConfigured())
+  const [backendTreeView, setBackendTreeView] = useState(() => !scopeNodeId && !focusRequest && isBackendConfigured() && frontendContract.edition !== 'full-web')
   const storedMode = useAppStore((state) => state.treeMode)
   const setStoredMode = useAppStore((state) => state.setTreeMode)
   const { mode, root: sourceTree } = treeScope(scopeNodeId, displayMode ?? storedMode)

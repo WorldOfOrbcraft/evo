@@ -37,6 +37,8 @@ interface GlobalSearchProps {
 export function GlobalSearch({ onNavigate }: GlobalSearchProps) {
   const { language, t } = useI18n()
   const canSearchCompleteRegistry = !isPagesPreview || (isNativeCore && isBackendConfigured())
+  // The backend indexes accepted names only; the web edition keeps the static registry, which also resolves synonyms.
+  const backendNameSearch = isNativeCore && isBackendConfigured()
   const [open, setOpen] = useState(false)
   const [query, setQuery] = useState('')
   const [attempt, setAttempt] = useState(0)
@@ -89,7 +91,7 @@ export function GlobalSearch({ onNavigate }: GlobalSearchProps) {
       if (canSearchCompleteRegistry && normalized.length >= 3) {
         setCatalogueLoading(true)
         setCatalogueError(false)
-        if (isBackendConfigured()) {
+        if (backendNameSearch) {
           void Promise.all([loadBackendCapabilities(), searchBackendNames(normalized, { limit: 24, signal: controller.signal })]).then(([capabilities, response]) => {
             if (cancelled) return
             setBackendReleaseAlias(capabilities.treeIndex.releaseAlias)
@@ -272,7 +274,7 @@ export function GlobalSearch({ onNavigate }: GlobalSearchProps) {
                 <div className="catalogue-search-heading">
                   <span>{language === 'zh' ? 'Catalogue of Life 命名登记册' : 'Catalogue of Life nomenclatural registry'}</span>
                   <small>
-                    {isBackendConfigured()
+                    {backendNameSearch
                       ? `${backendReleaseAlias ?? 'current'} · ${language === 'zh' ? '后端按需索引 · 不等同于内容档案' : 'backend-routed index · not an Atlas dossier'}`
                       : `${catalogueManifest?.releaseAlias ?? 'COL26.8'} · ${catalogueManifest?.releaseDate ?? '2026-08-20'} · ${language === 'zh' ? '上游约 80% 覆盖 · 不等同于内容档案' : '≈80% upstream coverage · not an Atlas dossier'}`}
                     {(catalogueResults || backendCatalogueResults) && catalogueTotalMatches > (catalogueResults?.length ?? backendCatalogueResults?.length ?? 0)
@@ -284,7 +286,7 @@ export function GlobalSearch({ onNavigate }: GlobalSearchProps) {
               {canSearchCompleteRegistry && catalogueLoading && <div className="catalogue-search-note">{language === 'zh' ? '正在按需读取名称分片…' : 'Loading the relevant name shard…'}</div>}
               {canSearchCompleteRegistry && catalogueError && <div className="catalogue-search-note catalogue-search-note--error">{language === 'zh' ? '物种注册表暂不可用，或分片完整性校验失败。' : 'The species registry is unavailable, or shard verification failed.'}</div>}
               {(staticError || catalogueError) && <button type="button" className="global-search-retry" onClick={() => { resetResults(); setAttempt(value => value + 1); inputRef.current?.focus() }}>{language === 'zh' ? '重试搜索' : 'Retry search'}</button>}
-              {canSearchCompleteRegistry && isBackendConfigured() && (backendCatalogueResults ?? []).map((record) => {
+              {canSearchCompleteRegistry && backendNameSearch && (backendCatalogueResults ?? []).map((record) => {
                 const targetId = record.acceptedId ?? record.id
                 return <button
                   type="button"
@@ -305,7 +307,7 @@ export function GlobalSearch({ onNavigate }: GlobalSearchProps) {
                   <i aria-hidden="true">→</i>
                 </button>
               })}
-              {canSearchCompleteRegistry && !isBackendConfigured() && (catalogueResults ?? []).map((record) => {
+              {canSearchCompleteRegistry && !backendNameSearch && (catalogueResults ?? []).map((record) => {
                 const targetId = record.status === 'accepted' ? record.id : record.acceptedId ?? record.id
                 const target = catalogueTargets[targetId]
                 const classification = record.classification

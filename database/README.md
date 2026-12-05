@@ -6,12 +6,18 @@ PostgreSQL 保存身份、分类、修订、书目、依赖索引和发布事务
 
 本地数据库改造、完整节点基线与不依赖 Git 的日常草稿操作，使用 [本地数据库创作](../archive/docs/local-database-authoring.md)。日常流程是 `checkout → 编辑 document → submit → receipt/read`；下面的 Git 导出和云上传属于一次性历史迁移工具。
 
+## 线上读取（2026-12-05）
+
+线上站点的全量分类树和树内名称搜索从 Neon 读取：`api/evo.js` 是只读的 protocol v1 接口（`/api/v1/capabilities`、`/api/v1/catalogue/taxa/{id}`、`/api/v1/catalogue/taxa/{id}/children`、`/api/v1/search/names`），托管构建把 `VITE_EVO_API_BASE_URL` 设为 `/api`。接口只读 `evo_v2.taxon_usage`（COL26.8，2,429,092 个层级节点）、`source_release`，不写库。名称搜索只覆盖已接受名称的前缀匹配，索引为 `taxon_name_prefix`；全局搜索仍用静态注册表，因为它还能解析异名。
+
+同一天清理了 Neon 中 2026-10-20 导入后从未更新、也未被任何站点读取的节点基线：删除 27 张表（节点、修订、书目、依赖、导入键和全部空的发布表），保留 `taxon_usage`、`source_release`、`source_checklist`、`schema_migration`。删除清单与行数见 `neon-cleanup-2026-12-05.json`。这批数据的来源导出仍在本机 `.git/platform-v2/export/`，日常创作在本地 Turso。因此下文的转写、页面依赖和验收命令描述的是清理前的结构，在 Neon 上重新运行前必须先重建这些表。
+
 ## 已连接资源
 
 - Vercel 项目：`evo` / `prj_RU1GF7YN46JN7w9Qg3qzfHZZ5MI1`。
 - Neon：`evo-authoring-v2` / `dry-pine-48288359`，新加坡，`free_v3`。
 - 私有 Blob：`evo-source-v2` / `store_xxrtIBwYQAds7u6s`，新加坡。
-- 当前只连接 development / preview。密钥来自忽略的 `.env.local`；程序拒绝未知 Neon 项目和池化迁移连接。
+- development / preview 连接全部变量；production 只配置只读接口使用的 `DATABASE_URL`。密钥来自忽略的 `.env.local`；程序拒绝未知 Neon 项目和池化迁移连接。
 
 ## 历史数据转写顺序
 

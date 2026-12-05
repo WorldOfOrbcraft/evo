@@ -1,0 +1,149 @@
+{
+ "project": "dry-pine-48288359",
+ "droppedAt": "2026-12-05T11:13:33.277Z",
+ "before": "838107136",
+ "tables": [
+  {
+   "table": "artifact",
+   "bytes": 712704,
+   "rows": 1572
+  },
+  {
+   "table": "authoring_workspace",
+   "bytes": 32768,
+   "rows": 0
+  },
+  {
+   "table": "change_set",
+   "bytes": 98304,
+   "rows": 0
+  },
+  {
+   "table": "channel",
+   "bytes": 32768,
+   "rows": 0
+  },
+  {
+   "table": "content_node",
+   "bytes": 14213120,
+   "rows": 139458
+  },
+  {
+   "table": "dependency_edge",
+   "bytes": 90112,
+   "rows": 47
+  },
+  {
+   "table": "dependency_entity",
+   "bytes": 114688,
+   "rows": 36
+  },
+  {
+   "table": "dependency_seal",
+   "bytes": 73728,
+   "rows": 36
+  },
+  {
+   "table": "dependency_version",
+   "bytes": 114688,
+   "rows": 36
+  },
+  {
+   "table": "import_batch",
+   "bytes": 278528,
+   "rows": 581
+  },
+  {
+   "table": "import_node_key",
+   "bytes": 36986880,
+   "rows": 139458
+  },
+  {
+   "table": "import_reference_key",
+   "bytes": 1744896,
+   "rows": 5255
+  },
+  {
+   "table": "node_draft_head",
+   "bytes": 32768,
+   "rows": 0
+  },
+  {
+   "table": "node_revision",
+   "bytes": 184541184,
+   "rows": 139458
+  },
+  {
+   "table": "outbox_job",
+   "bytes": 24576,
+   "rows": 0
+  },
+  {
+   "table": "page_draft_head",
+   "bytes": 32768,
+   "rows": 0
+  },
+  {
+   "table": "page_release_seal",
+   "bytes": 32768,
+   "rows": 0
+  },
+  {
+   "table": "page_write_receipt",
+   "bytes": 65536,
+   "rows": 0
+  },
+  {
+   "table": "publication_approval",
+   "bytes": 32768,
+   "rows": 0
+  },
+  {
+   "table": "reference_revision",
+   "bytes": 7462912,
+   "rows": 5255
+  },
+  {
+   "table": "release",
+   "bytes": 81920,
+   "rows": 0
+  },
+  {
+   "table": "release_item",
+   "bytes": 8192,
+   "rows": 0
+  },
+  {
+   "table": "release_page",
+   "bytes": 32768,
+   "rows": 0
+  },
+  {
+   "table": "release_reference",
+   "bytes": 16384,
+   "rows": 0
+  },
+  {
+   "table": "revision_dependency",
+   "bytes": 57917440,
+   "rows": 374950
+  },
+  {
+   "table": "source_snapshot",
+   "bytes": 712704,
+   "rows": 1011
+  },
+  {
+   "table": "validation_run",
+   "bytes": 32768,
+   "rows": 0
+  }
+ ],
+ "after": "532578304",
+ "remaining": [
+  "schema_migration",
+  "source_checklist",
+  "source_release",
+  "taxon_usage"
+ ]
+}
