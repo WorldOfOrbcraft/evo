@@ -1,5 +1,6 @@
 import { useEffect, useEffectEvent, useLayoutEffect, useRef, useState } from 'react'
 import { qualityPresets, type QualitySettings } from '@dajiaohuang/orbcraft'
+import { LatestFrameScheduler } from '@dajiaohuang/orbcraft/render/worker'
 import type { ElevationGridView } from '@dajiaohuang/orbcraft/terrain'
 import { runtimeDataUrl } from '../../data-client/staticDataClient'
 import type { RuntimePaleotopographyCollection, RuntimePaleotopographyFrame } from '../../data-client/types'
@@ -19,16 +20,16 @@ interface Props {
   onStatus?: (status: 'loading' | 'ready' | 'error', error?: string) => void
 }
 
+type RenderReply = Extract<PaleotopographyReply, { type: 'frame' | 'stale' | 'render-error' }>
+
 interface Engine {
   worker: Worker
   /** The slice the layer currently shows or is loading. */
   slice: string | null
   frame: RuntimePaleotopographyFrame | null
   ready: boolean
-  busy: boolean
-  lastSent: number
-  latest: ProjectedGridRequest | null
-  send: () => void
+  /** One full render in flight; only the newest waiting camera is kept. */
+  renders: LatestFrameScheduler<ProjectedGridRequest, RenderReply>
 }
 
 function paintRaster(canvas: HTMLCanvasElement, width: number, height: number, rgba: Uint8ClampedArray): boolean {
@@ -57,12 +58,18 @@ export function PaleotopographyLayer({ collection, frame, projectionId, camera, 
   useEffect(() => {
     let disposed = false
     const worker = new Worker(new URL('../../workers/paleotopography.worker.ts', import.meta.url), { type: 'module' })
-    const engine: Engine = { worker, slice: null, frame: null, ready: false, busy: false, latest: null, lastSent: -1, send: () => {
-      if (!engine.ready || engine.busy || !engine.slice || !engine.latest || engine.latest.id === engine.lastSent) return
-      engine.busy = true
-      engine.lastSent = engine.latest.id
-      worker.postMessage({ ...engine.latest, slice: engine.slice } satisfies PaleotopographyRenderMessage)
-    } }
+    const renders = new LatestFrameScheduler<ProjectedGridRequest, RenderReply>({
+      send: (id, request) => worker.postMessage({ ...request, id, slice: engine.slice! } satisfies PaleotopographyRenderMessage),
+      // A completed old camera must never cover the current vectors.
+      present: (message) => {
+        const canvas = canvasRef.current
+        if (message.type !== 'frame' || message.slice !== engine.slice || !canvas) return
+        if (!paintRaster(canvas, message.width, message.height, new Uint8ClampedArray(message.rgba))) {
+          report('error', 'Canvas 2D context is unavailable')
+        }
+      },
+    })
+    const engine: Engine = { worker, slice: null, frame: null, ready: false, renders }
     engineRef.current = engine
     worker.onmessage = (event: MessageEvent<PaleotopographyReply>) => {
       if (disposed) return
@@ -79,29 +86,22 @@ export function PaleotopographyLayer({ collection, frame, projectionId, camera, 
       if (message.type === 'error') {
         if (!current) return
         engine.ready = false
+        renders.cancel()
         report('error', message.error)
         return
       }
       // Every other reply ends the render that was in flight.
-      engine.busy = false
       if (message.type === 'render-error' && current) {
         engine.ready = false
+        renders.cancel()
+        renders.complete(message.id, message)
         report('error', message.error)
         return
       }
-      const canvas = canvasRef.current
-      const latest = engine.latest
-      // A completed old camera must never cover the current vectors.
-      if (message.type === 'frame' && current && canvas && latest && message.id === latest.id) {
-        if (!paintRaster(canvas, message.width, message.height, new Uint8ClampedArray(message.rgba))) {
-          report('error', 'Canvas 2D context is unavailable')
-          return
-        }
-      }
-      engine.send()
+      renders.complete(message.id, message)
     }
     worker.onerror = (event) => { if (!disposed) report('error', event.message || 'PaleoDEM worker failed') }
-    return () => { disposed = true; worker.terminate(); if (engineRef.current === engine) engineRef.current = null }
+    return () => { disposed = true; renders.dispose(); worker.terminate(); if (engineRef.current === engine) engineRef.current = null }
   }, [])
 
   useEffect(() => {
@@ -112,7 +112,7 @@ export function PaleotopographyLayer({ collection, frame, projectionId, camera, 
     engine.slice = `${url}#${grid.sha256}`
     engine.frame = frame
     engine.ready = false
-    engine.latest = null
+    engine.renders.cancel()
     report('loading')
     engine.worker.postMessage({
       type: 'initialize', slice: engine.slice, url,
@@ -122,7 +122,7 @@ export function PaleotopographyLayer({ collection, frame, projectionId, camera, 
   }, [collection, frame])
 
   useLayoutEffect(() => {
-    if (engineRef.current) engineRef.current.latest = null
+    engineRef.current?.renders.cancel()
     const canvas = canvasRef.current
     if (!canvas) return
     if (loadedGrid?.frame !== frame || viewport.width < 2 || viewport.height < 2) {
@@ -146,17 +146,17 @@ export function PaleotopographyLayer({ collection, frame, projectionId, camera, 
     const engine = engineRef.current
     if (!engine) return
     if (interacting || loadedGrid?.frame !== frame || viewport.width < 2 || viewport.height < 2) {
-      engine.latest = null
+      engine.renders.cancel()
       return
     }
     // Refine only at rest; camera changes coalesce while a full frame is busy.
     const refineScale = quality.refinePixels / qualityPresets.balanced.refinePixels
     const ratio = Math.min(1, 1000 * refineScale / viewport.width, 800 * refineScale / viewport.height)
-    engine.latest = {
+    if (!engine.ready || !engine.slice) return
+    engine.renders.request({
       type: 'render', id: ++sequence.current, projectionId, camera, viewport,
       width: Math.max(1, Math.round(viewport.width * ratio)), height: Math.max(1, Math.round(viewport.height * ratio)),
-    }
-    engine.send()
+    })
   }, [camera, viewport, projectionId, interacting, collection, frame, loadedGrid, quality])
 
   return <canvas ref={canvasRef} className="projected-map__terrain" aria-hidden="true" hidden />
