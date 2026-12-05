@@ -134,7 +134,7 @@
     },
     {
       "source": "/evo/application-data/:path*",
-      "destination": "https://evo-atlas-data.vercel.app/application-data/:path*"
+      "destination": "/api/evo?document=:path*"
     },
     {
       "source": "/evo/catalogue-changes/:path*",

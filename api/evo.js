@@ -1,7 +1,9 @@
 import { neon } from '@neondatabase/serverless'
+import { gunzipSync } from 'node:zlib'
 
-// Read-only protocol v1 backend for the full catalogue tree. The taxonomy lives in
-// Neon Postgres (evo_v2.taxon_usage); this function never writes.
+// Read-only backend of the hosted site. Neon Postgres holds the catalogue taxonomy
+// (evo_v2.taxon_usage, protocol v1) and the application-data documents
+// (evo_site.application_document). This function never writes.
 const RELEASE_ALIAS = 'COL26.8'
 const DATASET_VERSION = `catalogue-${RELEASE_ALIAS}`
 const PAGE = { default: 200, max: 500 }
@@ -90,6 +92,27 @@ async function searchNames(sql, query) {
     ...(rows.length > limit ? { nextCursor: String(offset + limit) } : {}) }
 }
 
+// One application-data document, stored gzip-compressed and passed through as is.
+async function sendDocument(sql, request, response, path) {
+  if (path.length > 200 || !/^[A-Za-z0-9._-]+(\/[A-Za-z0-9._-]+)*\.json$/.test(path) || path.includes('..')) throw failure(400, 'Invalid document path')
+  const tag = String(request.headers?.['if-none-match'] ?? '')
+  const [row] = await sql`SELECT sha256, encode(body_gzip, 'base64') AS body FROM evo_site.application_document WHERE path = ${path}`
+  if (!row) throw failure(404, `Application document ${path} was not found`)
+  const etag = `"${row.sha256}"`
+  response.setHeader('ETag', etag)
+  response.setHeader('Vary', 'Accept-Encoding')
+  // Content changes with a database write, so the CDN keeps a copy only briefly.
+  response.setHeader('Cache-Control', 'public, max-age=60, s-maxage=300, stale-while-revalidate=86400')
+  response.setHeader('X-Content-Type-Options', 'nosniff')
+  if (tag.split(',').some(value => value.trim().replace(/^W\//, '') === etag)) { response.statusCode = 304; response.end(); return }
+  const compressed = Buffer.from(row.body, 'base64')
+  const gzip = /gzip/.test(String(request.headers?.['accept-encoding'] ?? ''))
+  response.statusCode = 200
+  response.setHeader('Content-Type', 'application/json; charset=utf-8')
+  if (gzip) response.setHeader('Content-Encoding', 'gzip')
+  response.end(gzip ? compressed : gunzipSync(compressed))
+}
+
 export default async function handler(request, response) {
   const send = (status, body, cache) => {
     response.statusCode = status
@@ -103,6 +126,8 @@ export default async function handler(request, response) {
     const url = new URL(request.url, 'https://evo.invalid')
     const route = (url.searchParams.get('path') ?? '').split('/').filter(Boolean).map(decodeURIComponent)
     const sql = database()
+    const document = url.searchParams.get('document')
+    if (document !== null) { await sendDocument(sql, request, response, document); return }
     let body
     if (route.length === 1 && route[0] === 'capabilities') body = await capabilities(sql)
     else if (route.length === 1 && route[0] === 'health') body = { ...envelope, status: 'ok', storage: 'postgres', ...(await sql`SELECT 1 AS ok`)[0] }

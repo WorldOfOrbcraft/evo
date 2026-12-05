@@ -10,6 +10,8 @@ PostgreSQL 保存身份、分类、修订、书目、依赖索引和发布事务
 
 线上站点的全量分类树和树内名称搜索从 Neon 读取：`api/evo.js` 是只读的 protocol v1 接口（`/api/v1/capabilities`、`/api/v1/catalogue/taxa/{id}`、`/api/v1/catalogue/taxa/{id}/children`、`/api/v1/search/names`），托管构建把 `VITE_EVO_API_BASE_URL` 设为 `/api`。接口只读 `evo_v2.taxon_usage`（COL26.8，2,429,092 个层级节点）、`source_release`，不写库。名称搜索只覆盖已接受名称的前缀匹配，索引为 `taxon_name_prefix`；全局搜索仍用静态注册表，因为它还能解析异名。
 
+图谱核心内容也从 Neon 读取：`/evo/application-data/*` 被改写到 `api/evo.js?document=`，读取 `evo_site.application_document`（22 个 JSON 文档：分类单元档案、参考文献、实体、事件、故事、论断、本体树等，gzip 存为 `bytea`，以 SHA-256 作 ETag，CDN 只缓存 5 分钟）。更新内容用 `node --env-file=.env.local database/load-application-data.mjs --from <目录> [--only <路径>]` 写库，不需要重新部署；不带 `--from` 时从已发布的数据站重新装载。文档必须与 `hosted-data.json` 固定的数据集版本保持一致，因为 `/evo/data/` 下的索引、包和地图仍是静态文件。表结构见 `site-schema.sql`。
+
 同一天清理了 Neon 中 2026-10-20 导入后从未更新、也未被任何站点读取的节点基线：删除 27 张表（节点、修订、书目、依赖、导入键和全部空的发布表），保留 `taxon_usage`、`source_release`、`source_checklist`、`schema_migration`。删除清单与行数见 `neon-cleanup-2026-12-05.json`。这批数据的来源导出仍在本机 `.git/platform-v2/export/`，日常创作在本地 Turso。因此下文的转写、页面依赖和验收命令描述的是清理前的结构，在 Neon 上重新运行前必须先重建这些表。
 
 ## 已连接资源
