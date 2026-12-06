@@ -99,9 +99,9 @@ let cacheGeneration = 0
 // Entry-count LRUs. A shared read is cancelled only when its last caller
 // aborts, so one view unmounting never cancels another view's transfer.
 const readCaches = {
-  node: new ByteCache<BackendTreeNodeSummary>(Infinity, () => 0, { maxEntries: NODE_CACHE_LIMIT }),
-  childPage: new ByteCache<BackendCatalogueChildrenResponse>(Infinity, () => 0, { maxEntries: CHILD_PAGE_CACHE_LIMIT }),
-  searchPage: new ByteCache<BackendNameSearchResponse>(Infinity, () => 0, { maxEntries: SEARCH_PAGE_CACHE_LIMIT }),
+  node: ByteCache.count<BackendTreeNodeSummary>(NODE_CACHE_LIMIT),
+  childPage: ByteCache.count<BackendCatalogueChildrenResponse>(CHILD_PAGE_CACHE_LIMIT),
+  searchPage: ByteCache.count<BackendNameSearchResponse>(SEARCH_PAGE_CACHE_LIMIT),
 }
 
 const abortedRead = () => new DOMException('Evo backend read cancelled', 'AbortError')
