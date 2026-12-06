@@ -1,7 +1,7 @@
 import { ByteCache } from '@dajiaohuang/orbcraft/data/cache'
 import { compareCodeUnits, findRangeShard, hashShardPrefix, nearestIndex, prefixShardKey } from '@dajiaohuang/orbcraft/data/shards'
 import { fetchVerifiedJson } from '@dajiaohuang/orbcraft/data/verified'
-import { WorkerRpc } from '@dajiaohuang/orbcraft/render/worker'
+import { Generation, WorkerRpc } from '@dajiaohuang/orbcraft/render/worker'
 import { compareCatalogueRecords, createRuntimeRowIndex, RUNTIME_FILE_MAX_BYTES, runtimeDataError, type RuntimeRowQuery, type RuntimeRowResult } from './runtimeQueries'
 import { isPbdbTaxonId, pbdbClassificationId } from '../utils/pbdbIdentity.mjs'
 import type { PbdbReaderIndexEntry, PbdbReaderManifest, PbdbReaderRecord } from './pbdbReaderTypes'
@@ -56,7 +56,7 @@ const jsonCaches = {
   window: ByteCache.count<unknown>(WINDOW_CACHE_LIMIT),
   map: ByteCache.count<unknown>(MAP_CACHE_LIMIT),
 }
-let cacheGeneration = 0
+const cacheGeneration = new Generation()
 interface RuntimeWorkerCall {
   url: string
   sha256?: string
@@ -120,9 +120,9 @@ function loadWithoutWorker<T>(file: RuntimeFile): Promise<T> {
 }
 
 async function loadWithWorker<T>(file: RuntimeFile, query?: RuntimeRowQuery, signal?: AbortSignal): Promise<T> {
-  const generation = cacheGeneration
+  const generation = cacheGeneration.current
   const stillCurrent = (data: T): T => {
-    if (generation !== cacheGeneration) throw new DOMException('Runtime cache was cleared', 'AbortError')
+    if (!cacheGeneration.isCurrent(generation)) throw new DOMException('Runtime cache was cleared', 'AbortError')
     return data
   }
   signal?.throwIfAborted()
@@ -177,9 +177,9 @@ export function loadCurrentManifest(): Promise<CurrentRuntimeManifest> {
 }
 
 async function loadBootstrapJson<T>(relativeUrl: string, validate?: (data: T) => void): Promise<T> {
-  const generation = cacheGeneration
+  const generation = cacheGeneration.current
   return await jsonCaches.json.get(cacheEntry(`${relativeUrl}#bootstrap`), () => fetchBootstrapResponse(relativeUrl).then(response => response.json()).then((data: T) => {
-    if (generation !== cacheGeneration) throw new DOMException('Runtime cache was cleared', 'AbortError')
+    if (!cacheGeneration.isCurrent(generation)) throw new DOMException('Runtime cache was cleared', 'AbortError')
     validate?.(data)
     return data
   })) as T
@@ -1101,9 +1101,9 @@ export async function loadPbdbReaderIndex(): Promise<PbdbReaderIndexEntry[]> {
   const manifest = await loadPbdbReaderManifest()
   if (!manifest) return []
   const key = `${cacheKey(manifest.index)}#records=${manifest.records}`
-  const generation = cacheGeneration
+  const generation = cacheGeneration.current
   return validatedPbdbIndexes.get(cacheEntry(key), () => loadRuntimeFile<PbdbReaderIndexEntry[]>(manifest.index).then(entries => {
-    if (generation !== cacheGeneration) throw new DOMException('Runtime cache was cleared', 'AbortError')
+    if (!cacheGeneration.isCurrent(generation)) throw new DOMException('Runtime cache was cleared', 'AbortError')
     if (entries.length !== manifest.records || entries.some(entry => !isPbdbTaxonId(entry.pbdbTaxonId)
       || pbdbClassificationId(entry.identity.classification) !== entry.pbdbTaxonId)
       || new Set(entries.map(entry => entry.pbdbTaxonId)).size !== entries.length) throw new Error('Invalid PBDB reader index')
@@ -1374,7 +1374,7 @@ export function runtimeDataUrl(relativeUrl: string): string {
 }
 
 export function clearRuntimeMemoryCache(): void {
-  cacheGeneration++
+  cacheGeneration.bump()
   runtimeWorker?.postMessage({ clearIndexes: true })
   clearedRequests.abort()
   clearedRequests = new AbortController()
