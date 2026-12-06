@@ -1,3 +1,4 @@
+import { Admission } from '@dajiaohuang/orbcraft/data/concurrency'
 import type { FossilOccurrence } from '../types'
 import { resolvePeriodInfo } from './geology'
 import { sqlTextAndCode } from '../utils/sqlText'
@@ -30,7 +31,8 @@ export interface LocalSqlOptions {
 let runtimePromise: Promise<SqlRuntime> | null = null
 const runtimeInstances = new WeakMap<Promise<SqlRuntime>, SqlRuntime>()
 const cancelledRuntimes = new WeakSet<Promise<SqlRuntime>>()
-let operation = Promise.resolve()
+// One SQL operation at a time, in call order.
+const operations = new Admission(1)
 let idleTimer: ReturnType<typeof setTimeout> | undefined
 const EMPTY_ROWS: JsonRow[] = []
 
@@ -177,10 +179,8 @@ function jsonValue(value: unknown): unknown {
   return value
 }
 
-async function serialized<T>(work: () => Promise<T>): Promise<T> {
-  const pending = operation.then(work, work)
-  operation = pending.then(() => undefined, () => undefined)
-  return pending
+function serialized<T>(work: () => Promise<T>): Promise<T> {
+  return operations.run(() => work())
 }
 
 function release(engine: SqlRuntime) {
