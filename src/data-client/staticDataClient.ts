@@ -42,7 +42,8 @@ const configuredDataRoot = import.meta.env.VITE_DATA_ROOT as string | undefined
 const dataRoot = configuredDataRoot
   ? `${configuredDataRoot.replace(/\/+$/, '')}/`
   : `${import.meta.env.BASE_URL}data/`.replace(/\/+/g, '/')
-const validatedPbdbIndexes = new Map<string, Promise<PbdbReaderIndexEntry[]>>()
+// Validated PBDB reader indexes, one per reader release; clearing detaches loads in flight.
+const validatedPbdbIndexes = ByteCache.count<PbdbReaderIndexEntry[]>(4)
 const loadedPackageSearch = new Map<string, RuntimeFile>()
 const MAP_CACHE_LIMIT = 18
 const WINDOW_CACHE_LIMIT = 12
@@ -1100,21 +1101,14 @@ export async function loadPbdbReaderIndex(): Promise<PbdbReaderIndexEntry[]> {
   const manifest = await loadPbdbReaderManifest()
   if (!manifest) return []
   const key = `${cacheKey(manifest.index)}#records=${manifest.records}`
-  const cached = validatedPbdbIndexes.get(key)
-  if (cached) return cached
   const generation = cacheGeneration
-  const request = loadRuntimeFile<PbdbReaderIndexEntry[]>(manifest.index).then(entries => {
+  return validatedPbdbIndexes.get(cacheEntry(key), () => loadRuntimeFile<PbdbReaderIndexEntry[]>(manifest.index).then(entries => {
     if (generation !== cacheGeneration) throw new DOMException('Runtime cache was cleared', 'AbortError')
     if (entries.length !== manifest.records || entries.some(entry => !isPbdbTaxonId(entry.pbdbTaxonId)
       || pbdbClassificationId(entry.identity.classification) !== entry.pbdbTaxonId)
       || new Set(entries.map(entry => entry.pbdbTaxonId)).size !== entries.length) throw new Error('Invalid PBDB reader index')
     return entries
-  }).catch(error => {
-    if (validatedPbdbIndexes.get(key) === request) validatedPbdbIndexes.delete(key)
-    throw error
-  })
-  validatedPbdbIndexes.set(key, request)
-  return request
+  }))
 }
 
 export async function loadPbdbReader(id: string): Promise<PbdbReaderRecord | null> {
