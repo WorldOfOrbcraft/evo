@@ -1,6 +1,6 @@
 import { ByteCache } from '@dajiaohuang/orbcraft/data/cache'
 import { lazyOnce } from '@dajiaohuang/orbcraft/data/concurrency'
-import { fetchVerified, parseVerifiedJson } from '@dajiaohuang/orbcraft/data/verified'
+import { fetchVerified, isSha256Hex, parseVerifiedJson } from '@dajiaohuang/orbcraft/data/verified'
 import { prefixShardKey } from '@dajiaohuang/orbcraft/data/shards'
 import type { BackendNameSearchRecord } from './backendClient'
 import { loadCatalogueManifest, normalizeCatalogueQuery } from './staticDataClient'
@@ -35,8 +35,8 @@ const manifest = lazyOnce(async (): Promise<HigherManifest | null> => {
 })
 
 async function shard(prefix: string, file: HigherFile): Promise<HigherShard> {
-  if (!/^[a-z0-9_]{2}$/.test(prefix) || !/^[0-9a-f]{64}$/.test(file.sha256) || file.path !== `${prefix}-${file.sha256.slice(0, 16)}.json.gz`) throw new Error('Invalid higher taxon search shard')
-  if (!/^[0-9a-f]{64}$/.test(file.sourceSha256)) throw new Error('Higher taxon search shard size mismatch')
+  if (!/^[a-z0-9_]{2}$/.test(prefix) || !isSha256Hex(file.sha256) || file.path !== `${prefix}-${file.sha256.slice(0, 16)}.json.gz`) throw new Error('Invalid higher taxon search shard')
+  if (!isSha256Hex(file.sourceSha256)) throw new Error('Higher taxon search shard size mismatch')
   return shards.get({ resource: file.path, version: '', part: '' }, async () => {
     // The descriptor pins both sizes, so the larger one bounds the download and the decoded shard.
     const bytes = await fetchVerified({ url: base() + file.path, sha256: file.sha256, bytes: file.bytes, sourceSha256: file.sourceSha256, sourceBytes: file.sourceBytes }, {
