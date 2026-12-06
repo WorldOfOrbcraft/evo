@@ -40,7 +40,7 @@ async function initialize(message: PaleotopographyInitializeMessage, signal: Abo
     maximumBytes: message.decodedBytes + 1024 * 1024, signal,
     // A body the host already decoded fails as the transferred grid, as it always did.
     createError: failure => new Error(failure.kind === 'http' ? `PaleoDEM grid request failed (${failure.status})`
-      : failure.decoded ? 'PaleoDEM decoded grid checksum mismatch' : 'PaleoDEM grid checksum mismatch'),
+      : 'decoded' in failure && failure.decoded ? 'PaleoDEM decoded grid checksum mismatch' : 'PaleoDEM grid checksum mismatch'),
   })
   signal.throwIfAborted()
   if (decoded.byteLength !== message.width * message.height * 2) throw new Error('PaleoDEM decoded grid dimensions mismatch')
