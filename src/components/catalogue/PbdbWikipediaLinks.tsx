@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { wikipediaReadingPath } from '../../utils/wikipediaReadingPath.mjs'
+import { loadWikipediaReadingManifest } from '../../services/wikipediaReading'
 
 // These identities were individually checked against the pinned PBDB snapshot.
 const bindings: Record<string, string> = {
@@ -39,8 +40,7 @@ export function PbdbWikipediaLinks({ id, zh }: { id: string; zh: boolean }) {
   useEffect(() => {
     if (!atlasId) return
     let active = true
-    void fetch(`${import.meta.env.BASE_URL}wikipedia-reading/manifest.json`)
-      .then(response => response.ok ? response.json() : null)
+    void loadWikipediaReadingManifest()
       .then(manifest => {
         if (!active || manifest?.formatVersion !== 1) return
         const entries = manifest.entries?.atlas

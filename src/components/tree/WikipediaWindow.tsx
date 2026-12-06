@@ -6,6 +6,7 @@ import { loadCatalogueWikipedia, loadWikipediaMapping } from '../../services/wik
 import { isRelatedWikipediaContext, wikipediaArticle, wikipediaContext, wikipediaLanguage } from '../../services/wikipediaPresentation'
 import { NodeReadingSections } from '../reading/NodeReadingSections'
 import { loadAtlasSupplement, type AtlasSupplement } from '../../services/atlasSupplement'
+import { loadWikipediaReadingManifest } from '../../services/wikipediaReading'
 import { wikipediaReadingPath } from '../../utils/wikipediaReadingPath.mjs'
 
 interface ArticleLink {
@@ -55,8 +56,7 @@ function WikipediaLinkWindow({ name, catalogueId, atlasId, onClose, onRetry }: {
     const id = catalogueId || atlasId
     if (!id) return
     let active = true
-    void fetch(`${import.meta.env.BASE_URL}wikipedia-reading/manifest.json`, { signal: AbortSignal.timeout(10000) })
-      .then(response => response.ok ? response.json() : null)
+    void loadWikipediaReadingManifest()
       .then(manifest => {
         if (!active || manifest?.formatVersion !== 1) return
         const entries = manifest.entries?.[kind]
