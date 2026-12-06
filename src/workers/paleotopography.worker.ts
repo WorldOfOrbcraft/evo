@@ -1,5 +1,6 @@
-import type { ElevationGridView } from '@dajiaohuang/orbcraft/terrain'
+import { ByteCache } from '@dajiaohuang/orbcraft/data/cache'
 import { fetchVerified } from '@dajiaohuang/orbcraft/data/verified'
+import { decodeInt16Grid, type ElevationGridView } from '@dajiaohuang/orbcraft/terrain'
 import { renderProjectedGrid, type ProjectedGridRequest } from '../utils/paleotopographyRendering'
 
 export interface PaleotopographyInitializeMessage {
@@ -23,12 +24,13 @@ export type PaleotopographyReply =
 
 type RequestMessage = PaleotopographyInitializeMessage | PaleotopographyRenderMessage
 
-interface GridEntry { promise: Promise<ElevationGridView>; settled: boolean; abort: AbortController }
-
 // Verified grids of recently shown slices, least recently used first. Returning
 // to one of them skips the download, both checksums and decompression.
 const GRID_CACHE_LIMIT = 4
-const grids = new Map<string, GridEntry>()
+const grids = ByteCache.count<ElevationGridView>(GRID_CACHE_LIMIT)
+const gridKey = (slice: string) => ({ resource: slice, version: '', part: '' })
+// Initialize requests still waiting for their grid.
+const loading = new Set<{ slice: string; controller: AbortController }>()
 let initializeSequence = 0
 
 async function initialize(message: PaleotopographyInitializeMessage, signal: AbortSignal): Promise<ElevationGridView> {
@@ -44,40 +46,20 @@ async function initialize(message: PaleotopographyInitializeMessage, signal: Abo
   })
   signal.throwIfAborted()
   if (decoded.byteLength !== message.width * message.height * 2) throw new Error('PaleoDEM decoded grid dimensions mismatch')
-  const source = new DataView(decoded)
-  const values = new Int16Array(message.width * message.height)
-  for (let index = 0; index < values.length; index += 1) values[index] = source.getInt16(index * 2, true)
+  const values = decodeInt16Grid(decoded, message.width, message.height)
   return { values, width: message.width, height: message.height, bounds: [-180, -90, 180, 90] }
 }
 
 function gridFor(message: PaleotopographyInitializeMessage): Promise<ElevationGridView> {
   // A slice that was left before its grid arrived is abandoned, so scrubbing
   // through time never keeps more than one download and decode running.
-  for (const [slice, entry] of grids) {
-    if (!entry.settled && slice !== message.slice) { entry.abort.abort(); grids.delete(slice) }
+  for (const request of loading) {
+    if (request.slice !== message.slice) { request.controller.abort(); loading.delete(request) }
   }
-  let entry = grids.get(message.slice)
-  if (entry) grids.delete(message.slice)
-  else {
-    const abort = new AbortController()
-    const created: GridEntry = {
-      abort, settled: false,
-      promise: initialize(message, abort.signal).then((grid) => {
-        created.settled = true
-        return grid
-      }, (error) => {
-        if (grids.get(message.slice) === created) grids.delete(message.slice)
-        throw error
-      }),
-    }
-    entry = created
-  }
-  grids.set(message.slice, entry)
-  for (const slice of grids.keys()) {
-    if (grids.size <= GRID_CACHE_LIMIT) break
-    if (slice !== message.slice) grids.delete(slice)
-  }
-  return entry.promise
+  const request = { slice: message.slice, controller: new AbortController() }
+  loading.add(request)
+  return grids.get(gridKey(message.slice), (signal) => initialize(message, signal), { signal: request.controller.signal })
+    .finally(() => loading.delete(request))
 }
 
 function reply(message: PaleotopographyReply, transfer: Transferable[] = []) {
@@ -100,13 +82,13 @@ self.onmessage = async (event: MessageEvent<RequestMessage>) => {
     }
     return
   }
-  const entry = grids.get(message.slice)
-  if (!entry?.settled) {
+  const grid = grids.peek(gridKey(message.slice))
+  if (!grid) {
     reply({ type: 'stale', slice: message.slice, id: message.id })
     return
   }
   try {
-    const rgba = renderProjectedGrid(await entry.promise, message)
+    const rgba = renderProjectedGrid(grid, message)
     reply({ type: 'frame', slice: message.slice, id: message.id, width: message.width, height: message.height, rgba: rgba.buffer as ArrayBuffer }, [rgba.buffer])
   } catch (error) {
     reply({ type: 'render-error', slice: message.slice, id: message.id, error: error instanceof Error ? error.message : String(error) })
