@@ -4,27 +4,17 @@ import { CACHE_TTL, PBDB_BASE_URL, MIN_REQUEST_GAP_MS, MAX_QUEUED_REQUESTS } fro
 import type { GeoInterval, FossilOccurrence, TaxonInfo } from '../types'
 
 const CACHE_LIMIT = 200
-// Responses expire after their TTL; the least recently used one is evicted first.
-const cache = ByteCache.count<unknown>(CACHE_LIMIT)
-// Keys that may still be stored, so clearCache can invalidate by pattern.
-const cacheKeys = new Set<string>()
-const cacheEntry = (key: string) => ({ resource: key, version: '', part: '' })
+// Responses expire after their TTL; the least recently used one is evicted
+// first. Concurrent reads of one key share a single rate-limited request.
+const cache = ByteCache.count<unknown, string>(CACHE_LIMIT)
 const limiter = new RateLimiter(MIN_REQUEST_GAP_MS, MAX_QUEUED_REQUESTS)
 
 async function fetchJSON<T>(url: string, cacheKey: string, ttl: number): Promise<T> {
-  const cached = cache.peek(cacheEntry(cacheKey), { touch: true })
-  if (cached) return cached as T
-
-  const data = await limiter.enqueue(async () => {
+  return await cache.get(cacheKey, () => limiter.enqueue(async () => {
     const res = await fetch(url)
     if (!res.ok) throw new Error(`PBDB HTTP ${res.status}: ${url}`)
     return res.json()
-  })
-
-  cache.set(cacheEntry(cacheKey), data, { maxAgeMs: ttl })
-  cacheKeys.add(cacheKey)
-  if (cacheKeys.size > CACHE_LIMIT) for (const key of cacheKeys) if (!cache.has(cacheEntry(key))) cacheKeys.delete(key)
-  return data as T
+  }), { maxAgeMs: ttl }) as T
 }
 
 function buildUrl(path: string, params: Record<string, string | number>): string {
@@ -98,10 +88,7 @@ export async function fetchTaxon(taxonId: string): Promise<TaxonInfo> {
 export function clearCache(pattern?: RegExp): void {
   if (!pattern) {
     cache.clear()
-    cacheKeys.clear()
     return
   }
-  for (const key of cacheKeys) {
-    if (pattern.test(key)) { cache.delete(cacheEntry(key)); cacheKeys.delete(key) }
-  }
+  cache.invalidate(key => pattern.test(key))
 }

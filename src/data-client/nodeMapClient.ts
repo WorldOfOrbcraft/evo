@@ -1,4 +1,4 @@
-import { ByteCache } from '@dajiaohuang/orbcraft/data/cache'
+import { ByteCache, type ByteCacheKey } from '@dajiaohuang/orbcraft/data/cache'
 import { lazyOnce } from '@dajiaohuang/orbcraft/data/concurrency'
 import { hashShardPrefix } from '@dajiaohuang/orbcraft/data/shards'
 import { fetchVerifiedJson, isSha256Hex, safeRelativePath } from '@dajiaohuang/orbcraft/data/verified'
@@ -6,12 +6,14 @@ import type { NodeMapDataset, NodeMapManifest } from '../types/nodeMap'
 
 const root = `${import.meta.env.BASE_URL}node-map/`
 // Small entry-count LRUs that also share loads in flight; moving the time
-// slider must not retain the entire reconstruction series.
-const cacheKey = (resource: string) => ({ resource, version: '', part: '' })
-const frames = ByteCache.count<NodeMapDataset>(4)
-const frameRecords = ByteCache.count<Omit<NodeMapDataset, 'members'>>(2)
-const memberBuckets = ByteCache.count<NodeMapDataset['members']>(8)
-const memberFiles = ByteCache.count<NodeMapDataset['members']>(2)
+// slider must not retain the entire reconstruction series. Each key names a
+// file (or membership bucket), its version is the manifest revision plus the
+// pinned checksums, and a frame's part is the node its membership was cut for.
+const frames = ByteCache.count<NodeMapDataset, ByteCacheKey>(4)
+const frameRecords = ByteCache.count<Omit<NodeMapDataset, 'members'>, ByteCacheKey>(2)
+const memberBuckets = ByteCache.count<NodeMapDataset['members'], ByteCacheKey>(8)
+const memberFiles = ByteCache.count<NodeMapDataset['members'], ByteCacheKey>(2)
+const pinned = (manifest: NodeMapManifest, ...sha256: string[]) => [manifest.revision, ...sha256].join(':')
 // Hard limit for one node map file. The largest published file (members.json)
 // is about 2.3 MB; the limit only stops a runaway or hostile body.
 const NODE_MAP_FILE_MAX_BYTES = 64 * 1024 * 1024
@@ -33,8 +35,8 @@ async function loadMembers(manifest: NodeMapManifest, nodeId?: string): Promise<
     const bucket = await hashShardPrefix(nodeId)
     const files = manifest.memberBuckets[bucket]
     if (!files?.length) throw new Error('Missing node map membership bucket')
-    const key = `${manifest.revision}:${bucket}:${files.map(file => file.sha256).join(':')}`
-    const members = await memberBuckets.get(cacheKey(key), async () => {
+    const key = { resource: `members/${bucket}`, version: pinned(manifest, ...files.map(file => file.sha256)), part: '' }
+    const members = await memberBuckets.get(key, async () => {
       const members: NodeMapDataset['members'] = Object.create(null)
       for (const file of files) {
         const part = await readVerifiedJson(file) as Pick<NodeMapDataset, 'revision' | 'treeRevision' | 'members'>
@@ -51,9 +53,8 @@ async function loadMembers(manifest: NodeMapManifest, nodeId?: string): Promise<
     return { [nodeId]: members[nodeId] }
   }
   if (!manifest.members) return Promise.resolve(undefined)
-  const key = `${manifest.revision}:${manifest.members.sha256}`
   const file = manifest.members
-  return memberFiles.get(cacheKey(key), () => readVerifiedJson(file).then(data => {
+  return memberFiles.get({ resource: file.url, version: pinned(manifest, file.sha256), part: '' }, () => readVerifiedJson(file).then(data => {
     const value = data as Pick<NodeMapDataset, 'revision' | 'treeRevision' | 'members'>
     if (value.revision !== manifest.revision || value.treeRevision !== manifest.treeRevision || !value.members) {
       throw new Error('Node map membership version mismatch')
@@ -104,10 +105,9 @@ export const loadNodeMapManifest = lazyOnce((): Promise<NodeMapManifest> => fetc
   return value
 }))
 
-export function loadNodeMapFrame(manifest: NodeMapManifest, frame: NodeMapManifest['frames'][number], nodeId?: string): Promise<NodeMapDataset> {
-  const frameKey = `${manifest.revision}:${frame.url}:${frame.sha256}`
-  const key = `${frameKey}:${manifest.memberBuckets ? nodeId : ''}`
-  return frames.get(cacheKey(key), () => Promise.all([frameRecords.get(cacheKey(frameKey), async () => {
+// The records of one frame, shared by every node's view of it.
+function loadFrameRecords(manifest: NodeMapManifest, frame: NodeMapManifest['frames'][number]): Promise<Omit<NodeMapDataset, 'members'>> {
+  return frameRecords.get({ resource: frame.url, version: pinned(manifest, frame.sha256), part: '' }, async () => {
     if (!frame.parts) return await readVerifiedJson(frame) as NodeMapDataset
     const records: NodeMapDataset['records'] = []
     const ids = new Set<string>()
@@ -125,7 +125,13 @@ export function loadNodeMapFrame(manifest: NodeMapManifest, frame: NodeMapManife
     }
     if (records.length !== frame.recordCount) throw new Error('Node map frame count mismatch')
     return { revision: manifest.revision, treeRevision: manifest.treeRevision, coverage: manifest.coverage, truncated: frame.truncated!, records }
-  }), loadMembers(manifest, nodeId)]).then(([data, members]) => {
+  })
+}
+
+// A frame's records joined with the membership of the selected node, validated once.
+export function loadNodeMapFrame(manifest: NodeMapManifest, frame: NodeMapManifest['frames'][number], nodeId?: string): Promise<NodeMapDataset> {
+  const key = { resource: frame.url, version: pinned(manifest, frame.sha256), part: manifest.memberBuckets ? String(nodeId) : '' }
+  return frames.get(key, () => Promise.all([loadFrameRecords(manifest, frame), loadMembers(manifest, nodeId)]).then(([data, members]) => {
     const value = { ...data } as NodeMapDataset
     if (members) value.members = members
     if (value.revision !== manifest.revision || value.treeRevision !== manifest.treeRevision

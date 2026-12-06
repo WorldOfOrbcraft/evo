@@ -1,7 +1,8 @@
-import { ByteCache } from '@dajiaohuang/orbcraft/data/cache'
+import { ByteCache, CacheGroup, type ByteCacheKey } from '@dajiaohuang/orbcraft/data/cache'
+import { networkFirst } from '@dajiaohuang/orbcraft/data/persistent'
 import { compareCodeUnits, findRangeShard, hashShardPrefix, nearestIndex, prefixShardKey } from '@dajiaohuang/orbcraft/data/shards'
 import { fetchVerifiedJson } from '@dajiaohuang/orbcraft/data/verified'
-import { Generation, WorkerRpc } from '@dajiaohuang/orbcraft/render/worker'
+import { WorkerRpc } from '@dajiaohuang/orbcraft/render/worker'
 import { compareCatalogueRecords, createRuntimeRowIndex, RUNTIME_FILE_MAX_BYTES, runtimeDataError, type RuntimeRowQuery, type RuntimeRowResult } from './runtimeQueries'
 import { isPbdbTaxonId, pbdbClassificationId } from '../utils/pbdbIdentity.mjs'
 import type { PbdbReaderIndexEntry, PbdbReaderManifest, PbdbReaderRecord } from './pbdbReaderTypes'
@@ -42,21 +43,27 @@ const configuredDataRoot = import.meta.env.VITE_DATA_ROOT as string | undefined
 const dataRoot = configuredDataRoot
   ? `${configuredDataRoot.replace(/\/+$/, '')}/`
   : `${import.meta.env.BASE_URL}data/`.replace(/\/+/g, '/')
-// Validated PBDB reader indexes, one per reader release; clearing detaches loads in flight.
-const validatedPbdbIndexes = ByteCache.count<PbdbReaderIndexEntry[]>(4)
+// The service worker's stable cache of startup pointers (see vite.config.ts).
+export const BOOTSTRAP_CACHE = 'evo-bootstrap-v2'
+const runtimeCacheCleared = () => new DOMException('Runtime cache was cleared', 'AbortError')
+// Every in-memory cache of runtime data. Clearing the group bumps its
+// generation, aborts its signal (failing every worker request in flight) and
+// clears each member, so loads started earlier never land in a cache.
+export const runtimeCaches = new CacheGroup('evo-runtime-data')
+// Validated PBDB reader indexes, one per reader release.
+const validatedPbdbIndexes = runtimeCaches.add('pbdb-reader-index', ByteCache.count<PbdbReaderIndexEntry[], ByteCacheKey>(4))
+// Package search files discovered so far; reset with the caches.
 const loadedPackageSearch = new Map<string, RuntimeFile>()
 const MAP_CACHE_LIMIT = 18
 const WINDOW_CACHE_LIMIT = 12
 // Generous: the cache only has to stop growing over a long session.
 const JSON_CACHE_LIMIT = 256
-// Entry-count LRUs that also share requests still in flight. Clearing the
-// runtime cache detaches loads started earlier, so they never land in it.
+// Entry-count LRUs that also share requests still in flight.
 const jsonCaches = {
-  json: ByteCache.count<unknown>(JSON_CACHE_LIMIT),
-  window: ByteCache.count<unknown>(WINDOW_CACHE_LIMIT),
-  map: ByteCache.count<unknown>(MAP_CACHE_LIMIT),
+  json: runtimeCaches.add('json', ByteCache.count<unknown, ByteCacheKey>(JSON_CACHE_LIMIT)),
+  window: runtimeCaches.add('window', ByteCache.count<unknown, ByteCacheKey>(WINDOW_CACHE_LIMIT)),
+  map: runtimeCaches.add('map', ByteCache.count<unknown, ByteCacheKey>(MAP_CACHE_LIMIT)),
 }
-const cacheGeneration = new Generation()
 interface RuntimeWorkerCall {
   url: string
   sha256?: string
@@ -65,8 +72,6 @@ interface RuntimeWorkerCall {
   query?: RuntimeRowQuery
 }
 let runtimeWorker: Worker | null = null
-// Aborted by clearRuntimeMemoryCache to fail every worker request in flight.
-let clearedRequests = new AbortController()
 const runtimeRpc = new WorkerRpc<RuntimeWorkerCall, unknown>({
   create: () => {
     if (typeof Worker === 'undefined') return null
@@ -79,12 +84,9 @@ const runtimeRpc = new WorkerRpc<RuntimeWorkerCall, unknown>({
   },
 })
 
-function cacheKey(file: RuntimeFile): string {
-  return `${file.url}#${file.sha256 ?? 'unverified'}#${file.sourceSha256 ?? ''}#${file.mediaType ?? ''}`
-}
-
-function cacheEntry(key: string) {
-  return { resource: key, version: '', part: '' }
+// A runtime file is pinned by its checksums; its media type selects the decoder.
+function fileKey(file: RuntimeFile, part = file.mediaType ?? ''): ByteCacheKey {
+  return { resource: file.url, version: `${file.sha256 ?? 'unverified'}/${file.sourceSha256 ?? ''}`, part }
 }
 
 function dataUrl(relativeUrl: string): string {
@@ -92,23 +94,12 @@ function dataUrl(relativeUrl: string): string {
   return `${dataRoot}${relativeUrl.replace(/^\/+/, '')}`
 }
 
-async function cachedResponse(url: string): Promise<Response | undefined> {
-  if (!('caches' in globalThis) || typeof caches.match !== 'function') return undefined
-  return (await caches.match(url)) ?? undefined
-}
-
-async function fetchBootstrapResponse(relativeUrl: string): Promise<Response> {
-  const url = dataUrl(relativeUrl)
-  try {
-    const response = await fetch(url, { cache: 'no-store' })
-    if (response.ok) return response
-  } catch {
-    // A complete-atlas download keeps bootstrap files in Cache Storage for native/offline startup.
-  }
-  const bootstrap = typeof caches !== 'undefined' && typeof caches.open === 'function' ? await caches.open('evo-bootstrap-v2') : undefined
-  const cached = await bootstrap?.match(url) ?? await cachedResponse(url)
-  if (cached) return cached
-  throw new Error(`Static data request failed for ${relativeUrl}`)
+// A complete-atlas download keeps bootstrap files in Cache Storage for native/offline startup.
+function fetchBootstrapResponse(relativeUrl: string): Promise<Response> {
+  return networkFirst(dataUrl(relativeUrl), {
+    cacheNames: [BOOTSTRAP_CACHE],
+    createError: () => new Error(`Static data request failed for ${relativeUrl}`),
+  })
 }
 
 // A Cache Storage copy is read first; a copy that fails its checksum is evicted and refetched once.
@@ -120,9 +111,9 @@ function loadWithoutWorker<T>(file: RuntimeFile): Promise<T> {
 }
 
 async function loadWithWorker<T>(file: RuntimeFile, query?: RuntimeRowQuery, signal?: AbortSignal): Promise<T> {
-  const generation = cacheGeneration.current
+  const generation = runtimeCaches.generation
   const stillCurrent = (data: T): T => {
-    if (!cacheGeneration.isCurrent(generation)) throw new DOMException('Runtime cache was cleared', 'AbortError')
+    if (!runtimeCaches.isCurrent(generation)) throw runtimeCacheCleared()
     return data
   }
   signal?.throwIfAborted()
@@ -133,7 +124,7 @@ async function loadWithWorker<T>(file: RuntimeFile, query?: RuntimeRowQuery, sig
   }
   // Resolve native ./data against the document, not the worker's assets/ URL.
   const url = new URL(dataUrl(file.url), document.baseURI).href
-  const cleared = clearedRequests.signal
+  const cleared = runtimeCaches.signal
   const controller = new AbortController()
   const abort = () => controller.abort()
   signal?.addEventListener('abort', abort, { once: true })
@@ -142,7 +133,7 @@ async function loadWithWorker<T>(file: RuntimeFile, query?: RuntimeRowQuery, sig
     return stillCurrent(await runtimeRpc.call({ url, sha256: file.sha256, sourceSha256: file.sourceSha256, mediaType: file.mediaType, ...(query ? { query } : {}) }, {
       signal: controller.signal,
       timeoutMs: 60_000,
-      abortError: () => cleared.aborted ? new DOMException('Runtime cache was cleared', 'AbortError') : new DOMException('Query cancelled', 'AbortError'),
+      abortError: () => cleared.aborted ? runtimeCacheCleared() : new DOMException('Query cancelled', 'AbortError'),
       timeoutError: () => new Error(`Runtime data request timed out: ${file.url}`),
     }) as T)
   } finally {
@@ -152,15 +143,15 @@ async function loadWithWorker<T>(file: RuntimeFile, query?: RuntimeRowQuery, sig
 }
 
 export async function loadRuntimeFile<T>(file: RuntimeFile): Promise<T> {
-  return await jsonCaches.json.get(cacheEntry(cacheKey(file)), () => loadWithWorker<T>(file)) as T
+  return await jsonCaches.json.get(fileKey(file), () => loadWithWorker<T>(file)) as T
 }
 
 async function loadWindowedRuntimeFile<T>(file: RuntimeFile): Promise<T> {
-  return await jsonCaches.window.get(cacheEntry(cacheKey(file)), () => loadWithWorker<T>(file)) as T
+  return await jsonCaches.window.get(fileKey(file), () => loadWithWorker<T>(file)) as T
 }
 
 async function loadMapRuntimeFile<T>(file: RuntimeFile): Promise<T> {
-  return await jsonCaches.map.get(cacheEntry(cacheKey(file)), () => loadWithWorker<T>(file)) as T
+  return await jsonCaches.map.get(fileKey(file), () => loadWithWorker<T>(file)) as T
 }
 
 async function loadBootstrapManifest(): Promise<CurrentRuntimeManifest> {
@@ -177,9 +168,9 @@ export function loadCurrentManifest(): Promise<CurrentRuntimeManifest> {
 }
 
 async function loadBootstrapJson<T>(relativeUrl: string, validate?: (data: T) => void): Promise<T> {
-  const generation = cacheGeneration.current
-  return await jsonCaches.json.get(cacheEntry(`${relativeUrl}#bootstrap`), () => fetchBootstrapResponse(relativeUrl).then(response => response.json()).then((data: T) => {
-    if (!cacheGeneration.isCurrent(generation)) throw new DOMException('Runtime cache was cleared', 'AbortError')
+  const generation = runtimeCaches.generation
+  return await jsonCaches.json.get({ resource: relativeUrl, version: 'bootstrap', part: '' }, () => fetchBootstrapResponse(relativeUrl).then(response => response.json()).then((data: T) => {
+    if (!runtimeCaches.isCurrent(generation)) throw runtimeCacheCleared()
     validate?.(data)
     return data
   })) as T
@@ -1100,10 +1091,11 @@ export async function loadPbdbReaderManifest(): Promise<PbdbReaderManifest | nul
 export async function loadPbdbReaderIndex(): Promise<PbdbReaderIndexEntry[]> {
   const manifest = await loadPbdbReaderManifest()
   if (!manifest) return []
-  const key = `${cacheKey(manifest.index)}#records=${manifest.records}`
-  const generation = cacheGeneration.current
-  return validatedPbdbIndexes.get(cacheEntry(key), () => loadRuntimeFile<PbdbReaderIndexEntry[]>(manifest.index).then(entries => {
-    if (!cacheGeneration.isCurrent(generation)) throw new DOMException('Runtime cache was cleared', 'AbortError')
+  // The manifest's record count is part of what the index was validated against.
+  const key = fileKey(manifest.index, `${manifest.index.mediaType ?? ''}#records=${manifest.records}`)
+  const generation = runtimeCaches.generation
+  return validatedPbdbIndexes.get(key, () => loadRuntimeFile<PbdbReaderIndexEntry[]>(manifest.index).then(entries => {
+    if (!runtimeCaches.isCurrent(generation)) throw runtimeCacheCleared()
     if (entries.length !== manifest.records || entries.some(entry => !isPbdbTaxonId(entry.pbdbTaxonId)
       || pbdbClassificationId(entry.identity.classification) !== entry.pbdbTaxonId)
       || new Set(entries.map(entry => entry.pbdbTaxonId)).size !== entries.length) throw new Error('Invalid PBDB reader index')
@@ -1373,12 +1365,14 @@ export function runtimeDataUrl(relativeUrl: string): string {
   return dataUrl(relativeUrl)
 }
 
-export function clearRuntimeMemoryCache(): void {
-  cacheGeneration.bump()
+// The worker's indexes are cleared over its own message port, which keeps the
+// clear ordered with the requests sent before and after it; it also aborts the
+// worker's requests in flight, which a cache group does not reach.
+runtimeCaches.onClear(() => {
   runtimeWorker?.postMessage({ clearIndexes: true })
-  clearedRequests.abort()
-  clearedRequests = new AbortController()
-  for (const cache of Object.values(jsonCaches)) cache.clear()
-  validatedPbdbIndexes.clear()
   loadedPackageSearch.clear()
+})
+
+export function clearRuntimeMemoryCache(): void {
+  runtimeCaches.clear({ reason: runtimeCacheCleared() })
 }

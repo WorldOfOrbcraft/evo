@@ -92,13 +92,15 @@ function WikipediaLinkWindow({ name, catalogueId, atlasId, onClose, onRetry }: {
   }, [])
   useEffect(() => {
     let active = true
+    // Closing the window stops waiting; a shard download still in flight is kept for the next one.
+    const controller = new AbortController()
     const timeout = window.setTimeout(() => {
       if (!active) return
       active = false
       setErrorKind('timeout')
       setStatus('error')
     }, 15000)
-    const request = catalogueId ? loadCatalogueWikipedia(catalogueId).then(entry => {
+    const request = catalogueId ? loadCatalogueWikipedia(catalogueId, controller.signal).then(entry => {
       if (!active) return
       if ((entry?.status === 'matched' || entry?.status === 'abstract-pending') && entry.url) {
         const link = wikipediaArticle(entry.url)
@@ -135,7 +137,7 @@ function WikipediaLinkWindow({ name, catalogueId, atlasId, onClose, onRetry }: {
       setErrorKind(error instanceof Error && error.name === 'TimeoutError' ? 'timeout' : 'network')
       setStatus('error')
     }).finally(() => { active = false; window.clearTimeout(timeout) })
-    return () => { active = false; window.clearTimeout(timeout) }
+    return () => { active = false; window.clearTimeout(timeout); controller.abort() }
   }, [name, zh, language, catalogueId])
   const mappedArticle = relatedReading?.length === 0 ? article : null
   const displayedStatus = relatedReading?.length ? null : status

@@ -1,3 +1,4 @@
+import { ByteCache } from '@dajiaohuang/orbcraft/data/cache'
 import {
   loadBackendCatalogueChildren,
   loadBackendCatalogueRoots,
@@ -104,16 +105,14 @@ export function createFrontendAdapter(target: FrontendTarget, sources: FrontendA
     nativeApp: target === 'web' ? 'false' : 'true',
     backendBaseUrl: 'adapter-boundary',
   })
-  let capabilitiesPromise: Promise<BackendCapabilities> | null = null
-  let packageSourcesPromise: Promise<TemporalPackageSource[]> | null = null
+  // One value each, shared while loading; a failed load is not kept, so the next call retries.
+  const capabilities = ByteCache.count<BackendCapabilities, 'capabilities'>(1)
+  const packageSources = ByteCache.count<TemporalPackageSource[], 'package-sources'>(1)
 
   return {
     target,
     contract,
-    loadCapabilities: async () => {
-      if (!capabilitiesPromise) capabilitiesPromise = sources.loadCapabilities()
-      return capabilitiesPromise
-    },
+    loadCapabilities: () => capabilities.get('capabilities', () => sources.loadCapabilities()),
     searchNames: (query, options) => sources.searchNames(query, options),
     loadTreePage: async (parentId, options) => {
       if (parentId === null) {
@@ -125,19 +124,17 @@ export function createFrontendAdapter(target: FrontendTarget, sources: FrontendA
     },
     loadNode: (id, signal) => sources.loadNode(id, signal),
     loadTimelineSceneCards: async (ageMa) => {
-      if (!packageSourcesPromise) {
-        packageSourcesPromise = sources.loadPackageRegistry().then((registry) => Promise.all(registry.packages.map(async (entry) => {
-          const [research, ranges] = await Promise.all([
-            sources.loadPackageResearchExamples(entry.id),
-            sources.loadPackageRanges(entry.id),
-          ])
-          return {
-            id: entry.id, title: entry.title, titleZh: entry.titleZh,
-            examples: research.examples as RuntimeResearchExample[], ranges: ranges as RuntimeRangeEvidence[],
-          }
-        })))
-      }
-      return findTemporalPackageCards(await packageSourcesPromise, ageMa)
+      const loaded = await packageSources.get('package-sources', () => sources.loadPackageRegistry().then((registry) => Promise.all(registry.packages.map(async (entry) => {
+        const [research, ranges] = await Promise.all([
+          sources.loadPackageResearchExamples(entry.id),
+          sources.loadPackageRanges(entry.id),
+        ])
+        return {
+          id: entry.id, title: entry.title, titleZh: entry.titleZh,
+          examples: research.examples as RuntimeResearchExample[], ranges: ranges as RuntimeRangeEvidence[],
+        }
+      }))))
+      return findTemporalPackageCards(loaded, ageMa)
     },
   }
 }

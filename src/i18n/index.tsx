@@ -1,5 +1,6 @@
 /* eslint-disable react-refresh/only-export-components */
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react'
+import { lazyOnce } from '@dajiaohuang/orbcraft/data/concurrency'
 
 export type Language = 'en' | 'zh'
 type TranslationValues = Record<string, string | number>
@@ -37,10 +38,8 @@ const I18nContext = createContext<I18nContextValue | null>(null)
 let baseChinese: typeof import('./baseChinese') | undefined
 const uiZh: Record<string, string> = { Explore: '探索', Search: '搜索', 'Loading atlas module…': '正在加载图集模块…' }
 
-let extendedChineseTranslationsPromise: Promise<Record<string, string>> | undefined
-
-export function loadExtendedChineseTranslations(): Promise<Record<string, string>> {
-  extendedChineseTranslationsPromise ??= Promise.all([
+// Loaded once; a failed chunk load is retried by the next call.
+const extendedChineseTranslations = lazyOnce((): Promise<Record<string, string>> => Promise.all([
     import('./baseChinese'),
     import('./marineZh'), import('./cetartiodactylaZh'), import('./carnivoraZh'), import('./turtleLepidosaurZh'),
     import('./crocBirdZh'), import('./primatesZh'), import('./otherMammalsZh'), import('./dinosaurZh'),
@@ -65,8 +64,10 @@ export function loadExtendedChineseTranslations(): Promise<Record<string, string
     ...atlasArchosaurDeepeningZh, ...mammalProfilesZh, ...plantInvertebrateProfilesZh, ...issue84Rc45Zh,
     ...rc77PlantsZh, ...rc77EchinodermsZh, ...rc77TetrapodProfilesZh,
     }
-  })
-  return extendedChineseTranslationsPromise
+  }))
+
+export function loadExtendedChineseTranslations(): Promise<Record<string, string>> {
+  return extendedChineseTranslations()
 }
 
 export function I18nProvider({ children }: { children: ReactNode }) {

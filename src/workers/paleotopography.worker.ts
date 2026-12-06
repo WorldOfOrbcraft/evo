@@ -27,8 +27,8 @@ type RequestMessage = PaleotopographyInitializeMessage | PaleotopographyRenderMe
 // Verified grids of recently shown slices, least recently used first. Returning
 // to one of them skips the download, both checksums and decompression.
 const GRID_CACHE_LIMIT = 4
-const grids = ByteCache.count<ElevationGridView>(GRID_CACHE_LIMIT)
-const gridKey = (slice: string) => ({ resource: slice, version: '', part: '' })
+// Keyed by the checksum-addressed slice identity.
+const grids = ByteCache.count<ElevationGridView, string>(GRID_CACHE_LIMIT)
 // Initialize requests still waiting for their grid.
 const loading = new Set<{ slice: string; controller: AbortController }>()
 let initializeSequence = 0
@@ -58,7 +58,7 @@ function gridFor(message: PaleotopographyInitializeMessage): Promise<ElevationGr
   }
   const request = { slice: message.slice, controller: new AbortController() }
   loading.add(request)
-  return grids.get(gridKey(message.slice), (signal) => initialize(message, signal), { signal: request.controller.signal })
+  return grids.get(message.slice, (signal) => initialize(message, signal), { signal: request.controller.signal })
     .finally(() => loading.delete(request))
 }
 
@@ -82,7 +82,7 @@ self.onmessage = async (event: MessageEvent<RequestMessage>) => {
     }
     return
   }
-  const grid = grids.peek(gridKey(message.slice))
+  const grid = grids.peek(message.slice)
   if (!grid) {
     reply({ type: 'stale', slice: message.slice, id: message.id })
     return

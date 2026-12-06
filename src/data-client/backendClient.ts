@@ -1,6 +1,5 @@
-import { ByteCache } from '@dajiaohuang/orbcraft/data/cache'
+import { ByteCache, CacheGroup } from '@dajiaohuang/orbcraft/data/cache'
 import { lazyOnce, raceAbort } from '@dajiaohuang/orbcraft/data/concurrency'
-import { Generation } from '@dajiaohuang/orbcraft/render/worker'
 import { frontendContract, FRONTEND_BACKEND_PROTOCOL_VERSION, FRONTEND_TREE_PAGE_SIZE } from '../platform/frontendContract'
 
 export interface BackendTreeNodeSummary {
@@ -96,20 +95,22 @@ const CHILD_PAGE_CACHE_LIMIT = 96
 const SEARCH_PAGE_CACHE_LIMIT = 24
 export const BACKEND_TREE_PAGE_SIZE = FRONTEND_TREE_PAGE_SIZE
 
-const cacheGeneration = new Generation()
+// The backend's reads, cleared together with the capabilities they were checked against.
+const backendCaches = new CacheGroup('evo-backend')
 // Entry-count LRUs. A shared read is cancelled only when its last caller
 // aborts, so one view unmounting never cancels another view's transfer.
+// Nodes are keyed by id; pages by their request path, which holds every parameter.
 const readCaches = {
-  node: ByteCache.count<BackendTreeNodeSummary>(NODE_CACHE_LIMIT),
-  childPage: ByteCache.count<BackendCatalogueChildrenResponse>(CHILD_PAGE_CACHE_LIMIT),
-  searchPage: ByteCache.count<BackendNameSearchResponse>(SEARCH_PAGE_CACHE_LIMIT),
+  node: backendCaches.add('node', ByteCache.count<BackendTreeNodeSummary, string>(NODE_CACHE_LIMIT)),
+  childPage: backendCaches.add('child-page', ByteCache.count<BackendCatalogueChildrenResponse, string>(CHILD_PAGE_CACHE_LIMIT)),
+  searchPage: backendCaches.add('search-page', ByteCache.count<BackendNameSearchResponse, string>(SEARCH_PAGE_CACHE_LIMIT)),
 }
 
 const abortedRead = () => new DOMException('Evo backend read cancelled', 'AbortError')
 
-function cachedRead<T>(cache: ByteCache<T>, key: string, signal: AbortSignal | undefined,
+function cachedRead<T>(cache: ByteCache<T, string>, key: string, signal: AbortSignal | undefined,
   load: (signal: AbortSignal) => Promise<T>, remember?: (value: T) => void): Promise<T> {
-  return cache.get({ resource: key, version: '', part: '' }, async sharedSignal => {
+  return cache.get(key, async sharedSignal => {
     // Clearing the caches aborts the shared signal, which rejects every caller at once.
     const value = await raceAbort(load(sharedSignal), sharedSignal)
     remember?.(value)
@@ -117,8 +118,9 @@ function cachedRead<T>(cache: ByteCache<T>, key: string, signal: AbortSignal | u
   }, { signal })
 }
 
+// A child page carries complete node records, so later node reads need no request.
 function rememberNode(record: BackendTreeNodeSummary): void {
-  readCaches.node.set({ resource: record.id, version: '', part: '' }, record)
+  readCaches.node.set(record.id, record)
 }
 
 export function isBackendConfigured(): boolean {
@@ -177,9 +179,9 @@ function assertDataset(value: { datasetVersion: string }, capabilities: BackendC
 
 // Shared until it fails or the backend cache is cleared.
 const capabilities = lazyOnce((): Promise<BackendCapabilities> => {
-  const generation = cacheGeneration.current
+  const generation = backendCaches.generation
   return requestJson<BackendCapabilities>('/v1/capabilities').then((value) => {
-    if (!cacheGeneration.isCurrent(generation)) throw abortedRead()
+    if (!backendCaches.isCurrent(generation)) throw abortedRead()
     const requiredRecordFields = ['id', 'parentId', 'scientificName', 'authorship', 'rank', 'status', 'sourceDatasetId', 'childCount']
     if (value.treeIndex?.representation !== 'packed-adjacency' || typeof value.treeIndex.releaseAlias !== 'string' || !value.treeIndex.releaseAlias
       || value.treeIndex.paging !== 'offset-cursor' || value.treeIndex.children !== 'direct-children' || value.treeIndex.windowed !== true
@@ -229,11 +231,11 @@ export async function loadBackendCatalogueChildren(
 ): Promise<BackendCatalogueChildrenResponse> {
   const limit = pageLimit(options.limit, BACKEND_TREE_PAGE_SIZE, 500)
   const cursor = options.cursor ?? ''
-  const key = JSON.stringify([parentId, cursor, limit])
   const query = new URLSearchParams({ limit: String(limit) })
   if (cursor) query.set('cursor', cursor)
-  return cachedRead(readCaches.childPage, key, options.signal, sharedSignal =>
-    Promise.all([loadBackendCapabilities(), requestJson<BackendCatalogueChildrenResponse>(`/v1/catalogue/taxa/${encodeURIComponent(parentId)}/children?${query}`, sharedSignal)])
+  const path = `/v1/catalogue/taxa/${encodeURIComponent(parentId)}/children?${query}`
+  return cachedRead(readCaches.childPage, path, options.signal, sharedSignal =>
+    Promise.all([loadBackendCapabilities(), requestJson<BackendCatalogueChildrenResponse>(path, sharedSignal)])
     .then(([capabilities, response]) => {
       assertDataset(response, capabilities)
       if (response.parentId !== parentId || !Array.isArray(response.records)) {
@@ -266,11 +268,11 @@ export async function searchBackendNames(
 ): Promise<BackendNameSearchResponse> {
   const limit = pageLimit(options.limit, 24, 100)
   const cursor = options.cursor ?? ''
-  const key = JSON.stringify([query, cursor, limit])
   const params = new URLSearchParams({ q: query, limit: String(limit) })
   if (cursor) params.set('cursor', cursor)
-  return cachedRead(readCaches.searchPage, key, options.signal, sharedSignal =>
-    Promise.all([loadBackendCapabilities(), requestJson<BackendNameSearchResponse>(`/v1/search/names?${params}`, sharedSignal)])
+  const path = `/v1/search/names?${params}`
+  return cachedRead(readCaches.searchPage, path, options.signal, sharedSignal =>
+    Promise.all([loadBackendCapabilities(), requestJson<BackendNameSearchResponse>(path, sharedSignal)])
     .then(([capabilities, response]) => {
       assertDataset(response, capabilities)
       if (!Array.isArray(response.records) || response.records.some((record) => !record || typeof record.id !== 'string' || typeof record.title !== 'string')) {
@@ -284,8 +286,8 @@ function pageLimit(value: number | undefined, fallback: number, max: number): nu
   return value !== undefined && Number.isFinite(value) ? Math.max(1, Math.min(max, Math.trunc(value))) : fallback
 }
 
+backendCaches.onClear(() => capabilities.reset())
+
 export function clearBackendMemoryCache(): void {
-  cacheGeneration.bump()
-  capabilities.reset()
-  for (const cache of Object.values(readCaches)) cache.clear({ abort: true, reason: abortedRead() })
+  backendCaches.clear({ reason: abortedRead() })
 }
