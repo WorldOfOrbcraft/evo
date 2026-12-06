@@ -51,9 +51,9 @@ const JSON_CACHE_LIMIT = 256
 // Entry-count LRUs that also share requests still in flight. Clearing the
 // runtime cache detaches loads started earlier, so they never land in it.
 const jsonCaches = {
-  json: new ByteCache<unknown>(Infinity, () => 0, { maxEntries: JSON_CACHE_LIMIT }),
-  window: new ByteCache<unknown>(Infinity, () => 0, { maxEntries: WINDOW_CACHE_LIMIT }),
-  map: new ByteCache<unknown>(Infinity, () => 0, { maxEntries: MAP_CACHE_LIMIT }),
+  json: ByteCache.count<unknown>(JSON_CACHE_LIMIT),
+  window: ByteCache.count<unknown>(WINDOW_CACHE_LIMIT),
+  map: ByteCache.count<unknown>(MAP_CACHE_LIMIT),
 }
 let cacheGeneration = 0
 interface RuntimeWorkerCall {

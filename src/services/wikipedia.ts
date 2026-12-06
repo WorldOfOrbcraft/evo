@@ -16,7 +16,7 @@ interface CatalogueEntry { status: string; url?: string; scope?: string; options
 interface CatalogueManifest { schemaVersion: 1; releaseAlias: string; status: string; stats: { totalNodes: number; queriedNodes: number; pendingNodes: number; matchedWithAbstract: number; matchedAwaitingAbstract: number; candidatesWithAbstract: number; candidatesAwaitingAbstract: number }; shards: Record<string, { path: string; sha256: string; bytes: number; sourceSha256: string; sourceBytes: number }> }
 interface CatalogueShard { schemaVersion: 1; releaseAlias: string; entries: Record<string, CatalogueEntry> }
 // The eight most recently used verified shards; concurrent reads share one download.
-const catalogueShards = new ByteCache<CatalogueShard>(Infinity, () => 0, { maxEntries: 8 })
+const catalogueShards = ByteCache.count<CatalogueShard>(8)
 const base = () => `${import.meta.env.BASE_URL}wikipedia/`
 const catalogueBase = () => import.meta.env.MODE === 'hosted'
   ? `${import.meta.env.BASE_URL}catalogue-wikipedia/`

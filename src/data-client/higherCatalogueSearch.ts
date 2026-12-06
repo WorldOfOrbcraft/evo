@@ -22,7 +22,7 @@ interface HigherShard { schemaVersion: 1; releaseAlias: string; prefix: string; 
 
 const base = () => `${import.meta.env.BASE_URL}higher-search/`
 // The eight most recently used verified shards; concurrent reads share one download.
-const shards = new ByteCache<HigherShard>(Infinity, () => 0, { maxEntries: 8 })
+const shards = ByteCache.count<HigherShard>(8)
 
 // Loaded once; a failed load is retried by the next search.
 const manifest = lazyOnce(async (): Promise<HigherManifest | null> => {
