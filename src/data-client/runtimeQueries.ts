@@ -17,7 +17,7 @@ export const RUNTIME_FILE_MAX_BYTES = 256 * 1024 * 1024
 /** Evo's wording for a runtime file that could not be fetched or does not match its descriptor. */
 export function runtimeDataError(failure: VerificationFailure, label: string): Error {
   if (failure.kind === 'http') return new Error(`Static data request failed (${failure.status}) for ${label}`)
-  return new Error(failure.decoded ? `Decompressed checksum mismatch for ${label}` : `Checksum mismatch for ${label} after network refetch`)
+  return new Error('decoded' in failure && failure.decoded ? `Decompressed checksum mismatch for ${label}` : `Checksum mismatch for ${label} after network refetch`)
 }
 
 const statusOrder: Record<CatalogueRecord['status'], number> = { accepted: 0, synonym: 1, 'ambiguous-synonym': 2, misapplied: 3 }
