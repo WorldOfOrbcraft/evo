@@ -1,4 +1,5 @@
 import { strToU8, zipSync } from 'fflate'
+import { sha256Hex } from '@dajiaohuang/orbcraft/data/verified'
 import manifest from '../../data/manifest.json'
 import references from '../../data/references.json'
 import type { FossilOccurrence } from '../types'
@@ -219,13 +220,6 @@ function resultChartSvg(result: LabResult): string {
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${width} ${height}" role="img" aria-labelledby="title desc"><title id="title">Evo Atlas query counts by geological period</title><desc id="desc">Counts describe all ${result.stats.totalMatched} matched records before the result limit; see summary.json. They do not estimate biological diversity.</desc><rect width="100%" height="100%" fill="#f7faf8"/><line x1="${padding}" y1="${height - padding}" x2="${width - padding}" y2="${height - padding}" stroke="#21342c"/>${bars}<text x="${padding}" y="22" font-family="sans-serif" font-size="14" font-weight="700">All matched occurrence counts before the result limit</text></svg>`
 }
 
-async function sha256(bytes: Uint8Array): Promise<string> {
-  const copy = new Uint8Array(bytes.byteLength)
-  copy.set(bytes)
-  const digest = await crypto.subtle.digest('SHA-256', copy.buffer)
-  return [...new Uint8Array(digest)].map((value) => value.toString(16).padStart(2, '0')).join('')
-}
-
 async function createQueryPackageFiles(result: LabResult, release: ReleaseMetadata): Promise<Record<string, Uint8Array>> {
   const { default: fullManifestText } = await import('../../data/manifest.json?raw')
   const fullSourceManifest = JSON.parse(fullManifestText)
@@ -280,7 +274,7 @@ async function createQueryPackageFiles(result: LabResult, release: ReleaseMetada
     'dataset-manifest.json': strToU8(JSON.stringify(fullSourceManifest, null, 2)),
     'release.json': strToU8(JSON.stringify(release, null, 2)),
   }
-  const checksumLines = await Promise.all(Object.entries(files).sort(([left], [right]) => left.localeCompare(right)).map(async ([path, bytes]) => `${await sha256(bytes)}  ${path}`))
+  const checksumLines = await Promise.all(Object.entries(files).sort(([left], [right]) => left.localeCompare(right)).map(async ([path, bytes]) => `${await sha256Hex(bytes)}  ${path}`))
   files['checksums.txt'] = strToU8(`${checksumLines.join('\n')}\n`)
   return files
 }
