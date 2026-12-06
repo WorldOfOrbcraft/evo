@@ -7,12 +7,11 @@ import type { NodeMapDataset, NodeMapManifest } from '../types/nodeMap'
 const root = `${import.meta.env.BASE_URL}node-map/`
 // Small entry-count LRUs that also share loads in flight; moving the time
 // slider must not retain the entire reconstruction series.
-const count = <T>(maxEntries: number) => new ByteCache<T>(Infinity, () => 0, { maxEntries })
 const cacheKey = (resource: string) => ({ resource, version: '', part: '' })
-const frames = count<NodeMapDataset>(4)
-const frameRecords = count<Omit<NodeMapDataset, 'members'>>(2)
-const memberBuckets = count<NodeMapDataset['members']>(8)
-const memberFiles = count<NodeMapDataset['members']>(2)
+const frames = ByteCache.count<NodeMapDataset>(4)
+const frameRecords = ByteCache.count<Omit<NodeMapDataset, 'members'>>(2)
+const memberBuckets = ByteCache.count<NodeMapDataset['members']>(8)
+const memberFiles = ByteCache.count<NodeMapDataset['members']>(2)
 // Hard limit for one node map file. The largest published file (members.json)
 // is about 2.3 MB; the limit only stops a runaway or hostile body.
 const NODE_MAP_FILE_MAX_BYTES = 64 * 1024 * 1024
