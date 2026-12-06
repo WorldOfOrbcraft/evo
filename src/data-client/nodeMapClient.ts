@@ -1,7 +1,7 @@
 import { ByteCache } from '@dajiaohuang/orbcraft/data/cache'
 import { lazyOnce } from '@dajiaohuang/orbcraft/data/concurrency'
 import { hashShardPrefix } from '@dajiaohuang/orbcraft/data/shards'
-import { fetchVerifiedJson } from '@dajiaohuang/orbcraft/data/verified'
+import { fetchVerifiedJson, isSha256Hex } from '@dajiaohuang/orbcraft/data/verified'
 import type { NodeMapDataset, NodeMapManifest } from '../types/nodeMap'
 
 const root = `${import.meta.env.BASE_URL}node-map/`
@@ -17,7 +17,7 @@ const memberFiles = ByteCache.count<NodeMapDataset['members']>(2)
 const NODE_MAP_FILE_MAX_BYTES = 64 * 1024 * 1024
 
 function validFile(file: { url: string; sha256: string }): boolean {
-  return /^[a-f0-9]{64}$/.test(file.sha256) && /^[a-zA-Z0-9_./-]+\.json$/.test(file.url)
+  return isSha256Hex(file.sha256) && /^[a-zA-Z0-9_./-]+\.json$/.test(file.url)
     && !file.url.startsWith('/') && !file.url.includes('..')
 }
 
@@ -87,7 +87,7 @@ export const loadNodeMapManifest = lazyOnce((): Promise<NodeMapManifest> => fetc
   }
   for (const frame of value.frames) {
     if (!Number.isFinite(frame.ageMa) || frame.ageMa < 0 || ages.has(frame.ageMa)
-      || !/^[a-f0-9]{64}$/.test(frame.coastlineSha256) || !validFile(frame)) {
+      || !isSha256Hex(frame.coastlineSha256) || !validFile(frame)) {
       throw new Error('Invalid node map frame')
     }
     ages.add(frame.ageMa)
