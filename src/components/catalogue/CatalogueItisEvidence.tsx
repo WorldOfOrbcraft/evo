@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { Generation } from '@dajiaohuang/orbcraft/render/worker'
 import { loadCatalogueItisOtherAnimalsRecord, loadCatalogueItisProtistsRecord, loadCatalogueResourcePackManifest } from '../../data-client/staticDataClient'
 import type { CatalogueItisOtherAnimalsScope, CatalogueItisProtistsScope, ItisNomenclatureRecord } from '../../data-client/types'
 import { RecordDetail } from './MyriapodaItisEvidence'
@@ -27,13 +28,13 @@ function EvidencePanel({ config, colId, packageId, zh }: CatalogueItisEvidencePr
   const [extension, setExtension] = useState<SummaryExtension | null>(null)
   const [record, setRecord] = useState<ItisNomenclatureRecord | null>(null)
   const [rowLoaded, setRowLoaded] = useState(false)
-  const requestRef = useRef(0)
+  const requests = useRef(new Generation())
 
-  useEffect(() => () => { requestRef.current += 1 }, [])
+  useEffect(() => () => { requests.current.bump() }, [])
 
   const load = async () => {
     if (loading) return
-    const requestId = ++requestRef.current
+    const requestId = requests.current.bump()
     setLoading(true)
     setFailed(false)
     setRowLoaded(false)
@@ -41,20 +42,20 @@ function EvidencePanel({ config, colId, packageId, zh }: CatalogueItisEvidencePr
       const manifest = await loadCatalogueResourcePackManifest(packageId)
       const candidate = manifest.extensions?.find((value) => value.id === config.collectionId) as SummaryExtension | undefined
       if (!candidate || candidate.provider !== 'Integrated Taxonomic Information System') throw new Error(`Missing ITIS collection ${config.collectionId}`)
-      if (requestId !== requestRef.current) return
+      if (!requests.current.isCurrent(requestId)) return
       setExtension(candidate)
       if (candidate.delivery.completeRows && candidate.delivery.profile === 'native-full') {
         const result = packageId === 'other-animals'
           ? await loadCatalogueItisOtherAnimalsRecord(config.scope as CatalogueItisOtherAnimalsScope, colId)
           : await loadCatalogueItisProtistsRecord(config.scope as CatalogueItisProtistsScope, colId)
-        if (requestId !== requestRef.current) return
+        if (!requests.current.isCurrent(requestId)) return
         setRecord(result?.record ?? null)
       }
-      if (requestId === requestRef.current) setRowLoaded(true)
+      if (requests.current.isCurrent(requestId)) setRowLoaded(true)
     } catch {
-      if (requestId === requestRef.current) setFailed(true)
+      if (requests.current.isCurrent(requestId)) setFailed(true)
     } finally {
-      if (requestId === requestRef.current) setLoading(false)
+      if (requests.current.isCurrent(requestId)) setLoading(false)
     }
   }
 

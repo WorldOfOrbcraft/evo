@@ -6,6 +6,7 @@ import {
 } from '../data-client/staticDataClient'
 import type { PaleogeographyLayerId, PaleogeographyLayers } from '../types'
 import type { RuntimeMapFrameSelection, RuntimeMapManifest } from '../data-client/types'
+import { Generation } from '@dajiaohuang/orbcraft/render/worker'
 
 interface PaleogeographyState {
   settledAgeMa: number | null
@@ -37,7 +38,7 @@ function sameLayers(left: PaleogeographyLayers, right: PaleogeographyLayers): bo
 export function usePaleogeography(ageMa: number | null, requestedLayers: readonly PaleogeographyLayerId[]) {
   const [settledAgeMa, setSettledAgeMa] = useState(ageMa)
   const [state, setState] = useState<PaleogeographyState>(EMPTY_STATE)
-  const generation = useRef(0)
+  const generation = useRef(new Generation())
 
   useEffect(() => {
     let active = true
@@ -77,12 +78,12 @@ export function usePaleogeography(ageMa: number | null, requestedLayers: readonl
   const targetKey = targetSelections.map((selection) => `${selection.layerId}:${selection.frame.url}#${selection.frame.sha256 ?? ''}`).join('|')
 
   useEffect(() => {
-    const currentGeneration = ++generation.current
+    const currentGeneration = generation.current.bump()
     if (!state.manifest) return
     const wantedIds = requestedKey.split('|').filter(Boolean) as PaleogeographyLayerId[]
     const selectionByLayer = new Map(targetSelections.map((selection) => [selection.layerId, selection]))
     queueMicrotask(() => {
-      if (generation.current !== currentGeneration) return
+      if (!generation.current.isCurrent(currentGeneration)) return
       setState((current) => {
       const layers: PaleogeographyLayers = {}
       const selections: Partial<Record<PaleogeographyLayerId, RuntimeMapFrameSelection>> = {}
@@ -115,7 +116,7 @@ export function usePaleogeography(ageMa: number | null, requestedLayers: readonl
     void Promise.allSettled(targetSelections.map(selection =>
       loadPaleogeographyLayerAtAge(selection.selectedAgeMa, selection.layerId),
     )).then(results => {
-      if (generation.current !== currentGeneration) return
+      if (!generation.current.isCurrent(currentGeneration)) return
       setState(current => {
         const layers = { ...current.layers }
         const selections = { ...current.selections }
@@ -135,7 +136,7 @@ export function usePaleogeography(ageMa: number | null, requestedLayers: readonl
         return { ...current, layers: sameLayers(layers, current.layers) ? current.layers : layers, selections, loadingLayers, layerErrors }
       })
     })
-    return () => { generation.current += 1 }
+    return () => { generation.current.bump() }
   // targetKey is the stable checksum-addressed generation identity for every requested layer.
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [requestedKey, state.manifest, targetKey])

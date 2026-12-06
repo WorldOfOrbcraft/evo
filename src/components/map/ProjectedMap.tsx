@@ -4,6 +4,7 @@ import { fromLegacyView, toLegacyView } from '@dajiaohuang/orbcraft/adapters'
 import { pickMapPath, pickScreenPoint } from '@dajiaohuang/orbcraft/overlays'
 import { MapPopup } from '@dajiaohuang/orbcraft/react/popup'
 import { mountMapView, resizeViewportCanvas, type MapViewFrame } from '@dajiaohuang/orbcraft/view'
+import { Generation } from '@dajiaohuang/orbcraft/render/worker'
 import type { MapViewState } from '../../types'
 import type { RuntimePaleotopographyCollection, RuntimePaleotopographyFrame } from '../../data-client/types'
 import { ATLAS_ZOOM_LIMITS, createMapProjection, normalizeMapView, type MapProjectionId } from '../../utils/mapProjection'
@@ -72,7 +73,7 @@ export function ProjectedMap({ timeInteracting = false, projectionId, view, onVi
   const [tooltip, setTooltip] = useState<{ x: number; y: number; label: string } | null>(null)
   const hitsRef = useRef<{ points: ScreenPoint[]; shapes: ShapeHit[] }>({ points: [], shapes: [] })
   const mainVectors = useRef<MainVectors | null>(null)
-  const hoverSequence = useRef(0)
+  const hoverSequence = useRef(new Generation())
   const hasTerrain = Boolean(terrain)
   const vectorWorker = useMapVectorWorker(!hasTerrain, (frame, snapshot) => {
     const canvas = canvasRef.current
@@ -171,13 +172,13 @@ export function ProjectedMap({ timeInteracting = false, projectionId, view, onVi
     }
   })
   const hover = useEffectEvent((pixel: [number, number] | null) => {
-    const sequence = ++hoverSequence.current
+    const sequence = hoverSequence.current.bump()
     if (!pixel) { setTooltip(null); return }
     const [x, y] = pixel
     const hit = hitAt(x, y)
     setTooltip(hit ? { x, y, label: hit.label } : null)
     if (!hit && vectorWorker.active) void vectorWorker.hit(x, y, true).then(shape => {
-      if (sequence !== hoverSequence.current) return
+      if (!hoverSequence.current.isCurrent(sequence)) return
       setTooltip(shape?.label ? { x, y, label: shape.label } : null)
     })
   })
@@ -185,7 +186,7 @@ export function ProjectedMap({ timeInteracting = false, projectionId, view, onVi
     const host = hostRef.current
     const input = canvasRef.current
     if (!host || !input) return
-    const sequence = hoverSequence
+    const sequence = hoverSequence.current
     const controller = mountMapView(host, {
       input,
       getState: () => mapState(),
@@ -202,7 +203,7 @@ export function ProjectedMap({ timeInteracting = false, projectionId, view, onVi
     return () => {
       controller.dispose()
       mapViewRef.current = null
-      sequence.current++
+      sequence.bump()
     }
   }, [])
   useLayoutEffect(() => {
