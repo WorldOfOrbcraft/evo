@@ -1,5 +1,5 @@
 import { ByteCache } from '@dajiaohuang/orbcraft/data/cache'
-import { lazyOnce } from '@dajiaohuang/orbcraft/data/concurrency'
+import { deadlineSignal, lazyOnce, raceAbort } from '@dajiaohuang/orbcraft/data/concurrency'
 import { hashShardPrefix } from '@dajiaohuang/orbcraft/data/shards'
 import { fetchVerified, parseVerifiedJson } from '@dajiaohuang/orbcraft/data/verified'
 
@@ -27,18 +27,13 @@ export const WIKIPEDIA_REQUEST_TIMEOUT_MS = 12000
 // A deadline belongs to the shared download, not an individual dialog. Closing
 // one consumer must not cancel another consumer's request.
 async function request<T>(read: (signal: AbortSignal) => Promise<T>): Promise<T> {
-  const controller = new AbortController()
-  let timer: ReturnType<typeof setTimeout> | undefined
-  const deadline = new Promise<never>((_, reject) => {
-    timer = setTimeout(() => {
-      const error = new Error('Wikipedia link data request timed out')
-      error.name = 'TimeoutError'
-      reject(error)
-      controller.abort()
-    }, WIKIPEDIA_REQUEST_TIMEOUT_MS)
-  })
-  try { return await Promise.race([read(controller.signal), deadline]) }
-  finally { clearTimeout(timer) }
+  const deadline = deadlineSignal(WIKIPEDIA_REQUEST_TIMEOUT_MS, { reason: () => {
+    const error = new Error('Wikipedia link data request timed out')
+    error.name = 'TimeoutError'
+    return error
+  } })
+  try { return await raceAbort(read(deadline.signal), deadline.signal) }
+  finally { deadline.clear() }
 }
 
 async function jsonFile<T>(path: string, directory = base()): Promise<T> {
