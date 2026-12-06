@@ -1,7 +1,7 @@
 /// <reference lib="webworker" />
 
 import { fetchVerified, parseVerifiedJson } from '@dajiaohuang/orbcraft/data/verified'
-import { createRuntimeRowIndex, RUNTIME_FILE_MAX_BYTES, runtimeChecksumError, type RuntimeRowQuery } from '../data-client/runtimeQueries'
+import { createRuntimeRowIndex, RUNTIME_FILE_MAX_BYTES, runtimeDataError, type RuntimeRowQuery } from '../data-client/runtimeQueries'
 
 interface RuntimeWorkerRequest {
   id: number
@@ -40,7 +40,7 @@ self.onmessage = async (event: MessageEvent<RuntimeWorkerRequest>) => {
     }
     // A Cache Storage copy is read first; a copy that fails its checksum is evicted and refetched once.
     const jsonBytes = await fetchVerified({ url, sha256: sha256 || undefined, sourceSha256: sourceSha256 || undefined },
-      { maximumBytes: RUNTIME_FILE_MAX_BYTES, cacheStorage: true, signal: controller.signal, createError: failure => runtimeChecksumError(failure, url) })
+      { maximumBytes: RUNTIME_FILE_MAX_BYTES, cacheStorage: true, signal: controller.signal, createError: failure => runtimeDataError(failure, url) })
     if (!active.has(id)) return
     const data = parseVerifiedJson<unknown>(jsonBytes, mediaType)
     if (!active.has(id)) return

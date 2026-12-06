@@ -14,8 +14,9 @@ export interface RuntimeRowResult<T> { records: T[]; totalMatches: number }
 // larger native-full shards and only stops a runaway or hostile body.
 export const RUNTIME_FILE_MAX_BYTES = 256 * 1024 * 1024
 
-/** Evo's wording for a runtime file whose bytes do not match its descriptor. */
-export function runtimeChecksumError(failure: VerificationFailure, label: string): Error {
+/** Evo's wording for a runtime file that could not be fetched or does not match its descriptor. */
+export function runtimeDataError(failure: VerificationFailure, label: string): Error {
+  if (failure.kind === 'http') return new Error(`Static data request failed (${failure.status}) for ${label}`)
   return new Error(failure.decoded ? `Decompressed checksum mismatch for ${label}` : `Checksum mismatch for ${label} after network refetch`)
 }
 
