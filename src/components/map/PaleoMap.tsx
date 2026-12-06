@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
+import { circularMeanLongitude } from '@dajiaohuang/orbcraft'
 import { useAppStore } from '../../store'
 import { usePaleogeography } from '../../hooks/usePaleogeography'
 import { useCaoObservations } from '../../hooks/useCaoObservations'
@@ -44,8 +45,7 @@ function occurrenceTrajectory(records: FossilOccurrence[], coordinateMode: Coord
   return bins.flatMap((bin) => {
     if (!bin.length) return []
     const latitude = bin.reduce((sum, entry) => sum + entry.position.lat, 0) / bin.length
-    const longitudeRadians = bin.map((entry) => entry.position.lng * Math.PI / 180)
-    const longitude = Math.atan2(longitudeRadians.reduce((sum, value) => sum + Math.sin(value), 0), longitudeRadians.reduce((sum, value) => sum + Math.cos(value), 0)) * 180 / Math.PI
+    const longitude = circularMeanLongitude(bin.map((entry) => entry.position.lng))
     const ages = bin.map(({ record }) => (record.eag + record.lag) / 2)
     return [{ ageMa: ages.reduce((sum, age) => sum + age, 0) / ages.length, olderMa: Math.max(...ages), youngerMa: Math.min(...ages), latitude, longitude, records: bin.length }]
   }).sort((left, right) => right.ageMa - left.ageMa)

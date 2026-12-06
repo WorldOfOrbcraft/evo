@@ -1,3 +1,4 @@
+import { equalAreaCell } from '@dajiaohuang/orbcraft'
 import type { NodeMapAgeRange, NodeMapBubble, NodeMapDataset, NodeMapFrame, NodeMapQuery, NodeMapResult } from '../types/nodeMap'
 
 function validRange(range: NodeMapAgeRange): boolean {
@@ -67,13 +68,11 @@ export function queryNodeMap(dataset: NodeMapDataset, query: NodeMapQuery): Node
       result.counts.invalidCoordinates++; continue
     }
     // Equal-area cylindrical bins; the first column straddles the antimeridian.
-    const x = Math.floor((((position.longitude + 180) / 360 * columns + .5) % columns + columns) % columns)
-    const y = Math.min(rows - 1, Math.floor((Math.sin(position.latitude * Math.PI / 180) + 1) / 2 * rows))
-    const id = `${columns}:${x}:${y}`
+    const cell = equalAreaCell(position.longitude, position.latitude, columns, rows)
+    const id = `${columns}:${cell.x}:${cell.y}`
     let bubble = buckets.get(id)
     if (!bubble) {
-      bubble = { id, longitude: x / columns * 360 - 180,
-        latitude: Math.asin((y + .5) / rows * 2 - 1) * 180 / Math.PI,
+      bubble = { id, longitude: cell.longitude, latitude: cell.latitude,
         recordCount: 0, nodeCount: 0, directRecordCount: 0, descendantRecordCount: 0,
         recordIds: [], nodeIds: [] }
       buckets.set(id, bubble)
