@@ -65,10 +65,9 @@ export async function loadCatalogueWikipedia(id: string): Promise<CatalogueEntry
   if (!file || typeof file.sha256 !== 'string' || file.path !== `id-${prefix}-${file.sha256.slice(0, 16)}.json.gz` || !/^[0-9a-f]{64}$/.test(file.sha256)) throw new Error('Invalid catalogue Wikipedia descriptor')
   const shard = await catalogueShards.get({ resource: file.path, version: '', part: '' }, () => request(async signal => {
     // The descriptor pins both sizes, so the larger one bounds the download and the decoded shard.
-    // Only the decoded size is passed: a host may already have decoded the body.
-    const decoded = await fetchVerified({ url: catalogueBase() + file.path, sha256: file.sha256, sourceSha256: file.sourceSha256, sourceBytes: file.sourceBytes }, {
+    const decoded = await fetchVerified({ url: catalogueBase() + file.path, sha256: file.sha256, bytes: file.bytes, sourceSha256: file.sourceSha256, sourceBytes: file.sourceBytes }, {
       maximumBytes: Math.max(file.bytes, file.sourceBytes, 1), signal,
-      createError: failure => new Error(`Catalogue Wikipedia shard ${failure.kind === 'size' ? 'size' : 'hash'} mismatch`),
+      createError: failure => new Error(failure.kind === 'http' ? 'Catalogue Wikipedia shard unavailable' : `Catalogue Wikipedia shard ${failure.kind === 'size' ? 'size' : 'hash'} mismatch`),
     })
     const value = parseVerifiedJson<CatalogueShard>(decoded)
     if (value.schemaVersion !== 1 || value.releaseAlias !== 'COL26.8' || !value.entries || Array.isArray(value.entries)) throw new Error('Invalid catalogue Wikipedia shard')

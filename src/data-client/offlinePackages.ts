@@ -1,5 +1,5 @@
 import { mapBounded } from '@dajiaohuang/orbcraft/data/concurrency'
-import { isGzip, verifyResponse } from '@dajiaohuang/orbcraft/data/verified'
+import { verifyResponse } from '@dajiaohuang/orbcraft/data/verified'
 import { RUNTIME_FILE_MAX_BYTES } from './runtimeQueries'
 import { clearRuntimeMemoryCache, loadCatalogueManifest, loadCatalogueResourcePackManifest, loadCurrentManifest, loadCurrentReleaseFiles, loadPackageManifest, loadPackageRegistry, runtimeDataUrl } from './staticDataClient'
 import type { RuntimeFile, RuntimeReleaseFile } from './types'
@@ -29,14 +29,12 @@ export interface OfflineDownloadProgress extends CompleteAtlasOfflinePlan {
 async function verifyOfflineResponse(response: Response, file: RuntimeFile, signal?: AbortSignal): Promise<Response> {
   if (!response.ok) throw new Error(`Unable to save ${file.url} (${response.status})`)
   if (!file.sha256) return response
-  try {
-    const verified = await verifyResponse(response, file, { maximumBytes: RUNTIME_FILE_MAX_BYTES, signal })
-    const expectedBytes = isGzip(verified.transmitted) ? file.bytes : file.sourceBytes ?? file.bytes
-    if (expectedBytes === undefined || expectedBytes === verified.transmitted.byteLength) return verified.response
-  } catch (error) {
-    if (signal?.aborted) throw error
-  }
-  throw new Error(`Offline checksum or size mismatch for ${file.url}`)
+  // Gzip bodies are checked against bytes and sha256, plain bodies against sourceBytes and sourceSha256.
+  const verified = await verifyResponse(response, file, {
+    maximumBytes: RUNTIME_FILE_MAX_BYTES, signal,
+    createError: () => new Error(`Offline checksum or size mismatch for ${file.url}`),
+  })
+  return verified.response
 }
 
 async function cacheFile(cache: Cache, file: RuntimeFile, signal?: AbortSignal): Promise<void> {

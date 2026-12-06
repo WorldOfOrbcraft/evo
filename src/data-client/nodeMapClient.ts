@@ -25,7 +25,7 @@ function validFile(file: { url: string; sha256: string }): boolean {
 async function readVerifiedJson(file: { url: string; sha256: string }): Promise<unknown> {
   if (!validFile(file)) throw new Error('Invalid node map file')
   return fetchVerifiedJson({ url: `${root}${file.url}`, sha256: file.sha256 },
-    { maximumBytes: NODE_MAP_FILE_MAX_BYTES, createError: () => new Error('Node map file checksum mismatch') })
+    { maximumBytes: NODE_MAP_FILE_MAX_BYTES, createError: failure => new Error(failure.kind === 'http' ? `Node map file: HTTP ${failure.status}` : 'Node map file checksum mismatch') })
 }
 
 async function loadMembers(manifest: NodeMapManifest, nodeId?: string): Promise<NodeMapDataset['members'] | undefined> {

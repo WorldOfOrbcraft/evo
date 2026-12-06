@@ -39,10 +39,9 @@ async function shard(prefix: string, file: HigherFile): Promise<HigherShard> {
   if (!/^[0-9a-f]{64}$/.test(file.sourceSha256)) throw new Error('Higher taxon search shard size mismatch')
   return shards.get({ resource: file.path, version: '', part: '' }, async () => {
     // The descriptor pins both sizes, so the larger one bounds the download and the decoded shard.
-    // Only the decoded size is passed: a host may already have decoded the body.
-    const bytes = await fetchVerified({ url: base() + file.path, sha256: file.sha256, sourceSha256: file.sourceSha256, sourceBytes: file.sourceBytes }, {
+    const bytes = await fetchVerified({ url: base() + file.path, sha256: file.sha256, bytes: file.bytes, sourceSha256: file.sourceSha256, sourceBytes: file.sourceBytes }, {
       maximumBytes: Math.max(file.bytes, file.sourceBytes, 1),
-      createError: failure => new Error(`Higher taxon search shard ${failure.kind === 'size' ? 'size' : 'hash'} mismatch`),
+      createError: failure => new Error(failure.kind === 'http' ? 'Higher taxon search shard unavailable' : `Higher taxon search shard ${failure.kind === 'size' ? 'size' : 'hash'} mismatch`),
     })
     const value = parseVerifiedJson<HigherShard>(bytes)
     if (value.schemaVersion !== 1 || value.releaseAlias !== 'COL26.8' || value.prefix !== prefix || !Array.isArray(value.records) || value.records.length !== file.records) throw new Error('Invalid higher taxon search data')

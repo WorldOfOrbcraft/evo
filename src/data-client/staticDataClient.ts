@@ -1,7 +1,7 @@
 import { ByteCache } from '@dajiaohuang/orbcraft/data/cache'
 import { compareCodeUnits, findRangeShard, hashShardPrefix, nearestIndex, prefixShardKey } from '@dajiaohuang/orbcraft/data/shards'
 import { fetchVerifiedJson } from '@dajiaohuang/orbcraft/data/verified'
-import { compareCatalogueRecords, createRuntimeRowIndex, RUNTIME_FILE_MAX_BYTES, runtimeChecksumError, type RuntimeRowQuery, type RuntimeRowResult } from './runtimeQueries'
+import { compareCatalogueRecords, createRuntimeRowIndex, RUNTIME_FILE_MAX_BYTES, runtimeDataError, type RuntimeRowQuery, type RuntimeRowResult } from './runtimeQueries'
 import { isPbdbTaxonId, pbdbClassificationId } from '../utils/pbdbIdentity.mjs'
 import type { PbdbReaderIndexEntry, PbdbReaderManifest, PbdbReaderRecord } from './pbdbReaderTypes'
 import type {
@@ -95,7 +95,7 @@ async function fetchBootstrapResponse(relativeUrl: string): Promise<Response> {
 function loadWithoutWorker<T>(file: RuntimeFile): Promise<T> {
   return fetchVerifiedJson<T>(
     { url: dataUrl(file.url), sha256: file.sha256 || undefined, sourceSha256: file.sourceSha256 || undefined, mediaType: file.mediaType },
-    { maximumBytes: RUNTIME_FILE_MAX_BYTES, cacheStorage: true, createError: failure => runtimeChecksumError(failure, file.url) },
+    { maximumBytes: RUNTIME_FILE_MAX_BYTES, cacheStorage: true, createError: failure => runtimeDataError(failure, file.url) },
   )
 }
 
