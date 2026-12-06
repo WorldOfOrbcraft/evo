@@ -38,9 +38,9 @@ async function initialize(message: PaleotopographyInitializeMessage, signal: Abo
   // The byte limit is the advertised grid size plus room for gzip framing.
   const decoded = await fetchVerified({ url: message.url, sha256: message.sha256, sourceSha256: message.decodedSha256, sourceBytes: message.decodedBytes }, {
     maximumBytes: message.decodedBytes + 1024 * 1024, signal,
-    // Checks of a decompressed gzip body carry a "(decoded)" label; a body
-    // the host already decoded fails as the transferred grid, as it always did.
-    createError: failure => new Error(failure.label.endsWith('(decoded)') ? 'PaleoDEM decoded grid checksum mismatch' : 'PaleoDEM grid checksum mismatch'),
+    // A body the host already decoded fails as the transferred grid, as it always did.
+    createError: failure => new Error(failure.kind === 'http' ? `PaleoDEM grid request failed (${failure.status})`
+      : failure.decoded ? 'PaleoDEM decoded grid checksum mismatch' : 'PaleoDEM grid checksum mismatch'),
   })
   signal.throwIfAborted()
   if (decoded.byteLength !== message.width * message.height * 2) throw new Error('PaleoDEM decoded grid dimensions mismatch')
