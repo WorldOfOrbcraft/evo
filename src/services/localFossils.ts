@@ -1,3 +1,5 @@
+import { ByteCache } from '@dajiaohuang/orbcraft/data/cache'
+import { lazyOnce, type Lazy } from '@dajiaohuang/orbcraft/data/concurrency'
 import type { FossilOccurrence } from '../types'
 import type { TaxonOccurrenceQueryResult, TaxonQueryScope } from '../types'
 import { loadOccurrenceManifest, loadPackageManifest, loadRuntimeFile } from '../data-client/staticDataClient'
@@ -7,26 +9,25 @@ export const FOSSIL_PERIODS = Object.freeze([
   'Triassic', 'Jurassic', 'Cretaceous', 'Paleogene', 'Neogene', 'Quaternary',
 ])
 
-const fossilStore: Record<string, FossilOccurrence[]> = {}
-const loadingPeriods = new Map<string, Promise<FossilOccurrence[]>>()
+// One entry per geological period, so nothing is ever evicted.
+const fossilStore = ByteCache.count<FossilOccurrence[]>(FOSSIL_PERIODS.length)
+const periodKey = (period: string) => ({ resource: period, version: '', part: '' })
 interface TargetedPackageSnapshot {
   packageId: string
   uniqueOccurrenceCount: number
   queryResults: Array<{ entityId: string; upstreamReportedTotal: number; paginationComplete: boolean }>
   records: Array<FossilOccurrence & { matchedEntityIds: string[] }>
 }
-const targetedPackageSnapshotPromises = new Map<string, Promise<TargetedPackageSnapshot>>()
+const targetedPackageSnapshots = new Map<string, Lazy<TargetedPackageSnapshot>>()
 
 async function loadTargetedPackageSnapshot(packageId: string): Promise<TargetedPackageSnapshot> {
-  if (!targetedPackageSnapshotPromises.has(packageId)) targetedPackageSnapshotPromises.set(packageId, loadPackageManifest(packageId).then((manifest) => {
+  let snapshot = targetedPackageSnapshots.get(packageId)
+  if (!snapshot) targetedPackageSnapshots.set(packageId, snapshot = lazyOnce(() => loadPackageManifest(packageId).then((manifest) => {
     const file = manifest.files.occurrenceSnapshot
     if (!file) throw new Error(`${packageId} package manifest is missing its targeted occurrence snapshot`)
     return loadRuntimeFile<TargetedPackageSnapshot>(file)
-  }).catch((error) => {
-    targetedPackageSnapshotPromises.delete(packageId)
-    throw error
-  }))
-  return targetedPackageSnapshotPromises.get(packageId)!
+  })))
+  return snapshot()
 }
 interface EntityOccurrenceIndexEntry {
   entityId: string
@@ -51,19 +52,11 @@ interface EntityOccurrenceIndex {
 
 export async function getFossilsByInterval(period: string): Promise<FossilOccurrence[]> {
   if (!FOSSIL_PERIODS.includes(period)) return []
-  if (fossilStore[period]) return fossilStore[period]
-  if (loadingPeriods.has(period)) return loadingPeriods.get(period)!
-
-  const promise = loadOccurrenceManifest().then(async (manifest) => {
+  return fossilStore.get(periodKey(period), async () => {
+    const manifest = await loadOccurrenceManifest()
     const shards = manifest.periods[period] ?? []
-    const records = (await Promise.all(shards.map((file) => loadRuntimeFile<FossilOccurrence[]>(file)))).flat()
-    fossilStore[period] = records
-    return records
-  }).finally(() => {
-    loadingPeriods.delete(period)
+    return (await Promise.all(shards.map((file) => loadRuntimeFile<FossilOccurrence[]>(file)))).flat()
   })
-  loadingPeriods.set(period, promise)
-  return promise
 }
 
 export async function getFossilsByEntity(
@@ -129,5 +122,5 @@ export async function getAllFossils(): Promise<FossilOccurrence[]> {
 }
 
 export function getLoadedFossilTotal(period: string): number {
-  return fossilStore[period]?.length ?? 0
+  return fossilStore.peek(periodKey(period))?.length ?? 0
 }
