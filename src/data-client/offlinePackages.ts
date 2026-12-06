@@ -1,5 +1,5 @@
 import { mapBounded } from '@dajiaohuang/orbcraft/data/concurrency'
-import { isSha256Hex, verifyResponse } from '@dajiaohuang/orbcraft/data/verified'
+import { isSha256Hex, safeRelativePath, verifyResponse } from '@dajiaohuang/orbcraft/data/verified'
 import { RUNTIME_FILE_MAX_BYTES } from './runtimeQueries'
 import { clearRuntimeMemoryCache, loadCatalogueManifest, loadCatalogueResourcePackManifest, loadCurrentManifest, loadCurrentReleaseFiles, loadPackageManifest, loadPackageRegistry, runtimeDataUrl } from './staticDataClient'
 import type { RuntimeFile, RuntimeReleaseFile } from './types'
@@ -116,8 +116,7 @@ async function completeAtlasFiles(): Promise<{ plan: CompleteAtlasOfflinePlan; f
   const seen = new Set<string>()
   if (inventory.datasetVersion !== current.datasetVersion || !Array.isArray(inventory.files)) throw new Error('Offline inventory mixes dataset versions')
   for (const file of inventory.files) {
-    if (!file || typeof file.url !== 'string' || !file.url.startsWith(current.releaseBase) || /[\\?#%]/.test(file.url)
-      || file.url.split('/').some(part => !part || part === '.' || part === '..') || seen.has(file.url)
+    if (!file || !safeRelativePath(file.url, current.releaseBase) || seen.has(file.url)
       || !Number.isSafeInteger(file.bytes) || file.bytes < 0 || !isSha256Hex(file.sha256)) throw new Error('Offline inventory contains an invalid or duplicate release file')
     seen.add(file.url)
   }
