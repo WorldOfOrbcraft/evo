@@ -1,33 +1,31 @@
 import { ByteCache } from '@dajiaohuang/orbcraft/data/cache'
-import { lazyOnce, type Lazy } from '@dajiaohuang/orbcraft/data/concurrency'
 import type { FossilOccurrence } from '../types'
 import type { TaxonOccurrenceQueryResult, TaxonQueryScope } from '../types'
-import { loadOccurrenceManifest, loadPackageManifest, loadRuntimeFile } from '../data-client/staticDataClient'
+import { loadOccurrenceManifest, loadPackageManifest, loadRuntimeFile, runtimeCaches } from '../data-client/staticDataClient'
 
 export const FOSSIL_PERIODS = Object.freeze([
   'Cambrian', 'Ordovician', 'Silurian', 'Devonian', 'Carboniferous', 'Permian',
   'Triassic', 'Jurassic', 'Cretaceous', 'Paleogene', 'Neogene', 'Quaternary',
 ])
 
-// One entry per geological period, so nothing is ever evicted.
-const fossilStore = ByteCache.count<FossilOccurrence[]>(FOSSIL_PERIODS.length)
-const periodKey = (period: string) => ({ resource: period, version: '', part: '' })
+// One entry per geological period, so nothing is ever evicted. Both caches hold
+// runtime data and are cleared with the other runtime caches.
+const fossilStore = runtimeCaches.add('fossils-by-period', ByteCache.count<FossilOccurrence[], string>(FOSSIL_PERIODS.length))
 interface TargetedPackageSnapshot {
   packageId: string
   uniqueOccurrenceCount: number
   queryResults: Array<{ entityId: string; upstreamReportedTotal: number; paginationComplete: boolean }>
   records: Array<FossilOccurrence & { matchedEntityIds: string[] }>
 }
-const targetedPackageSnapshots = new Map<string, Lazy<TargetedPackageSnapshot>>()
+// One entry per package, unbounded as before; a failed load is retried by the next call.
+const targetedPackageSnapshots = runtimeCaches.add('targeted-package-snapshots', ByteCache.count<TargetedPackageSnapshot, string>(Number.POSITIVE_INFINITY))
 
-async function loadTargetedPackageSnapshot(packageId: string): Promise<TargetedPackageSnapshot> {
-  let snapshot = targetedPackageSnapshots.get(packageId)
-  if (!snapshot) targetedPackageSnapshots.set(packageId, snapshot = lazyOnce(() => loadPackageManifest(packageId).then((manifest) => {
+function loadTargetedPackageSnapshot(packageId: string): Promise<TargetedPackageSnapshot> {
+  return targetedPackageSnapshots.get(packageId, () => loadPackageManifest(packageId).then((manifest) => {
     const file = manifest.files.occurrenceSnapshot
     if (!file) throw new Error(`${packageId} package manifest is missing its targeted occurrence snapshot`)
     return loadRuntimeFile<TargetedPackageSnapshot>(file)
-  })))
-  return snapshot()
+  }))
 }
 interface EntityOccurrenceIndexEntry {
   entityId: string
@@ -52,7 +50,7 @@ interface EntityOccurrenceIndex {
 
 export async function getFossilsByInterval(period: string): Promise<FossilOccurrence[]> {
   if (!FOSSIL_PERIODS.includes(period)) return []
-  return fossilStore.get(periodKey(period), async () => {
+  return fossilStore.get(period, async () => {
     const manifest = await loadOccurrenceManifest()
     const shards = manifest.periods[period] ?? []
     return (await Promise.all(shards.map((file) => loadRuntimeFile<FossilOccurrence[]>(file)))).flat()
@@ -122,5 +120,5 @@ export async function getAllFossils(): Promise<FossilOccurrence[]> {
 }
 
 export function getLoadedFossilTotal(period: string): number {
-  return fossilStore.peek(periodKey(period))?.length ?? 0
+  return fossilStore.peek(period)?.length ?? 0
 }
