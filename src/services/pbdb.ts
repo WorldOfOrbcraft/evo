@@ -1,13 +1,18 @@
-import { LRUCache } from './cache'
+import { ByteCache } from '@dajiaohuang/orbcraft/data/cache'
 import { RateLimiter } from './rateLimiter'
 import { CACHE_TTL, PBDB_BASE_URL, MIN_REQUEST_GAP_MS, MAX_QUEUED_REQUESTS } from '../constants'
 import type { GeoInterval, FossilOccurrence, TaxonInfo } from '../types'
 
-const cache = new LRUCache<unknown>(200)
+const CACHE_LIMIT = 200
+// Responses expire after their TTL; the least recently used one is evicted first.
+const cache = ByteCache.count<unknown>(CACHE_LIMIT)
+// Keys that may still be stored, so clearCache can invalidate by pattern.
+const cacheKeys = new Set<string>()
+const cacheEntry = (key: string) => ({ resource: key, version: '', part: '' })
 const limiter = new RateLimiter(MIN_REQUEST_GAP_MS, MAX_QUEUED_REQUESTS)
 
 async function fetchJSON<T>(url: string, cacheKey: string, ttl: number): Promise<T> {
-  const cached = cache.get(cacheKey)
+  const cached = cache.peek(cacheEntry(cacheKey), { touch: true })
   if (cached) return cached as T
 
   const data = await limiter.enqueue(async () => {
@@ -16,7 +21,9 @@ async function fetchJSON<T>(url: string, cacheKey: string, ttl: number): Promise
     return res.json()
   })
 
-  cache.set(cacheKey, data, ttl)
+  cache.set(cacheEntry(cacheKey), data, { maxAgeMs: ttl })
+  cacheKeys.add(cacheKey)
+  if (cacheKeys.size > CACHE_LIMIT) for (const key of cacheKeys) if (!cache.has(cacheEntry(key))) cacheKeys.delete(key)
   return data as T
 }
 
@@ -89,5 +96,12 @@ export async function fetchTaxon(taxonId: string): Promise<TaxonInfo> {
 }
 
 export function clearCache(pattern?: RegExp): void {
-  cache.invalidate(pattern)
+  if (!pattern) {
+    cache.clear()
+    cacheKeys.clear()
+    return
+  }
+  for (const key of cacheKeys) {
+    if (pattern.test(key)) { cache.delete(cacheEntry(key)); cacheKeys.delete(key) }
+  }
 }
