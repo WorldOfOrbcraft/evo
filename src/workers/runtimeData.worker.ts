@@ -1,6 +1,6 @@
 /// <reference lib="webworker" />
 
-import { ByteCache } from '@dajiaohuang/orbcraft/data/cache'
+import { ByteCache, CacheGroup } from '@dajiaohuang/orbcraft/data/cache'
 import { fetchVerified, parseVerifiedJson } from '@dajiaohuang/orbcraft/data/verified'
 import { createRuntimeRowIndex, RUNTIME_FILE_MAX_BYTES, runtimeDataError, type RuntimeRowQuery } from '../data-client/runtimeQueries'
 
@@ -17,8 +17,14 @@ interface RuntimeWorkerRequest {
 
 // An input-size budget, not a claim about measured JS heap use.
 const INDEX_SOURCE_BUDGET = 24 * 1024 * 1024
-const indexes = new ByteCache<{ query: ReturnType<typeof createRuntimeRowIndex>; weight: number }>(INDEX_SOURCE_BUDGET, entry => entry.weight, { maxEntries: 24 })
+// Cleared when the page clears its runtime caches (the clearIndexes message).
+const workerCaches = new CacheGroup('evo-runtime-worker')
+const indexes = workerCaches.add('indexes', new ByteCache<{ query: ReturnType<typeof createRuntimeRowIndex>; weight: number }>(INDEX_SOURCE_BUDGET, entry => entry.weight, { maxEntries: 24 }))
 const active = new Map<number, AbortController>()
+workerCaches.onClear(() => {
+  for (const controller of active.values()) controller.abort()
+  active.clear()
+})
 
 async function loadJson(url: string, sha256: string | undefined, sourceSha256: string | undefined, mediaType: RuntimeWorkerRequest['mediaType'], signal: AbortSignal) {
   // A Cache Storage copy is read first; a copy that fails its checksum is evicted and refetched once.
@@ -30,9 +36,7 @@ async function loadJson(url: string, sha256: string | undefined, sourceSha256: s
 
 self.onmessage = async (event: MessageEvent<RuntimeWorkerRequest>) => {
   if (event.data.clearIndexes) {
-    for (const controller of active.values()) controller.abort()
-    active.clear()
-    indexes.clear({ abort: true })
+    workerCaches.clear()
     return
   }
   const { id, url, sha256, sourceSha256, mediaType, query, cancel } = event.data

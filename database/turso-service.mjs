@@ -6,6 +6,7 @@ import {fileURLToPath,pathToFileURL} from 'node:url'
 import {openTurso,TURSO_DIRECTORY,localTursoPath} from './turso-store.mjs'
 import {saveTursoDraft,readTursoDraft,checkoutTurso,registerTursoReference,tursoReceipt} from './turso-authoring.mjs'
 import {sha256,stableJson} from './model.mjs'
+import {cacheControl} from '@dajiaohuang/orbcraft/server'
 
 /** Exactly one process owns the Turso file. All client requests, including reads,
  * share this queue so no read can join another request's open transaction.
@@ -29,7 +30,7 @@ export async function startTursoService({database,workspaceId,ownerId,port=0,tok
     assert.equal((await db.prepare('SELECT owner_id FROM authoring_workspace WHERE id=?').get(workspaceId))?.owner_id,ownerId,'Service workspace owner mismatch')
     const credential=Buffer.from(token)
     server=createServer(async(req,res)=>{
-      const send=(status,value)=>{if(res.destroyed)return;res.writeHead(status,{'content-type':'application/json; charset=utf-8','cache-control':'no-store'});res.end(JSON.stringify(value))}
+      const send=(status,value)=>{if(res.destroyed)return;res.writeHead(status,{'content-type':'application/json; charset=utf-8','cache-control':cacheControl({noStore:true})});res.end(JSON.stringify(value))}
       const supplied=Buffer.from((req.headers.authorization??'').replace(/^Bearer /,''))
       if(req.method!=='POST'||req.headers.origin||req.headers['x-evo-local']!=='authoring-v1'||supplied.length!==credential.length||!timingSafeEqual(supplied,credential)){send(403,{error:'Local CLI access required'});return}
       if(pending>=128){send(503,{error:'Local operation queue is full; reconcile any previous submission before retry'});return}

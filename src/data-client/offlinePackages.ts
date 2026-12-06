@@ -1,9 +1,11 @@
 import { mapBounded } from '@dajiaohuang/orbcraft/data/concurrency'
+import { cacheVerified, pruneCacheStorage } from '@dajiaohuang/orbcraft/data/persistent'
 import { isSha256Hex, safeRelativePath, verifyResponse } from '@dajiaohuang/orbcraft/data/verified'
 import { RUNTIME_FILE_MAX_BYTES } from './runtimeQueries'
-import { clearRuntimeMemoryCache, loadCatalogueManifest, loadCatalogueResourcePackManifest, loadCurrentManifest, loadCurrentReleaseFiles, loadPackageManifest, loadPackageRegistry, runtimeDataUrl } from './staticDataClient'
+import { BOOTSTRAP_CACHE, clearRuntimeMemoryCache, loadCatalogueManifest, loadCatalogueResourcePackManifest, loadCurrentManifest, loadCurrentReleaseFiles, loadPackageManifest, loadPackageRegistry, runtimeDataUrl } from './staticDataClient'
 import type { RuntimeFile, RuntimeReleaseFile } from './types'
 
+// Versioned Cache Storage names, shared with public/cache-lifecycle.js and vite.config.ts.
 const OFFLINE_CACHE_PREFIX = 'evo-explicit-offline-packages-'
 const RUNTIME_CACHE_PREFIX = 'evo-runtime-data-'
 
@@ -37,15 +39,22 @@ async function verifyOfflineResponse(response: Response, file: RuntimeFile, sign
   return verified.response
 }
 
+// A stored copy that fails verification is replaced; a download is stored only after it passed.
 async function cacheFile(cache: Cache, file: RuntimeFile, signal?: AbortSignal): Promise<void> {
-  const url = runtimeDataUrl(file.url)
-  const stored = await cache.match(url)
-  if (stored) {
-    try { await verifyOfflineResponse(stored, file, signal); return } catch { await cache.delete(url) }
-  }
-  const response = await verifyOfflineResponse(await fetch(url, { signal, cache: 'reload' }), file, signal)
-  signal?.throwIfAborted()
-  await cache.put(url, response)
+  await cacheVerified(cache, runtimeDataUrl(file.url), {
+    signal,
+    init: { cache: 'reload' },
+    verify: (response, verifySignal) => verifyOfflineResponse(response, file, verifySignal),
+    // Report a failed download with the release-relative path, as before.
+    fetch: async (input, init) => {
+      const response = await fetch(input, init)
+      if (!response.ok) {
+        await response.body?.cancel().catch(() => undefined)
+        throw new Error(`Unable to save ${file.url} (${response.status})`)
+      }
+      return response
+    },
+  })
 }
 
 async function cacheFiles(cacheName: string, files: RuntimeFile[], onProgress?: (completed: number, total: number) => void): Promise<void> {
@@ -167,17 +176,13 @@ export async function saveCompleteAtlasOffline(
   // Publish startup pointers only after the advertised content was verified.
   // Match the service worker's stable bootstrap cache. Retained package caches
   // can contain older pointers and must not shadow the newly verified release.
-  const bootstrapCache = await caches.open('evo-bootstrap-v2')
+  const bootstrapCache = await caches.open(BOOTSTRAP_CACHE)
   for (const [url, response] of [...bootstrap.entries()].reverse()) await bootstrapCache.put(url, response)
   return plan
 }
 
 export async function clearOfflinePackages(): Promise<void> {
-  if ('caches' in window) {
-    const names = await caches.keys()
-    await Promise.all(names
-      .filter((name) => name.startsWith(OFFLINE_CACHE_PREFIX) || name.startsWith(RUNTIME_CACHE_PREFIX))
-      .map((name) => caches.delete(name)))
-  }
+  await pruneCacheStorage([OFFLINE_CACHE_PREFIX, RUNTIME_CACHE_PREFIX])
+  // Clears the runtime cache group: every in-memory runtime cache and the worker's indexes.
   clearRuntimeMemoryCache()
 }

@@ -1,4 +1,5 @@
 import { neon } from '@neondatabase/serverless'
+import { lazyOnce } from '@dajiaohuang/orbcraft/data/concurrency'
 import { HttpError, IMMUTABLE_RELEASE, MUTABLE_CONTENT, NO_STORE, parseOffsetPage, readOnlyHandler, sendCached, sendJson } from '@dajiaohuang/orbcraft/server'
 
 // Read-only backend of the hosted site. Neon Postgres holds the catalogue taxonomy
@@ -12,7 +13,6 @@ const SEARCH_COUNT_CAP = 10000
 const envelope = { schemaVersion: 1, apiVersion: 'v1', protocolVersion: 'v1', datasetVersion: DATASET_VERSION }
 
 let client = null
-let summary = null
 function database() {
   if (!process.env.DATABASE_URL) throw new HttpError(503, 'DATABASE_URL is not configured')
   return client ??= neon(process.env.DATABASE_URL)
@@ -22,16 +22,20 @@ const record = row => ({ id: row.id, parentId: row.parent_id, scientificName: ro
   rank: row.rank, status: row.status, sourceDatasetId: row.source_dataset_id, childCount: row.child_count })
 const failure = (status, message) => new HttpError(status, message)
 
-async function capabilities(sql) {
-  // The release is immutable, so one warm instance counts the hierarchy once.
-  summary ??= sql.transaction([
+// The release is immutable, so one warm instance counts the hierarchy once; a failed count is retried.
+const summary = lazyOnce(() => {
+  const sql = database()
+  return sql.transaction([
     sql`SELECT count(*)::int AS nodes FROM evo_v2.taxon_usage WHERE release_id = ${release(sql)} AND in_hierarchy`,
     sql`SELECT u.usage_id AS id, u.parent_id, u.scientific_name, u.authorship, u.rank, u.status, u.source_dataset_id,
         (SELECT count(*)::int FROM evo_v2.taxon_usage c WHERE c.release_id = u.release_id AND c.parent_id = u.usage_id AND c.in_hierarchy) AS child_count
       FROM evo_v2.taxon_usage u WHERE u.release_id = ${release(sql)} AND u.in_hierarchy AND u.parent_id IS NULL
       ORDER BY u.scientific_name, u.usage_id`,
-  ], { readOnly: true }).catch(error => { summary = null; throw error })
-  const [[{ nodes }], roots] = await summary
+  ], { readOnly: true })
+})
+
+async function capabilities() {
+  const [[{ nodes }], roots] = await summary()
   if (!nodes || !roots.length) throw failure(503, `Catalogue release ${RELEASE_ALIAS} is not loaded`)
   return { ...envelope, appVersion: 'evo-neon-read-api', profiles: { 'web-light': { available: true, offline: false, scope: 'full' } },
     features: ['catalogue-tree', 'catalogue-taxon', 'accepted-name-prefix-search'],
@@ -101,7 +105,7 @@ export default readOnlyHandler(async ({ url, request, response }) => {
   const document = url.searchParams.get('document')
   if (document !== null) { await sendDocument(sql, request, response, document); return }
   let body
-  if (route.length === 1 && route[0] === 'capabilities') body = await capabilities(sql)
+  if (route.length === 1 && route[0] === 'capabilities') body = await capabilities()
   else if (route.length === 1 && route[0] === 'health') body = { ...envelope, status: 'ok', storage: 'postgres', ...(await sql`SELECT 1 AS ok`)[0] }
   else if (route[0] === 'catalogue' && route[1] === 'taxa' && route[2] && route[2].length <= 80 && route.length === 3) body = await taxon(sql, route[2])
   else if (route[0] === 'catalogue' && route[1] === 'taxa' && route[2] && route[2].length <= 80 && route[3] === 'children' && route.length === 4) body = await children(sql, route[2], url.searchParams)
