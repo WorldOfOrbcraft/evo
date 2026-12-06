@@ -1,5 +1,5 @@
 import { mapBounded } from '@dajiaohuang/orbcraft/data/concurrency'
-import { verifyResponse } from '@dajiaohuang/orbcraft/data/verified'
+import { isSha256Hex, verifyResponse } from '@dajiaohuang/orbcraft/data/verified'
 import { RUNTIME_FILE_MAX_BYTES } from './runtimeQueries'
 import { clearRuntimeMemoryCache, loadCatalogueManifest, loadCatalogueResourcePackManifest, loadCurrentManifest, loadCurrentReleaseFiles, loadPackageManifest, loadPackageRegistry, runtimeDataUrl } from './staticDataClient'
 import type { RuntimeFile, RuntimeReleaseFile } from './types'
@@ -53,11 +53,14 @@ async function cacheFiles(cacheName: string, files: RuntimeFile[], onProgress?: 
   const cache = await caches.open(cacheName)
   let completed = 0
   const unique = [...new Map(files.map(file => [file.url, file])).values()]
-  for (const file of unique) {
-    await cacheFile(cache, file)
+  // As for the complete atlas: siblings stop before a failure is reported, so no
+  // background writes or progress continue after a rejected download.
+  await mapBounded(unique, 4, async (file, _index, signal) => {
+    await cacheFile(cache, file, signal)
+    signal.throwIfAborted()
     completed += 1
     onProgress?.(completed, unique.length)
-  }
+  }, undefined, { waitForRunning: true })
 }
 
 export async function savePackageOffline(packageId: string, onProgress?: (completed: number, total: number) => void): Promise<void> {
@@ -115,7 +118,7 @@ async function completeAtlasFiles(): Promise<{ plan: CompleteAtlasOfflinePlan; f
   for (const file of inventory.files) {
     if (!file || typeof file.url !== 'string' || !file.url.startsWith(current.releaseBase) || /[\\?#%]/.test(file.url)
       || file.url.split('/').some(part => !part || part === '.' || part === '..') || seen.has(file.url)
-      || !Number.isSafeInteger(file.bytes) || file.bytes < 0 || !/^[a-f0-9]{64}$/.test(file.sha256)) throw new Error('Offline inventory contains an invalid or duplicate release file')
+      || !Number.isSafeInteger(file.bytes) || file.bytes < 0 || !isSha256Hex(file.sha256)) throw new Error('Offline inventory contains an invalid or duplicate release file')
     seen.add(file.url)
   }
   const files = inventory.files.filter((file) => !file.url.includes('/downloads/'))
