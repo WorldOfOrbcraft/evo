@@ -1,7 +1,7 @@
 import { ByteCache } from '@dajiaohuang/orbcraft/data/cache'
 import { deadlineSignal, lazyOnce, raceAbort } from '@dajiaohuang/orbcraft/data/concurrency'
 import { hashShardPrefix } from '@dajiaohuang/orbcraft/data/shards'
-import { fetchVerified, parseVerifiedJson } from '@dajiaohuang/orbcraft/data/verified'
+import { fetchVerified, isSha256Hex, parseVerifiedJson } from '@dajiaohuang/orbcraft/data/verified'
 
 export interface WikipediaEntry {
   status: 'matched' | 'missing' | 'ambiguous' | 'not-applicable'
@@ -57,7 +57,7 @@ export async function loadCatalogueWikipedia(id: string): Promise<CatalogueEntry
   const manifest = await loadCatalogueWikipediaManifest()
   const prefix = await hashShardPrefix(id)
   const file = manifest.shards[prefix]
-  if (!file || typeof file.sha256 !== 'string' || file.path !== `id-${prefix}-${file.sha256.slice(0, 16)}.json.gz` || !/^[0-9a-f]{64}$/.test(file.sha256)) throw new Error('Invalid catalogue Wikipedia descriptor')
+  if (!file || typeof file.sha256 !== 'string' || file.path !== `id-${prefix}-${file.sha256.slice(0, 16)}.json.gz` || !isSha256Hex(file.sha256)) throw new Error('Invalid catalogue Wikipedia descriptor')
   const shard = await catalogueShards.get({ resource: file.path, version: '', part: '' }, () => request(async signal => {
     // The descriptor pins both sizes, so the larger one bounds the download and the decoded shard.
     const decoded = await fetchVerified({ url: catalogueBase() + file.path, sha256: file.sha256, bytes: file.bytes, sourceSha256: file.sourceSha256, sourceBytes: file.sourceBytes }, {
