@@ -1,7 +1,7 @@
 import { ByteCache } from '@dajiaohuang/orbcraft/data/cache'
 import { lazyOnce } from '@dajiaohuang/orbcraft/data/concurrency'
 import { hashShardPrefix } from '@dajiaohuang/orbcraft/data/shards'
-import { fetchVerifiedJson, isSha256Hex } from '@dajiaohuang/orbcraft/data/verified'
+import { fetchVerifiedJson, isSha256Hex, safeRelativePath } from '@dajiaohuang/orbcraft/data/verified'
 import type { NodeMapDataset, NodeMapManifest } from '../types/nodeMap'
 
 const root = `${import.meta.env.BASE_URL}node-map/`
@@ -17,8 +17,8 @@ const memberFiles = ByteCache.count<NodeMapDataset['members']>(2)
 const NODE_MAP_FILE_MAX_BYTES = 64 * 1024 * 1024
 
 function validFile(file: { url: string; sha256: string }): boolean {
-  return isSha256Hex(file.sha256) && /^[a-zA-Z0-9_./-]+\.json$/.test(file.url)
-    && !file.url.startsWith('/') && !file.url.includes('..')
+  return isSha256Hex(file.sha256) && safeRelativePath(file.url) && !file.url.includes('..')
+    && /^[a-zA-Z0-9_./-]+\.json$/.test(file.url)
 }
 
 async function readVerifiedJson(file: { url: string; sha256: string }): Promise<unknown> {
