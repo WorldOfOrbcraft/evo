@@ -1,5 +1,6 @@
 import { ByteCache } from '@dajiaohuang/orbcraft/data/cache'
 import { lazyOnce, raceAbort } from '@dajiaohuang/orbcraft/data/concurrency'
+import { Generation } from '@dajiaohuang/orbcraft/render/worker'
 import { frontendContract, FRONTEND_BACKEND_PROTOCOL_VERSION, FRONTEND_TREE_PAGE_SIZE } from '../platform/frontendContract'
 
 export interface BackendTreeNodeSummary {
@@ -95,7 +96,7 @@ const CHILD_PAGE_CACHE_LIMIT = 96
 const SEARCH_PAGE_CACHE_LIMIT = 24
 export const BACKEND_TREE_PAGE_SIZE = FRONTEND_TREE_PAGE_SIZE
 
-let cacheGeneration = 0
+const cacheGeneration = new Generation()
 // Entry-count LRUs. A shared read is cancelled only when its last caller
 // aborts, so one view unmounting never cancels another view's transfer.
 const readCaches = {
@@ -176,9 +177,9 @@ function assertDataset(value: { datasetVersion: string }, capabilities: BackendC
 
 // Shared until it fails or the backend cache is cleared.
 const capabilities = lazyOnce((): Promise<BackendCapabilities> => {
-  const generation = cacheGeneration
+  const generation = cacheGeneration.current
   return requestJson<BackendCapabilities>('/v1/capabilities').then((value) => {
-    if (generation !== cacheGeneration) throw abortedRead()
+    if (!cacheGeneration.isCurrent(generation)) throw abortedRead()
     const requiredRecordFields = ['id', 'parentId', 'scientificName', 'authorship', 'rank', 'status', 'sourceDatasetId', 'childCount']
     if (value.treeIndex?.representation !== 'packed-adjacency' || typeof value.treeIndex.releaseAlias !== 'string' || !value.treeIndex.releaseAlias
       || value.treeIndex.paging !== 'offset-cursor' || value.treeIndex.children !== 'direct-children' || value.treeIndex.windowed !== true
@@ -284,7 +285,7 @@ function pageLimit(value: number | undefined, fallback: number, max: number): nu
 }
 
 export function clearBackendMemoryCache(): void {
-  cacheGeneration++
+  cacheGeneration.bump()
   capabilities.reset()
   for (const cache of Object.values(readCaches)) cache.clear({ abort: true, reason: abortedRead() })
 }
