@@ -16,7 +16,7 @@ type VectorReply = VectorFrame | { type: 'error'; id: number; message: string }
 type VectorHit = { type: 'hit'; id: number; index: number | null }
 type PendingHit = {
   frame: { id: number; shapes: MapShape[] }; x: number; y: number
-  hover: boolean; resolve: (shape: MapShape | null) => void
+  resolve: (shape: MapShape | null) => void
 }
 interface Engine {
   render: (snapshot: VectorSnapshot) => void
@@ -70,17 +70,28 @@ export function useMapVectorWorker(enabled: boolean, onFrame: (frame: VectorFram
     let scene: MapShape[] | undefined
     const scenes = createVectorSceneEncoder()
     let displayed: { id: number; shapes: MapShape[] } | undefined
-    let hitId = 0
+    // Hover hits use the scheduler's positive ids; direct hits count down from -1 so the ids never collide.
+    let directHitId = 0
     const pendingHits = new Map<number, PendingHit>()
-    let activeHover: number | undefined
-    let queuedHover: PendingHit | undefined
-    function sendHit(request: PendingHit) {
-      const id = ++hitId
+    function sendHit(id: number, request: PendingHit) {
       const { frame, x, y } = request
       pendingHits.set(id, request)
       worker.postMessage({ type: 'hit', id, frameId: frame.id, x, y } satisfies VectorRequest)
-      return id
     }
+    /** One hover hit in flight and one queued; a newer hover replaces the queued one. */
+    const hovers = new LatestFrameScheduler<PendingHit, VectorHit>({
+      send(id, request) {
+        if (request.frame !== displayed) { request.resolve(null); hovers.fail(id) }
+        else sendHit(id, request)
+      },
+      // The running hover always resolves with its own result, even while a newer one waits.
+      canPresent: () => true,
+      present(message, request, id) {
+        pendingHits.delete(id)
+        request.resolve(message.index !== null && displayed === request.frame ? request.frame.shapes[message.index] : null)
+      },
+      replaced(request) { request.resolve(null) },
+    })
     const frames = new LatestFrameScheduler<VectorSnapshot, VectorReply>({
       send(id, request) {
         const changed = scene !== request.shapes
@@ -114,10 +125,9 @@ export function useMapVectorWorker(enabled: boolean, onFrame: (frame: VectorFram
         if (!displayed) return Promise.resolve(null)
         const frame = displayed
         return new Promise(resolve => {
-          const request = { frame, x, y, hover, resolve }
-          if (!hover) sendHit(request)
-          else if (activeHover === undefined) activeHover = sendHit(request)
-          else { queuedHover?.resolve(null); queuedHover = request }
+          const request = { frame, x, y, resolve }
+          if (hover) hovers.request(request)
+          else sendHit(--directHitId, request)
         })
       },
     }
@@ -129,27 +139,17 @@ export function useMapVectorWorker(enabled: boolean, onFrame: (frame: VectorFram
       engine.current = null
       for (const request of pendingHits.values()) request.resolve(null)
       pendingHits.clear()
-      queuedHover?.resolve(null)
-      queuedHover = undefined
+      hovers.dispose()
     }
     function fail() { if (!disposed) { dispose(); setFailed(true) } }
     worker.onerror = fail
     worker.onmessage = (event: MessageEvent<VectorReply | VectorHit>) => {
       const message = event.data
       if (message.type === 'hit') {
+        if (message.id > 0) { hovers.complete(message.id, message); return }
         const request = pendingHits.get(message.id)
         pendingHits.delete(message.id)
-        if (request) request.resolve(message.index !== null && (!request.hover || displayed === request.frame)
-          ? request.frame.shapes[message.index]
-          : null)
-        if (message.id === activeHover) {
-          activeHover = undefined
-          if (queuedHover) {
-            if (queuedHover.frame === displayed) activeHover = sendHit(queuedHover)
-            else queuedHover.resolve(null)
-            queuedHover = undefined
-          }
-        }
+        if (request) request.resolve(message.index !== null ? request.frame.shapes[message.index] : null)
         return
       }
       try { frames.complete(message.id, message) }
