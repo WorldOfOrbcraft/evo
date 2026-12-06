@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { Generation } from '@dajiaohuang/orbcraft/render/worker'
 import {
   loadBackendCatalogueChildren,
   loadBackendCataloguePath,
@@ -105,11 +106,11 @@ export function BackendCatalogueTree({ onExit, source = 'backend' }: { onExit?: 
   const [scrollTop, setScrollTop] = useState(0)
   const [viewportHeight, setViewportHeight] = useState(520)
   const requestGeneration = useRef(new Map<string, number>())
-  const pathRequestGeneration = useRef(0)
+  const pathRequests = useRef(new Generation())
   const pathRequestTarget = useRef<string | null>(null)
 
   useEffect(() => () => {
-    pathRequestGeneration.current += 1
+    pathRequests.current.bump()
     pathRequestTarget.current = null
   }, [])
 
@@ -172,14 +173,14 @@ export function BackendCatalogueTree({ onExit, source = 'backend' }: { onExit?: 
 
   const toggleNode = useCallback((node: BackendTreeNodeSummary) => {
     if (!node.childCount) {
-      pathRequestGeneration.current += 1
+      pathRequests.current.bump()
       pathRequestTarget.current = null
       setPath([])
       setSelectedId(node.id)
       return
     }
     const isExpanded = expanded.has(node.id)
-    pathRequestGeneration.current += 1
+    pathRequests.current.bump()
     pathRequestTarget.current = null
     setPath([])
     setSelectedId(node.id)
@@ -223,15 +224,15 @@ export function BackendCatalogueTree({ onExit, source = 'backend' }: { onExit?: 
 
   const revealSearchResult = useCallback((record: BackendNameSearchRecord) => {
     const targetId = record.acceptedId || record.id
-    const generation = ++pathRequestGeneration.current
+    const generation = pathRequests.current.bump()
     pathRequestTarget.current = targetId
     setSelectedId(targetId)
     setPath([])
     const load = source === 'static' ? loadStaticTreePath : loadBackendCataloguePath
     void load(targetId).then((nextPath) => {
-      if (pathRequestGeneration.current === generation && pathRequestTarget.current === targetId) setPath(nextPath)
+      if (pathRequests.current.isCurrent(generation) && pathRequestTarget.current === targetId) setPath(nextPath)
     }).catch(() => {
-      if (pathRequestGeneration.current === generation && pathRequestTarget.current === targetId) setPath([])
+      if (pathRequests.current.isCurrent(generation) && pathRequestTarget.current === targetId) setPath([])
     })
   }, [source])
 
@@ -266,7 +267,7 @@ export function BackendCatalogueTree({ onExit, source = 'backend' }: { onExit?: 
 
         <label className="backend-tree__search">
           <span>{source === 'static' ? (zh ? '搜索名称（少于 3 个字符时精确匹配）' : 'Search names (exact match under 3 characters)') : (zh ? '搜索名称（至少 3 个字符）' : 'Search names (3+ characters)')}</span>
-          <input value={query} onChange={(event) => { pathRequestGeneration.current += 1; pathRequestTarget.current = null; setSelectedId(null); setPath([]); setQuery(event.target.value); setSearchResults([]); setSearchStatus('idle') }} placeholder={zh ? '如 Perissodactyla' : 'e.g. Perissodactyla'} />
+          <input value={query} onChange={(event) => { pathRequests.current.bump(); pathRequestTarget.current = null; setSelectedId(null); setPath([]); setQuery(event.target.value); setSearchResults([]); setSearchStatus('idle') }} placeholder={zh ? '如 Perissodactyla' : 'e.g. Perissodactyla'} />
         </label>
 
         <nav className="backend-tree__path" aria-label={zh ? '分类路径' : 'Taxon path'}>
@@ -297,7 +298,7 @@ export function BackendCatalogueTree({ onExit, source = 'backend' }: { onExit?: 
               <button type="button" className="backend-tree__toggle" onClick={() => toggleNode(row.node)} aria-label={row.node.childCount ? (isExpanded ? (zh ? '折叠' : 'Collapse') : (zh ? '展开' : 'Expand')) : (zh ? '选择' : 'Select')}>
                 {row.node.childCount ? (isExpanded ? '⌄' : '›') : '·'}
               </button>
-              <a className="backend-tree__name" href={wikipediaUrl(displayedName(row.node))} onClick={(event) => { event.preventDefault(); setWikipediaSelection({ name: displayedName(row.node), id: row.node.id }); pathRequestGeneration.current += 1; pathRequestTarget.current = null; setPath([]); setSelectedId(row.node.id) }}>
+              <a className="backend-tree__name" href={wikipediaUrl(displayedName(row.node))} onClick={(event) => { event.preventDefault(); setWikipediaSelection({ name: displayedName(row.node), id: row.node.id }); pathRequests.current.bump(); pathRequestTarget.current = null; setPath([]); setSelectedId(row.node.id) }}>
                 <span><i>{displayedName(row.node)}</i>{row.node.authorship && <small>{row.node.authorship}</small>}</span>
                 <small>{t(row.node.rank)} · {number(row.node.childCount)} {zh ? '子级' : 'children'}</small>
               </a>
