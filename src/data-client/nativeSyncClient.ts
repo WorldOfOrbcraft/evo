@@ -1,3 +1,5 @@
+import { readNdjsonLines } from '@dajiaohuang/orbcraft/data/stream'
+import { isSha256Hex, safeRelativePath } from '@dajiaohuang/orbcraft/data/verified'
 import { backendUrl, isBackendConfigured } from './backendClient'
 import { frontendContract } from '../platform/frontendContract'
 
@@ -52,10 +54,6 @@ export interface NativeSyncResourceOptions {
 
 const STORAGE_KEY = 'evo-native-sync-progress-v1'
 const MAX_MANIFEST_LINE = 64 * 1024
-const manifestLineBytes = (line: string) => new TextEncoder().encode(line).byteLength
-const safeResourcePath = (path: unknown): path is string => typeof path === 'string' && path.startsWith('data/')
-  && !/[\\?#%]/.test(path) && ![...path].some(character => character.charCodeAt(0) < 32)
-  && path.split('/').every(part => part !== '' && part !== '.' && part !== '..')
 
 const emptyProgress = (): NativeSyncProgress => ({
   status: 'disabled', datasetVersion: null, filesSeen: 0, bytesSeen: 0, totalFiles: null, totalBytes: null, error: null,
@@ -80,8 +78,8 @@ export function parseNativeSyncLine(line: string): NativeSyncManifestHeader | Na
     return record as unknown as NativeSyncManifestHeader
   }
   if (record.kind === 'file') {
-    if (record.profile !== 'full' || !safeResourcePath(record.path)
-      || !Number.isSafeInteger(record.bytes) || (record.bytes as number) < 0 || typeof record.sha256 !== 'string' || !/^[a-f0-9]{64}$/.test(record.sha256)
+    if (record.profile !== 'full' || !safeRelativePath(record.path, 'data/')
+      || !Number.isSafeInteger(record.bytes) || (record.bytes as number) < 0 || !isSha256Hex(record.sha256)
       || typeof record.mediaType !== 'string' || typeof record.encoding !== 'string'
       || typeof record.releaseVersion !== 'string' || !record.releaseVersion || record.url !== `/v1/resources/${record.path}`) {
       throw new Error('Evo sync stream file is not a valid current full-release descriptor')
@@ -131,15 +129,14 @@ export async function streamNativeSyncManifest(options: StreamNativeSyncOptions 
 
   let progress: NativeSyncProgress = { status: 'streaming', datasetVersion: null, filesSeen: 0, bytesSeen: 0, totalFiles: null, totalBytes: null, error: null }
   writeProgress(progress, options.onProgress)
-  const reader = response.body.getReader()
-  const decoder = new TextDecoder()
-  let buffer = ''
   let header: NativeSyncManifestHeader | null = null
   const seenPaths = new Set<string>()
-  const consume = async (line: string) => {
+  // Blank lines are skipped; a longer line fails before it is parsed.
+  for await (const line of readNdjsonLines(response.body, {
+    maxLineBytes: MAX_MANIFEST_LINE, signal: options.signal,
+    lineTooLong: () => new Error('Evo sync stream line exceeds 64 KiB'),
+  })) {
     options.signal?.throwIfAborted()
-    if (manifestLineBytes(line) > MAX_MANIFEST_LINE) throw new Error('Evo sync stream line exceeds 64 KiB')
-    if (!line.trim()) return
     const record = parseNativeSyncLine(line)
     if (record.kind === 'manifest') {
       if (header) throw new Error('Evo sync stream returned more than one manifest header')
@@ -154,21 +151,6 @@ export async function streamNativeSyncManifest(options: StreamNativeSyncOptions 
       await options.onFile?.(record)
     }
     writeProgress(progress, options.onProgress)
-  }
-  try {
-    while (true) {
-      const chunk = await reader.read()
-      buffer += decoder.decode(chunk.value, { stream: !chunk.done })
-      const lines = buffer.split('\n')
-      buffer = lines.pop() ?? ''
-      if (manifestLineBytes(buffer) > MAX_MANIFEST_LINE) throw new Error('Evo sync stream line exceeds 64 KiB')
-      for (const line of lines) await consume(line)
-      if (chunk.done) break
-    }
-    if (buffer.trim()) await consume(buffer)
-  } finally {
-    await reader.cancel().catch(() => undefined)
-    reader.releaseLock()
   }
   const completedHeader = header as NativeSyncManifestHeader | null
   if (!completedHeader) throw new Error('Evo sync stream ended without a manifest header')
