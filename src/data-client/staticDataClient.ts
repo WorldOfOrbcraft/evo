@@ -1,6 +1,7 @@
 import { ByteCache } from '@dajiaohuang/orbcraft/data/cache'
 import { compareCodeUnits, findRangeShard, hashShardPrefix, nearestIndex, prefixShardKey } from '@dajiaohuang/orbcraft/data/shards'
 import { fetchVerifiedJson } from '@dajiaohuang/orbcraft/data/verified'
+import { WorkerRpc } from '@dajiaohuang/orbcraft/render/worker'
 import { compareCatalogueRecords, createRuntimeRowIndex, RUNTIME_FILE_MAX_BYTES, runtimeDataError, type RuntimeRowQuery, type RuntimeRowResult } from './runtimeQueries'
 import { isPbdbTaxonId, pbdbClassificationId } from '../utils/pbdbIdentity.mjs'
 import type { PbdbReaderIndexEntry, PbdbReaderManifest, PbdbReaderRecord } from './pbdbReaderTypes'
@@ -54,10 +55,28 @@ const jsonCaches = {
   window: new ByteCache<unknown>(Infinity, () => 0, { maxEntries: WINDOW_CACHE_LIMIT }),
   map: new ByteCache<unknown>(Infinity, () => 0, { maxEntries: MAP_CACHE_LIMIT }),
 }
-let worker: Worker | null = null
-let requestId = 0
 let cacheGeneration = 0
-const workerRequests = new Map<number, { resolve: (data: unknown) => void; reject: (error: Error) => void }>()
+interface RuntimeWorkerCall {
+  url: string
+  sha256?: string
+  sourceSha256?: string
+  mediaType?: RuntimeFile['mediaType']
+  query?: RuntimeRowQuery
+}
+let runtimeWorker: Worker | null = null
+// Aborted by clearRuntimeMemoryCache to fail every worker request in flight.
+let clearedRequests = new AbortController()
+const runtimeRpc = new WorkerRpc<RuntimeWorkerCall, unknown>({
+  create: () => {
+    if (typeof Worker === 'undefined') return null
+    runtimeWorker = new Worker(new URL('../workers/runtimeData.worker.ts', import.meta.url), { type: 'module' })
+    return runtimeWorker
+  },
+  workerError: (event) => {
+    runtimeWorker = null
+    return new Error(event.message || 'Runtime data worker failed')
+  },
+})
 
 function cacheKey(file: RuntimeFile): string {
   return `${file.url}#${file.sha256 ?? 'unverified'}#${file.sourceSha256 ?? ''}#${file.mediaType ?? ''}`
@@ -99,27 +118,6 @@ function loadWithoutWorker<T>(file: RuntimeFile): Promise<T> {
   )
 }
 
-function runtimeWorker(): Worker | null {
-  if (typeof Worker === 'undefined') return null
-  if (worker) return worker
-  worker = new Worker(new URL('../workers/runtimeData.worker.ts', import.meta.url), { type: 'module' })
-  worker.onmessage = (event: MessageEvent<{ id: number; data?: unknown; error?: string }>) => {
-    const request = workerRequests.get(event.data.id)
-    if (!request) return
-    workerRequests.delete(event.data.id)
-    if (event.data.error) request.reject(new Error(event.data.error))
-    else request.resolve(event.data.data)
-  }
-  worker.onerror = (event) => {
-    const error = new Error(event.message || 'Runtime data worker failed')
-    for (const request of workerRequests.values()) request.reject(error)
-    workerRequests.clear()
-    worker?.terminate()
-    worker = null
-  }
-  return worker
-}
-
 async function loadWithWorker<T>(file: RuntimeFile, query?: RuntimeRowQuery, signal?: AbortSignal): Promise<T> {
   const generation = cacheGeneration
   const stillCurrent = (data: T): T => {
@@ -127,32 +125,29 @@ async function loadWithWorker<T>(file: RuntimeFile, query?: RuntimeRowQuery, sig
     return data
   }
   signal?.throwIfAborted()
-  const activeWorker = runtimeWorker()
-  if (!activeWorker) {
+  if (!runtimeRpc.worker) {
     const data = await loadWithoutWorker<T>(file)
     signal?.throwIfAborted()
     return stillCurrent(query ? createRuntimeRowIndex(data as unknown[])(query) as T : data)
   }
-  const id = ++requestId
-  return new Promise<T>((resolve, reject) => {
-    const abort = () => {
-      cleanup()
-      workerRequests.delete(id)
-      activeWorker.postMessage({ id, cancel: true })
-      reject(new DOMException('Query cancelled', 'AbortError'))
-    }
-    const cleanup = () => { clearTimeout(timer); signal?.removeEventListener('abort', abort) }
-    const timer = setTimeout(() => {
-      cleanup(); workerRequests.delete(id)
-      activeWorker.postMessage({ id, cancel: true })
-      reject(new Error(`Runtime data request timed out: ${file.url}`))
-    }, 60_000)
-    signal?.addEventListener('abort', abort, { once: true })
-    workerRequests.set(id, { resolve: (data) => { cleanup(); resolve(data as T) }, reject: (error) => { cleanup(); reject(error) } })
-    // Resolve native ./data against the document, not the worker's assets/ URL.
-    const url = new URL(dataUrl(file.url), document.baseURI).href
-    activeWorker.postMessage({ id, url, sha256: file.sha256, sourceSha256: file.sourceSha256, mediaType: file.mediaType, ...(query ? { query } : {}) })
-  }).then(stillCurrent)
+  // Resolve native ./data against the document, not the worker's assets/ URL.
+  const url = new URL(dataUrl(file.url), document.baseURI).href
+  const cleared = clearedRequests.signal
+  const controller = new AbortController()
+  const abort = () => controller.abort()
+  signal?.addEventListener('abort', abort, { once: true })
+  cleared.addEventListener('abort', abort, { once: true })
+  try {
+    return stillCurrent(await runtimeRpc.call({ url, sha256: file.sha256, sourceSha256: file.sourceSha256, mediaType: file.mediaType, ...(query ? { query } : {}) }, {
+      signal: controller.signal,
+      timeoutMs: 60_000,
+      abortError: () => cleared.aborted ? new DOMException('Runtime cache was cleared', 'AbortError') : new DOMException('Query cancelled', 'AbortError'),
+      timeoutError: () => new Error(`Runtime data request timed out: ${file.url}`),
+    }) as T)
+  } finally {
+    signal?.removeEventListener('abort', abort)
+    cleared.removeEventListener('abort', abort)
+  }
 }
 
 export async function loadRuntimeFile<T>(file: RuntimeFile): Promise<T> {
@@ -1386,9 +1381,9 @@ export function runtimeDataUrl(relativeUrl: string): string {
 
 export function clearRuntimeMemoryCache(): void {
   cacheGeneration++
-  worker?.postMessage({ clearIndexes: true })
-  for (const request of workerRequests.values()) request.reject(new DOMException('Runtime cache was cleared', 'AbortError'))
-  workerRequests.clear()
+  runtimeWorker?.postMessage({ clearIndexes: true })
+  clearedRequests.abort()
+  clearedRequests = new AbortController()
   for (const cache of Object.values(jsonCaches)) cache.clear()
   validatedPbdbIndexes.clear()
   loadedPackageSearch.clear()
