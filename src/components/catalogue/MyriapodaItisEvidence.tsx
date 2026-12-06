@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { Generation } from '@dajiaohuang/orbcraft/render/worker'
 import { loadPackageItisAuthorityRecord, loadPackageManifest } from '../../data-client/staticDataClient'
 import type { RuntimeItisNomenclatureCollection, ItisNomenclatureRecord, RuntimeItisPackageScope } from '../../data-client/types'
 import type { ItisEvidenceScopeConfig } from './itisEvidenceConfigTypes'
@@ -51,34 +52,34 @@ function PackageItisEvidencePanel({ colId, packageId, zh, scope, config }: Packa
   const [collection, setCollection] = useState<RuntimeItisNomenclatureCollection | null>(null)
   const [record, setRecord] = useState<ItisNomenclatureRecord | null>(null)
   const [rowLoaded, setRowLoaded] = useState(false)
-  const requestRef = useRef(0)
+  const requests = useRef(new Generation())
 
   useEffect(() => {
-    return () => { requestRef.current += 1 }
+    return () => { requests.current.bump() }
   }, [])
 
   const load = async () => {
     if (loading) return
-    const requestId = ++requestRef.current
+    const requestId = requests.current.bump()
     setLoading(true)
     setFailed(false)
     setRowLoaded(false)
     try {
       const manifest = await loadPackageManifest(packageId)
-      if (requestId !== requestRef.current) return
+      if (!requests.current.isCurrent(requestId)) return
       const metadata = manifest.nomenclatureCollections?.find((candidate): candidate is RuntimeItisNomenclatureCollection => candidate.id === config.collectionId)
       if (!metadata) throw new Error(`Runtime package does not publish ${config.collectionId}`)
       setCollection(metadata)
       if (metadata.delivery.completeRows && metadata.delivery.profile === 'native-full') {
         const result = await loadPackageItisAuthorityRecord(scope, colId)
-        if (requestId !== requestRef.current) return
+        if (!requests.current.isCurrent(requestId)) return
         setRecord(result.record)
       }
       setRowLoaded(true)
     } catch {
-      if (requestId === requestRef.current) setFailed(true)
+      if (requests.current.isCurrent(requestId)) setFailed(true)
     } finally {
-      if (requestId === requestRef.current) setLoading(false)
+      if (requests.current.isCurrent(requestId)) setLoading(false)
     }
   }
 
