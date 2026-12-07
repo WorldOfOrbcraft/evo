@@ -1,12 +1,12 @@
 import { IdleResource } from '@dajiaohuang/orbcraft/data/cache'
 import { Admission, deadlineSignal, raceAbort } from '@dajiaohuang/orbcraft/data/concurrency'
-import { fetchText, fetchVerified } from '@dajiaohuang/orbcraft/data/verified'
+import { fetchVerified } from '@dajiaohuang/orbcraft/data/verified'
+import { WorkerRpc } from '@dajiaohuang/orbcraft/render/worker'
 import type { FossilOccurrence } from '../types'
 import { resolvePeriodInfo } from './geology'
 import { sqlTextAndCode } from '../utils/sqlText'
+import type { SqlQueryResult, SqlRequest, SqlResponse } from '../workers/sql.worker'
 
-type DuckDbModule = typeof import('@duckdb/duckdb-wasm')
-type DuckDbInstance = InstanceType<DuckDbModule['AsyncDuckDB']>
 type JsonRow = Record<string, unknown>
 
 export interface LocalSqlResult {
@@ -20,11 +20,13 @@ const MAX_SQL_LENGTH = 20_000
 const MAX_PREVIEW_ROWS = 500
 // Bounds the bundled engine files of native builds (the wasm is about 40 MB).
 const BUNDLED_SQL_MAX_BYTES = 128 * 1024 * 1024
-const bundledSqlUnavailable = () => new Error('Bundled SQL engine is unavailable. Reinstall this application build.')
+// How long a cancelled query may take to leave the engine before its worker is terminated.
+const CANCEL_GRACE_MS = 2_000
+const nativeApp = import.meta.env.VITE_NATIVE_APP === 'true'
+// The worker owns DuckDB and runs it in-thread, so a cancel message interrupts
+// the running query and the engine keeps its tables for the next one.
 interface SqlRuntime {
-  db: DuckDbInstance
-  worker: Worker
-  alive: boolean
+  rpc: WorkerRpc<SqlRequest, SqlResponse>
   records?: readonly FossilOccurrence[]
   userJson?: string
   parquetLoaded?: boolean
@@ -86,177 +88,127 @@ export function fossilsForSql(records: readonly FossilOccurrence[]): JsonRow[] {
 }
 
 async function createRuntime(): Promise<SqlRuntime> {
-  const module = await import('@duckdb/duckdb-wasm')
-  const native = import.meta.env.VITE_NATIVE_APP === 'true'
-  const bundle = native ? {
-    mainModule: new URL('sql/duckdb-mvp.wasm', document.baseURI).href,
-    mainWorker: new URL('sql/duckdb-browser-mvp.worker.js', document.baseURI).href,
-    pthreadWorker: undefined,
-  } : await module.selectBundle(module.getJsDelivrBundles())
-  if (!bundle.mainWorker) throw new Error('No compatible DuckDB-Wasm worker is available in this browser.')
-  let source = `importScripts(${JSON.stringify(bundle.mainWorker)});`
-  let nativeModuleUrl: string | undefined
-  if (native) {
-    const [workerSource, wasm] = await Promise.all([
-      fetchText(bundle.mainWorker, { maximumBytes: BUNDLED_SQL_MAX_BYTES, createError: bundledSqlUnavailable }),
-      fetchVerified({ url: bundle.mainModule }, { maximumBytes: BUNDLED_SQL_MAX_BYTES, createError: bundledSqlUnavailable }),
-    ])
-    source = workerSource
-    // Blob URLs work in both Android HTTPS and iOS capacitor:// workers;
-    // the engine never has to fetch a custom-scheme URL from its own worker.
-    nativeModuleUrl = URL.createObjectURL(new Blob([wasm], { type: 'application/wasm' }))
-  }
-  const workerUrl = URL.createObjectURL(new Blob([source], { type: 'text/javascript' }))
-  const worker = new Worker(workerUrl)
-  const db = new module.AsyncDuckDB(new module.ConsoleLogger(module.LogLevel.WARNING), worker)
-  const engine: SqlRuntime = { db, worker, alive: true }
+  const rpc = new WorkerRpc<SqlRequest, SqlResponse>({
+    create: () => new Worker(new URL('../workers/sql.worker.ts', import.meta.url), { type: 'module' }),
+    // A crashed worker loses DuckDB and its tables, so the next query creates a new engine.
+    workerError: event => {
+      void engines.dispose()
+      return new Error(event.message || 'The SQL engine stopped unexpectedly.')
+    },
+  })
+  let mainModule: string | undefined
   try {
-    await db.instantiate(nativeModuleUrl ?? bundle.mainModule, bundle.pthreadWorker)
+    if (nativeApp) {
+      const wasm = await fetchVerified({ url: new URL('sql/duckdb-mvp.wasm', document.baseURI).href }, {
+        maximumBytes: BUNDLED_SQL_MAX_BYTES, createError: () => new Error('Bundled SQL engine is unavailable. Reinstall this application build.'),
+      })
+      // Blob URLs work in both Android HTTPS and iOS capacitor:// workers;
+      // the engine never has to fetch a custom-scheme URL from its own worker.
+      mainModule = URL.createObjectURL(new Blob([wasm], { type: 'application/wasm' }))
+    }
+    await rpc.call({ kind: 'init', mainModule })
+    return { rpc }
   } catch (error) {
-    release(engine)
+    release({ rpc })
     throw error
   } finally {
-    URL.revokeObjectURL(workerUrl)
-    if (nativeModuleUrl) URL.revokeObjectURL(nativeModuleUrl)
+    if (mainModule) URL.revokeObjectURL(mainModule)
   }
-  return engine
-}
-
-// The engine is created on first use and its worker terminated after two idle
-// minutes, or at once when a query is cancelled or exceeds its time limit.
-const engines = new IdleResource<SqlRuntime>({ create: createRuntime, dispose: release, idleMs: 120_000 })
-
-async function prepareTables(engine: SqlRuntime, records: readonly FossilOccurrence[], userRows: JsonRow[]) {
-  const { db } = engine
-  const connection = await db.connect()
-  const importRows = async (name: string, json: string) => {
-    const file = `${name}-${crypto.randomUUID()}.json`
-    try {
-      await db.registerFileText(file, json)
-      await connection.insertJSONFromPath(file, { name, schema: 'main' })
-    } finally {
-      if (engine.alive) await db.dropFile(file)
-    }
-  }
-  try {
-    // Lab result arrays are immutable snapshots. Replacing a result invalidates
-    // this identity, while repeated SQL and export share the prepared table.
-    if (engine.records !== records) {
-      engine.records = undefined
-      await connection.query('DROP TABLE IF EXISTS occurrences;')
-      if (records.length) await importRows('occurrences', JSON.stringify(fossilsForSql(records)))
-      else await connection.query(`CREATE TABLE occurrences (
-        occurrence_id VARCHAR, accepted_name VARCHAR, identified_name VARCHAR, taxon_id VARCHAR,
-        interval VARCHAR, period VARCHAR, early_age_ma DOUBLE, late_age_ma DOUBLE,
-        country VARCHAR, state_or_region VARCHAR, collection_id VARCHAR, formation VARCHAR,
-        member VARCHAR, environment VARCHAR, package_id VARCHAR, modern_lng DOUBLE,
-        modern_lat DOUBLE, paleo_lng DOUBLE, paleo_lat DOUBLE, reference_id VARCHAR);`)
-      engine.records = records
-    }
-    const userJson = JSON.stringify(userRows)
-    if (engine.userJson !== userJson) {
-      engine.userJson = undefined
-      await connection.query('DROP TABLE IF EXISTS user_data;')
-      if (userRows.length) await importRows('user_data', userJson)
-      else await connection.query('CREATE TABLE user_data (entity_id VARCHAR, note VARCHAR);')
-      engine.userJson = userJson
-    }
-    return connection
-  } catch (error) {
-    if (engine.alive) await connection.close()
-    throw error
-  }
-}
-
-function jsonValue(value: unknown): unknown {
-  if (typeof value === 'bigint') return value <= BigInt(Number.MAX_SAFE_INTEGER) && value >= BigInt(Number.MIN_SAFE_INTEGER) ? Number(value) : value.toString()
-  if (Array.isArray(value)) return value.map(jsonValue)
-  if (value && typeof value === 'object') return Object.fromEntries(Object.entries(value).map(([key, child]) => [key, jsonValue(child)]))
-  return value
 }
 
 function release(engine: SqlRuntime) {
-  if (!engine.alive) return
-  engine.alive = false
   engine.records = undefined
   engine.userJson = undefined
-  engine.worker.terminate()
+  engine.rpc.fail(new DOMException('SQL engine released.', 'AbortError'))
 }
 
-function withRuntime<T>(work: (engine: SqlRuntime) => Promise<T>, options: LocalSqlOptions): Promise<T> {
+// The engine is created on first use and its worker terminated after two idle minutes.
+const engines = new IdleResource<SqlRuntime>({ create: createRuntime, dispose: release, idleMs: 120_000 })
+
+/** The tables the worker must replace before this query, and a commit for once it ran. */
+function tablesFor(engine: SqlRuntime, records: readonly FossilOccurrence[], userRows: JsonRow[]) {
+  // Lab result arrays are immutable snapshots. Replacing a result invalidates
+  // this identity, while repeated SQL and export share the prepared table.
+  const occurrences = engine.records === records ? undefined
+    : records.length ? { json: JSON.stringify(fossilsForSql(records)) } : { empty: true as const }
+  const userJson = JSON.stringify(userRows)
+  const userData = engine.userJson === userJson ? undefined : userJson
+  // An interrupted import leaves the worker's tables unknown until a query succeeds.
+  if (occurrences) engine.records = undefined
+  if (userData !== undefined) engine.userJson = undefined
+  return {
+    tables: { occurrences, userData },
+    commit() { engine.records = records; engine.userJson = userJson },
+  }
+}
+
+function withRuntime<T>(work: (engine: SqlRuntime, signal: AbortSignal) => Promise<T>, options: LocalSqlOptions): Promise<T> {
   return operations.run(async () => {
     const deadline = deadlineSignal(options.timeoutMs ?? 30_000, { signal: options.signal })
-    // A stuck DuckDB query cannot be interrupted, so cancellation releases the engine.
-    const interrupt = () => { void engines.dispose() }
-    deadline.signal.addEventListener('abort', interrupt, { once: true })
     try {
       deadline.signal.throwIfAborted()
       const acquiring = engines.acquire()
-      // A lease granted after cancellation is returned at once; a query stuck in a
-      // terminated engine never settles, so its lease is released on abort, not by it.
+      // A lease granted after cancellation is returned at once.
       void acquiring.then(lease => { if (deadline.signal.aborted) lease.release() }, () => undefined)
       const lease = await raceAbort(acquiring, deadline.signal)
-      try { return await raceAbort(work(lease.value), deadline.signal) } finally { lease.release() }
+      try {
+        return await work(lease.value, deadline.signal)
+      } catch (error) {
+        // The cancel message stops the query between DuckDB's polling slices. A worker
+        // that does not confirm within the grace period is stuck inside one, so it is
+        // terminated and the next query starts a fresh engine.
+        if (deadline.signal.aborted) {
+          await lease.value.rpc.call({ kind: 'ping' }, { timeoutMs: CANCEL_GRACE_MS }).catch(() => engines.dispose())
+        }
+        throw error
+      } finally {
+        lease.release()
+      }
     } catch (error) {
       if (!deadline.signal.aborted) throw error
       throw options.signal?.aborted
         ? new DOMException('SQL cancelled.', 'AbortError')
-        : new Error('SQL exceeded its time limit. The engine was released; run a smaller query.')
+        : new Error('SQL exceeded its time limit and was stopped; run a smaller query.')
     } finally {
       deadline.clear()
-      deadline.signal.removeEventListener('abort', interrupt)
     }
   })
 }
 
 export function runLocalSql(sql: string, records: readonly FossilOccurrence[], userRows: JsonRow[] = EMPTY_ROWS, options: LocalSqlOptions = {}): Promise<LocalSqlResult> {
   const query = validateReadOnlySql(sql)
-  return withRuntime(async (engine) => {
+  return withRuntime(async (engine, signal) => {
     const startedAt = performance.now()
-    const connection = await prepareTables(engine, records, userRows)
-    try {
-      const table = await connection.query(`SELECT * FROM (${query}) AS evo_user_query LIMIT ${MAX_PREVIEW_ROWS + 1}`)
-      const rows = table.toArray().map((row) => jsonValue(row.toJSON()) as JsonRow)
-      return {
-        columns: table.schema.fields.map((field) => field.name),
-        rows: rows.slice(0, MAX_PREVIEW_ROWS),
-        elapsedMs: performance.now() - startedAt,
-        truncated: rows.length > MAX_PREVIEW_ROWS,
-      }
-    } finally {
-      if (engine.alive) await connection.close()
+    const { tables, commit } = tablesFor(engine, records, userRows)
+    const result = await engine.rpc.call({ kind: 'query', sql: query, limit: MAX_PREVIEW_ROWS + 1, ...tables }, { signal }) as SqlQueryResult
+    commit()
+    return {
+      columns: result.columns,
+      rows: result.rows.slice(0, MAX_PREVIEW_ROWS),
+      elapsedMs: performance.now() - startedAt,
+      truncated: result.rows.length > MAX_PREVIEW_ROWS,
     }
   }, options)
 }
 
 export function exportLocalSqlParquet(sql: string, records: readonly FossilOccurrence[], userRows: JsonRow[] = EMPTY_ROWS, options: LocalSqlOptions = {}): Promise<Uint8Array> {
   const query = validateReadOnlySql(sql)
-  return withRuntime(async (engine) => {
-    const { db } = engine
-    const connection = await prepareTables(engine, records, userRows)
-    const output = `evo-sql-${crypto.randomUUID()}.parquet`
+  return withRuntime(async (engine, signal) => {
+    const { tables, commit } = tablesFor(engine, records, userRows)
+    let extensionUrl: string | undefined
+    if (nativeApp && !engine.parquetLoaded) {
+      const extension = await raceAbort(fetchVerified({ url: new URL('sql/parquet.duckdb_extension.wasm', document.baseURI).href }, {
+        maximumBytes: BUNDLED_SQL_MAX_BYTES, createError: () => new Error('Bundled Parquet extension is unavailable. Reinstall this application build.'),
+      }), signal)
+      extensionUrl = URL.createObjectURL(new Blob([extension], { type: 'application/wasm' }))
+    }
     try {
-      if (import.meta.env.VITE_NATIVE_APP === 'true' && !engine.parquetLoaded) {
-        const extension = await fetchVerified({ url: new URL('sql/parquet.duckdb_extension.wasm', document.baseURI).href }, {
-          maximumBytes: BUNDLED_SQL_MAX_BYTES, createError: () => new Error('Bundled Parquet extension is unavailable. Reinstall this application build.'),
-        })
-        const extensionUrl = URL.createObjectURL(new Blob([extension], { type: 'application/wasm' }))
-        try {
-          // DuckDB derives the extension entry point from the final path name.
-          // The fragment preserves that name while fetching the same blob bytes.
-          await connection.query(`LOAD '${extensionUrl}#/parquet.duckdb_extension.wasm'`)
-        } finally {
-          URL.revokeObjectURL(extensionUrl)
-        }
-        engine.parquetLoaded = true
-      }
-      await connection.query(`COPY (${query}) TO '${output}' (FORMAT parquet, COMPRESSION zstd)`)
-      return await db.copyFileToBuffer(output)
+      const bytes = await engine.rpc.call({ kind: 'parquet', sql: query, extensionUrl, ...tables }, { signal }) as Uint8Array
+      commit()
+      if (extensionUrl) engine.parquetLoaded = true
+      return bytes
     } finally {
-      if (engine.alive) {
-        await db.dropFile(output).catch(() => null)
-        await connection.close()
-      }
+      if (extensionUrl) URL.revokeObjectURL(extensionUrl)
     }
   }, options)
 }

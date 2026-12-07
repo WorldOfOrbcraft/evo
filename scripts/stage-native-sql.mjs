@@ -9,7 +9,7 @@ export async function stageNativeSql(outputRoot) {
   const lock = JSON.parse(readFileSync(join(rootDir, 'package-lock.json'), 'utf8'))
   if (metadata.version !== lock.packages['node_modules/@duckdb/duckdb-wasm'].version) throw new Error('DuckDB package differs from lockfile')
   mkdirSync(join(outputRoot, 'sql'), { recursive: true })
-  const files = ['dist/duckdb-mvp.wasm', 'dist/duckdb-browser-mvp.worker.js', 'LICENSE'].map((path) => {
+  const files = ['dist/duckdb-mvp.wasm', 'LICENSE'].map((path) => {
     const name = path.split('/').at(-1)
     const source = path === 'LICENSE' ? join(rootDir, 'docs/licenses/duckdb-wasm-LICENSE.txt') : join(packageRoot, path)
     const bytes = readFileSync(source)

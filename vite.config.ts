@@ -1,4 +1,5 @@
 import { existsSync, readFileSync } from 'node:fs'
+import { fileURLToPath } from 'node:url'
 import { defineConfig, type ProxyOptions } from 'vite'
 import react from '@vitejs/plugin-react'
 import { VitePWA } from 'vite-plugin-pwa'
@@ -126,6 +127,14 @@ export default defineConfig(({ mode, command }) => {
       }),
     ],
     base: nativeBuild ? './' : '/evo/',
+    resolve: {
+      // The SQL worker runs DuckDB's in-thread build, which the package ships
+      // but does not export for browsers.
+      alias: [{ find: /^@duckdb\/duckdb-wasm\/browser-blocking$/, replacement: fileURLToPath(new URL('node_modules/@duckdb/duckdb-wasm/dist/duckdb-browser-blocking.mjs', import.meta.url)) }],
+    },
+    // Every worker is created with `type: 'module'`; DuckDB's in-thread build
+    // splits into chunks, which only module workers can load.
+    worker: { format: 'es' },
     server: {
       ...(release && command === 'serve' ? { proxy: hostedDataProxy(release.origin) } : {}),
       watch: {
