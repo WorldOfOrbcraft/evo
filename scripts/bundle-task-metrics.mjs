@@ -1,4 +1,4 @@
-import { readFileSync, statSync, writeFileSync } from 'node:fs'
+import { readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { gzipSync } from 'node:zlib'
 
@@ -27,17 +27,18 @@ export function reportTaskMetrics(dist) {
     return key
   }
   const entry = keys.filter((key) => manifest[key].isEntry)
-  const sqlEngine = keys.find((key) => /vendor~duckdb-browser/.test(key))
-  if (!sqlEngine) throw new Error('Missing SQL engine chunk in build manifest')
+  // Worker bundles are not in the build manifest; the SQL engine is its own worker.
+  const sqlEngine = readdirSync(join(dist, 'assets')).filter((file) => /^sql\.worker-.*\.js$/.test(file)).map((file) => `assets/${file}`)
+  if (sqlEngine.length !== 1) throw new Error('Missing SQL engine worker in build output')
   const workspace = ['src/components/explorer/ExplorerWorkspace.tsx', 'src/components/search/GlobalSearch.tsx'].map(find)
   const tasks = {
     startup: entry,
     map: [...entry, ...workspace, find('src/components/map/PaleoMap.tsx')],
     evidence: [...entry, ...workspace, find('src/components/catalog/CatalogPages.tsx')],
-    sql: [...entry, find('src/components/workbench/WorkbenchPages.tsx'), sqlEngine],
+    sql: [...entry, find('src/components/workbench/WorkbenchPages.tsx')],
   }
   const metrics = Object.fromEntries(Object.entries(tasks).map(([task, roots]) => {
-    const files = taskAssets(manifest, roots)
+    const files = [...taskAssets(manifest, roots), ...(task === 'sql' ? sqlEngine : [])]
     const bytes = files.reduce((sum, file) => sum + statSync(join(dist, file)).size, 0)
     const gzipBytes = files.reduce((sum, file) => sum + gzipSync(readFileSync(join(dist, file))).byteLength, 0)
     console.log(`${task}: ${(bytes / 1024).toFixed(1)} KiB raw / ${(gzipBytes / 1024).toFixed(1)} KiB gzip across ${files.length} application assets`)
