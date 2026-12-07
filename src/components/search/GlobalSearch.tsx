@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
-import { abortableDelay } from '@dajiaohuang/orbcraft/data/concurrency'
+import { frameCoalesce } from '@dajiaohuang/orbcraft/data/concurrency'
+import { useDebouncedValue } from '@dajiaohuang/orbcraft/react'
 import { searchCatalogue, searchStaticData } from '../../data-client/staticDataClient'
 import type { CatalogueRecord, CatalogueRuntimeManifest, CatalogueTargetRecord } from '../../data-client/types'
 import { buildRouteHash, isKnownRouteHash, parseRouteHash, type AppRoute } from '../../utils/routing'
@@ -42,6 +43,7 @@ export function GlobalSearch({ onNavigate }: GlobalSearchProps) {
   const backendNameSearch = isNativeCore && isBackendConfigured()
   const [open, setOpen] = useState(false)
   const [query, setQuery] = useState('')
+  const searchQuery = useDebouncedValue(query, 120)
   const [attempt, setAttempt] = useState(0)
   const [composing, setComposing] = useState(false)
   const [staticResults, setStaticResults] = useState<SearchResult[] | null>(null)
@@ -62,10 +64,10 @@ export function GlobalSearch({ onNavigate }: GlobalSearchProps) {
   useEffect(() => {
     const controller = new AbortController()
     const { signal } = controller
-    const normalized = query.trim()
+    const normalized = searchQuery.trim()
     if (!open || !normalized || composing) return () => controller.abort()
-    // Debounced: a newer query aborts the wait and every search it started.
-    void abortableDelay(120, signal).then(() => {
+    // The query settles for 120 ms first; a newer one aborts every search this one started.
+    const search = () => {
       void searchStaticData(normalized, 16, signal).then((entries) => {
         if (signal.aborted) return
         setStaticResults(entries.filter((entry) => {
@@ -127,9 +129,10 @@ export function GlobalSearch({ onNavigate }: GlobalSearchProps) {
           })
         }
       }
-    }, () => undefined)
+    }
+    search()
     return () => controller.abort()
-  }, [open, query, attempt, composing, canSearchCompleteRegistry])
+  }, [open, searchQuery, attempt, composing, canSearchCompleteRegistry])
 
   useEffect(() => {
     const handler = (event: KeyboardEvent) => {
@@ -149,7 +152,8 @@ export function GlobalSearch({ onNavigate }: GlobalSearchProps) {
   useEffect(() => {
     if (!open) return
     const origin = document.activeElement instanceof HTMLElement && document.activeElement !== document.body ? document.activeElement : triggerRef.current
-    const frame = window.requestAnimationFrame(() => inputRef.current?.focus())
+    const focusInput = frameCoalesce(() => inputRef.current?.focus())
+    focusInput()
     const keepFocus = (event: KeyboardEvent) => {
       if (event.isComposing || event.keyCode === 229) return
       const resultButtons = Array.from(panelRef.current?.querySelectorAll<HTMLButtonElement>('[data-search-result]') ?? [])
@@ -177,7 +181,7 @@ export function GlobalSearch({ onNavigate }: GlobalSearchProps) {
       else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first?.focus() }
     }
     window.addEventListener('keydown', keepFocus)
-    return () => { window.cancelAnimationFrame(frame); window.removeEventListener('keydown', keepFocus); if (origin?.isConnected) origin.focus() }
+    return () => { focusInput.cancel(); window.removeEventListener('keydown', keepFocus); if (origin?.isConnected) origin.focus() }
   }, [open])
 
   const resetResults = () => {

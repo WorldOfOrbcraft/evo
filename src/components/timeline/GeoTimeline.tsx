@@ -1,4 +1,5 @@
-import { useRef, useCallback, useEffect, useState } from 'react'
+import { useRef, useCallback, useEffect, useMemo, useState } from 'react'
+import { frameCoalesce, throttle } from '@dajiaohuang/orbcraft/data/concurrency'
 import { useAppStore } from '../../store'
 import { EARTH_HISTORY_TOTAL_MA, PHANEROZOIC_TOTAL_MA } from '../../constants'
 import eventsData from '../../../data/events.json'
@@ -29,13 +30,13 @@ export function GeoTimeline() {
   ))
   const [playing, setPlaying] = useState(false)
   const [speed, setSpeed] = useState(10)
-  const rafRef = useRef<number>(0)
-  const playbackRafRef = useRef<number>(0)
   const playbackAgeRef = useRef(currentAge)
   const [interactionAge, setInteractionAge] = useState<number | null>(null)
-  const lastCommit = useRef(0)
+  // Drags and playback commit the store's age at most every 120 ms; the handle moves every frame.
+  const [commitTime] = useState(() => throttle((age: number) => useAppStore.getState().setTime(age), 120))
+  useEffect(() => () => commitTime.cancel(), [commitTime])
+  const commitNow = useCallback((age: number) => { commitTime.cancel(); setTime(age) }, [commitTime, setTime])
   const activePointerId = useRef<number | null>(null)
-  const latestPointerX = useRef<number | null>(null)
   const displayedAge = interactionAge ?? currentAge
 
   const activeScaleMode = currentAge > PHANEROZOIC_TOTAL_MA ? 'earth' : scaleMode
@@ -50,39 +51,34 @@ export function GeoTimeline() {
     return (1 - Math.max(0, Math.min(1, ratio))) * totalMa
   }, [totalMa])
 
+  // Pointer moves are coalesced to one layout read per frame, with the latest position.
+  const movePointer = useMemo(() => frameCoalesce((clientX: number) => {
+    if (!svgRef.current) return
+    const rect = svgRef.current.getBoundingClientRect()
+    const age = xToAge(clientX - rect.left, rect.width)
+    playbackAgeRef.current = age
+    setInteractionAge(age)
+    commitTime(age)
+  }), [xToAge, commitTime])
+  useEffect(() => () => movePointer.cancel(), [movePointer])
+
   const handlePointerMove = useCallback((e: PointerEvent) => {
     if (e.pointerId !== activePointerId.current || !svgRef.current) return
-    latestPointerX.current = e.clientX
-    if (rafRef.current) return
-    rafRef.current = requestAnimationFrame(() => {
-      rafRef.current = 0
-      if (!svgRef.current) return
-      const rect = svgRef.current.getBoundingClientRect()
-      const x = latestPointerX.current! - rect.left
-      const age = xToAge(x, rect.width)
-      playbackAgeRef.current = age
-      setInteractionAge(age)
-      if (performance.now() - lastCommit.current >= 120) {
-        lastCommit.current = performance.now()
-        setTime(age)
-      }
-    })
-  }, [xToAge, setTime])
+    movePointer(e.clientX)
+  }, [movePointer])
 
   const handlePointerUp = useCallback((event: PointerEvent) => {
     if (event.pointerId !== activePointerId.current) return
     activePointerId.current = null
-    cancelAnimationFrame(rafRef.current)
-    rafRef.current = 0
+    movePointer.cancel()
     if (svgRef.current && event.type !== 'pointercancel') {
       const rect = svgRef.current.getBoundingClientRect()
       playbackAgeRef.current = xToAge(event.clientX - rect.left, rect.width)
     }
-    setTime(playbackAgeRef.current)
+    commitNow(playbackAgeRef.current)
     setInteractionAge(null)
     setDragging(false)
-  }, [setTime, xToAge])
-  useEffect(() => () => cancelAnimationFrame(rafRef.current), [])
+  }, [commitNow, movePointer, xToAge])
 
   useEffect(() => {
     if (dragging) {
@@ -100,11 +96,11 @@ export function GeoTimeline() {
   useEffect(() => {
     const svg = svgRef.current
     if (!svg) return
-    const updateWidth = () => setWidth(svg.clientWidth || 800)
-    const observer = new ResizeObserver(updateWidth)
+    const updateWidth = frameCoalesce(() => setWidth(svg.clientWidth || 800))
+    const observer = new ResizeObserver(() => updateWidth())
     observer.observe(svg)
-    window.requestAnimationFrame(updateWidth)
-    return () => observer.disconnect()
+    updateWidth()
+    return () => { observer.disconnect(); updateWidth.cancel() }
   }, [])
 
   useEffect(() => { if (!dragging && !playing) playbackAgeRef.current = currentAge }, [currentAge, dragging, playing])
@@ -115,22 +111,20 @@ export function GeoTimeline() {
   useEffect(() => {
     if (!playing) return
     let previous = performance.now()
-    const tick = (now: number) => {
+    // One step per frame; each step schedules the next until the present is reached.
+    const step = frameCoalesce(() => {
+      const now = performance.now()
       const elapsedSeconds = Math.min((now - previous) / 1000, 0.1)
       previous = now
       const nextAge = Math.max(0, playbackAgeRef.current - speed * elapsedSeconds)
       playbackAgeRef.current = nextAge
       setInteractionAge(nextAge)
-      if (now - lastCommit.current >= 120 || nextAge === 0) {
-        lastCommit.current = now
-        setTime(nextAge)
-      }
-      if (nextAge === 0) { setPlaying(false); setInteractionAge(null) }
-      else playbackRafRef.current = requestAnimationFrame(tick)
-    }
-    playbackRafRef.current = requestAnimationFrame(tick)
-    return () => cancelAnimationFrame(playbackRafRef.current)
-  }, [playing, setTime, speed])
+      if (nextAge === 0) { commitNow(0); setPlaying(false); setInteractionAge(null) }
+      else { commitTime(nextAge); step() }
+    })
+    step()
+    return () => step.cancel()
+  }, [playing, commitNow, commitTime, speed])
 
   const handleTrackClick = useCallback((e: React.PointerEvent) => {
     if (!svgRef.current || activePointerId.current !== null || e.button !== 0 || !e.isPrimary) return
@@ -141,13 +135,11 @@ export function GeoTimeline() {
     const x = e.clientX - rect.left
     const age = xToAge(x, rect.width)
     playbackAgeRef.current = age
-    latestPointerX.current = e.clientX
     setPlaying(false)
     setDragging(true)
     setInteractionAge(age)
-    lastCommit.current = performance.now()
-    setTime(age)
-  }, [xToAge, setTime])
+    commitNow(age)
+  }, [xToAge, commitNow])
 
   const handleX = ageToX(displayedAge, width)
 
@@ -165,13 +157,13 @@ export function GeoTimeline() {
     <div style={{ height: '100%', width: '100%', position: 'relative', userSelect: 'none' }}>
       <div className="timeline-controls" onPointerDown={(event) => event.stopPropagation()}>
         <button onClick={() => {
-          if (playing) { setTime(playbackAgeRef.current); setInteractionAge(null) }
+          if (playing) { commitNow(playbackAgeRef.current); setInteractionAge(null) }
           setPlaying((value) => !value)
         }} aria-label={t(playing ? 'Pause geological time playback' : 'Play toward the present')}>{playing ? 'Ⅱ' : '▶'}</button>
         <label><span>Ma</span><input aria-label={language === 'zh' ? '年代（百万年前）' : 'Age in millions of years'} type="number" min="0" max={EARTH_HISTORY_TOTAL_MA} step="0.1" value={Number(displayedAge.toFixed(1))} onChange={(event) => {
           const age = event.target.valueAsNumber
           if (!Number.isFinite(age)) return
-          setPlaying(false); setInteractionAge(null); setTime(age)
+          setPlaying(false); setInteractionAge(null); commitNow(age)
         }} /></label>
         <label><span>{t('speed')}</span><select value={speed} onChange={(event) => setSpeed(Number(event.target.value))}><option value={1}>1 Ma/s</option><option value={10}>10 Ma/s</option><option value={50}>50 Ma/s</option><option value={200}>200 Ma/s</option></select></label>
         <label className="timeline-event-jump"><span>{t('event')}</span><select value="" onChange={(event) => {

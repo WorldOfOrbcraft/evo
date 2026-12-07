@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { abortableDelay } from '@dajiaohuang/orbcraft/data/concurrency'
+import { useDebouncedValue } from '@dajiaohuang/orbcraft/react'
 import { Generation, KeyedGenerations } from '@dajiaohuang/orbcraft/render/worker'
 import {
   loadBackendCatalogueChildren,
@@ -202,24 +202,23 @@ export function BackendCatalogueTree({ onExit, source = 'backend' }: { onExit?: 
     }
   }, [children, expanded, loadPage])
 
+  // The query settles for 220 ms first; a newer one aborts the search this one started.
+  const searchQuery = useDebouncedValue(query, 220)
   useEffect(() => {
-    const normalized = query.trim()
+    const normalized = searchQuery.trim()
     if (normalized.length < (source === 'static' ? 1 : 3)) return
-    // Debounced: a newer query aborts the wait and the search it started.
     const controller = new AbortController()
     const { signal } = controller
-    void abortableDelay(220, signal).then(() => {
-      setSearchStatus('loading')
-      const search = source === 'static' ? searchStaticTree : searchBackendNames
-      void search(normalized, { limit: 24, signal }).then((response) => {
-        if (!signal.aborted) {
-          setSearchResults(response.records.filter((record) => record.kind === 'catalogue-name'))
-          setSearchStatus('ready')
-        }
-      }).catch(() => { if (!signal.aborted) setSearchStatus('error') })
-    }, () => undefined)
+    setSearchStatus('loading')
+    const search = source === 'static' ? searchStaticTree : searchBackendNames
+    void search(normalized, { limit: 24, signal }).then((response) => {
+      if (!signal.aborted) {
+        setSearchResults(response.records.filter((record) => record.kind === 'catalogue-name'))
+        setSearchStatus('ready')
+      }
+    }).catch(() => { if (!signal.aborted) setSearchStatus('error') })
     return () => controller.abort()
-  }, [query, source])
+  }, [searchQuery, source])
 
   const revealSearchResult = useCallback((record: BackendNameSearchRecord) => {
     const targetId = record.acceptedId || record.id
