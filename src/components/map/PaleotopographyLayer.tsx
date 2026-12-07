@@ -1,6 +1,6 @@
 import { useEffect, useEffectEvent, useLayoutEffect, useRef, useState } from 'react'
 import { qualityPresets, type QualitySettings } from '@dajiaohuang/orbcraft'
-import { LatestFrameScheduler } from '@dajiaohuang/orbcraft/render/worker'
+import { LatestFrameScheduler, LatestRequestGate, WorkerRpc, type WorkerRpcReply } from '@dajiaohuang/orbcraft/render/worker'
 import type { ElevationGridView } from '@dajiaohuang/orbcraft/terrain'
 import { runtimeDataUrl } from '../../data-client/staticDataClient'
 import type { RuntimePaleotopographyCollection, RuntimePaleotopographyFrame } from '../../data-client/types'
@@ -20,10 +20,14 @@ interface Props {
   onStatus?: (status: 'loading' | 'ready' | 'error', error?: string) => void
 }
 
-type RenderReply = Extract<PaleotopographyReply, { type: 'frame' | 'stale' | 'render-error' }>
+type RenderReply = PaleotopographyReply
 
 interface Engine {
-  worker: Worker
+  worker: Pick<Worker, 'postMessage'>
+  /** Initialize calls answered with the verified grid. */
+  grids: WorkerRpc<PaleotopographyInitializeMessage, ElevationGridView>
+  /** Only the newest slice's initialize call is current. */
+  loads: LatestRequestGate
   /** The slice the layer currently shows or is loading. */
   slice: string | null
   frame: RuntimePaleotopographyFrame | null
@@ -56,7 +60,35 @@ export function PaleotopographyLayer({ collection, frame, projectionId, camera, 
   // grids of recent slices, so returning to one does not download it again.
   useEffect(() => {
     let disposed = false
-    const worker = new Worker(new URL('../../workers/paleotopography.worker.ts', import.meta.url), { type: 'module' })
+    // Render replies go to the frame scheduler; the rest answer initialize calls.
+    const onRender = (message: RenderReply) => {
+      if (disposed) return
+      // Every render reply ends the render that was in flight.
+      if (message.type === 'render-error' && message.slice === engine.slice) {
+        engine.ready = false
+        renders.cancel()
+        renders.complete(message.id, message)
+        report('error', message.error)
+        return
+      }
+      renders.complete(message.id, message)
+    }
+    const grids = new WorkerRpc<PaleotopographyInitializeMessage, ElevationGridView>({
+      create: () => new Worker(new URL('../../workers/paleotopography.worker.ts', import.meta.url), { type: 'module' }),
+      decode(data) {
+        const message = data as RenderReply | WorkerRpcReply<ElevationGridView>
+        if (!('type' in message)) return message
+        onRender(message)
+        return undefined
+      },
+      workerError: (event) => {
+        const error = new Error(event.message || 'PaleoDEM worker failed')
+        if (!disposed) report('error', error.message)
+        return error
+      },
+    })
+    const worker = grids.worker
+    if (!worker) return
     const renders = new LatestFrameScheduler<ProjectedGridRequest, RenderReply>({
       send: (id, request) => worker.postMessage({ ...request, id, slice: engine.slice! } satisfies PaleotopographyRenderMessage),
       // A completed old camera must never cover the current vectors.
@@ -68,39 +100,16 @@ export function PaleotopographyLayer({ collection, frame, projectionId, camera, 
         }
       },
     })
-    const engine: Engine = { worker, slice: null, frame: null, ready: false, renders }
+    const loads = new LatestRequestGate()
+    const engine: Engine = { worker, grids, loads, slice: null, frame: null, ready: false, renders }
     engineRef.current = engine
-    worker.onmessage = (event: MessageEvent<PaleotopographyReply>) => {
-      if (disposed) return
-      const message = event.data
-      // Replies for a slice the layer has since left are ignored.
-      const current = message.slice === engine.slice
-      if (message.type === 'ready') {
-        if (!current || !engine.frame) return
-        engine.ready = true
-        setLoadedGrid({ frame: engine.frame, grid: message.grid })
-        report('ready')
-        return
-      }
-      if (message.type === 'error') {
-        if (!current) return
-        engine.ready = false
-        renders.cancel()
-        report('error', message.error)
-        return
-      }
-      // Every other reply ends the render that was in flight.
-      if (message.type === 'render-error' && current) {
-        engine.ready = false
-        renders.cancel()
-        renders.complete(message.id, message)
-        report('error', message.error)
-        return
-      }
-      renders.complete(message.id, message)
+    return () => {
+      disposed = true
+      loads.cancel()
+      renders.dispose()
+      grids.fail(new DOMException('PaleoDEM layer disposed', 'AbortError'))
+      if (engineRef.current === engine) engineRef.current = null
     }
-    worker.onerror = (event) => { if (!disposed) report('error', event.message || 'PaleoDEM worker failed') }
-    return () => { disposed = true; renders.dispose(); worker.terminate(); if (engineRef.current === engine) engineRef.current = null }
   }, [])
 
   useEffect(() => {
@@ -113,11 +122,25 @@ export function PaleotopographyLayer({ collection, frame, projectionId, camera, 
     engine.ready = false
     engine.renders.cancel()
     report('loading')
-    engine.worker.postMessage({
+    // The previous call is cancelled only after this one was sent, so a repeat of
+    // the same slice joins its download in the worker instead of restarting it.
+    const request = engine.loads.begin({ deferAbort: true })
+    void engine.grids.call({
       type: 'initialize', slice: engine.slice, url,
       sha256: grid.sha256, decodedSha256: grid.sourceSha256,
       decodedBytes: grid.sourceBytes, width: grid.width, height: grid.height,
-    } satisfies PaleotopographyInitializeMessage)
+    }, { signal: request.controller.signal }).then((loaded) => {
+      if (!engine.loads.isCurrent(request) || !engine.frame) return
+      engine.ready = true
+      setLoadedGrid({ frame: engine.frame, grid: loaded })
+      report('ready')
+    }, (error: unknown) => {
+      if (!engine.loads.isCurrent(request)) return
+      engine.ready = false
+      engine.renders.cancel()
+      report('error', error instanceof Error ? error.message : String(error))
+    })
+    request.abortPrevious()
   }, [collection, frame])
 
   useLayoutEffect(() => {

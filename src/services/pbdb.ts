@@ -1,5 +1,5 @@
 import { ByteCache } from '@dajiaohuang/orbcraft/data/cache'
-import { fetchVerifiedJson } from '@dajiaohuang/orbcraft/data/verified'
+import { fetchJson } from '@dajiaohuang/orbcraft/data/verified'
 import { RateLimiter } from './rateLimiter'
 import { CACHE_TTL, PBDB_BASE_URL, MIN_REQUEST_GAP_MS, MAX_QUEUED_REQUESTS } from '../constants'
 import type { GeoInterval, FossilOccurrence, TaxonInfo } from '../types'
@@ -13,9 +13,9 @@ const cache = ByteCache.count<unknown, string>(CACHE_LIMIT)
 const limiter = new RateLimiter(MIN_REQUEST_GAP_MS, MAX_QUEUED_REQUESTS)
 
 async function fetchJSON<T>(url: string, cacheKey: string, ttl: number): Promise<T> {
-  return await cache.get(cacheKey, () => limiter.enqueue(() => fetchVerifiedJson<T>({ url }, {
+  return await cache.get(cacheKey, () => limiter.enqueue(() => fetchJson<T>(url, {
     maximumBytes: PBDB_RESPONSE_MAX_BYTES,
-    createError: failure => new Error(failure.kind === 'http' ? `PBDB HTTP ${failure.status}: ${url}` : `PBDB response exceeds ${PBDB_RESPONSE_MAX_BYTES} bytes: ${url}`),
+    createError: failure => new Error(failure.kind === 'status' ? `PBDB HTTP ${failure.status}: ${url}` : failure.kind === 'limit' ? `PBDB response exceeds ${PBDB_RESPONSE_MAX_BYTES} bytes: ${url}` : `PBDB returned invalid JSON: ${url}`),
   })), { maxAgeMs: ttl }) as T
 }
 

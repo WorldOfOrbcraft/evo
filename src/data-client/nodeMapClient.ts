@@ -1,7 +1,7 @@
 import { ByteCache, type ByteCacheKey } from '@dajiaohuang/orbcraft/data/cache'
 import { lazyOnce } from '@dajiaohuang/orbcraft/data/concurrency'
 import { hashShardPrefix } from '@dajiaohuang/orbcraft/data/shards'
-import { fetchVerifiedJson, isSha256Hex, safeRelativePath } from '@dajiaohuang/orbcraft/data/verified'
+import { fetchJson, fetchVerifiedJson, isSha256Hex, safeRelativePath } from '@dajiaohuang/orbcraft/data/verified'
 import type { NodeMapDataset, NodeMapManifest } from '../types/nodeMap'
 
 const root = `${import.meta.env.BASE_URL}node-map/`
@@ -64,9 +64,9 @@ async function loadMembers(manifest: NodeMapManifest, nodeId?: string): Promise<
 }
 
 // Loaded once; a failed load is retried by the next call.
-export const loadNodeMapManifest = lazyOnce((): Promise<NodeMapManifest> => fetchVerifiedJson<NodeMapManifest>({ url: `${root}manifest.json` }, {
+export const loadNodeMapManifest = lazyOnce((): Promise<NodeMapManifest> => fetchJson<NodeMapManifest>(`${root}manifest.json`, {
   maximumBytes: NODE_MAP_FILE_MAX_BYTES, init: { cache: 'no-cache' },
-  createError: failure => new Error(failure.kind === 'http' ? `Node map manifest: HTTP ${failure.status}` : 'Node map manifest exceeds its size limit'),
+  createError: failure => new Error(failure.kind === 'status' ? `Node map manifest: HTTP ${failure.status}` : 'Invalid node map manifest'),
 }).then(value => {
   if (value.schemaVersion !== 1 || !value.revision || !value.treeRevision || !value.modelRevision
     || !value.referenceFrame || !Number.isInteger(value.anchorPlateId)

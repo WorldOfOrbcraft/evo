@@ -1,5 +1,6 @@
 import { BOOTSTRAP_CACHE } from '../config/cacheNames'
 import { ByteCache, CacheGroup, type ByteCacheKey } from '@dajiaohuang/orbcraft/data/cache'
+import { linkSignals } from '@dajiaohuang/orbcraft/data/concurrency'
 import { networkFirst } from '@dajiaohuang/orbcraft/data/persistent'
 import { compareCodeUnits, findRangeShard, hashShardPrefix, nearestIndex, prefixShardKey } from '@dajiaohuang/orbcraft/data/shards'
 import { fetchVerifiedJson, parseVerifiedJson, verifyResponse } from '@dajiaohuang/orbcraft/data/verified'
@@ -70,17 +71,13 @@ interface RuntimeWorkerCall {
   mediaType?: RuntimeFile['mediaType']
   query?: RuntimeRowQuery
 }
+// Calls are `{id, ...RuntimeWorkerCall}`; the worker answers with serveWorkerRpc.
+// The running worker is tracked only so a cache clear never starts one.
 let runtimeWorker: Worker | null = null
 const runtimeRpc = new WorkerRpc<RuntimeWorkerCall, unknown>({
-  create: () => {
-    if (typeof Worker === 'undefined') return null
-    runtimeWorker = new Worker(new URL('../workers/runtimeData.worker.ts', import.meta.url), { type: 'module' })
-    return runtimeWorker
-  },
-  workerError: (event) => {
-    runtimeWorker = null
-    return new Error(event.message || 'Runtime data worker failed')
-  },
+  create: () => typeof Worker === 'undefined' ? null : runtimeWorker = new Worker(new URL('../workers/runtimeData.worker.ts', import.meta.url), { type: 'module' }),
+  workerError: (event) => new Error(event.message || 'Runtime data worker failed'),
+  terminated: () => { runtimeWorker = null },
 })
 
 // A runtime file is pinned by its checksums; its media type selects the decoder.
@@ -130,20 +127,16 @@ async function loadWithWorker<T>(file: RuntimeFile, query?: RuntimeRowQuery, sig
   // Resolve native ./data against the document, not the worker's assets/ URL.
   const url = new URL(dataUrl(file.url), document.baseURI).href
   const cleared = runtimeCaches.signal
-  const controller = new AbortController()
-  const abort = () => controller.abort()
-  signal?.addEventListener('abort', abort, { once: true })
-  cleared.addEventListener('abort', abort, { once: true })
+  const link = linkSignals([signal, cleared])
   try {
     return stillCurrent(await runtimeRpc.call({ url, sha256: file.sha256, sourceSha256: file.sourceSha256, mediaType: file.mediaType, ...(query ? { query } : {}) }, {
-      signal: controller.signal,
+      signal: link.signal,
       timeoutMs: 60_000,
       abortError: () => cleared.aborted ? runtimeCacheCleared() : new DOMException('Query cancelled', 'AbortError'),
       timeoutError: () => new Error(`Runtime data request timed out: ${file.url}`),
     }) as T)
   } finally {
-    signal?.removeEventListener('abort', abort)
-    cleared.removeEventListener('abort', abort)
+    link.unlink()
   }
 }
 

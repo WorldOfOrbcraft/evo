@@ -1,9 +1,10 @@
 import { ByteCache } from '@dajiaohuang/orbcraft/data/cache'
-import { Generation, LatestRequestGate } from '@dajiaohuang/orbcraft/render/worker'
+import { serveWorkerRpc } from '@dajiaohuang/orbcraft/render/worker'
 import { fetchVerified } from '@dajiaohuang/orbcraft/data/verified'
 import { decodeInt16Grid, type ElevationGridView } from '@dajiaohuang/orbcraft/terrain'
 import { renderProjectedGrid, type ProjectedGridRequest } from '../utils/paleotopographyRendering'
 
+/** A WorkerRpc call (`{id, ...message}`) answered `{id, data: grid}` or `{id, error}`. */
 export interface PaleotopographyInitializeMessage {
   type: 'initialize'
   /** Checksum-addressed identity of the time slice. */
@@ -17,25 +18,19 @@ export interface PaleotopographyInitializeMessage {
 }
 /** The id is the page's LatestFrameScheduler frame id. */
 export type PaleotopographyRenderMessage = ProjectedGridRequest & { id: number; slice: string }
+/** Replies to render messages, which the page's LatestFrameScheduler sends. */
 export type PaleotopographyReply =
-  | { type: 'ready'; slice: string; grid: ElevationGridView }
-  | { type: 'error'; slice: string; error: string }
   | { type: 'frame'; slice: string; id: number; width: number; height: number; rgba: ArrayBuffer }
   | { type: 'stale'; slice: string; id: number }
   | { type: 'render-error'; slice: string; id: number; error: string }
 
-type RequestMessage = PaleotopographyInitializeMessage | PaleotopographyRenderMessage
+type RequestMessage = (PaleotopographyInitializeMessage & { id: number }) | PaleotopographyRenderMessage | { id: number; cancel: true }
 
 // Verified grids of recently shown slices, least recently used first. Returning
 // to one of them skips the download, both checksums and decompression.
 const GRID_CACHE_LIMIT = 4
 // Keyed by the checksum-addressed slice identity.
 const grids = ByteCache.count<ElevationGridView, string>(GRID_CACHE_LIMIT)
-// The slice being loaded owns the only grid download; a different slice aborts it.
-const loads = new LatestRequestGate()
-let loading: { slice: string; request: ReturnType<LatestRequestGate['begin']> } | undefined
-// Only the newest initialize message is answered.
-const initializations = new Generation()
 
 async function initialize(message: PaleotopographyInitializeMessage, signal: AbortSignal): Promise<ElevationGridView> {
   // Some static hosts advertise .gz files with Content-Encoding: gzip, so
@@ -54,33 +49,26 @@ async function initialize(message: PaleotopographyInitializeMessage, signal: Abo
   return { values, width: message.width, height: message.height, bounds: [-180, -90, 180, 90] }
 }
 
-function gridFor(message: PaleotopographyInitializeMessage): Promise<ElevationGridView> {
-  // A slice that was left before its grid arrived is abandoned, so scrubbing
-  // through time never keeps more than one download and decode running.
-  if (loading?.slice !== message.slice || !loads.isCurrent(loading.request)) loading = { slice: message.slice, request: loads.begin() }
-  return grids.get(message.slice, (signal) => initialize(message, signal), { signal: loading.request.controller.signal })
-}
-
 function reply(message: PaleotopographyReply, transfer: Transferable[] = []) {
   self.postMessage(message, { transfer })
 }
 
-self.onmessage = async (event: MessageEvent<RequestMessage>) => {
-  const message = event.data
-  if (message.type === 'initialize') {
-    const turn = initializations.bump()
-    try {
-      const grid = await gridFor(message)
-      // Only the most recently requested slice is announced. The grid is
-      // cloned, not transferred: the page needs a copy for synchronous
-      // current-camera previews, and this worker keeps its own for
-      // full-resolution refinement and for the slice cache above.
-      if (initializations.isCurrent(turn)) reply({ type: 'ready', slice: message.slice, grid })
-    } catch (error) {
-      if (initializations.isCurrent(turn)) reply({ type: 'error', slice: message.slice, error: error instanceof Error ? error.message : String(error) })
-    }
-    return
-  }
+// The page cancels the call for a slice it left, which abandons that download
+// unless a newer call for the same slice already shares it. The grid is cloned,
+// not transferred: the page needs a copy for synchronous current-camera previews,
+// and this worker keeps its own for refinement and for the slice cache above.
+serveWorkerRpc<PaleotopographyInitializeMessage, ElevationGridView>((message, { signal }) =>
+  grids.get(message.slice, (loadSignal) => initialize(message, loadSignal), { signal }), {
+  decode(data) {
+    const message = data as RequestMessage
+    if ('cancel' in message) return { id: message.id, cancel: true }
+    if (message.type === 'initialize') { const { id, ...request } = message; return { id, request } }
+    render(message)
+    return undefined
+  },
+})
+
+function render(message: PaleotopographyRenderMessage) {
   const grid = grids.peek(message.slice)
   if (!grid) {
     reply({ type: 'stale', slice: message.slice, id: message.id })

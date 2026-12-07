@@ -1,3 +1,4 @@
+import { validateRangeResponse } from '@dajiaohuang/orbcraft/data/cache'
 import { readNdjsonLines } from '@dajiaohuang/orbcraft/data/stream'
 import { isSha256Hex, safeRelativePath } from '@dajiaohuang/orbcraft/data/verified'
 import { backendUrl, isBackendConfigured } from './backendClient'
@@ -177,13 +178,11 @@ export async function openNativeSyncResource(options: NativeSyncResourceOptions)
   if (startByte > 0) headers.Range = `bytes=${startByte}-`
   const response = await fetch(backendUrl(`/v1/resources/${options.descriptor.path}`), { headers, signal: options.signal })
   if (!response.ok) throw new Error(`Evo native resource sync failed (${response.status}) for ${options.descriptor.path}`)
-  const etag = response.headers.get('ETag')
-  const expectedRange = `bytes ${startByte}-${options.descriptor.bytes - 1}/${options.descriptor.bytes}`
-  if (etag !== `"${options.descriptor.sha256}"` || (startByte > 0
-    ? response.status !== 206 || response.headers.get('Content-Range') !== expectedRange
-    : response.status !== 200)) {
-    await response.body?.cancel().catch(() => undefined)
-    throw new Error('Evo native sync resource changed or returned an invalid byte range; refresh the manifest before resuming')
-  }
+  // A resume must be exactly the rest of this sha256-tagged resource; a fresh read may be
+  // a plain 200. Its Content-Length is not compared, since a transfer encoding may change it.
+  await validateRangeResponse(response, {
+    start: startByte, end: options.descriptor.bytes - 1, etag: `"${options.descriptor.sha256}"`,
+    total: startByte > 0 ? options.descriptor.bytes : undefined, allowFull: startByte === 0,
+  }, () => new Error('Evo native sync resource changed or returned an invalid byte range; refresh the manifest before resuming'))
   return response
 }

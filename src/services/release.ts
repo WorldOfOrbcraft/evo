@@ -1,4 +1,4 @@
-import { fetchVerifiedJson } from '@dajiaohuang/orbcraft/data/verified'
+import { fetchJson } from '@dajiaohuang/orbcraft/data/verified'
 import manifest from '../../data/manifest.json'
 
 export interface ReleaseMetadata {
@@ -30,7 +30,7 @@ function isReleaseMetadata(value: unknown): value is ReleaseMetadata {
 
 export async function loadReleaseMetadata(): Promise<ReleaseMetadata> {
   try {
-    const value = await fetchVerifiedJson<unknown>({ url: `${import.meta.env.BASE_URL}release.json` }, { maximumBytes: 1024 * 1024, init: { cache: 'no-store' } })
+    const value = await fetchJson<unknown>(`${import.meta.env.BASE_URL}release.json`, { maximumBytes: 1024 * 1024, init: { cache: 'no-store' } })
     return isReleaseMetadata(value) ? value : localReleaseMetadata
   } catch {
     return localReleaseMetadata
