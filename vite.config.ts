@@ -15,7 +15,11 @@ type HostedRelease = { origin: string; datasetVersion: string; offlineCore: { ur
 // Paths that `public/` already serves locally stay local.
 function hostedDataProxy(origin: string): Record<string, ProxyOptions> {
   const rewrites: { source: string; destination: string }[] = JSON.parse(readFileSync('vercel.json', 'utf8')).rewrites ?? []
-  const proxy: Record<string, ProxyOptions> = {}
+  const application = new URL(JSON.parse(readFileSync('config/site.json', 'utf8')).applicationUrl).origin
+  const proxy: Record<string, ProxyOptions> = {
+    '/evo/application-data/': { target: application, changeOrigin: true },
+    '/api/': { target: application, changeOrigin: true },
+  }
   for (const { source, destination } of rewrites) {
     if (!source.startsWith('/evo/') || !destination.startsWith(origin + '/')) continue
     const prefix = source.split(':path*')[0]

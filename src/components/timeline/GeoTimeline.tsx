@@ -1,17 +1,26 @@
 import { useRef, useCallback, useEffect, useMemo, useState } from 'react'
 import { frameCoalesce, frameLoop, throttle } from '@dajiaohuang/orbcraft/data/concurrency'
+import { formatAgeValue, fromBP, fromMa, localized, visibleChronoBands, zoomWindow } from '@dajiaohuang/orbcraft/content'
+import type { TimeWindow } from '@dajiaohuang/orbcraft/content'
 import { useAppStore } from '../../store'
 import { EARTH_HISTORY_TOTAL_MA, PHANEROZOIC_TOTAL_MA } from '../../constants'
 import eventsData from '../../../data/events.json'
-import type { GeoInterval } from '../../types'
-import { periods, timeScaleUnits } from '../../services/geology'
+import { mergeExtinctionEvents } from '../../../config/application-catalogue.mjs'
+import { timeScaleUnits } from '../../services/geology'
+import { extinctionAnchor, extinctionCatalogue, geologicalChronology } from '../../services/extinctions'
 import { useI18n } from '../../i18n'
+import { buildRouteHash } from '../../utils/routing'
 
-const TIMELINE_HEIGHT = 100
+const TIMELINE_HEIGHT = 132
 const PADDING_X = 8
-const TRACK_TOP = 32
-const ERA_TRACK_HEIGHT = 20
-const PERIOD_TRACK_HEIGHT = 28
+const TRACK_TOP = 36
+const TRACK_HEIGHT = 11
+const MARKER_Y = 115
+const events = mergeExtinctionEvents(eventsData)
+const eventsById = new Map(events.map(event => [event.id, event]))
+const eventGroups = [...new Set(events.map(event => event.category))]
+  .map(category => [category, events.filter(event => event.category === category)] as const)
+const extinctionMarkers = extinctionCatalogue.map(event => ({ event, bp: extinctionAnchor(event) }))
 
 export function GeoTimeline() {
   const { language, t } = useI18n()
@@ -19,6 +28,10 @@ export function GeoTimeline() {
   const currentPeriod = useAppStore((s) => s.currentPeriod)
   const currentEpoch = useAppStore((s) => s.currentEpoch)
   const currentAgeUnit = useAppStore((s) => s.currentAgeUnit)
+  const currentSubage = useAppStore((s) => s.currentSubage)
+  const currentSubepoch = useAppStore((s) => s.currentSubepoch)
+  const currentSubperiod = useAppStore((s) => s.currentSubperiod)
+  const currentEra = useAppStore((s) => s.currentEra)
   const currentEon = useAppStore((s) => s.currentEon)
   const setTime = useAppStore((s) => s.setTime)
   const setTimelineInteracting = useAppStore((s) => s.setTimelineInteracting)
@@ -28,6 +41,7 @@ export function GeoTimeline() {
   const [scaleMode, setScaleMode] = useState<'earth' | 'phanerozoic'>(() => (
     currentAge > PHANEROZOIC_TOTAL_MA ? 'earth' : 'phanerozoic'
   ))
+  const [zoomed, setZoomed] = useState<TimeWindow | null>(null)
   const [playing, setPlaying] = useState(false)
   const [speed, setSpeed] = useState(10)
   const playbackAgeRef = useRef(currentAge)
@@ -41,15 +55,50 @@ export function GeoTimeline() {
 
   const activeScaleMode = currentAge > PHANEROZOIC_TOTAL_MA ? 'earth' : scaleMode
   const totalMa = activeScaleMode === 'earth' ? EARTH_HISTORY_TOTAL_MA : PHANEROZOIC_TOTAL_MA
+  const displayedBp = fromMa(displayedAge).older
+  const limit = fromMa(totalMa, 0)
+  const span = zoomed ? Math.min(zoomed.older - zoomed.younger, limit.older) : limit.older
+  const younger = Math.max(0, Math.min(zoomed?.younger ?? 0, limit.older - span))
+  const older = younger + span
+  const cursorVisible = displayedBp >= younger && displayedBp <= older
+  const zoomAnchor = cursorVisible ? displayedBp : (older + younger) / 2
+  useEffect(() => {
+    const bp = fromMa(currentAge).older
+    setZoomed(current => {
+      if (!current || (bp >= current.younger && bp <= current.older)) return current
+      const span = Math.min(current.older - current.younger, limit.older)
+      const younger = Math.max(0, Math.min(bp - span / 2, limit.older - span))
+      return { older: younger + span, younger }
+    })
+  }, [currentAge, limit.older])
 
   const ageToX = useCallback((age: number, width: number) => {
-    return PADDING_X + (1 - Math.min(age, totalMa) / totalMa) * (width - PADDING_X * 2)
-  }, [totalMa])
+    const fraction = (older - fromMa(age).older) / span
+    return PADDING_X + fraction * (width - PADDING_X * 2)
+  }, [older, span])
 
   const xToAge = useCallback((x: number, width: number) => {
-    const ratio = (x - PADDING_X) / (width - PADDING_X * 2)
-    return (1 - Math.max(0, Math.min(1, ratio))) * totalMa
-  }, [totalMa])
+    const ratio = (x - PADDING_X) / Math.max(1, width - PADDING_X * 2)
+    return fromBP(older - Math.max(0, Math.min(1, ratio)) * span, 'Ma')
+  }, [older, span])
+
+  const changeZoom = useCallback((factor: number, anchor: number) => {
+    const next = zoomWindow({ older, younger }, anchor, factor, {}, { older: limit.older, younger: 0 })
+    if (next.older - next.younger >= 1) setZoomed(next)
+  }, [older, younger, limit.older])
+
+  useEffect(() => {
+    const svg = svgRef.current
+    if (!svg) return
+    const wheel = (event: WheelEvent) => {
+      event.preventDefault()
+      const rect = svg.getBoundingClientRect()
+      const anchor = fromMa(xToAge(event.clientX - rect.left, rect.width)).older
+      changeZoom(event.deltaY < 0 ? 1.5 : 1 / 1.5, anchor)
+    }
+    svg.addEventListener('wheel', wheel, { passive: false })
+    return () => svg.removeEventListener('wheel', wheel)
+  }, [changeZoom, xToAge])
 
   // Pointer moves are coalesced to one layout read per frame, with the latest position.
   const movePointer = useMemo(() => frameCoalesce((clientX: number) => {
@@ -139,13 +188,14 @@ export function GeoTimeline() {
 
   const handleX = ageToX(displayedAge, width)
 
-  const eras = (timeScaleUnits as GeoInterval[]).filter((unit) => unit.itp === 'era' && unit.eag <= PHANEROZOIC_TOTAL_MA)
-  const eons = (timeScaleUnits as GeoInterval[]).filter((unit) => unit.itp === 'eon')
-
-  const ageLabel = displayedAge >= 1000
-    ? `${(displayedAge / 1000).toFixed(2)} Ga`
-    : `${displayedAge.toFixed(1)} Ma`
-  const finestUnitName = currentAgeUnit ?? currentEpoch ?? currentPeriod ?? currentEon ?? 'Deep time'
+  const bands = useMemo(() => visibleChronoBands(
+    geologicalChronology, { older, younger }, width - PADDING_X * 2, { minPixels: 18 },
+  ).bands, [older, younger, width])
+  const eventOptions = useMemo(() => eventGroups.map(([category, events]) => <optgroup key={category} label={t(category)}>
+    {events.map(event => <option value={event.id} key={event.id}>{language === 'zh' ? event.titleZh : event.title}</option>)}
+  </optgroup>), [t, language])
+  const ageLabel = formatAgeValue(displayedBp, displayedAge >= 1000 ? 'Ga' : displayedAge < 1 ? 'ka' : 'Ma', language)
+  const finestUnitName = currentSubage ?? currentAgeUnit ?? currentSubepoch ?? currentEpoch ?? currentSubperiod ?? currentPeriod ?? currentEra ?? currentEon ?? 'Deep time'
   const finestUnit = timeScaleUnits.find((unit) => unit.nam === finestUnitName)
   const localizedFinestUnit = language === 'zh' ? (finestUnit?.namZh ?? t(finestUnitName)) : finestUnitName
 
@@ -156,114 +206,72 @@ export function GeoTimeline() {
           if (playing) { commitNow(playbackAgeRef.current); setInteractionAge(null) }
           setPlaying((value) => !value)
         }} aria-label={t(playing ? 'Pause geological time playback' : 'Play toward the present')}>{playing ? 'Ⅱ' : '▶'}</button>
-        <label><span>Ma</span><input aria-label={language === 'zh' ? '年代（百万年前）' : 'Age in millions of years'} type="number" min="0" max={EARTH_HISTORY_TOTAL_MA} step="0.1" value={Number(displayedAge.toFixed(1))} onChange={(event) => {
+        <label><span>Ma</span><input aria-label={language === 'zh' ? '年代（百万年前）' : 'Age in millions of years'} type="number" min="0" max={EARTH_HISTORY_TOTAL_MA} step="any" value={Number(displayedAge.toFixed(6))} onChange={(event) => {
           const age = event.target.valueAsNumber
           if (!Number.isFinite(age)) return
           setPlaying(false); setInteractionAge(null); commitNow(age)
         }} /></label>
         <label><span>{t('speed')}</span><select value={speed} onChange={(event) => setSpeed(Number(event.target.value))}><option value={1}>1 Ma/s</option><option value={10}>10 Ma/s</option><option value={50}>50 Ma/s</option><option value={200}>200 Ma/s</option></select></label>
         <label className="timeline-event-jump"><span>{t('event')}</span><select value="" onChange={(event) => {
-          const selected = eventsData.find((item) => item.id === event.target.value)
+          const selected = eventsById.get(event.target.value)
           if (!selected) return
-          const age = (selected.startAge + selected.endAge) / 2
-          setTime(age)
+          const marker = extinctionMarkers.find(({ event }) => event.id === selected.id)
+          const age = marker ? fromBP(marker.bp, 'Ma') : (selected.startAge + selected.endAge) / 2
+          setPlaying(false)
+          setInteractionAge(null)
+          commitNow(age)
           if (age > PHANEROZOIC_TOTAL_MA) setScaleMode('earth')
-        }}><option value="">{t('Jump to…')}</option>{eventsData.map((event) => <option value={event.id} key={event.id}>{language === 'zh' ? event.titleZh : event.title}</option>)}</select></label>
+        }}><option value="">{t('Jump to…')}</option>{eventOptions}</select></label>
       </div>
       <div className="timeline-scale-switch" role="group" aria-label={t('Timeline scale')}>
-        <button className={activeScaleMode === 'earth' ? 'is-active' : ''} onClick={() => setScaleMode('earth')}>4.567 Ga</button>
+        <button aria-label={language === 'zh' ? '拉远地质时间轴' : 'Zoom out geological timeline'} onClick={() => changeZoom(0.5, zoomAnchor)}>−</button>
+        <button aria-label={language === 'zh' ? '放大地质时间轴' : 'Zoom in geological timeline'} onClick={() => changeZoom(2, zoomAnchor)}>+</button>
+        <button className={activeScaleMode === 'earth' ? 'is-active' : ''} onClick={() => { setZoomed(null); setScaleMode('earth') }}>{formatAgeValue(fromMa(EARTH_HISTORY_TOTAL_MA).older, 'Ga', language)}</button>
         <button className={activeScaleMode === 'phanerozoic' ? 'is-active' : ''} onClick={() => {
           if (currentAge >= PHANEROZOIC_TOTAL_MA) setTime(PHANEROZOIC_TOTAL_MA - 0.001)
+          setZoomed(null)
           setScaleMode('phanerozoic')
-        }}>538.8 Ma</button>
+        }}>{formatAgeValue(fromMa(PHANEROZOIC_TOTAL_MA).older, 'Ma', language)}</button>
       </div>
       <svg
         ref={svgRef}
-        style={{ width: '100%', height: '100%', cursor: dragging ? 'ew-resize' : 'default', touchAction: 'none' }}
+        style={{ display: 'block', width: '100%', height: TIMELINE_HEIGHT, cursor: dragging ? 'ew-resize' : 'default', touchAction: 'none' }}
         onPointerDown={handleTrackClick}
       >
         <title>{t('Geological time control. Current context: {context}.', { context: localizedFinestUnit })}</title>
         <rect x={0} y={0} width="100%" height="100%" fill="transparent" />
-        {activeScaleMode === 'earth' && eons.map((eon) => {
-          const left = ageToX(eon.eag, width)
-          const right = ageToX(eon.lag, width)
-          const eonWidth = Math.max(1, right - left)
-          return (
-            <g key={eon.oid}>
-              <rect
-                x={left}
-                y={TRACK_TOP}
-                width={eonWidth}
-                height={ERA_TRACK_HEIGHT + PERIOD_TRACK_HEIGHT}
-                fill={eon.col}
-                opacity={0.68}
-                stroke="var(--color-surface)"
-                strokeWidth={0.5}
-              />
-              {eonWidth > 55 && (
-                <text
-                  x={left + eonWidth / 2}
-                  y={TRACK_TOP + 29}
-                  textAnchor="middle"
-                  fill="var(--color-text)"
-                  fontSize={10}
-                  fontFamily="var(--font-sans)"
-                >
-                  {language === 'zh' ? (eon.namZh ?? eon.nam) : eon.nam}
-                </text>
-              )}
-            </g>
-          )
+        {bands.map(({ unit, row, start, end }) => {
+          const x = PADDING_X + start
+          const y = TRACK_TOP + row * TRACK_HEIGHT
+          const bandWidth = end - start
+          if (bandWidth <= 0) return null
+          const name = localized(unit.name, language)
+          return <g key={unit.id} data-rank={unit.rank}>
+            <title>{name}</title>
+            <rect x={x} y={y} width={bandWidth} height={TRACK_HEIGHT}
+              fill={unit.color ?? 'var(--color-surface)'} stroke="var(--color-surface)" strokeWidth={0.5} />
+            {bandWidth >= 20 && <text x={x + bandWidth / 2} y={y + 8} textAnchor="middle"
+              fill="#13211d" stroke="#fff" strokeWidth={0.45} paintOrder="stroke" fontSize={9} fontFamily="var(--font-sans)">
+              {bandWidth >= name.length * (language === 'zh' ? 10 : 5) + 6
+                ? name : unit.abbreviation?.slice(0, 4)}
+            </text>}
+          </g>
         })}
-        {activeScaleMode === 'phanerozoic' && eras.map((era) => {
-          const left = ageToX(era.eag, width)
-          const right = ageToX(era.lag, width)
-          return (
-            <rect
-              key={era.oid}
-              x={left}
-              y={TRACK_TOP}
-              width={Math.max(1, right - left)}
-              height={ERA_TRACK_HEIGHT}
-              fill={era.col}
-              opacity={0.6}
-            />
-          )
+        {extinctionMarkers.filter(({ bp }) => bp >= younger && bp <= older).map(({ event, bp }, index) => {
+          const x = ageToX(fromBP(bp, 'Ma'), width)
+          const y = MARKER_Y + (index % 2 ? 0 : -6)
+          const label = localized(event.title, language)
+          return <a className="timeline-extinction-marker" key={event.id} aria-label={label}
+            href={buildRouteHash('extinctions', { id: event.id })} onPointerDown={event => event.stopPropagation()}>
+            <title>{label}</title>
+            <circle cx={x} cy={y} r={6} fill="transparent" />
+            <circle cx={x} cy={y} r={3.3} fill="var(--color-danger)" stroke="var(--color-surface)" strokeWidth={1} />
+          </a>
         })}
-        {activeScaleMode === 'phanerozoic' && periods.map((p) => {
-          const left = ageToX(p.eag, width)
-          const right = ageToX(p.lag, width)
-          const periodW = Math.max(1, right - left)
-          return (
-            <g key={p.name}>
-              <rect
-                x={left}
-                y={TRACK_TOP + ERA_TRACK_HEIGHT}
-                width={periodW}
-                height={PERIOD_TRACK_HEIGHT}
-                fill={p.color}
-                opacity={0.8}
-                stroke="var(--color-surface)"
-                strokeWidth={0.5}
-              />
-              {periodW > 24 && (
-                <text
-                  x={left + periodW / 2}
-                  y={TRACK_TOP + ERA_TRACK_HEIGHT + PERIOD_TRACK_HEIGHT / 2 + 5}
-                  textAnchor="middle"
-                  fill="var(--color-text)"
-                  fontSize={10}
-                  fontFamily="var(--font-sans)"
-                >
-                  {p.abr}
-                </text>
-              )}
-            </g>
-          )
-        })}
+        {cursorVisible && <>
         <line
           x1={handleX}
-          y1={0}
+          y1={TRACK_TOP - 3}
           x2={handleX}
           y2={TIMELINE_HEIGHT - 10}
           stroke="var(--color-accent)"
@@ -273,15 +281,15 @@ export function GeoTimeline() {
         <circle
           cx={handleX}
           cy={TIMELINE_HEIGHT - 10}
-          r={8}
+          r={5}
           fill="var(--color-accent)"
           stroke="var(--color-text)"
           strokeWidth={2}
           style={{ cursor: 'ew-resize' }}
         />
         <text
-          x={handleX}
-          y={12}
+          x={Math.min(width - 52, Math.max(52, handleX))}
+          y={33}
           textAnchor="middle"
           fill="var(--color-text)"
           fontSize={12}
@@ -291,6 +299,7 @@ export function GeoTimeline() {
         >
           {ageLabel}
         </text>
+        </>}
       </svg>
     </div>
   )

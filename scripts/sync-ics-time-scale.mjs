@@ -1,9 +1,31 @@
+import { createHash } from 'node:crypto'
 import { readFileSync, writeFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { rootDir } from './data-lib.mjs'
 
 const MACHINE_SOURCE = 'https://raw.githubusercontent.com/i-c-stratigraphy/chart/main/chart.ttl'
 const EXPECTED_VERSION = '2026-06'
+const CHART_URL = 'https://stratigraphy.org/ICSchart/ChronostratChart2026-06.pdf'
+const ranks = new Map([
+  ['Eon', 'eon'], ['Era', 'era'], ['Period', 'period'],
+  ['Sub-Period', 'subperiod'], ['Epoch', 'epoch'], ['Sub-Epoch', 'subepoch'], ['Age', 'age'],
+])
+
+const quaternaryRatification = 'https://quaternary.stratigraphy.org/major-divisions'
+const neogeneRatification = 'https://doi.org/10.18814/epiiugs/2022/022008'
+const subepochs = [
+  ['Early Holocene', '早全新世', quaternaryRatification, ['greenlandian']],
+  ['Middle Holocene', '中全新世', quaternaryRatification, ['northgrippian']],
+  ['Late Holocene', '晚全新世', quaternaryRatification, ['meghalayan']],
+  ['Early Pleistocene', '早更新世', quaternaryRatification, ['gelasian', 'calabrian']],
+  ['Middle Pleistocene', '中更新世', quaternaryRatification, ['chibanian']],
+  ['Late Pleistocene', '晚更新世', quaternaryRatification, ['upper-pleistocene']],
+  ['Early Miocene', '早中新世', neogeneRatification, ['aquitanian', 'burdigalian']],
+  ['Middle Miocene', '中中新世', neogeneRatification, ['langhian', 'serravallian']],
+  ['Late Miocene', '晚中新世', neogeneRatification, ['tortonian', 'messinian']],
+  ['Early Pliocene', '早上新世', neogeneRatification, ['zanclean']],
+  ['Late Pliocene', '晚上新世', neogeneRatification, ['piacenzian']],
+]
 
 function argumentValue(name) {
   const index = process.argv.indexOf(name)
@@ -66,55 +88,64 @@ function derivedChineseName(id, parentId, rank, labelsById) {
   return `未命名${rank === 'epoch' ? '世' : '期'}（${camelWords(id)}）`
 }
 
-function detailedUnits(ttl, baseUnits) {
+function projectUnits(ttl, existingUnits) {
   const concepts = conceptChunks(ttl)
   const labelsById = new Map(concepts.map(({ id, body }) => [id, {
     en: lastLanguageLabel(body, 'en'),
     zh: lastLanguageLabel(body, 'zh'),
   }]))
-  for (const unit of baseUnits) {
+  for (const unit of existingUnits) {
     const concept = concepts.find(({ id }) => slug(id) === unit.oid.split(':').at(-1))
     if (concept) labelsById.set(concept.id, { en: unit.nam, zh: unit.namZh })
   }
   labelsById.set('Mississippian', { en: 'Mississippian', zh: '密西西比亚纪' })
   labelsById.set('Pennsylvanian', { en: 'Pennsylvanian', zh: '宾夕法尼亚亚纪' })
+  const conceptsById = new Map(concepts.map((concept) => [concept.id, concept]))
+  const rankOf = (body) => [...(body.match(/gts:rank\s+([^;]+);/)?.[1] ?? '').matchAll(/rank:([\w-]+)/g)]
+    .map((match) => ranks.get(match[1])).filter(Boolean)
+  const legacyById = new Map(existingUnits.map((unit) => [unit.oid, unit]))
 
   const units = concepts.flatMap(({ id, body }) => {
-    const hasEpochRank = /rank:Epoch/.test(body)
-    const hasAgeRank = /rank:Age/.test(body)
-    if (!hasEpochRank && !hasAgeRank) return []
-    const rank = hasEpochRank ? 'epoch' : 'age'
+    const conceptRanks = rankOf(body)
+    if (!conceptRanks.length) return []
     const parentConceptId = body.match(/skos:broader\s+gtsd:([A-Za-z0-9]+)/)?.[1]
-    if (!parentConceptId) throw new Error(`ICS concept ${id} has no broader concept`)
+    const parentRank = parentConceptId ? rankOf(conceptsById.get(parentConceptId).body).at(-1) : null
     const beginning = sectionBetween(body, 'time:hasBeginning', 'time:hasEnd')
     const ending = sectionBetween(body, 'time:hasEnd', 'sh:order')
     const eag = numericValue(beginning)
     const lag = numericValue(ending)
     const labels = labelsById.get(id)
     const isDirectional = /^(Lower|Middle|Upper)/.test(id)
-    const parentSlug = ['Mississippian', 'Pennsylvanian'].includes(parentConceptId)
-      ? 'carboniferous'
-      : slug(parentConceptId)
-    const pid = `${rank === 'epoch' ? 'period' : 'epoch'}:${parentSlug}`
-    return [{
-      oid: `${rank}:${slug(id)}`,
-      nam: labels?.en || camelWords(id),
-      namZh: isDirectional ? derivedChineseName(id, parentConceptId, rank, labelsById) : labels?.zh || derivedChineseName(id, parentConceptId, rank, labelsById),
-      itp: rank,
-      lag,
-      eag,
-      col: body.match(/schema:color\s+"(#[0-9A-Fa-f]{6})"/)?.[1] ?? '#71837b',
-      pid,
-      abr: body.match(/skos:notation\s+"([^"]+)"/)?.[1] ?? undefined,
-      sourceId: `gtsd:${id}`,
-      sourceParentId: `gtsd:${parentConceptId}`,
-      eagUncertaintyMa: uncertainty(beginning),
-      lagUncertaintyMa: uncertainty(ending),
-      eagApproximate: /skos:note\s+"uncertain"/.test(beginning),
-      lagApproximate: /skos:note\s+"uncertain"/.test(ending),
-      ratifiedGssp: /gts:ratifiedGSSP\s+true/.test(body),
-    }]
-  }).sort((left, right) => ['epoch', 'age'].indexOf(left.itp) - ['epoch', 'age'].indexOf(right.itp) || right.eag - left.eag)
+    return conceptRanks.map((rank) => {
+      const oid = `${rank}:${slug(id)}`
+      const legacy = legacyById.get(oid)
+      const keepChartValues = legacy && ['eon', 'era', 'period'].includes(rank)
+      const pid = id === 'Pridoli' && rank === 'age' ? 'epoch:pridoli' : parentRank ? `${parentRank}:${slug(parentConceptId)}` : null
+      const definitionType = /gts:ratifiedGSSP\s+true/.test(body) ? 'GSSP'
+        : /gts:ratifiedGSSA\s+true/.test(body) ? 'GSSA' : 'unratified'
+      const mappedZh = rank === 'period' ? labels?.zh?.replace(/系$/, '纪') : labels?.zh
+      return {
+        oid,
+        nam: labels?.en || camelWords(id),
+        namZh: id === 'Pridoli' && rank === 'age' ? '普里道利阶' : legacy?.namZh ||
+          (isDirectional ? derivedChineseName(id, parentConceptId, rank, labelsById) : mappedZh || derivedChineseName(id, parentConceptId, rank, labelsById)),
+        itp: rank,
+        lag: keepChartValues ? legacy.lag : lag,
+        eag: keepChartValues ? legacy.eag : eag,
+        col: legacy?.col ?? body.match(/schema:color\s+"(#[0-9A-Fa-f]{6})"/)?.[1] ?? '#71837b',
+        pid,
+        abr: legacy?.abr ?? body.match(/skos:notation\s+"([^"]+)"/)?.[1],
+        sourceId: `gtsd:${id}`,
+        sourceParentId: parentConceptId ? `gtsd:${parentConceptId}` : undefined,
+        eagUncertaintyMa: uncertainty(beginning),
+        lagUncertaintyMa: uncertainty(ending),
+        eagApproximate: id === 'UpperPleistocene' || /skos:note\s+"uncertain"/.test(beginning),
+        lagApproximate: /skos:note\s+"uncertain"/.test(ending),
+        ratifiedGssp: definitionType === 'GSSP',
+        definitionType,
+      }
+    })
+  }).sort((left, right) => [...ranks.values()].indexOf(left.itp) - [...ranks.values()].indexOf(right.itp) || right.eag - left.eag)
 
   // The 2026/06 PDF places the base of Pridoli at 422.7 Ma. The current RDF
   // serializes Ludlow through 419.62 Ma, overlapping Pridoli, so keep the
@@ -136,12 +167,26 @@ function detailedUnits(ttl, baseUnits) {
     aquitanian.sourceNote = 'Older boundary projected to the 23.04 Ma Miocene base shown on the ICS 2026/06 chart; the RDF Aquitanian value is rounded to 23.03 Ma.'
   }
 
-  const allIds = new Set([...baseUnits.map((unit) => unit.oid), ...units.map((unit) => unit.oid)])
-  const allById = new Map([...baseUnits, ...units].map((unit) => [unit.oid, unit]))
+  const ageById = new Map(units.filter((unit) => unit.itp === 'age').map((unit) => [unit.oid.slice(4), unit]))
+  for (const [nam, namZh, ratificationUrl, ids] of subepochs) {
+    const ages = ids.map((id) => ageById.get(id))
+    const first = ages[0]
+    const last = ages.at(-1)
+    const oid = `subepoch:${slug(nam)}`
+    units.push({
+      ...first, oid, nam, namZh, itp: 'subepoch', lag: last.lag, abr: undefined,
+      lagUncertaintyMa: last.lagUncertaintyMa, lagApproximate: last.lagApproximate,
+      ratificationUrl,
+    })
+    for (const age of ages) age.pid = oid
+  }
+
+  const allById = new Map(units.map((unit) => [unit.oid, unit]))
   for (const unit of units) {
-    if (!allIds.has(unit.pid)) throw new Error(`${unit.oid} maps to missing parent ${unit.pid}`)
     if (!(unit.eag > unit.lag)) throw new Error(`${unit.oid} has an invalid ${unit.eag}–${unit.lag} Ma range`)
+    if (!unit.pid) continue
     const parent = allById.get(unit.pid)
+    if (!parent) throw new Error(`${unit.oid} maps to missing parent ${unit.pid}`)
     if (unit.eag > parent.eag + 0.001 || unit.lag < parent.lag - 0.001) {
       throw new Error(`${unit.oid} falls outside ${unit.pid}`)
     }
@@ -150,7 +195,8 @@ function detailedUnits(ttl, baseUnits) {
 }
 
 const inputPath = argumentValue('--input')
-const targetPath = resolve(rootDir, argumentValue('--target') ?? 'data/time-scale.json')
+const targetPath = resolve(rootDir, argumentValue('--target') ?? 'config/ics-time-scale.json')
+const basePath = resolve(rootDir, argumentValue('--base') ?? targetPath)
 const ttl = inputPath
   ? readFileSync(resolve(process.cwd(), inputPath), 'utf8')
   : await fetch(MACHINE_SOURCE).then((response) => {
@@ -162,14 +208,39 @@ if (!ttl.includes(`owl:versionInfo "${EXPECTED_VERSION}"`)) {
   throw new Error(`Expected ICS ${EXPECTED_VERSION} machine data`)
 }
 
-const timeScale = JSON.parse(readFileSync(targetPath, 'utf8'))
+const timeScale = JSON.parse(readFileSync(basePath, 'utf8'))
 if (timeScale.officialVersion !== '2026/06') throw new Error('Target timescale is not pinned to ICS 2026/06')
-const baseUnits = timeScale.units.filter((unit) => ['eon', 'era', 'period'].includes(unit.itp))
-const details = detailedUnits(ttl, baseUnits)
+const units = projectUnits(ttl, timeScale.units)
+const boundaries = new Map(timeScale.boundaries.filter((boundary) => !boundary.id.startsWith('ics:')).map((boundary) => [boundary.valueMa, boundary]))
+for (const unit of units) {
+  const existing = boundaries.get(unit.eag)
+  const official = existing && !existing.id.startsWith('ics:') ? existing : null
+  const boundary = {
+    id: official?.id ?? `ics:${unit.oid}:base`,
+    officialVersion: timeScale.officialVersion,
+    valueMa: unit.eag,
+    uncertaintyMa: official ? official.uncertaintyMa : unit.eagUncertaintyMa,
+    approximate: official ? official.approximate : unit.eagApproximate,
+    definitionType: official?.definitionType ?? unit.definitionType,
+    sourceLocator: official?.sourceLocator ?? (unit.sourceNote ? `ICS 2026/06 chart: ${unit.nam} base` : `ICS 2026/06 chart.ttl: ${unit.sourceId} / time:hasBeginning`),
+    sourceUrl: official || unit.sourceNote ? CHART_URL : MACHINE_SOURCE,
+  }
+  delete unit.definitionType
+  if (!existing) boundaries.set(unit.eag, boundary)
+  unit.baseBoundary = boundary
+}
 timeScale.source.machineReadableUrl = MACHINE_SOURCE
 timeScale.source.license = 'https://creativecommons.org/licenses/by/4.0/'
-timeScale.units = [...baseUnits, ...details]
+timeScale.source.machineSha256 = createHash('sha256').update(ttl).digest('hex')
+const precambrian = conceptChunks(ttl).find(({ id }) => id === 'Precambrian').body
+timeScale.groups = [{
+  id: 'precambrian', name: { en: 'Precambrian', zh: '前寒武纪' }, sourceId: 'gtsd:Precambrian',
+  eag: numericValue(sectionBetween(precambrian, 'time:hasBeginning', 'time:hasEnd')),
+  lag: numericValue(sectionBetween(precambrian, 'time:hasEnd', 'sh:order')),
+  unitIds: units.filter((unit) => unit.itp === 'eon' && unit.sourceParentId === 'gtsd:Precambrian').map((unit) => unit.oid),
+}]
+timeScale.units = units
+timeScale.boundaries = [...boundaries.values()].sort((a, b) => a.valueMa - b.valueMa)
 writeFileSync(targetPath, `${JSON.stringify(timeScale, null, 2)}\n`)
 
-const rankCounts = Object.groupBy(details, (unit) => unit.itp)
-console.log(`Synced ICS ${EXPECTED_VERSION}: ${rankCounts.epoch?.length ?? 0} epochs and ${rankCounts.age?.length ?? 0} ages.`)
+console.log(`Synced ICS ${EXPECTED_VERSION}: ${units.length} units, ${boundaries.size} distinct base ages.`)

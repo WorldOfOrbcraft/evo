@@ -295,6 +295,9 @@ export function EventPage({ id, onNavigate }: CatalogPageProps) {
             event: event.id,
           })}>{t('Open time state')}</button>
           <button className="button button--ghost" onClick={() => onNavigate('compare', { event: event.id })}>{t('Compare windows')}</button>
+          {event.settlement && <button className="button button--ghost" onClick={() => onNavigate('extinctions', { id: event.id })}>
+            {language === 'zh' ? '查看灭绝结算' : 'View extinction settlement'}
+          </button>}
         </div>
       </header>
 

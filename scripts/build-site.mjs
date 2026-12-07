@@ -1,6 +1,7 @@
 import './require-local-data.mjs'
 import { spawnSync } from 'node:child_process'
 import { rootDir } from './data-lib.mjs'
+import { writeEvoContentPacks } from './content-packs.mjs'
 
 const npmCommand = process.platform === 'win32' ? 'npm.cmd' : 'npm'
 const npmCli = process.env.npm_execpath
@@ -21,6 +22,7 @@ run(['run', 'release:metadata'])
 run(['run', 'data:stage'])
 run(['run', 'typecheck'])
 run(['exec', '--', 'vite', 'build'])
+await writeEvoContentPacks('dist/packs')
 {
   const result = spawnSync(process.execPath, ['scripts/build-col-higher-search.mjs', '--out', 'dist/higher-search'], { cwd: rootDir, stdio: 'inherit' })
   if (result.status !== 0) process.exit(result.status ?? 1)

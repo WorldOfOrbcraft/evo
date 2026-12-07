@@ -45,7 +45,6 @@
   .app-shell--immersive .explorer-workspace.is-details-open .map-layer-control { right: 364px; }
 }
 @media (max-width: 720px) {
-  .app-shell--immersive .explorer-timeline { max-height: 112px; }
   .app-shell--immersive .projected-map__viewport { inset: 0; }
   .app-shell--immersive .explorer-nav { display: none; }
   .app-shell--immersive .explorer-nav.is-open { display: flex; }

@@ -4,15 +4,16 @@ export interface ChronostratigraphicBoundary {
   valueMa: number;
   uncertaintyMa: number | null;
   approximate: boolean;
-  definitionType: 'GSSP' | 'GSSA' | 'chronometric boundary' | 'Earth-age reference' | 'present';
+  definitionType: 'GSSP' | 'GSSA' | 'chronometric boundary' | 'Earth-age reference' | 'present' | 'unratified';
   sourceLocator: string;
+  sourceUrl?: string;
 }
 
 export interface GeoInterval {
   oid: string;
   nam: string;
   namZh?: string;
-  itp: 'eon' | 'era' | 'period' | 'epoch' | 'age';
+  itp: 'eon' | 'era' | 'period' | 'subperiod' | 'epoch' | 'subepoch' | 'age' | 'subage';
   lag: number;
   eag: number;
   col: string;
@@ -25,6 +26,8 @@ export interface GeoInterval {
   eagApproximate?: boolean;
   lagApproximate?: boolean;
   ratifiedGssp?: boolean;
+  baseBoundary?: ChronostratigraphicBoundary;
+  ratificationUrl?: string;
   sourceNote?: string;
 }
 

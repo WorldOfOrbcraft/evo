@@ -1,6 +1,7 @@
 import { neon } from '@neondatabase/serverless'
 import { lazyOnce } from '@dajiaohuang/orbcraft/data/concurrency'
 import { HttpError, IMMUTABLE_RELEASE, MUTABLE_CONTENT, NO_STORE, parseOffsetPage, readOnlyHandler, sendCached, sendJson } from '@dajiaohuang/orbcraft/server'
+import { catalogueDocumentPaths, isCatalogueManifest, projectCatalogueDocument } from '../scripts/catalogue-documents.mjs'
 
 // Read-only backend of the hosted site. Neon Postgres holds the catalogue taxonomy
 // (evo_v2.taxon_usage, protocol v1) and the application-data documents
@@ -89,21 +90,36 @@ async function searchNames(sql, query) {
     ...next }
 }
 
-// One application-data document, stored gzip-compressed and passed through as is.
-async function sendDocument(sql, request, response, path) {
+// Frozen Neon documents pass through as gzip. The deployment owns the current
+// chronology and extinction projections, which accompany the matching site build.
+async function sendDocument(request, response, path) {
   if (path.length > 200 || !/^[A-Za-z0-9._-]+(\/[A-Za-z0-9._-]+)*\.json$/.test(path) || path.includes('..')) throw failure(400, 'Invalid document path')
-  const [row] = await sql`SELECT sha256, encode(body_gzip, 'base64') AS body FROM evo_site.application_document WHERE path = ${path}`
+  if (path === 'time-scale.json') {
+    const { sha256, body } = projectCatalogueDocument(path)
+    sendCached(request, response, { etag: sha256, body, gzip: true, cacheControl: MUTABLE_CONTENT })
+    return
+  }
+  const sql = database()
+  const eventPath = isCatalogueManifest(path) ? 'events.json' : path
+  const rows = await sql`SELECT path, sha256, encode(body_gzip, 'base64') AS body
+    FROM evo_site.application_document WHERE path IN (${path}, ${eventPath})`
+  const row = rows.find(entry => entry.path === path)
   if (!row) throw failure(404, `Application document ${path} was not found`)
+  const eventRow = rows.find(entry => entry.path === eventPath)
+  if (!eventRow) throw failure(503, 'The application event catalogue is unavailable')
+  const { sha256, body } = catalogueDocumentPaths.has(path)
+    ? projectCatalogueDocument(path, row, eventRow)
+    : { sha256: row.sha256, body: Buffer.from(row.body, 'base64') }
   // Content changes with a database write, so the CDN keeps a copy only briefly.
-  sendCached(request, response, { etag: row.sha256, body: Buffer.from(row.body, 'base64'), gzip: true, cacheControl: MUTABLE_CONTENT })
+  sendCached(request, response, { etag: sha256, body, gzip: true, cacheControl: MUTABLE_CONTENT })
 }
 
 // Methods other than GET and HEAD get 405; errors without an HTTP status get a generic 500.
 export default readOnlyHandler(async ({ url, request, response }) => {
   const route = (url.searchParams.get('path') ?? '').split('/').filter(Boolean).map(decodeURIComponent)
-  const sql = database()
   const document = url.searchParams.get('document')
-  if (document !== null) { await sendDocument(sql, request, response, document); return }
+  if (document !== null) { await sendDocument(request, response, document); return }
+  const sql = database()
   let body
   if (route.length === 1 && route[0] === 'capabilities') body = await capabilities()
   else if (route.length === 1 && route[0] === 'health') body = { ...envelope, status: 'ok', storage: 'postgres', ...(await sql`SELECT 1 AS ok`)[0] }

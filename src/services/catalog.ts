@@ -2,6 +2,7 @@ import { memoLast } from '@dajiaohuang/orbcraft/data/cache'
 import { getTaxonProfile, hasPublishedRange, taxonProfiles } from './catalogProfiles'
 export { getTaxonProfile, hasPublishedRange, taxonProfiles } from './catalogProfiles'
 import eventsData from '../../data/events.json'
+import { mergeExtinctionEvents } from '../../config/application-catalogue.mjs'
 import storiesData from '../../data/stories.json'
 import referencesData from '../../data/references.json'
 import treeData from '../../data/navigation/atlas-ontology.json'
@@ -25,7 +26,7 @@ import { periods, timeScaleUnits } from './geology'
 import { isPagesPreview, isPreviewEventAllowed, isPreviewStoryAllowed } from '../config/pagesPreview'
 
 const evidenceClaimById = new Map((evidenceClaimsData as EvidenceClaim[]).map((claim) => [claim.id, claim]))
-const allEvolutionEvents = eventsData.map((event) => {
+const allEvolutionEvents = mergeExtinctionEvents(eventsData).map((event) => {
   const eventClaims = event.claimIds.flatMap((claimId) => {
     const claim = evidenceClaimById.get(claimId)
     return claim ? [claim] : []

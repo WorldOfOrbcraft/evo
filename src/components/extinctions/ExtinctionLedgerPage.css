@@ -1,0 +1,42 @@
+.extinction-workspace {
+  position: absolute;
+  inset: 0;
+  z-index: 1950;
+  overflow: auto;
+  background: var(--color-bg);
+  color: var(--color-text);
+  padding: 68px clamp(16px, 4vw, 56px) max(28px, env(safe-area-inset-bottom));
+}
+.extinction-layout { max-width: 1320px; margin-inline: auto; min-width: 0; }
+.extinction-header, .extinction-actions { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px 18px; }
+.extinction-header h1, .extinction-header h2 { margin: 0; color: var(--color-text); }
+.extinction-header h1 { font-size: clamp(1.5rem, 3vw, 2.25rem); }
+.extinction-workspace :is(button, select, a) { font: inherit; }
+.extinction-workspace a { color: var(--color-accent); overflow-wrap: anywhere; }
+.extinction-workspace :is(button, select, a):focus-visible { outline: 2px solid var(--color-accent); outline-offset: 3px; }
+.extinction-workspace .oc-ledger-controls :is(button, select) {
+  background: var(--color-bg-elevated);
+  color: var(--color-text);
+  border: 1px solid var(--color-border);
+  min-height: 40px;
+  border-radius: 6px;
+  padding: 6px 9px;
+}
+.extinction-workspace .oc-ledger-controls button[aria-pressed="true"] { border-color: var(--color-accent); color: var(--color-accent); }
+.extinction-workspace .oc-ledger-controls [role="group"] { display: inline-flex; flex-wrap: wrap; gap: 4px; }
+.extinction-workspace select { max-width: 100%; }
+.extinction-workspace .oc-ledger-controls label { min-width: 0; }
+.extinction-workspace .oc-ledger-card, .extinction-detail { background: var(--color-surface); overflow-wrap: anywhere; }
+.extinction-detail { margin: 0 0 20px; padding: 16px; border: 1px solid var(--color-border); border-radius: 8px; }
+.extinction-workspace :is(.oc-ledger-table td, .oc-ledger-table th) { padding: 8px; text-align: start; border-bottom: 1px solid var(--color-border); }
+.extinction-workspace .oc-ledger-table { width: 100%; border-collapse: collapse; }
+.extinction-workspace .oc-ledger-card[aria-current="true"] { --oc-ledger-border: var(--color-accent); }
+.extinction-workspace :is(.oc-ledger-measures, .oc-ledger-card ul, .extinction-participants, .extinction-phase-links) { padding-inline-start: 20px; }
+.extinction-workspace small, .extinction-method-note, .extinction-limits { color: var(--color-text-muted); }
+.extinction-actions { justify-content: flex-start; margin-block: 8px; }
+.extinction-stratigraphy { font-size: 0.88rem; margin-block: 12px 4px; }
+.extinction-limits { display: grid; gap: 4px; margin-block-start: 8px; }
+@media (max-width: 600px) {
+  .extinction-workspace .oc-ledger-controls button, .extinction-workspace .oc-ledger-controls select { min-height: 44px; }
+  .extinction-actions a { display: inline-flex; align-items: center; min-height: 44px; }
+}

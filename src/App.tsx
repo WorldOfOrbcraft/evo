@@ -19,6 +19,8 @@ const InformationPage = lazy(() => import('./components/reading/InformationPage'
   .then((module) => ({ default: module.InformationPage })))
 const EventPage = lazy(() => import('./components/catalog/CatalogPages')
   .then((module) => ({ default: module.EventPage })))
+const ExtinctionLedgerPage = lazy(() => import('./components/extinctions/ExtinctionLedgerPage')
+  .then((module) => ({ default: module.ExtinctionLedgerPage })))
 const ComparePage = lazy(() => import('./components/workbench/WorkbenchPages')
   .then((module) => ({ default: module.ComparePage })))
 const LabPage = lazy(() => import('./components/workbench/WorkbenchPages')
@@ -50,6 +52,7 @@ export default function App() {
     isPagesPreview,
     isNativeCore && isBackendConfigured(),
   )
+  const extinctionBoard = route === 'extinctions' && !previewLocked
   const loadIntervals = useAppStore((s) => s.loadIntervals)
 
   useEffect(() => {
@@ -91,6 +94,7 @@ export default function App() {
       info: language === 'zh' ? '资料与方法 — Evo Atlas' : 'Information and methods — Evo Atlas',
       taxa: 'Taxon — Evo Atlas',
       events: 'Event — Evo Atlas',
+      extinctions: language === 'zh' ? '灭绝结算 — Evo Atlas' : 'Extinction ledger — Evo Atlas',
       stories: 'Stories — Evo Atlas',
       compare: 'Compare — Evo Atlas',
       lab: 'Data Lab — Evo Atlas',
@@ -180,7 +184,10 @@ export default function App() {
     <ErrorBoundary>
       <AppShell route={route} onNavigate={navigate} immersive focused>
           <div className="atlas-reading-workspace">
-            <div className="atlas-reading-map"><Suspense fallback={<RouteLoading />}>{!previewLocked && <ExplorerWorkspace params={explorerRoute.params} syncRoute={exploring} />}</Suspense></div>
+            <div className="atlas-reading-map" hidden={extinctionBoard}><Suspense fallback={<RouteLoading />}>{!previewLocked && <ExplorerWorkspace params={explorerRoute.params} syncRoute={exploring} />}</Suspense></div>
+            {extinctionBoard && <Suspense fallback={<RouteLoading />}>
+              <ExtinctionLedgerPage id={routeState.params.get('id')} claimId={routeState.params.get('claim')} />
+            </Suspense>}
             <ReadingWindow routeKey={buildRouteHash(route, Object.fromEntries(routeState.params))} page={page}
               closeLabel={route === 'compare' && comparisonOrigin ? language === 'zh' ? '关闭比较，回到原文' : 'Close comparison and return to the article' : undefined}
               onClose={() => route === 'compare' && comparisonOrigin

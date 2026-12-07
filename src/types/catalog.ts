@@ -1,3 +1,5 @@
+import type { ContentEvent } from '@dajiaohuang/orbcraft/content'
+
 export type ConfidenceLevel = 'high' | 'medium' | 'low' | 'contested'
 
 export interface ReferenceRecord {
@@ -132,6 +134,7 @@ export interface EvolutionEvent {
   title: string
   titleZh: string
   category: 'origin' | 'radiation' | 'transition' | 'extinction' | 'climate' | 'dispersal'
+  settlement?: ContentEvent
   startAge: number
   endAge: number
   regions: string[]

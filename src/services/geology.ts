@@ -1,6 +1,7 @@
-import timeScaleData from '../../data/time-scale.json'
+import timeScaleData from '../../config/ics-time-scale.json'
 import periodMetadataData from '../../data/period-map-metadata.json'
 import type { ChronostratigraphicBoundary, GeoInterval, PeriodInfo } from '../types'
+import { PHANEROZOIC_START } from '../types/geology'
 
 interface TimeScaleData {
   schemaVersion: number
@@ -25,6 +26,7 @@ export const timeScale = timeScaleData as TimeScaleData
 export const timeScaleUnits = timeScale.units
 
 const unitsById = new Map(timeScaleUnits.map((unit) => [unit.oid, unit]))
+export const getTimeUnit = (id: string) => unitsById.get(id)
 const boundaryByValue = new Map(timeScale.boundaries.map((boundary) => [boundary.valueMa, boundary]))
 const metadataByName = new Map(
   (periodMetadataData as PeriodMapMetadata[]).map((record) => [record.name, record]),
@@ -50,13 +52,14 @@ function ancestorNameZh(unit: GeoInterval, type: GeoInterval['itp']): string {
 
 export const periods: PeriodInfo[] = timeScaleUnits
   .filter((unit) => unit.itp === 'period')
-  .map((unit) => {
+  .flatMap((unit) => {
     const metadata = metadataByName.get(unit.nam)
+    if (!metadata && unit.eag > PHANEROZOIC_START) return []
     if (!metadata) throw new Error(`Missing map metadata for geological period ${unit.nam}`)
     const olderBoundary = boundaryByValue.get(unit.eag)
     const youngerBoundary = boundaryByValue.get(unit.lag)
     if (!olderBoundary || !youngerBoundary) throw new Error(`Missing boundary evidence for geological period ${unit.nam}`)
-    return {
+    return [{
       name: unit.nam,
       nameZh: unit.namZh ?? unit.nam,
       abr: unit.abr ?? unit.nam.slice(0, 2),
@@ -74,7 +77,7 @@ export const periods: PeriodInfo[] = timeScaleUnits
       mapLayerStatus: metadata.mapLayerStatus,
       description: metadata.description,
       descriptionZh: metadata.descriptionZh,
-    }
+    }]
   })
   .sort((a, b) => a.lag - b.lag)
 
