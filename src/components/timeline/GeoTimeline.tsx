@@ -1,5 +1,5 @@
 import { useRef, useCallback, useEffect, useMemo, useState } from 'react'
-import { frameCoalesce, throttle } from '@dajiaohuang/orbcraft/data/concurrency'
+import { frameCoalesce, frameLoop, throttle } from '@dajiaohuang/orbcraft/data/concurrency'
 import { useAppStore } from '../../store'
 import { EARTH_HISTORY_TOTAL_MA, PHANEROZOIC_TOTAL_MA } from '../../constants'
 import eventsData from '../../../data/events.json'
@@ -110,20 +110,16 @@ export function GeoTimeline() {
   }, [dragging, playing, setTimelineInteracting])
   useEffect(() => {
     if (!playing) return
-    let previous = performance.now()
-    // One step per frame; each step schedules the next until the present is reached.
-    const step = frameCoalesce(() => {
-      const now = performance.now()
-      const elapsedSeconds = Math.min((now - previous) / 1000, 0.1)
-      previous = now
-      const nextAge = Math.max(0, playbackAgeRef.current - speed * elapsedSeconds)
+    // One step per frame until the present is reached; elapsed time is capped at 100 ms.
+    const loop = frameLoop((elapsedMs) => {
+      const nextAge = Math.max(0, playbackAgeRef.current - speed * Math.min(elapsedMs / 1000, 0.1))
       playbackAgeRef.current = nextAge
       setInteractionAge(nextAge)
-      if (nextAge === 0) { commitNow(0); setPlaying(false); setInteractionAge(null) }
-      else { commitTime(nextAge); step() }
+      if (nextAge > 0) { commitTime(nextAge); return true }
+      commitNow(0); setPlaying(false); setInteractionAge(null)
+      return false
     })
-    step()
-    return () => step.cancel()
+    return () => loop.stop()
   }, [playing, commitNow, commitTime, speed])
 
   const handleTrackClick = useCallback((e: React.PointerEvent) => {
