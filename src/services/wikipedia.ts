@@ -1,7 +1,7 @@
 import { ByteCache } from '@dajiaohuang/orbcraft/data/cache'
 import { deadlineSignal, lazyOnce, raceAbort } from '@dajiaohuang/orbcraft/data/concurrency'
 import { hashShardPrefix } from '@dajiaohuang/orbcraft/data/shards'
-import { fetchVerified, isSha256Hex, parseVerifiedJson } from '@dajiaohuang/orbcraft/data/verified'
+import { fetchVerified, fetchVerifiedJson, isSha256Hex, parseVerifiedJson } from '@dajiaohuang/orbcraft/data/verified'
 
 export interface WikipediaEntry {
   status: 'matched' | 'missing' | 'ambiguous' | 'not-applicable'
@@ -24,6 +24,8 @@ const catalogueBase = () => import.meta.env.MODE === 'hosted'
   : base() + 'col/'
 
 export const WIKIPEDIA_REQUEST_TIMEOUT_MS = 12000
+// Bounds one unpinned index file (mapping or manifest).
+const WIKIPEDIA_INDEX_MAX_BYTES = 64 * 1024 * 1024
 
 // A deadline belongs to the shared download, not an individual dialog. Closing
 // one consumer must not cancel another consumer's request.
@@ -38,11 +40,10 @@ async function request<T>(read: (signal: AbortSignal) => Promise<T>): Promise<T>
 }
 
 async function jsonFile<T>(path: string, directory = base()): Promise<T> {
-  return request(async signal => {
-    const response = await fetch(directory + path, { signal })
-    if (!response.ok) throw new Error(`Local Wikipedia data unavailable (${response.status})`)
-    return response.json() as Promise<T>
-  })
+  return request(signal => fetchVerifiedJson<T>({ url: directory + path }, {
+    maximumBytes: WIKIPEDIA_INDEX_MAX_BYTES, signal,
+    createError: failure => new Error(failure.kind === 'http' ? `Local Wikipedia data unavailable (${failure.status})` : 'Local Wikipedia data exceeds its size limit'),
+  }))
 }
 
 // Each index loads once; a failed load is retried by the next call.

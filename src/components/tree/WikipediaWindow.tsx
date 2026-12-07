@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
+import { deadlineSignal, raceAbort } from '@dajiaohuang/orbcraft/data/concurrency'
 import { useI18n } from '../../i18n'
 import './WikipediaWindow.css'
 import { loadCatalogueWikipedia, loadWikipediaMapping } from '../../services/wikipedia'
@@ -93,14 +94,10 @@ function WikipediaLinkWindow({ name, catalogueId, atlasId, onClose, onRetry }: {
   useEffect(() => {
     let active = true
     // Closing the window stops waiting; a shard download still in flight is kept for the next one.
+    // After 15 s the wait ends with a TimeoutError, shown as a timeout.
     const controller = new AbortController()
-    const timeout = window.setTimeout(() => {
-      if (!active) return
-      active = false
-      setErrorKind('timeout')
-      setStatus('error')
-    }, 15000)
-    const request = catalogueId ? loadCatalogueWikipedia(catalogueId, controller.signal).then(entry => {
+    const deadline = deadlineSignal(15000, { controller })
+    const request = catalogueId ? loadCatalogueWikipedia(catalogueId, deadline.signal).then(entry => {
       if (!active) return
       if ((entry?.status === 'matched' || entry?.status === 'abstract-pending') && entry.url) {
         const link = wikipediaArticle(entry.url)
@@ -119,7 +116,7 @@ function WikipediaLinkWindow({ name, catalogueId, atlasId, onClose, onRetry }: {
       } else if (entry?.status === 'ambiguous' || entry?.status === 'unresolved') {
         setStatus(entry.status)
       } else setStatus('not-assessed')
-    }) : loadWikipediaMapping().then(mapping => {
+    }) : raceAbort(loadWikipediaMapping(), deadline.signal).then(mapping => {
       if (!active) return
       const entry = mapping.entries[name]
       if (entry?.status === 'matched' && entry.url) {
@@ -136,8 +133,8 @@ function WikipediaLinkWindow({ name, catalogueId, atlasId, onClose, onRetry }: {
       if (!active) return
       setErrorKind(error instanceof Error && error.name === 'TimeoutError' ? 'timeout' : 'network')
       setStatus('error')
-    }).finally(() => { active = false; window.clearTimeout(timeout) })
-    return () => { active = false; window.clearTimeout(timeout); controller.abort() }
+    }).finally(() => { active = false; deadline.clear() })
+    return () => { active = false; deadline.clear(); controller.abort() }
   }, [name, zh, language, catalogueId])
   const mappedArticle = relatedReading?.length === 0 ? article : null
   const displayedStatus = relatedReading?.length ? null : status

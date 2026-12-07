@@ -1,4 +1,5 @@
-import { Admission } from '@dajiaohuang/orbcraft/data/concurrency'
+import { IdleResource } from '@dajiaohuang/orbcraft/data/cache'
+import { Admission, deadlineSignal, raceAbort } from '@dajiaohuang/orbcraft/data/concurrency'
 import type { FossilOccurrence } from '../types'
 import { resolvePeriodInfo } from './geology'
 import { sqlTextAndCode } from '../utils/sqlText'
@@ -28,12 +29,8 @@ export interface LocalSqlOptions {
   signal?: AbortSignal
   timeoutMs?: number
 }
-let runtimePromise: Promise<SqlRuntime> | null = null
-const runtimeInstances = new WeakMap<Promise<SqlRuntime>, SqlRuntime>()
-const cancelledRuntimes = new WeakSet<Promise<SqlRuntime>>()
 // One SQL operation at a time, in call order.
 const operations = new Admission(1)
-let idleTimer: ReturnType<typeof setTimeout> | undefined
 const EMPTY_ROWS: JsonRow[] = []
 
 export function validateReadOnlySql(sql: string): string {
@@ -84,51 +81,45 @@ export function fossilsForSql(records: readonly FossilOccurrence[]): JsonRow[] {
   } })
 }
 
-function runtime(): Promise<SqlRuntime> {
-  if (runtimePromise) return runtimePromise
-  const lease = import('@duckdb/duckdb-wasm').then(async (module) => {
-    const native = import.meta.env.VITE_NATIVE_APP === 'true'
-    const bundle = native ? {
-      mainModule: new URL('sql/duckdb-mvp.wasm', document.baseURI).href,
-      mainWorker: new URL('sql/duckdb-browser-mvp.worker.js', document.baseURI).href,
-      pthreadWorker: undefined,
-    } : await module.selectBundle(module.getJsDelivrBundles())
-    if (cancelledRuntimes.has(lease)) throw new DOMException('SQL cancelled.', 'AbortError')
-    if (!bundle.mainWorker) throw new Error('No compatible DuckDB-Wasm worker is available in this browser.')
-    let source = `importScripts(${JSON.stringify(bundle.mainWorker)});`
-    let nativeModuleUrl: string | undefined
-    if (native) {
-      const responses = await Promise.all([fetch(bundle.mainWorker), fetch(bundle.mainModule)])
-      if (responses.some(response => !response.ok)) throw new Error('Bundled SQL engine is unavailable. Reinstall this application build.')
-      source = await responses[0].text()
-      const wasm = await responses[1].arrayBuffer()
-      if (cancelledRuntimes.has(lease)) throw new DOMException('SQL cancelled.', 'AbortError')
-      // Blob URLs work in both Android HTTPS and iOS capacitor:// workers;
-      // the engine never has to fetch a custom-scheme URL from its own worker.
-      nativeModuleUrl = URL.createObjectURL(new Blob([wasm], { type: 'application/wasm' }))
-    }
-    const workerUrl = URL.createObjectURL(new Blob([source], { type: 'text/javascript' }))
-    const worker = new Worker(workerUrl)
-    const db = new module.AsyncDuckDB(new module.ConsoleLogger(module.LogLevel.WARNING), worker)
-    const engine: SqlRuntime = { db, worker, alive: true }
-    runtimeInstances.set(lease, engine)
-    try {
-      await db.instantiate(nativeModuleUrl ?? bundle.mainModule, bundle.pthreadWorker)
-    } catch (error) {
-      release(engine)
-      throw error
-    } finally {
-      URL.revokeObjectURL(workerUrl)
-      if (nativeModuleUrl) URL.revokeObjectURL(nativeModuleUrl)
-    }
-    return engine
-  }).catch((error) => {
-    if (runtimePromise === lease) runtimePromise = null
+async function createRuntime(): Promise<SqlRuntime> {
+  const module = await import('@duckdb/duckdb-wasm')
+  const native = import.meta.env.VITE_NATIVE_APP === 'true'
+  const bundle = native ? {
+    mainModule: new URL('sql/duckdb-mvp.wasm', document.baseURI).href,
+    mainWorker: new URL('sql/duckdb-browser-mvp.worker.js', document.baseURI).href,
+    pthreadWorker: undefined,
+  } : await module.selectBundle(module.getJsDelivrBundles())
+  if (!bundle.mainWorker) throw new Error('No compatible DuckDB-Wasm worker is available in this browser.')
+  let source = `importScripts(${JSON.stringify(bundle.mainWorker)});`
+  let nativeModuleUrl: string | undefined
+  if (native) {
+    const responses = await Promise.all([fetch(bundle.mainWorker), fetch(bundle.mainModule)])
+    if (responses.some(response => !response.ok)) throw new Error('Bundled SQL engine is unavailable. Reinstall this application build.')
+    source = await responses[0].text()
+    const wasm = await responses[1].arrayBuffer()
+    // Blob URLs work in both Android HTTPS and iOS capacitor:// workers;
+    // the engine never has to fetch a custom-scheme URL from its own worker.
+    nativeModuleUrl = URL.createObjectURL(new Blob([wasm], { type: 'application/wasm' }))
+  }
+  const workerUrl = URL.createObjectURL(new Blob([source], { type: 'text/javascript' }))
+  const worker = new Worker(workerUrl)
+  const db = new module.AsyncDuckDB(new module.ConsoleLogger(module.LogLevel.WARNING), worker)
+  const engine: SqlRuntime = { db, worker, alive: true }
+  try {
+    await db.instantiate(nativeModuleUrl ?? bundle.mainModule, bundle.pthreadWorker)
+  } catch (error) {
+    release(engine)
     throw error
-  })
-  runtimePromise = lease
-  return lease
+  } finally {
+    URL.revokeObjectURL(workerUrl)
+    if (nativeModuleUrl) URL.revokeObjectURL(nativeModuleUrl)
+  }
+  return engine
 }
+
+// The engine is created on first use and its worker terminated after two idle
+// minutes, or at once when a query is cancelled or exceeds its time limit.
+const engines = new IdleResource<SqlRuntime>({ create: createRuntime, dispose: release, idleMs: 120_000 })
 
 async function prepareTables(engine: SqlRuntime, records: readonly FossilOccurrence[], userRows: JsonRow[]) {
   const { db } = engine
@@ -179,10 +170,6 @@ function jsonValue(value: unknown): unknown {
   return value
 }
 
-function serialized<T>(work: () => Promise<T>): Promise<T> {
-  return operations.run(() => work())
-}
-
 function release(engine: SqlRuntime) {
   if (!engine.alive) return
   engine.alive = false
@@ -192,40 +179,27 @@ function release(engine: SqlRuntime) {
 }
 
 function withRuntime<T>(work: (engine: SqlRuntime) => Promise<T>, options: LocalSqlOptions): Promise<T> {
-  return serialized(async () => {
-    options.signal?.throwIfAborted()
-    clearTimeout(idleTimer)
-    const lease = runtime()
-    let interrupted = false
-    let interrupt!: () => void
-    const cancelled = new Promise<never>((_resolve, reject) => {
-      interrupt = () => {
-        interrupted = true
-        cancelledRuntimes.add(lease)
-        const engine = runtimeInstances.get(lease)
-        if (engine) release(engine)
-        if (runtimePromise === lease) runtimePromise = null
-        void lease.then(release, () => undefined)
-        reject(options.signal?.aborted
-          ? new DOMException('SQL cancelled.', 'AbortError')
-          : new Error('SQL exceeded its time limit. The engine was released; run a smaller query.'))
-      }
-    })
-    const timer = setTimeout(interrupt, options.timeoutMs ?? 30_000)
-    options.signal?.addEventListener('abort', interrupt, { once: true })
+  return operations.run(async () => {
+    const deadline = deadlineSignal(options.timeoutMs ?? 30_000, { signal: options.signal })
+    // A stuck DuckDB query cannot be interrupted, so cancellation releases the engine.
+    const interrupt = () => { void engines.dispose() }
+    deadline.signal.addEventListener('abort', interrupt, { once: true })
     try {
-      return await Promise.race([lease.then((engine) => {
-        if (interrupted) throw new DOMException('SQL cancelled.', 'AbortError')
-        return work(engine)
-      }), cancelled])
+      deadline.signal.throwIfAborted()
+      const acquiring = engines.acquire()
+      // A lease granted after cancellation is returned at once; a query stuck in a
+      // terminated engine never settles, so its lease is released on abort, not by it.
+      void acquiring.then(lease => { if (deadline.signal.aborted) lease.release() }, () => undefined)
+      const lease = await raceAbort(acquiring, deadline.signal)
+      try { return await raceAbort(work(lease.value), deadline.signal) } finally { lease.release() }
+    } catch (error) {
+      if (!deadline.signal.aborted) throw error
+      throw options.signal?.aborted
+        ? new DOMException('SQL cancelled.', 'AbortError')
+        : new Error('SQL exceeded its time limit. The engine was released; run a smaller query.')
     } finally {
-      clearTimeout(timer)
-      options.signal?.removeEventListener('abort', interrupt)
-      if (runtimePromise === lease) idleTimer = setTimeout(() => {
-        if (runtimePromise !== lease) return
-        runtimePromise = null
-        void lease.then(release, () => undefined)
-      }, 120_000)
+      deadline.clear()
+      deadline.signal.removeEventListener('abort', interrupt)
     }
   })
 }

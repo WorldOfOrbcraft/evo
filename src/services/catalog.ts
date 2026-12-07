@@ -1,3 +1,4 @@
+import { memoLast } from '@dajiaohuang/orbcraft/data/cache'
 import { getTaxonProfile, hasPublishedRange, taxonProfiles } from './catalogProfiles'
 export { getTaxonProfile, hasPublishedRange, taxonProfiles } from './catalogProfiles'
 import eventsData from '../../data/events.json'
@@ -47,22 +48,22 @@ export const places = placesData as PlaceRecord[]
 export const perissodactylCalibrations = perissodactylCalibrationsData.estimates as DivergenceEstimate[]
 export const mediaAssets = mediaData as MediaAsset[]
 
-const taxonById = new Map(taxonProfiles.map((profile) => [profile.id, profile]))
-const eventById = new Map(evolutionEvents.map((event) => [event.id, event]))
-const storyById = new Map(evolutionStories.map((story) => [story.id, story]))
-const referenceById = new Map(references.map((reference) => [reference.id, reference]))
+// Lookup indexes are built on first use and kept for the session.
+const eventById = memoLast(() => new Map(evolutionEvents.map((event) => [event.id, event])))
+const storyById = memoLast(() => new Map(evolutionStories.map((story) => [story.id, story])))
+const referenceById = memoLast(() => new Map(references.map((reference) => [reference.id, reference])))
 
 export function getEvolutionEvent(id: string | null): EvolutionEvent | null {
-  return id ? eventById.get(id) ?? null : null
+  return id ? eventById().get(id) ?? null : null
 }
 
 export function getEvolutionStory(id: string | null): EvolutionStory | null {
-  return id ? storyById.get(id) ?? null : null
+  return id ? storyById().get(id) ?? null : null
 }
 
 export function getReferences(ids: string[]): ReferenceRecord[] {
   return ids.flatMap((id) => {
-    const reference = referenceById.get(id)
+    const reference = referenceById().get(id)
     return reference ? [reference] : []
   })
 }
@@ -77,28 +78,31 @@ function flattenTree(node: TreeNode, output: TreeNode[] = []): TreeNode[] {
   return output
 }
 
-const treeNodes = flattenTree(treeData as TreeNode)
+const treeNodes = memoLast(() => flattenTree(treeData as TreeNode))
 
 const phylogenyRoot = perissodactylHypothesisData.root as TreeNode
-const phylogenyParent = new Map<string, string | null>()
-function indexPhylogeny(node: TreeNode, parentId: string | null = null): void {
-  phylogenyParent.set(node.id, parentId)
-  for (const child of node.children ?? []) indexPhylogeny(child, node.id)
-}
-indexPhylogeny(phylogenyRoot)
+const phylogenyParent = memoLast(() => {
+  const parents = new Map<string, string | null>()
+  const index = (node: TreeNode, parentId: string | null = null): void => {
+    parents.set(node.id, parentId)
+    for (const child of node.children ?? []) index(child, node.id)
+  }
+  index(phylogenyRoot)
+  return parents
+})
 
 function isAncestorOrSelf(ancestorId: string, nodeId: string): boolean {
   let cursor: string | null | undefined = nodeId
   while (cursor) {
     if (cursor === ancestorId) return true
-    cursor = phylogenyParent.get(cursor)
+    cursor = phylogenyParent().get(cursor)
   }
   return false
 }
 
 export function getCalibrationsForTaxon(profileId: string): DivergenceEstimate[] {
   const profile = getTaxonProfile(profileId)
-  if (!profile?.treeNodeId || !phylogenyParent.has(profile.treeNodeId)) return []
+  if (!profile?.treeNodeId || !phylogenyParent().has(profile.treeNodeId)) return []
   if (profileId === 'perissodactyla') return perissodactylCalibrations
   const treeNodeId = profile.treeNodeId
   return perissodactylCalibrations.filter((estimate) => (
@@ -129,19 +133,19 @@ function searchEntry(keywords: string) {
   return { keywords, normalized: searchable(keywords) }
 }
 
-const taxonSearchIndex = new Map(taxonProfiles.map(profile => [profile.id, searchEntry([
+const taxonSearchIndex = memoLast(() => new Map(taxonProfiles.map(profile => [profile.id, searchEntry([
   profile.commonNameZh, profile.scientificName, profile.commonName, profile.rank, profile.parentName,
   ...profile.traits, ...(profile.traitsZh ?? []), profile.overview, profile.overviewZh ?? '',
   profile.evidenceSummary, profile.evidenceSummaryZh ?? '', readerKeywords(profile.readerSections),
-].join(' '))]))
-const eventSearchIndex = new Map(evolutionEvents.map(event => [event.id, searchEntry([
+].join(' '))])))
+const eventSearchIndex = memoLast(() => new Map(evolutionEvents.map(event => [event.id, searchEntry([
   event.titleZh, event.title, event.category, ...event.clades, ...event.regions,
   event.summary, event.summaryZh ?? '', readerKeywords(event.readerSections),
-].join(' '))]))
-const storySearchIndex = new Map(evolutionStories.map(story => [story.id, searchEntry([
+].join(' '))])))
+const storySearchIndex = memoLast(() => new Map(evolutionStories.map(story => [story.id, searchEntry([
   story.titleZh, story.title, story.dek, story.dekZh ?? '',
   ...story.steps.map(step => `${step.title} ${step.titleZh ?? ''} ${step.text} ${step.textZh ?? ''}`),
-].join(' '))]))
+].join(' '))])))
 
 export function searchCatalog(rawQuery: string, limit = 16): SearchResult[] {
   const query = searchable(rawQuery.trim())
@@ -164,7 +168,7 @@ export function searchCatalog(rawQuery: string, limit = 16): SearchResult[] {
   const candidates: Array<SearchResult & { score: number }> = []
 
   for (const profile of taxonProfiles) {
-    const { keywords, normalized } = taxonSearchIndex.get(profile.id)!
+    const { keywords, normalized } = taxonSearchIndex().get(profile.id)!
     const resultScore = score(normalized, query)
     if (resultScore > 0) candidates.push({
       id: profile.id,
@@ -180,7 +184,7 @@ export function searchCatalog(rawQuery: string, limit = 16): SearchResult[] {
   }
 
   for (const event of evolutionEvents) {
-    const { keywords, normalized } = eventSearchIndex.get(event.id)!
+    const { keywords, normalized } = eventSearchIndex().get(event.id)!
     const resultScore = score(normalized, query)
     if (resultScore > 0) candidates.push({
       id: event.id,
@@ -196,7 +200,7 @@ export function searchCatalog(rawQuery: string, limit = 16): SearchResult[] {
   }
 
   for (const story of evolutionStories) {
-    const { keywords, normalized } = storySearchIndex.get(story.id)!
+    const { keywords, normalized } = storySearchIndex().get(story.id)!
     const resultScore = score(normalized, query)
     if (resultScore > 0) candidates.push({
       id: story.id,
@@ -211,8 +215,8 @@ export function searchCatalog(rawQuery: string, limit = 16): SearchResult[] {
     })
   }
 
-  for (const node of treeNodes) {
-    if (taxonById.has(node.id)) continue
+  for (const node of treeNodes()) {
+    if (getTaxonProfile(node.id)) continue
     const keywords = `${node.name} ${node.commonName ?? ''} ${node.commonNameZh ?? ''}`
     const resultScore = score(searchable(keywords), query)
     if (resultScore > 0) candidates.push({

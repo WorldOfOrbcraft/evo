@@ -20,7 +20,9 @@ export function hostedApplicationData(root) {
       if (!id.startsWith(prefix)) return
       const [format, path] = id.slice(prefix.length, -3).split(':')
       const url = JSON.stringify('/evo/application-data/' + path)
-      return `const response = await fetch(${url}); if (!response.ok) throw new Error(${url} + ': HTTP ' + response.status); export default await response.${format}();`
+      // Documents are stored as at most 4 MiB of gzip; the limit only stops a runaway body.
+      const read = `await fetchVerified({ url: ${url} }, { maximumBytes: 256 * 1024 * 1024, createError: failure => new Error(${url} + (failure.kind === 'http' ? ': HTTP ' + failure.status : ': response exceeds its size limit')) })`
+      return `import { fetchVerified, parseVerifiedJson } from '@dajiaohuang/orbcraft/data/verified'; const bytes = ${read}; export default ${format === 'json' ? 'parseVerifiedJson(bytes)' : 'new TextDecoder().decode(bytes)'};`
     },
   }
 }

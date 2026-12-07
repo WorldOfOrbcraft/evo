@@ -13,6 +13,7 @@ import { periods, timeScaleUnits } from '../../services/geology'
 import { buildRouteHash, explorationShareUrl, getFiniteRouteNumber } from '../../utils/routing'
 import { searchReturnHash } from '../../utils/searchMapNavigation'
 import { MAX_MAP_ZOOM, MIN_MAP_ZOOM } from '../../constants'
+import { Generation } from '@dajiaohuang/orbcraft/render/worker'
 import { loadPackageForEntity } from '../../data-client/staticDataClient'
 import { useI18n } from '../../i18n'
 import { localizedProfileText } from '../../i18n/profileText'
@@ -119,7 +120,7 @@ export function ExplorerWorkspace({ params, syncRoute = true }: ExplorerWorkspac
     }
   }, [requestedMapNode])
   const [treeFocus, setTreeFocus] = useState<TreeFocusRequest | null>(null)
-  const focusSequence = useRef(0)
+  const focusSequence = useRef(new Generation())
   const [visitedViews, setVisitedViews] = useState(() => new Set<ExplorerView>([initialView]))
   if (!visitedViews.has(view)) setVisitedViews(new Set([...visitedViews, view]))
   const requestedDataset = initialRoute.params.get('dataset')
@@ -223,7 +224,7 @@ export function ExplorerWorkspace({ params, syncRoute = true }: ExplorerWorkspac
     if (requestedTreeMode && TREE_MODES.has(requestedTreeMode)) setTreeMode(requestedTreeMode)
     const taxon = params.get('taxon')
     const focusedNodeId = params.get('focus') ?? (routeView === 'tree' ? taxon : null)
-    if (focusedNodeId) setTreeFocus({ nodeId: focusedNodeId, sequence: ++focusSequence.current })
+    if (focusedNodeId) setTreeFocus({ nodeId: focusedNodeId, sequence: focusSequence.current.bump() })
     if (!taxon && params.has('dataset')) void selectSubject({ nodeId: null })
     if (taxon && (!isPagesPreview || isPreviewTaxonAllowed(taxon))) {
       const node = nodes.find((candidate) => candidate.id === taxon)
@@ -308,14 +309,14 @@ export function ExplorerWorkspace({ params, syncRoute = true }: ExplorerWorkspac
     if (!node) return
     setTreeMode(mode)
     // Locating a local branch moves the tree camera, while the article keeps its subject.
-    setTreeFocus({ nodeId, sequence: ++focusSequence.current })
+    setTreeFocus({ nodeId, sequence: focusSequence.current.bump() })
     setView('tree')
     setMobilePanel(null)
   }
   const toggleMainView = () => {
     if (view === 'tree') { setView('map'); return }
     if (selectedNodeId) {
-      setTreeFocus({ nodeId: selectedNodeId, sequence: ++focusSequence.current })
+      setTreeFocus({ nodeId: selectedNodeId, sequence: focusSequence.current.bump() })
     }
     setView('tree')
   }

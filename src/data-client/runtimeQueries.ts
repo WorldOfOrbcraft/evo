@@ -1,3 +1,4 @@
+import { memoLast } from '@dajiaohuang/orbcraft/data/cache'
 import type { VerificationFailure } from '@dajiaohuang/orbcraft/data/verified'
 import type { CatalogueRecord, RuntimeSearchEntry } from './types'
 
@@ -31,30 +32,29 @@ export function compareCatalogueRecords(left: CatalogueRecord, right: CatalogueR
 
 /** Owned by the worker in browsers; the same evaluator serves the fallback. */
 export function createRuntimeRowIndex(data: unknown[]) {
-  let content: { row: RuntimeSearchEntry; terms: string[] }[] | undefined
-  let catalogue: CatalogueRecord[] | undefined
-  let ids: Map<string, unknown> | undefined
+  // Each index is built on the first query of its kind.
+  const ids = memoLast(() => new Map(data.map((row) => [(row as { id: string }).id, row])))
+  const catalogue = memoLast(() => [...data as CatalogueRecord[]].sort(compareCatalogueRecords))
+  const content = memoLast(() => (data as RuntimeSearchEntry[]).map((row) => ({ row, terms: [row.title, row.titleEn, row.titleZh, ...row.terms]
+    .filter((value) => value !== null && value !== undefined).map((value) => String(value).toLocaleLowerCase()) })))
   return (query: RuntimeRowQuery): RuntimeRowResult<unknown> => {
     if (query.kind === 'ids') {
-      ids ??= new Map(data.map((row) => [(row as { id: string }).id, row]))
-      const records = query.ids.flatMap((id) => ids!.has(id) ? [ids!.get(id)] : [])
+      const byId = ids()
+      const records = query.ids.flatMap((id) => byId.has(id) ? [byId.get(id)] : [])
       return { records, totalMatches: records.length }
     }
     if (query.kind === 'catalogue') {
-      catalogue ??= [...data as CatalogueRecord[]].sort(compareCatalogueRecords)
-      const matches = catalogue.filter((row) => row.normalizedName.startsWith(query.text))
+      const matches = catalogue().filter((row) => row.normalizedName.startsWith(query.text))
       // Preserve the existing exact-name ambiguity contract, including all
       // homonyms when the exact set exceeds the normal preview size.
       const exact = matches.filter((row) => row.normalizedName === query.text)
       const records = [...new Set([...matches.slice(0, query.limit), ...exact])]
       return { records, totalMatches: matches.length }
     }
-    content ??= (data as RuntimeSearchEntry[]).map((row) => ({ row, terms: [row.title, row.titleEn, row.titleZh, ...row.terms]
-      .filter((value) => value !== null && value !== undefined).map((value) => String(value).toLocaleLowerCase()) }))
     const seen = new Set<string>()
     const records: RuntimeSearchEntry[] = []
     let totalMatches = 0
-    for (const { row, terms } of content) {
+    for (const { row, terms } of content()) {
       const key = `${row.kind}:${row.id}`
       if (seen.has(key) || !terms.some((term) => term.includes(query.text))) continue
       seen.add(key)

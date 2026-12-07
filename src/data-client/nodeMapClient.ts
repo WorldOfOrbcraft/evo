@@ -64,9 +64,10 @@ async function loadMembers(manifest: NodeMapManifest, nodeId?: string): Promise<
 }
 
 // Loaded once; a failed load is retried by the next call.
-export const loadNodeMapManifest = lazyOnce((): Promise<NodeMapManifest> => fetch(`${root}manifest.json`, { cache: 'no-cache' }).then(async response => {
-  if (!response.ok) throw new Error(`Node map manifest: HTTP ${response.status}`)
-  const value = await response.json() as NodeMapManifest
+export const loadNodeMapManifest = lazyOnce((): Promise<NodeMapManifest> => fetchVerifiedJson<NodeMapManifest>({ url: `${root}manifest.json` }, {
+  maximumBytes: NODE_MAP_FILE_MAX_BYTES, init: { cache: 'no-cache' },
+  createError: failure => new Error(failure.kind === 'http' ? `Node map manifest: HTTP ${failure.status}` : 'Node map manifest exceeds its size limit'),
+}).then(value => {
   if (value.schemaVersion !== 1 || !value.revision || !value.treeRevision || !value.modelRevision
     || !value.referenceFrame || !Number.isInteger(value.anchorPlateId)
     || !Array.isArray(value.nodes) || !Array.isArray(value.frames)

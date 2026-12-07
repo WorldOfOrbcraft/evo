@@ -1,6 +1,6 @@
 import { ByteCache } from '@dajiaohuang/orbcraft/data/cache'
 import { lazyOnce } from '@dajiaohuang/orbcraft/data/concurrency'
-import { fetchVerified, isSha256Hex, parseVerifiedJson } from '@dajiaohuang/orbcraft/data/verified'
+import { fetchVerified, fetchVerifiedJson, isSha256Hex, parseVerifiedJson } from '@dajiaohuang/orbcraft/data/verified'
 import { prefixShardKey } from '@dajiaohuang/orbcraft/data/shards'
 import type { BackendNameSearchRecord } from './backendClient'
 import { loadCatalogueManifest, normalizeCatalogueQuery } from './staticDataClient'
@@ -28,10 +28,12 @@ const searchCancelled = () => new DOMException('Search cancelled', 'AbortError')
 
 // Loaded once; a failed load is retried by the next search.
 const manifest = lazyOnce(async (): Promise<HigherManifest | null> => {
-  const response = await fetch(`${base()}manifest.json`)
-  if (response.status === 404) return null
-  if (!response.ok) throw new Error(`Higher taxon search index unavailable (${response.status})`)
-  const value = await response.json() as HigherManifest
+  const value = await fetchVerifiedJson<HigherManifest>({ url: `${base()}manifest.json` }, {
+    maximumBytes: 16 * 1024 * 1024,
+    createError: failure => Object.assign(new Error(failure.kind === 'http' ? `Higher taxon search index unavailable (${failure.status})` : 'Higher taxon search index exceeds its size limit'),
+      { missing: failure.kind === 'http' && failure.status === 404 }),
+  }).catch((error: unknown) => { if ((error as { missing?: boolean }).missing) return null; throw error })
+  if (!value) return null
   if (value.schemaVersion !== 1 || value.releaseAlias !== 'COL26.8' || !value.files) throw new Error('Wrong higher taxon search release')
   return value
 })

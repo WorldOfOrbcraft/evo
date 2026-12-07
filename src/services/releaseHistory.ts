@@ -1,3 +1,6 @@
+import { fetchVerifiedJson } from '@dajiaohuang/orbcraft/data/verified'
+import { RUNTIME_FILE_MAX_BYTES } from '../data-client/runtimeQueries'
+
 export interface RetainedRelease {
   datasetVersion: string
   releaseBase: string
@@ -78,9 +81,10 @@ function validFileIndex(value: unknown): value is ReleaseFileIndex {
 }
 
 async function fetchJson<T>(path: string, guard: (value: unknown) => value is T): Promise<T> {
-  const response = await fetch(`${import.meta.env.BASE_URL}data/${path}`, { cache: 'no-store' })
-  if (!response.ok) throw new Error(`Release artifact request failed (${response.status})`)
-  const value: unknown = await response.json()
+  const value = await fetchVerifiedJson<unknown>({ url: `${import.meta.env.BASE_URL}data/${path}` }, {
+    maximumBytes: RUNTIME_FILE_MAX_BYTES, init: { cache: 'no-store' },
+    createError: failure => new Error(failure.kind === 'http' ? `Release artifact request failed (${failure.status})` : 'Release artifact exceeds its size limit'),
+  })
   if (!guard(value)) throw new Error('Release artifact has an unsupported structure')
   return value
 }

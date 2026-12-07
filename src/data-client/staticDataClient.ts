@@ -1,7 +1,8 @@
+import { BOOTSTRAP_CACHE } from '../config/cacheNames'
 import { ByteCache, CacheGroup, type ByteCacheKey } from '@dajiaohuang/orbcraft/data/cache'
 import { networkFirst } from '@dajiaohuang/orbcraft/data/persistent'
 import { compareCodeUnits, findRangeShard, hashShardPrefix, nearestIndex, prefixShardKey } from '@dajiaohuang/orbcraft/data/shards'
-import { fetchVerifiedJson } from '@dajiaohuang/orbcraft/data/verified'
+import { fetchVerifiedJson, parseVerifiedJson, verifyResponse } from '@dajiaohuang/orbcraft/data/verified'
 import { WorkerRpc } from '@dajiaohuang/orbcraft/render/worker'
 import { compareCatalogueRecords, createRuntimeRowIndex, RUNTIME_FILE_MAX_BYTES, runtimeDataError, type RuntimeRowQuery, type RuntimeRowResult } from './runtimeQueries'
 import { isPbdbTaxonId, pbdbClassificationId } from '../utils/pbdbIdentity.mjs'
@@ -43,8 +44,6 @@ const configuredDataRoot = import.meta.env.VITE_DATA_ROOT as string | undefined
 const dataRoot = configuredDataRoot
   ? `${configuredDataRoot.replace(/\/+$/, '')}/`
   : `${import.meta.env.BASE_URL}data/`.replace(/\/+/g, '/')
-// The service worker's stable cache of startup pointers (see vite.config.ts).
-export const BOOTSTRAP_CACHE = 'evo-bootstrap-v2'
 const runtimeCacheCleared = () => new DOMException('Runtime cache was cleared', 'AbortError')
 // Every in-memory cache of runtime data. Clearing the group bumps its
 // generation, aborts its signal (failing every worker request in flight) and
@@ -92,6 +91,12 @@ function fileKey(file: RuntimeFile, part = file.mediaType ?? ''): ByteCacheKey {
 function dataUrl(relativeUrl: string): string {
   if (/^https?:\/\//.test(relativeUrl)) return relativeUrl
   return `${dataRoot}${relativeUrl.replace(/^\/+/, '')}`
+}
+
+// Bootstrap pointers are small; the shared runtime limit still bounds a runaway body.
+async function readBootstrapJson<T>(response: Response): Promise<T> {
+  const { decoded } = await verifyResponse(response, {}, { maximumBytes: RUNTIME_FILE_MAX_BYTES })
+  return parseVerifiedJson<T>(decoded)
 }
 
 // A complete-atlas download keeps bootstrap files in Cache Storage for native/offline startup.
@@ -169,7 +174,7 @@ export function loadCurrentManifest(): Promise<CurrentRuntimeManifest> {
 
 async function loadBootstrapJson<T>(relativeUrl: string, validate?: (data: T) => void): Promise<T> {
   const generation = runtimeCaches.generation
-  return await jsonCaches.json.get({ resource: relativeUrl, version: 'bootstrap', part: '' }, () => fetchBootstrapResponse(relativeUrl).then(response => response.json()).then((data: T) => {
+  return await jsonCaches.json.get({ resource: relativeUrl, version: 'bootstrap', part: '' }, () => fetchBootstrapResponse(relativeUrl).then(readBootstrapJson<T>).then((data) => {
     if (!runtimeCaches.isCurrent(generation)) throw runtimeCacheCleared()
     validate?.(data)
     return data

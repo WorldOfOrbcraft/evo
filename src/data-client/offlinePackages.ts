@@ -1,13 +1,11 @@
 import { mapBounded } from '@dajiaohuang/orbcraft/data/concurrency'
-import { cacheVerified, pruneCacheStorage } from '@dajiaohuang/orbcraft/data/persistent'
+import { cacheStorageAvailable, cacheVerified, pruneCacheStorage } from '@dajiaohuang/orbcraft/data/persistent'
 import { isSha256Hex, safeRelativePath, verifyResponse } from '@dajiaohuang/orbcraft/data/verified'
 import { RUNTIME_FILE_MAX_BYTES } from './runtimeQueries'
-import { BOOTSTRAP_CACHE, clearRuntimeMemoryCache, loadCatalogueManifest, loadCatalogueResourcePackManifest, loadCurrentManifest, loadCurrentReleaseFiles, loadPackageManifest, loadPackageRegistry, runtimeDataUrl } from './staticDataClient'
+import { BOOTSTRAP_CACHE, OFFLINE_CACHE_PREFIX, RUNTIME_CACHE_PREFIX } from '../config/cacheNames'
+import { clearRuntimeMemoryCache, loadCatalogueManifest, loadCatalogueResourcePackManifest, loadCurrentManifest, loadCurrentReleaseFiles, loadPackageManifest, loadPackageRegistry, runtimeDataUrl } from './staticDataClient'
 import type { RuntimeFile, RuntimeReleaseFile } from './types'
 
-// Versioned Cache Storage names, shared with public/cache-lifecycle.js and vite.config.ts.
-const OFFLINE_CACHE_PREFIX = 'evo-explicit-offline-packages-'
-const RUNTIME_CACHE_PREFIX = 'evo-runtime-data-'
 
 function nomenclatureFiles(collection: import('./types').RuntimePackageNomenclatureCollection) {
   return [
@@ -45,20 +43,11 @@ async function cacheFile(cache: Cache, file: RuntimeFile, signal?: AbortSignal):
     signal,
     init: { cache: 'reload' },
     verify: (response, verifySignal) => verifyOfflineResponse(response, file, verifySignal),
-    // Report a failed download with the release-relative path, as before.
-    fetch: async (input, init) => {
-      const response = await fetch(input, init)
-      if (!response.ok) {
-        await response.body?.cancel().catch(() => undefined)
-        throw new Error(`Unable to save ${file.url} (${response.status})`)
-      }
-      return response
-    },
   })
 }
 
 async function cacheFiles(cacheName: string, files: RuntimeFile[], onProgress?: (completed: number, total: number) => void): Promise<void> {
-  if (!('caches' in window)) throw new Error('Offline package storage is unavailable in this browser')
+  if (!cacheStorageAvailable()) throw new Error('Offline package storage is unavailable in this browser')
   const cache = await caches.open(cacheName)
   let completed = 0
   const unique = [...new Map(files.map(file => [file.url, file])).values()]
@@ -147,21 +136,10 @@ export async function getCompleteAtlasOfflinePlan(): Promise<CompleteAtlasOfflin
 export async function saveCompleteAtlasOffline(
   onProgress?: (progress: OfflineDownloadProgress) => void,
 ): Promise<CompleteAtlasOfflinePlan> {
-  if (!('caches' in window)) throw new Error('Offline package storage is unavailable in this browser')
+  if (!cacheStorageAvailable()) throw new Error('Offline package storage is unavailable in this browser')
   await navigator.storage?.persist?.().catch(() => false)
   const { plan, files } = await completeAtlasFiles()
   const cache = await caches.open(`${OFFLINE_CACHE_PREFIX}${plan.datasetVersion}`)
-  const bootstrap = new Map<string, Response>()
-  for (const relativeUrl of ['current.json', 'releases.json', `releases/${plan.datasetVersion}/release-files.json`]) {
-    const url = runtimeDataUrl(relativeUrl)
-    const response = await fetch(url, { cache: 'no-store' })
-    if (!response.ok) throw new Error(`Unable to save ${url} (${response.status})`)
-    const value = await response.clone().json() as { datasetVersion?: string; releaseBase?: string; releases?: Array<{ datasetVersion: string }> }
-    if (relativeUrl === 'releases.json'
-      ? !value.releases?.some(release => release.datasetVersion === plan.datasetVersion)
-      : value.datasetVersion !== plan.datasetVersion) throw new Error('Offline bootstrap changed during download; retry with the current release')
-    bootstrap.set(url, response)
-  }
   let completedFiles = 0
   let completedBytes = 0
   // Wait for siblings to stop before reporting failure; no background writes or
@@ -173,11 +151,23 @@ export async function saveCompleteAtlasOffline(
     completedBytes += file.bytes
     onProgress?.({ ...plan, completedFiles, completedBytes })
   }, undefined, { waitForRunning: true })
-  // Publish startup pointers only after the advertised content was verified.
+  // Publish startup pointers only after the advertised content was verified, and
+  // only when they still name this release; current.json is written last.
   // Match the service worker's stable bootstrap cache. Retained package caches
   // can contain older pointers and must not shadow the newly verified release.
   const bootstrapCache = await caches.open(BOOTSTRAP_CACHE)
-  for (const [url, response] of [...bootstrap.entries()].reverse()) await bootstrapCache.put(url, response)
+  for (const relativeUrl of [`releases/${plan.datasetVersion}/release-files.json`, 'releases.json', 'current.json']) {
+    await cacheVerified(bootstrapCache, runtimeDataUrl(relativeUrl), {
+      init: { cache: 'no-store' },
+      verify: async (response) => {
+        const value = await response.clone().json() as { datasetVersion?: string; releases?: Array<{ datasetVersion: string }> }
+        if (relativeUrl === 'releases.json'
+          ? !value.releases?.some(release => release.datasetVersion === plan.datasetVersion)
+          : value.datasetVersion !== plan.datasetVersion) throw new Error('Offline bootstrap changed during download; retry with the current release')
+        return response
+      },
+    })
+  }
   return plan
 }
 

@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { Generation } from '@dajiaohuang/orbcraft/render/worker'
 import { loadCatalogueKnowledge, loadCatalogueManifest, loadCurrentManifest } from '../../data-client/staticDataClient'
 import type { CatalogueKnowledgeProfile } from '../../data-client/types'
 import { ReaderInlineText } from '../reading/ReaderInlineText'
@@ -9,16 +10,18 @@ export function CatalogueChildPreview({ id, release, datasetVersion, name, autho
   const language = zh ? 'zh' : 'en'
   const key = `${datasetVersion ?? ''}:${release}:${id}`
   const [result, setResult] = useState<{ key: string; state: 'loading' | 'ready' | 'error'; profile?: CatalogueKnowledgeProfile }>({ key, state: 'ready' })
-  const request = useRef<{ key: string; state: 'idle' | 'loading' | 'ready' | 'error'; generation: number }>({ key, state: 'idle', generation: 0 })
+  const request = useRef<{ key: string; state: 'idle' | 'loading' | 'ready' | 'error' }>({ key, state: 'idle' })
+  const requests = useRef(new Generation())
   useEffect(() => {
-    request.current = { key, state: 'idle', generation: request.current.generation + 1 }
-    return () => { request.current.generation++; request.current.state = 'ready' }
+    requests.current.bump()
+    request.current = { key, state: 'idle' }
+    return () => { requests.current.bump(); request.current.state = 'ready' }
   }, [key])
   const load = (retry = false) => {
     const current = request.current
     if (current.key !== key || current.state === 'loading' || current.state === 'ready' || (current.state === 'error' && !retry)) return
     current.state = 'loading'
-    const generation = current.generation
+    const generation = requests.current.current
     setResult({ key, state: 'loading' })
     void (async () => {
       if (datasetVersion !== undefined) {
@@ -31,10 +34,10 @@ export function CatalogueChildPreview({ id, release, datasetVersion, name, autho
       if (record && (record.colId !== id || record.releaseAlias !== release || (record.profile && record.profile.colId !== id))) throw new Error('Preview identity or release mismatch')
       return record?.profile
     })().then(profile => {
-      if (request.current.key !== key || request.current.generation !== generation) return
+      if (request.current.key !== key || !requests.current.isCurrent(generation)) return
       request.current.state = 'ready'; setResult({ key, state: 'ready', profile })
     }).catch(() => {
-      if (request.current.key !== key || request.current.generation !== generation) return
+      if (request.current.key !== key || !requests.current.isCurrent(generation)) return
       request.current.state = 'error'; setResult({ key, state: 'error' })
     })
   }

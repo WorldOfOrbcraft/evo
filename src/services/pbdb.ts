@@ -1,20 +1,22 @@
 import { ByteCache } from '@dajiaohuang/orbcraft/data/cache'
+import { fetchVerifiedJson } from '@dajiaohuang/orbcraft/data/verified'
 import { RateLimiter } from './rateLimiter'
 import { CACHE_TTL, PBDB_BASE_URL, MIN_REQUEST_GAP_MS, MAX_QUEUED_REQUESTS } from '../constants'
 import type { GeoInterval, FossilOccurrence, TaxonInfo } from '../types'
 
 const CACHE_LIMIT = 200
+// Bounds one PBDB response; large occurrence lists stay far below it.
+const PBDB_RESPONSE_MAX_BYTES = 128 * 1024 * 1024
 // Responses expire after their TTL; the least recently used one is evicted
 // first. Concurrent reads of one key share a single rate-limited request.
 const cache = ByteCache.count<unknown, string>(CACHE_LIMIT)
 const limiter = new RateLimiter(MIN_REQUEST_GAP_MS, MAX_QUEUED_REQUESTS)
 
 async function fetchJSON<T>(url: string, cacheKey: string, ttl: number): Promise<T> {
-  return await cache.get(cacheKey, () => limiter.enqueue(async () => {
-    const res = await fetch(url)
-    if (!res.ok) throw new Error(`PBDB HTTP ${res.status}: ${url}`)
-    return res.json()
-  }), { maxAgeMs: ttl }) as T
+  return await cache.get(cacheKey, () => limiter.enqueue(() => fetchVerifiedJson<T>({ url }, {
+    maximumBytes: PBDB_RESPONSE_MAX_BYTES,
+    createError: failure => new Error(failure.kind === 'http' ? `PBDB HTTP ${failure.status}: ${url}` : `PBDB response exceeds ${PBDB_RESPONSE_MAX_BYTES} bytes: ${url}`),
+  })), { maxAgeMs: ttl }) as T
 }
 
 function buildUrl(path: string, params: Record<string, string | number>): string {

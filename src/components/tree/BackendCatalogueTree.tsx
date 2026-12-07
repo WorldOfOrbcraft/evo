@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { Generation } from '@dajiaohuang/orbcraft/render/worker'
+import { abortableDelay } from '@dajiaohuang/orbcraft/data/concurrency'
+import { Generation, KeyedGenerations } from '@dajiaohuang/orbcraft/render/worker'
 import {
   loadBackendCatalogueChildren,
   loadBackendCataloguePath,
@@ -105,7 +106,7 @@ export function BackendCatalogueTree({ onExit, source = 'backend' }: { onExit?: 
   const [selectedId, setSelectedId] = useState<string | null>(null)
   const [scrollTop, setScrollTop] = useState(0)
   const [viewportHeight, setViewportHeight] = useState(520)
-  const requestGeneration = useRef(new Map<string, number>())
+  const requestGeneration = useRef(new KeyedGenerations<string>())
   const pathRequests = useRef(new Generation())
   const pathRequestTarget = useRef<string | null>(null)
 
@@ -142,8 +143,7 @@ export function BackendCatalogueTree({ onExit, source = 'backend' }: { onExit?: 
   }, [status])
 
   const loadPage = useCallback((parentId: string, cursor?: string) => {
-    const generation = (requestGeneration.current.get(parentId) ?? 0) + 1
-    requestGeneration.current.set(parentId, generation)
+    const generation = requestGeneration.current.bump(parentId)
     setChildren((current) => {
       const next = new Map(current)
       const previous = next.get(parentId)
@@ -152,7 +152,7 @@ export function BackendCatalogueTree({ onExit, source = 'backend' }: { onExit?: 
     })
     const load = source === 'static' ? loadStaticTreeChildren : loadBackendCatalogueChildren
     void load(parentId, { cursor, limit: CHILD_PAGE_LIMIT }).then((page) => {
-      if (requestGeneration.current.get(parentId) !== generation) return
+      if (!requestGeneration.current.isCurrent(parentId, generation)) return
       setChildren((current) => {
         const next = new Map(current)
         const previous = next.get(parentId)
@@ -161,7 +161,7 @@ export function BackendCatalogueTree({ onExit, source = 'backend' }: { onExit?: 
         return next
       })
     }).catch((error: unknown) => {
-      if (requestGeneration.current.get(parentId) !== generation) return
+      if (!requestGeneration.current.isCurrent(parentId, generation)) return
       setChildren((current) => {
         const next = new Map(current)
         const previous = next.get(parentId)
@@ -191,7 +191,7 @@ export function BackendCatalogueTree({ onExit, source = 'backend' }: { onExit?: 
       return next
     })
     if (isExpanded) {
-      requestGeneration.current.set(node.id, (requestGeneration.current.get(node.id) ?? 0) + 1)
+      requestGeneration.current.bump(node.id)
       setChildren((current) => {
         const next = new Map(current)
         forgetDescendants(node.id, next)
@@ -205,21 +205,20 @@ export function BackendCatalogueTree({ onExit, source = 'backend' }: { onExit?: 
   useEffect(() => {
     const normalized = query.trim()
     if (normalized.length < (source === 'static' ? 1 : 3)) return
+    // Debounced: a newer query aborts the wait and the search it started.
     const controller = new AbortController()
-    const timer = window.setTimeout(() => {
+    const { signal } = controller
+    void abortableDelay(220, signal).then(() => {
       setSearchStatus('loading')
       const search = source === 'static' ? searchStaticTree : searchBackendNames
-      void search(normalized, { limit: 24, signal: controller.signal }).then((response) => {
-        if (!controller.signal.aborted) {
+      void search(normalized, { limit: 24, signal }).then((response) => {
+        if (!signal.aborted) {
           setSearchResults(response.records.filter((record) => record.kind === 'catalogue-name'))
           setSearchStatus('ready')
         }
-      }).catch(() => { if (!controller.signal.aborted) setSearchStatus('error') })
-    }, 220)
-    return () => {
-      window.clearTimeout(timer)
-      controller.abort()
-    }
+      }).catch(() => { if (!signal.aborted) setSearchStatus('error') })
+    }, () => undefined)
+    return () => controller.abort()
   }, [query, source])
 
   const revealSearchResult = useCallback((record: BackendNameSearchRecord) => {
