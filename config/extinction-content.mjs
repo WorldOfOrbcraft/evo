@@ -203,8 +203,8 @@ event('kellwasser-extinction', 'Late Devonian mass extinction (Kellwasser)', '�
   ],
   measures: [
     marineGenera(35),
-    measure('duration', 'Upper Kellwasser black shale, Steinbruch Schmidt', 'Steinbruch Schmidt 剖面的上凯尔瓦瑟黑色页岩', 'ka', 'duration', { value: 90, low: 84, high: 97 }, 'Nonparametric age–depth model; mean and interquartile range'),
-    measure('phase-gap', 'Top of Lower to base of Upper Kellwasser, Steinbruch Schmidt', 'Steinbruch Schmidt 剖面下凯尔瓦瑟顶部到上凯尔瓦瑟底部', 'ka', 'duration', { value: 513, low: 489, high: 542 }, 'Nonparametric age–depth model; median and interquartile range'),
+    measure('duration', 'Upper Kellwasser black shale, Steinbruch Schmidt', 'Steinbruch Schmidt 剖面的上凯尔瓦瑟黑色页岩', 'kyr', 'duration', { value: 90, low: 84, high: 97 }, 'Nonparametric age–depth model; mean and interquartile range'),
+    measure('phase-gap', 'Top of Lower to base of Upper Kellwasser, Steinbruch Schmidt', 'Steinbruch Schmidt 剖面下凯尔瓦瑟顶部到上凯尔瓦瑟底部', 'kyr', 'duration', { value: 513, low: 489, high: 542 }, 'Nonparametric age–depth model; median and interquartile range'),
     measure('pulse-count', 'Lower and Upper Kellwasser horizons', '下、上凯尔瓦瑟层位', 'count', 'pulses', { value: 2 }, 'Correlated fossil turnover horizons'),
   ],
   causes: [cause('anoxia', 'Sea-level change and marine oxygen depletion', '海平面变化与海洋氧亏损', 'leading', cite('kellwasser', 'Facies analysis and discussion'))],
@@ -235,9 +235,9 @@ event('end-permian-extinction', 'End-Permian mass extinction', '二叠纪末大�
   measures: [
     marineGenera(58),
     measure('species-loss', 'Marine species (Stanley 2016 model)', '海洋物种（Stanley 2016 模型）', '%', 'species', { value: 81 }, 'Background-extinction correction and clustered rarefaction'),
-    measure('duration', 'Main marine extinction interval at Meishan', '梅山剖面的主要海洋灭绝时段', 'ka', 'timing', { value: 60, low: 12, high: 108 }, 'U–Pb ash-bed brackets; published 60 ± 48 ka'),
+    measure('duration', 'Main marine extinction interval at Meishan', '梅山剖面的主要海洋灭绝时段', 'kyr', 'timing', { value: 60, low: 12, high: 108 }, 'U–Pb ash-bed brackets; published 60 ± 48 ka'),
   ],
-  recovery: [measure('recovery-time', 'Marine ecosystem recovery in the Chen–Benton synthesis', 'Chen 与 Benton 综合研究中的海洋生态系统恢复', 'Ma', 'recovery', { low: 8, high: 9 }, 'Review synthesis of trophic complexity and diversity')],
+  recovery: [measure('recovery-time', 'Marine ecosystem recovery in the Chen–Benton synthesis', 'Chen 与 Benton 综合研究中的海洋生态系统恢复', 'kyr', 'recovery', { low: 8000, high: 9000 }, 'Review synthesis of trophic complexity and diversity')],
   causes: [cause('siberian-traps', 'Siberian Traps sill emplacement and volatile release', '西伯利亚大火成岩省岩床侵入与挥发物释放', 'leading', cite('burgess-sills', 'Fig. 1 and Discussion'))],
 })
 
@@ -266,7 +266,7 @@ event('cenomanian-turonian-oae2', 'OAE2 and Cenomanian–Turonian marine turnove
   fact('benthic-loss', 'The northwestern Pacific record at Hokkaido shows latest Cenomanian benthic foraminiferal losses. The published timespan is local.', '北海道的西北太平洋地层记录了赛诺曼期末底栖有孔虫的损失。文献给出的时长适用于当地剖面。', cite('kaiho', 'Abstract and Hokkaido section'), ics('age:turonian')),
 ], { bound: true,
   participants: [participant(71228)],
-  measures: [measure('duration', 'Latest Cenomanian upper bathyal turnover, central Hokkaido', '北海道中部上部半深海赛诺曼期末更替', 'Ma', 'benthic-loss', { value: 0.2 }, 'Approximate section-level biostratigraphic duration')],
+  measures: [measure('duration', 'Latest Cenomanian upper bathyal turnover, central Hokkaido', '北海道中部上部半深海赛诺曼期末更替', 'kyr', 'benthic-loss', { value: 200 }, 'Approximate section-level biostratigraphic duration')],
   causes: [cause('low-oxygen', 'Low oxygen as a driver of benthic losses', '低氧驱动底栖生物损失', 'contributing', cite('kaiho', 'Abstract and Discussion'), cite('oae2-shelves', 'Abstract and discussion of oligotrophy', 'contextualizes'))],
 })
 
@@ -276,7 +276,7 @@ event('k-pg-extinction', 'Cretaceous–Paleogene mass extinction', '白垩纪—
   sepkoski('the end-Cretaceous crisis'),
 ], { bound: true, measures: [marineGenera(39)],
   participants: [participant(84931), participant(36651, 'survivor')],
-  recovery: [measure('recovery-time', 'Local mammal taxonomic richness doubled, Corral Bluffs', '科勒尔布拉夫斯当地哺乳动物分类丰富度翻倍', 'ka', 'biotic', { high: 100 }, 'Faunal series against a dated, regional stratigraphic record')],
+  recovery: [measure('recovery-time', 'Local mammal taxonomic richness doubled, Corral Bluffs', '科勒尔布拉夫斯当地哺乳动物分类丰富度翻倍', 'kyr', 'biotic', { high: 100 }, 'Faunal series against a dated, regional stratigraphic record')],
   causes: [
     cause('impact', 'Chicxulub impact and ejecta at the boundary', '希克苏鲁伯撞击与界线喷出物', 'leading', cite('schulte', 'pp. 1214–1218'), cite('renne', 'Abstract')),
     cause('deccan-primary', 'Deccan volcanism as the primary trigger', '德干火山活动为主要触发因素', 'contested', cite('hull', 'Abstract and Figs. 1–3', 'contradicts')),

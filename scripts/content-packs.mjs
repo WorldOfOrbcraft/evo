@@ -1,26 +1,28 @@
 import { mkdir, writeFile } from 'node:fs/promises'
 import { join } from 'node:path'
-import { CONTENT_PACK_FORMAT, contentPackDigest, parseRef, serializeContentPack, validateContentPack } from '@dajiaohuang/orbcraft/content'
+import { CONTENT_PACK_FORMAT, contentPackDigest, parseRef, serializeContentPack, validateContentPack, worldPackFields } from '@dajiaohuang/orbcraft/content'
 import timeScale from '../config/ics-time-scale.json' with { type: 'json' }
 import { icsScale, icsSource, scaleId } from '../config/chrono-scale.mjs'
 import { extinctionClaims, extinctionContextUnits, extinctionEvents, extinctionSources } from '../config/extinction-content.mjs'
+import { evoWorld } from '../config/evo-world.mjs'
 
 const metadata = {
   format: CONTENT_PACK_FORMAT,
   producer: 'evo',
   generatedAt: '2026-12-07T00:00:00.000Z',
   license: 'https://creativecommons.org/licenses/by/4.0/',
-  timeAxis: { kind: 'earth-bp' },
+  ...worldPackFields(evoWorld),
+  scales: evoWorld.scales,
 }
 export const evoContentPacks = [
-  { ...metadata, id: scaleId, version: '2026-06.1', title: icsScale.title, sources: [icsSource], claims: [], scales: [icsScale] },
-  { ...metadata, id: 'extinctions', version: '2026-12-07.1',
+  { ...metadata, id: scaleId, version: '2026-06.2', title: icsScale.title, sources: [icsSource], claims: [] },
+  { ...metadata, id: 'extinctions', version: '2026-12-07.2',
     title: { en: 'Extinction ledger', zh: '灭绝结算' },
-    sources: extinctionSources, claims: extinctionClaims, events: extinctionEvents, scales: [icsScale] },
+    sources: extinctionSources, claims: extinctionClaims, events: extinctionEvents },
 ]
 
 export function validateEvoContent() {
-  const failures = evoContentPacks.flatMap(pack => validateContentPack(pack).map(({ path, message }) => `${pack.id}/${path}: ${message}`))
+  const failures = evoContentPacks.flatMap(pack => validateContentPack(pack, { world: evoWorld }).map(({ path, message }) => `${pack.id}/${path}: ${message}`))
   const units = new Map(timeScale.units.map(unit => [unit.oid, unit]))
   const claims = new Map(extinctionClaims.map(claim => [claim.id, claim]))
   const sources = new Map(extinctionSources.map(source => [source.id, source]))

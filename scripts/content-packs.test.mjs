@@ -2,11 +2,12 @@ import assert from 'node:assert/strict'
 import { createHash } from 'node:crypto'
 import { gzipSync, gunzipSync } from 'node:zlib'
 import { test } from 'node:test'
-import { buildLedger, fromMa, indexChronoScale, measureKey, resolveChronoUnits, visibleChronoBands } from '@dajiaohuang/orbcraft/content'
+import { buildLedger, fromMa, indexChronoScale, measureKey, resolveChronoUnits, validateContentPack, visibleChronoBands, worldPackFields } from '@dajiaohuang/orbcraft/content'
 import { icsScale } from '../config/chrono-scale.mjs'
 import { extinctionEvents } from '../config/extinction-content.mjs'
+import { evoWorld } from '../config/evo-world.mjs'
 import { projectCatalogueDocument } from './catalogue-documents.mjs'
-import { validateEvoContent } from './content-packs.mjs'
+import { evoContentPacks, validateEvoContent } from './content-packs.mjs'
 
 function sourceRow(value) {
   const bytes = Buffer.from(JSON.stringify(value))
@@ -24,6 +25,30 @@ test('published packs validate and the scale retains both subperiod and subepoch
   assert.equal(holocene.subepoch.id, 'subepoch:middle-holocene')
   assert.equal(holocene.age.parent, holocene.subepoch.id)
   assert.ok(visibleChronoBands(chronology, fromMa(0.012, 0), 500).ranks.includes('age'))
+})
+
+test('exported world metadata describes Earth and closed validation checks event vocabulary and measure units', () => {
+  const fields = worldPackFields(evoWorld)
+  assert.equal(fields.world, 'evo')
+  assert.equal(fields.frames[0].id, 'earth')
+  assert.equal(fields.timeAxis.kind, 'system')
+  assert.deepEqual(evoWorld.registry.profiles, ['core', 'deep-time', 'evo-extinction-ledger'])
+  for (const pack of evoContentPacks) {
+    assert.deepEqual({ world: pack.world, frames: pack.frames, timeAxis: pack.timeAxis }, fields)
+    assert.deepEqual(pack.scales.map(scale => scale.id), [icsScale.id])
+  }
+
+  const pack = structuredClone(evoContentPacks.find(item => item.id === 'extinctions'))
+  const permian = pack.events.find(event => event.id === 'end-permian-extinction')
+  permian.kind = 'unregistered-event'
+  permian.measures.find(item => item.metric === 'genus-loss').unit = 'count'
+  permian.measures.push({ ...permian.measures[0], metric: 'unregistered-metric' })
+  permian.recovery[0].unit = 'Ma'
+  const problems = validateContentPack(pack, { world: evoWorld }).map(problem => problem.message)
+  assert.ok(problems.includes('unknown event kind unregistered-event'))
+  assert.ok(problems.includes('unit count differs from the registry unit %'))
+  assert.ok(problems.includes('unknown metric unregistered-metric'))
+  assert.ok(problems.includes('unit Ma differs from the registry unit kyr'))
 })
 
 test('application-data projection preserves event identity and binds manifest counts and hashes to the served bytes', () => {
