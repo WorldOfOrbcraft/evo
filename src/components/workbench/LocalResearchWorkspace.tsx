@@ -1,4 +1,5 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useState } from 'react'
+import { LatestRequestGate } from '@dajiaohuang/orbcraft/render/worker'
 import { exportLocalSqlParquet, runLocalSql, type LocalSqlResult } from '../../services/localSql'
 import { deleteWorkspaceNote, listWorkspaceNotes, saveWorkspaceNote, type WorkspaceNote } from '../../services/workspaceDb'
 import type { LabQuery, LabResult } from '../../services/lab'
@@ -53,7 +54,7 @@ export function LocalResearchWorkspace({ result, userData, onRestoreQuery }: Loc
   const [favorite, setFavorite] = useState(draft.favorite ?? false)
   useEffect(() => { saveWorkspaceDraft({ sql, title: noteTitle, text: noteText, favorite }) }, [sql, noteTitle, noteText, favorite])
   const [noteMessage, setNoteMessage] = useState<string | null>(null)
-  const sqlRequest = useRef<AbortController | null>(null)
+  const [sqlRequests] = useState(() => new LatestRequestGate())
   const [sqlInputs, setSqlInputs] = useState({ records: result.records, userData })
   if (sqlInputs.records !== result.records || sqlInputs.userData !== userData) {
     setSqlInputs({ records: result.records, userData })
@@ -62,25 +63,23 @@ export function LocalResearchWorkspace({ result, userData, onRestoreQuery }: Loc
     setSqlStatus('idle')
   }
   useEffect(() => {
-    return () => { sqlRequest.current?.abort(); sqlRequest.current = null }
-  }, [result.records, userData])
+    return () => sqlRequests.cancel()
+  }, [sqlRequests, result.records, userData])
 
   const refreshNotes = () => listWorkspaceNotes().then(setNotes).catch(() => setNotes([]))
   useEffect(() => { void refreshNotes() }, [])
 
   const executeSql = async () => {
-    sqlRequest.current?.abort()
-    const controller = new AbortController()
-    sqlRequest.current = controller
+    const request = sqlRequests.begin()
     setSqlStatus('loading')
     setSqlError(null)
     try {
-      const next = await runLocalSql(sql, result.records, userData?.records ?? [], { signal: controller.signal })
-      if (sqlRequest.current !== controller) return
+      const next = await runLocalSql(sql, result.records, userData?.records ?? [], { signal: request.controller.signal })
+      if (!sqlRequests.isCurrent(request)) return
       setSqlResult(next)
       setSqlStatus('ready')
     } catch (error) {
-      if (sqlRequest.current !== controller) return
+      if (!sqlRequests.isCurrent(request)) return
       setSqlResult(null)
       setSqlError(error instanceof Error ? error.message : t('SQL query failed'))
       setSqlStatus('failed')
@@ -88,21 +87,25 @@ export function LocalResearchWorkspace({ result, userData, onRestoreQuery }: Loc
   }
 
   const exportParquet = async () => {
-    sqlRequest.current?.abort()
-    const controller = new AbortController()
-    sqlRequest.current = controller
+    const request = sqlRequests.begin()
     setSqlStatus('exporting')
     setSqlError(null)
     try {
-      const bytes = await exportLocalSqlParquet(sql, result.records, userData?.records ?? [], { signal: controller.signal })
-      if (sqlRequest.current !== controller) return
+      const bytes = await exportLocalSqlParquet(sql, result.records, userData?.records ?? [], { signal: request.controller.signal })
+      if (!sqlRequests.isCurrent(request)) return
       downloadBytes(bytes, `evo-sql-${new Date().toISOString().slice(0, 10)}.parquet`)
       setSqlStatus('ready')
     } catch (error) {
-      if (sqlRequest.current !== controller) return
+      if (!sqlRequests.isCurrent(request)) return
       setSqlError(error instanceof Error ? error.message : t('Parquet export failed'))
       setSqlStatus('failed')
     }
+  }
+
+  const cancelSql = () => {
+    sqlRequests.cancel()
+    setSqlError(null)
+    setSqlStatus('idle')
   }
 
   const saveNote = async () => {
@@ -143,7 +146,7 @@ export function LocalResearchWorkspace({ result, userData, onRestoreQuery }: Loc
         <div className="sql-actions">
           <button type="button" disabled={sqlStatus === 'loading' || sqlStatus === 'exporting'} onClick={() => void executeSql()}>{t(sqlStatus === 'loading' ? 'Running SQL…' : 'Run SQL')}</button>
           <button type="button" disabled={sqlStatus === 'loading' || sqlStatus === 'exporting'} onClick={() => void exportParquet()}>{t(sqlStatus === 'exporting' ? 'Writing Parquet…' : 'Export Parquet')}</button>
-          {(sqlStatus === 'loading' || sqlStatus === 'exporting') && <button type="button" onClick={() => sqlRequest.current?.abort()}>{language === 'zh' ? '取消计算' : 'Cancel calculation'}</button>}
+          {(sqlStatus === 'loading' || sqlStatus === 'exporting') && <button type="button" onClick={cancelSql}>{language === 'zh' ? '取消计算' : 'Cancel calculation'}</button>}
         </div>
         {sqlError && <p className="sql-error" role="alert">{sqlError}</p>}
         {sqlResult && (

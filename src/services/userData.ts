@@ -1,3 +1,4 @@
+import { memoLast } from '@dajiaohuang/orbcraft/data/cache'
 import registryData from '../../data/registry/entities/entities.json'
 
 type Row = Record<string, unknown>
@@ -14,14 +15,18 @@ export interface UserDataPreview {
 
 const registry = registryData as Array<{ id: string; names: { scientific: string; en: string; zh: string }; synonyms: string[] }>
 const entityIds = new Set(registry.map((entity) => entity.id))
-const entitiesByName = new Map<string, Set<string>>()
-for (const entity of registry) {
-  for (const name of [entity.id, entity.names.scientific, entity.names.en, entity.names.zh, ...entity.synonyms].filter(Boolean)) {
-    const key = name.trim().toLocaleLowerCase()
-    if (!entitiesByName.has(key)) entitiesByName.set(key, new Set())
-    entitiesByName.get(key)!.add(entity.id)
+// Built on the first matched upload, not when the module loads.
+const entitiesByName = memoLast(() => {
+  const index = new Map<string, Set<string>>()
+  for (const entity of registry) {
+    for (const name of [entity.id, entity.names.scientific, entity.names.en, entity.names.zh, ...entity.synonyms].filter(Boolean)) {
+      const key = name.trim().toLocaleLowerCase()
+      if (!index.has(key)) index.set(key, new Set())
+      index.get(key)!.add(entity.id)
+    }
   }
-}
+  return index
+})
 
 function parseCsv(text: string): Row[] {
   const rows: string[][] = []
@@ -105,7 +110,7 @@ export function parseUserDatasetText(text: string, filename: string): UserDataPr
       matched.add(explicitId.trim())
       continue
     }
-    const candidates = entitiesByName.get(name.toLocaleLowerCase())
+    const candidates = entitiesByName().get(name.toLocaleLowerCase())
     if (candidates?.size === 1) matched.add([...candidates][0])
     else {
       if (candidates && !unmatched.has(name)) issues.push(`Ambiguous taxon name "${name}" matches ${candidates.size} entities; supply an entityId to resolve it.`)

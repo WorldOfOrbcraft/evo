@@ -1,5 +1,7 @@
 /* global self, caches, fetch */
 
+// Names mirror src/config/cacheNames.ts; vite.config.ts fails the build when they differ.
+
 const EVO_VERSIONED_CACHE_PREFIXES = [
   'evo-runtime-data-',
   'evo-explicit-offline-packages-',

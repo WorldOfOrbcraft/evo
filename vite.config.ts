@@ -5,6 +5,7 @@ import { VitePWA } from 'vite-plugin-pwa'
 import { applicationDataPlugin } from './scripts/application-data.mjs'
 
 import { hostedApplicationData } from './scripts/hosted-application-data.mjs'
+import { APPLICATION_DATA_CACHE_PREFIX, BOOTSTRAP_CACHE, LAZY_ASSETS_CACHE, RUNTIME_CACHE_PREFIX, SHELL_UPDATE_CACHE, VERSIONED_CACHE_PREFIXES } from './src/config/cacheNames.ts'
 
 type HostedRelease = { origin: string; datasetVersion: string; offlineCore: { url: string; revision: string }[] }
 
@@ -25,7 +26,16 @@ function hostedDataProxy(origin: string): Record<string, ProxyOptions> {
   return proxy
 }
 
+// public/cache-lifecycle.js is a plain service worker script and cannot import
+// the shared cache names, so the build refuses to ship one that disagrees.
+function checkCacheLifecycleScript() {
+  const script = readFileSync('public/cache-lifecycle.js', 'utf8')
+  const missing = [SHELL_UPDATE_CACHE, ...VERSIONED_CACHE_PREFIXES].filter(name => !script.includes(`'${name}'`))
+  if (missing.length) throw new Error(`public/cache-lifecycle.js does not use the shared cache names: ${missing.join(', ')}`)
+}
+
 export default defineConfig(({ mode, command }) => {
+  checkCacheLifecycleScript()
   const nativeBuild = mode === 'mobile'
   const hosted = mode === 'hosted'
   const localData = existsSync('data/manifest.json')
@@ -82,13 +92,13 @@ export default defineConfig(({ mode, command }) => {
             {
               urlPattern: ({ url, sameOrigin }) => sameOrigin && url.pathname.startsWith('/evo/application-data/'),
               handler: 'NetworkFirst',
-              options: { cacheName: `evo-application-data-${datasetVersion}`, networkTimeoutSeconds: 4 },
+              options: { cacheName: `${APPLICATION_DATA_CACHE_PREFIX}${datasetVersion}`, networkTimeoutSeconds: 4 },
             },
             {
               urlPattern: ({ url, sameOrigin }) => sameOrigin && url.pathname === '/evo/data/current.json',
               handler: 'NetworkFirst',
               options: {
-                cacheName: 'evo-bootstrap-v2',
+                cacheName: BOOTSTRAP_CACHE,
                 networkTimeoutSeconds: 4,
                 cacheableResponse: { statuses: [0, 200] },
               },
@@ -97,7 +107,7 @@ export default defineConfig(({ mode, command }) => {
               urlPattern: ({ url, sameOrigin }) => sameOrigin && url.pathname.startsWith('/evo/assets/'),
               handler: 'CacheFirst',
               options: {
-                cacheName: 'evo-lazy-assets-v1',
+                cacheName: LAZY_ASSETS_CACHE,
                 expiration: { maxEntries: 80, maxAgeSeconds: 60 * 60 * 24 * 30, purgeOnQuotaError: true },
                 cacheableResponse: { statuses: [0, 200] },
               },
@@ -106,7 +116,7 @@ export default defineConfig(({ mode, command }) => {
               urlPattern: ({ url, sameOrigin }) => sameOrigin && /^\/evo\/data\/releases\/[^/]+\/(?:packages|package-search-index|occurrences|maps|catalogue|pbdb)\//.test(url.pathname),
               handler: 'CacheFirst',
               options: {
-                cacheName: `evo-runtime-data-${datasetVersion}`,
+                cacheName: `${RUNTIME_CACHE_PREFIX}${datasetVersion}`,
                 expiration: { maxEntries: 220, maxAgeSeconds: 60 * 60 * 24 * 30, purgeOnQuotaError: true },
                 cacheableResponse: { statuses: [0, 200] },
               },

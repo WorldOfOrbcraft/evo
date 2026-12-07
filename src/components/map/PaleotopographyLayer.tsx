@@ -49,7 +49,6 @@ function paintRaster(canvas: HTMLCanvasElement, width: number, height: number, r
 export function PaleotopographyLayer({ collection, frame, projectionId, camera, viewport, interacting, quality = qualityPresets.balanced, onStatus }: Props) {
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const engineRef = useRef<Engine | null>(null)
-  const sequence = useRef(0)
   const [loadedGrid, setLoadedGrid] = useState<{ frame: RuntimePaleotopographyFrame; grid: ElevationGridView } | null>(null)
   const report = useEffectEvent((status: 'loading' | 'ready' | 'error', error?: string) => onStatus?.(status, error))
 
@@ -132,7 +131,7 @@ export function PaleotopographyLayer({ collection, frame, projectionId, camera, 
     const previewScale = quality.previewPixels / qualityPresets.balanced.previewPixels
     const ratio = Math.min(1, 192 * previewScale / viewport.width, 128 * previewScale / viewport.height)
     const request: ProjectedGridRequest = {
-      type: 'render', id: ++sequence.current, projectionId, camera, viewport,
+      type: 'render', projectionId, camera, viewport,
       width: Math.max(1, Math.round(viewport.width * ratio)), height: Math.max(1, Math.round(viewport.height * ratio)),
     }
     // Paint before the browser presents the updated vectors. Do not hide the
@@ -154,7 +153,7 @@ export function PaleotopographyLayer({ collection, frame, projectionId, camera, 
     const ratio = Math.min(1, 1000 * refineScale / viewport.width, 800 * refineScale / viewport.height)
     if (!engine.ready || !engine.slice) return
     engine.renders.request({
-      type: 'render', id: ++sequence.current, projectionId, camera, viewport,
+      type: 'render', projectionId, camera, viewport,
       width: Math.max(1, Math.round(viewport.width * ratio)), height: Math.max(1, Math.round(viewport.height * ratio)),
     })
   }, [camera, viewport, projectionId, interacting, collection, frame, loadedGrid, quality])

@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { abortableDelay } from '@dajiaohuang/orbcraft/data/concurrency'
 import { searchCatalogue, searchStaticData } from '../../data-client/staticDataClient'
 import type { CatalogueRecord, CatalogueRuntimeManifest, CatalogueTargetRecord } from '../../data-client/types'
 import { buildRouteHash, isKnownRouteHash, parseRouteHash, type AppRoute } from '../../utils/routing'
@@ -59,13 +60,14 @@ export function GlobalSearch({ onNavigate }: GlobalSearchProps) {
   const results = staticResults ?? []
 
   useEffect(() => {
-    let cancelled = false
     const controller = new AbortController()
+    const { signal } = controller
     const normalized = query.trim()
-    if (!open || !normalized || composing) return () => { cancelled = true; controller.abort() }
-    const timer = window.setTimeout(() => {
-      void searchStaticData(normalized, 16, controller.signal).then((entries) => {
-        if (cancelled) return
+    if (!open || !normalized || composing) return () => controller.abort()
+    // Debounced: a newer query aborts the wait and every search it started.
+    void abortableDelay(120, signal).then(() => {
+      void searchStaticData(normalized, 16, signal).then((entries) => {
+        if (signal.aborted) return
         setStaticResults(entries.filter((entry) => {
           if (entry.kind === 'story' || (entry.route && parseRouteHash(entry.route).route === 'stories')) return false
           if (!Object.hasOwn(searchKinds, entry.kind) || !entry.route || !isKnownRouteHash(entry.route)) return false
@@ -86,20 +88,20 @@ export function GlobalSearch({ onNavigate }: GlobalSearchProps) {
           }
         }))
       }).catch(() => {
-        if (!cancelled) { setStaticResults(null); setStaticError(true) }
+        if (!signal.aborted) { setStaticResults(null); setStaticError(true) }
       })
       if (canSearchCompleteRegistry && normalized.length >= 3) {
         setCatalogueLoading(true)
         setCatalogueError(false)
         if (backendNameSearch) {
-          void Promise.all([loadBackendCapabilities(), searchBackendNames(normalized, { limit: 24, signal: controller.signal })]).then(([capabilities, response]) => {
-            if (cancelled) return
+          void Promise.all([loadBackendCapabilities(), searchBackendNames(normalized, { limit: 24, signal: signal })]).then(([capabilities, response]) => {
+            if (signal.aborted) return
             setBackendReleaseAlias(capabilities.treeIndex.releaseAlias)
             setBackendCatalogueResults(response.records.filter((record) => record.kind === 'catalogue-name'))
             setCatalogueTotalMatches(response.totalMatches)
             setCatalogueLoading(false)
           }).catch(() => {
-            if (!cancelled) {
+            if (!signal.aborted) {
               setBackendCatalogueResults(null)
               setCatalogueTotalMatches(0)
               setCatalogueError(true)
@@ -107,15 +109,15 @@ export function GlobalSearch({ onNavigate }: GlobalSearchProps) {
             }
           })
         } else {
-          void searchCatalogue(normalized, 12, controller.signal).then(({ manifest, records, totalMatches, resolutionTargets }) => {
-            if (cancelled) return
+          void searchCatalogue(normalized, 12, signal).then(({ manifest, records, totalMatches, resolutionTargets }) => {
+            if (signal.aborted) return
             setCatalogueManifest(manifest)
             setCatalogueResults(records)
             setCatalogueTotalMatches(totalMatches)
             setCatalogueTargets(resolutionTargets)
             setCatalogueLoading(false)
           }).catch(() => {
-            if (!cancelled) {
+            if (!signal.aborted) {
               setCatalogueResults(null)
               setCatalogueTotalMatches(0)
               setCatalogueTargets({})
@@ -125,12 +127,8 @@ export function GlobalSearch({ onNavigate }: GlobalSearchProps) {
           })
         }
       }
-    }, 120)
-    return () => {
-      cancelled = true
-      controller.abort()
-      window.clearTimeout(timer)
-    }
+    }, () => undefined)
+    return () => controller.abort()
   }, [open, query, attempt, composing, canSearchCompleteRegistry])
 
   useEffect(() => {

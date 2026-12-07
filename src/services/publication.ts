@@ -1,3 +1,4 @@
+import { memoLast } from '@dajiaohuang/orbcraft/data/cache'
 import manifest from '../../data/manifest.json'
 import packageRegistryData from '../../data/registry/package-registry.json'
 
@@ -13,12 +14,12 @@ interface RegistryPackage extends Omit<PublicationStatus, 'packageId'> {
 }
 
 const packages = packageRegistryData.packages as RegistryPackage[]
-const packageById = new Map(packages.map((entry) => [entry.id, entry]))
+const packageById = memoLast(() => new Map(packages.map((entry) => [entry.id, entry])))
 const entityToPackage = packageRegistryData.entityToPackage as Record<string, string>
 
 export function getPackagePublication(packageId: string | null | undefined): PublicationStatus | null {
   if (!packageId) return null
-  const entry = packageById.get(packageId)
+  const entry = packageById().get(packageId)
   return entry ? { ...entry, packageId: entry.id } : null
 }
 

@@ -4,7 +4,6 @@ import type { MapViewState } from "../types"
 
 export interface ProjectedGridRequest {
   type: "render"
-  id: number
   projectionId: MapProjectionId
   camera: MapViewState
   viewport: MapViewport
