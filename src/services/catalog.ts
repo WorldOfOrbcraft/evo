@@ -1,4 +1,4 @@
-import { memoLast } from '@dajiaohuang/orbcraft/data/cache'
+import { memoLast, memoMap } from '@dajiaohuang/orbcraft/data/cache'
 import { getTaxonProfile, hasPublishedRange, taxonProfiles } from './catalogProfiles'
 export { getTaxonProfile, hasPublishedRange, taxonProfiles } from './catalogProfiles'
 import eventsData from '../../data/events.json'
@@ -24,10 +24,10 @@ import type { TreeNode } from '../types/tree'
 import { periods, timeScaleUnits } from './geology'
 import { isPagesPreview, isPreviewEventAllowed, isPreviewStoryAllowed } from '../config/pagesPreview'
 
-const evidenceClaimById = new Map((evidenceClaimsData as EvidenceClaim[]).map((claim) => [claim.id, claim]))
+const evidenceClaimById = memoMap((id: string) => (evidenceClaimsData as EvidenceClaim[]).find((claim) => claim.id === id))
 const allEvolutionEvents = eventsData.map((event) => {
   const eventClaims = event.claimIds.flatMap((claimId) => {
-    const claim = evidenceClaimById.get(claimId)
+    const claim = evidenceClaimById(claimId)
     return claim ? [claim] : []
   })
   return {

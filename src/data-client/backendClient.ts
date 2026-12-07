@@ -1,7 +1,6 @@
 import { ByteCache, CacheGroup } from '@dajiaohuang/orbcraft/data/cache'
 import { lazyOnce, raceAbort } from '@dajiaohuang/orbcraft/data/concurrency'
-import { checkContentLength, readBoundedStream } from '@dajiaohuang/orbcraft/data/stream'
-import { parseVerifiedJson } from '@dajiaohuang/orbcraft/data/verified'
+import { fetchJson } from '@dajiaohuang/orbcraft/data/verified'
 import { frontendContract, FRONTEND_BACKEND_PROTOCOL_VERSION, FRONTEND_TREE_PAGE_SIZE } from '../platform/frontendContract'
 
 export interface BackendTreeNodeSummary {
@@ -155,30 +154,25 @@ function assertNodeSummary(value: unknown): BackendTreeNodeSummary {
   return node as unknown as BackendTreeNodeSummary
 }
 
-// Bounds one backend JSON body, success or error; pages are far smaller.
+// Bounds one backend JSON body; pages are far smaller.
 const BACKEND_RESPONSE_MAX_BYTES = 16 * 1024 * 1024
-
-async function readJson(response: Response, signal?: AbortSignal): Promise<unknown> {
-  await checkContentLength(response, BACKEND_RESPONSE_MAX_BYTES, declared => new Error(`Evo backend response declares ${declared} bytes`))
-  return parseVerifiedJson(response.body ? await readBoundedStream(response.body, BACKEND_RESPONSE_MAX_BYTES, signal) : new ArrayBuffer(0))
-}
 
 async function requestJson<T>(pathname: string, signal?: AbortSignal): Promise<T> {
   if (!isBackendConfigured()) throw new Error('Evo backend is not configured for this edition')
-  const response = await fetch(backendUrl(pathname), { headers: { Accept: 'application/json' }, signal })
-  if (!response.ok) {
-    let detail = ''
-    try {
-      const payload = await readJson(response, signal) as { error?: { message?: string } }
-      detail = payload.error?.message ? `: ${payload.error.message}` : ''
-    } catch {
-      // Keep the status as the useful diagnostic when the backend did not return JSON.
-    }
-    throw new Error(`Evo backend request failed (${response.status}) for ${pathname}${detail}`)
-  }
-  const value = await readJson(response, signal)
-  assertEnvelope(value)
-  return value as T
+  return fetchJson<T>(backendUrl(pathname), {
+    signal, maximumBytes: BACKEND_RESPONSE_MAX_BYTES, init: { headers: { Accept: 'application/json' } },
+    // A failed request keeps the backend's own `{error: {message}}` when it sent one.
+    errorBody: 'json',
+    validate: assertEnvelope,
+    createError: (failure) => {
+      if (failure.kind === 'invalid') return failure.error
+      if (failure.kind === 'status') {
+        const message = (failure.body as { error?: { message?: unknown } } | undefined)?.error?.message
+        return new Error(`Evo backend request failed (${failure.status}) for ${pathname}${typeof message === 'string' && message ? `: ${message}` : ''}`)
+      }
+      return new Error(failure.kind === 'limit' ? `Evo backend response for ${pathname} exceeds ${failure.maximum} bytes` : `Evo backend returned invalid JSON for ${pathname}`)
+    },
+  })
 }
 
 function assertDataset(value: { datasetVersion: string }, capabilities: BackendCapabilities): void {

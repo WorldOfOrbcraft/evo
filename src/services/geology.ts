@@ -1,3 +1,4 @@
+import { memoMap } from '@dajiaohuang/orbcraft/data/cache'
 import timeScaleData from '../../data/time-scale.json'
 import periodMetadataData from '../../data/period-map-metadata.json'
 import type { ChronostratigraphicBoundary, GeoInterval, PeriodInfo } from '../types'
@@ -24,26 +25,25 @@ interface PeriodMapMetadata {
 export const timeScale = timeScaleData as TimeScaleData
 export const timeScaleUnits = timeScale.units
 
-const unitsById = new Map(timeScaleUnits.map((unit) => [unit.oid, unit]))
-const boundaryByValue = new Map(timeScale.boundaries.map((boundary) => [boundary.valueMa, boundary]))
-const metadataByName = new Map(
-  (periodMetadataData as PeriodMapMetadata[]).map((record) => [record.name, record]),
-)
+// Each lookup resolves a key once and remembers it for the session.
+const unitById = memoMap((oid: string) => timeScaleUnits.find((unit) => unit.oid === oid))
+const boundaryAt = memoMap((valueMa: number) => timeScale.boundaries.find((boundary) => boundary.valueMa === valueMa))
+const metadataFor = memoMap((name: string) => (periodMetadataData as PeriodMapMetadata[]).find((record) => record.name === name))
 
 function ancestorName(unit: GeoInterval, type: GeoInterval['itp']): string {
-  let cursor = unit.pid ? unitsById.get(unit.pid) : undefined
+  let cursor = unit.pid ? unitById(unit.pid) : undefined
   while (cursor) {
     if (cursor.itp === type) return cursor.nam
-    cursor = cursor.pid ? unitsById.get(cursor.pid) : undefined
+    cursor = cursor.pid ? unitById(cursor.pid) : undefined
   }
   return ''
 }
 
 function ancestorNameZh(unit: GeoInterval, type: GeoInterval['itp']): string {
-  let cursor = unit.pid ? unitsById.get(unit.pid) : undefined
+  let cursor = unit.pid ? unitById(unit.pid) : undefined
   while (cursor) {
     if (cursor.itp === type) return cursor.namZh ?? cursor.nam
-    cursor = cursor.pid ? unitsById.get(cursor.pid) : undefined
+    cursor = cursor.pid ? unitById(cursor.pid) : undefined
   }
   return ''
 }
@@ -51,10 +51,10 @@ function ancestorNameZh(unit: GeoInterval, type: GeoInterval['itp']): string {
 export const periods: PeriodInfo[] = timeScaleUnits
   .filter((unit) => unit.itp === 'period')
   .map((unit) => {
-    const metadata = metadataByName.get(unit.nam)
+    const metadata = metadataFor(unit.nam)
     if (!metadata) throw new Error(`Missing map metadata for geological period ${unit.nam}`)
-    const olderBoundary = boundaryByValue.get(unit.eag)
-    const youngerBoundary = boundaryByValue.get(unit.lag)
+    const olderBoundary = boundaryAt(unit.eag)
+    const youngerBoundary = boundaryAt(unit.lag)
     if (!olderBoundary || !youngerBoundary) throw new Error(`Missing boundary evidence for geological period ${unit.nam}`)
     return {
       name: unit.nam,
