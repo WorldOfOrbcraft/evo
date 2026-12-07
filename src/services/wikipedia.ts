@@ -1,7 +1,7 @@
 import { ByteCache } from '@dajiaohuang/orbcraft/data/cache'
 import { deadlineSignal, lazyOnce, raceAbort } from '@dajiaohuang/orbcraft/data/concurrency'
 import { hashShardPrefix } from '@dajiaohuang/orbcraft/data/shards'
-import { fetchVerified, fetchVerifiedJson, isSha256Hex, parseVerifiedJson } from '@dajiaohuang/orbcraft/data/verified'
+import { fetchJson, fetchVerified, isSha256Hex, parseVerifiedJson } from '@dajiaohuang/orbcraft/data/verified'
 
 export interface WikipediaEntry {
   status: 'matched' | 'missing' | 'ambiguous' | 'not-applicable'
@@ -40,9 +40,9 @@ async function request<T>(read: (signal: AbortSignal) => Promise<T>): Promise<T>
 }
 
 async function jsonFile<T>(path: string, directory = base()): Promise<T> {
-  return request(signal => fetchVerifiedJson<T>({ url: directory + path }, {
+  return request(signal => fetchJson<T>(directory + path, {
     maximumBytes: WIKIPEDIA_INDEX_MAX_BYTES, signal,
-    createError: failure => new Error(failure.kind === 'http' ? `Local Wikipedia data unavailable (${failure.status})` : 'Local Wikipedia data exceeds its size limit'),
+    createError: failure => new Error(failure.kind === 'status' ? `Local Wikipedia data unavailable (${failure.status})` : 'Local Wikipedia data is not valid JSON or exceeds its size limit'),
   }))
 }
 

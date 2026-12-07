@@ -6,6 +6,7 @@ import {
 } from '../data-client/staticDataClient'
 import type { PaleogeographyLayerId, PaleogeographyLayers } from '../types'
 import type { RuntimeMapFrameSelection, RuntimeMapManifest } from '../data-client/types'
+import { throttle } from '@dajiaohuang/orbcraft/data/concurrency'
 import { Generation } from '@dajiaohuang/orbcraft/render/worker'
 
 interface PaleogeographyState {
@@ -55,18 +56,12 @@ export function usePaleogeography(ageMa: number | null, requestedLayers: readonl
   // The deadline starts with the first uncommitted change and is not extended
   // by later ones; no timer runs while the cursor rests on the settled age.
   const commitAge = useEffectEvent(() => setSettledAgeMa(ageMa))
-  const commitTimer = useRef<number | null>(null)
+  // Trailing-only: the first change starts the 120 ms deadline, later ones join it.
+  const [commit] = useState(() => throttle(() => commitAge(), 120, { leading: false }))
   useEffect(() => {
-    if (ageMa === settledAgeMa || commitTimer.current !== null) return
-    commitTimer.current = window.setTimeout(() => {
-      commitTimer.current = null
-      commitAge()
-    }, 120)
-  }, [ageMa, settledAgeMa])
-  useEffect(() => () => {
-    if (commitTimer.current !== null) window.clearTimeout(commitTimer.current)
-    commitTimer.current = null
-  }, [])
+    if (ageMa !== settledAgeMa) commit()
+  }, [commit, ageMa, settledAgeMa])
+  useEffect(() => () => commit.cancel(), [commit])
 
   const requestedKey = [...new Set(requestedLayers)].sort().join('|')
   const targetSelections = useMemo(() => {

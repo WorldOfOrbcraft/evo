@@ -1,6 +1,6 @@
 import { MapGeometryPathCache } from '@dajiaohuang/orbcraft/canvas'
 import { pickMapPath } from '@dajiaohuang/orbcraft/overlays'
-import { WorkerSceneDecoder, type WorkerSceneUpdate } from '@dajiaohuang/orbcraft/render/worker'
+import { serveWorkerRpc, WorkerSceneDecoder, type WorkerSceneUpdate } from '@dajiaohuang/orbcraft/render/worker'
 import { createMapProjection, type MapProjectionId, type MapViewport } from '../utils/mapProjection'
 import { paintMapGeometry, type VectorHit } from '../utils/mapVectorRendering'
 import type { MapViewState } from '../types'
@@ -11,7 +11,11 @@ interface VectorViewport { camera: MapViewState; projectionId: MapProjectionId; 
 export type VectorRequest =
   | ({ type: 'render'; id: number; scene?: WorkerSceneUpdate<WorkerShape>; ratio: number; preview: boolean } & VectorViewport)
   | { type: 'display'; frameId: number }
+  /** A WorkerRpc call; answered `{id, data: VectorHitReply}`. */
   | { type: 'hit'; id: number; frameId: number; x: number; y: number }
+  | { id: number; cancel: true }
+export interface VectorHitReply { index: number | null }
+type HitRequest = Extract<VectorRequest, { type: 'hit' }>
 
 interface PickFrame { id: number; hits: (VectorHit & { line: boolean; fill: boolean; width: number })[] }
 let rendered: PickFrame | undefined
@@ -22,19 +26,21 @@ let projection: ReturnType<typeof createMapProjection>
 const pathCache = new MapGeometryPathCache()
 const canvas = new OffscreenCanvas(1, 1)
 const context = canvas.getContext('2d')!
-self.onmessage = (event: MessageEvent<VectorRequest>) => {
-  const request = event.data
-  if (request.type === 'display') {
-    if (rendered?.id === request.frameId) displayed = rendered
-    return
-  }
-  if (request.type === 'hit') {
-    const index = request.frameId === displayed?.id
-      ? pickMapPath(context, displayed.hits, [request.x, request.y], 6)?.index ?? null
-      : null
-    self.postMessage({ type: 'hit', id: request.id, index })
-    return
-  }
+// Hits are calls; render and display messages drive the page's frame scheduler.
+serveWorkerRpc<HitRequest, VectorHitReply>((request) => ({
+  index: request.frameId === displayed?.id ? pickMapPath(context, displayed.hits, [request.x, request.y], 6)?.index ?? null : null,
+}), {
+  decode(message) {
+    const request = message as VectorRequest
+    if ('cancel' in request) return { id: request.id, cancel: true }
+    if (request.type === 'hit') return { id: request.id, request }
+    if (request.type === 'display') { if (rendered?.id === request.frameId) displayed = rendered }
+    else render(request)
+    return undefined
+  },
+})
+
+function render(request: Extract<VectorRequest, { type: 'render' }>) {
   try {
     const shapes = scenes.decode(request.scene)
     const started = performance.now()

@@ -1,4 +1,4 @@
-import { fetchVerifiedJson } from '@dajiaohuang/orbcraft/data/verified'
+import { fetchJson } from '@dajiaohuang/orbcraft/data/verified'
 import { RUNTIME_FILE_MAX_BYTES } from '../data-client/runtimeQueries'
 
 export interface RetainedRelease {
@@ -80,23 +80,23 @@ function validFileIndex(value: unknown): value is ReleaseFileIndex {
   return typeof candidate.datasetVersion === 'string' && Array.isArray(candidate.files) && candidate.files.every((file) => file && typeof file.url === 'string' && typeof file.bytes === 'number' && typeof file.sha256 === 'string')
 }
 
-async function fetchJson<T>(path: string, guard: (value: unknown) => value is T): Promise<T> {
-  const value = await fetchVerifiedJson<unknown>({ url: `${import.meta.env.BASE_URL}data/${path}` }, {
+async function loadArtifact<T>(path: string, guard: (value: unknown) => value is T): Promise<T> {
+  return fetchJson<T>(`${import.meta.env.BASE_URL}data/${path}`, {
     maximumBytes: RUNTIME_FILE_MAX_BYTES, init: { cache: 'no-store' },
-    createError: failure => new Error(failure.kind === 'http' ? `Release artifact request failed (${failure.status})` : 'Release artifact exceeds its size limit'),
+    validate: (value) => { if (!guard(value)) throw new Error('unsupported structure') },
+    createError: failure => new Error(failure.kind === 'status' ? `Release artifact request failed (${failure.status})`
+      : failure.kind === 'invalid' ? 'Release artifact has an unsupported structure' : 'Release artifact is not valid JSON or exceeds its size limit'),
   })
-  if (!guard(value)) throw new Error('Release artifact has an unsupported structure')
-  return value
 }
 
 export function loadReleaseHistory(): Promise<ReleaseHistory> {
-  return fetchJson('releases.json', validHistory)
+  return loadArtifact('releases.json', validHistory)
 }
 
 export async function loadReleaseComparison(older: RetainedRelease, newer: RetainedRelease): Promise<ReleaseComparison> {
   const [olderIndex, newerIndex] = await Promise.all([
-    fetchJson(older.filesIndex, validFileIndex),
-    fetchJson(newer.filesIndex, validFileIndex),
+    loadArtifact(older.filesIndex, validFileIndex),
+    loadArtifact(newer.filesIndex, validFileIndex),
   ])
   return compareReleaseFileIndexes(olderIndex, newerIndex)
 }

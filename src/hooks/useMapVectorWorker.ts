@@ -1,10 +1,10 @@
 import { useEffect, useEffectEvent, useRef, useState } from 'react'
 import { memoWeak } from '@dajiaohuang/orbcraft/data/cache'
-import { LatestFrameScheduler, WorkerRpc, WorkerSceneEncoder } from '@dajiaohuang/orbcraft/render/worker'
+import { LatestFrameScheduler, WorkerRpc, WorkerSceneEncoder, type WorkerRpcReply } from '@dajiaohuang/orbcraft/render/worker'
 import type { MapShape, MapPoint } from '../components/map/mapScene'
 import type { MapViewState } from '../types'
 import type { MapProjectionId, MapViewport } from '../utils/mapProjection'
-import type { VectorRequest, WorkerShape } from '../workers/mapVectors.worker'
+import type { VectorHitReply, VectorRequest, WorkerShape } from '../workers/mapVectors.worker'
 
 export interface VectorSnapshot {
   camera: MapViewState; projectionId: MapProjectionId; size: MapViewport; ratio: number; preview: boolean;
@@ -14,7 +14,7 @@ export interface VectorFrame {
   type: 'frame'; id: number; bitmap: ImageBitmap; renderMs: number; gridMs: number; shapeMs: number; geometryMs: number; drawingMs: number;
 }
 type VectorReply = VectorFrame | { type: 'error'; id: number; message: string }
-type VectorHit = { type: 'hit'; id: number; index: number | null }
+type VectorHit = VectorHitReply
 type HitCall = Omit<Extract<VectorRequest, { type: 'hit' }>, 'id'>
 type PendingHit = {
   frame: { id: number; shapes: MapShape[] }; x: number; y: number
@@ -64,8 +64,8 @@ export function useMapVectorWorker(enabled: boolean, onFrame: (frame: VectorFram
     const hits = new WorkerRpc<HitCall, VectorHit>({
       create: () => new Worker(new URL('../workers/mapVectors.worker.ts', import.meta.url), { type: 'module' }),
       decode(data) {
-        const message = data as VectorReply | VectorHit
-        if (message.type === 'hit') return { id: message.id, data: message }
+        const message = data as VectorReply | WorkerRpcReply<VectorHit>
+        if (!('type' in message)) return message
         try { frames?.complete(message.id, message) }
         catch { fail() }
         return undefined
@@ -75,7 +75,7 @@ export function useMapVectorWorker(enabled: boolean, onFrame: (frame: VectorFram
         return new Error('Map vector worker failed')
       },
     })
-    let worker: Worker
+    let worker: Pick<Worker, 'postMessage'>
     try {
       const created = hits.worker
       if (!created) throw new Error('Workers are unavailable')

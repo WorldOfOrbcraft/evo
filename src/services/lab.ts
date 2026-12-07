@@ -1,5 +1,7 @@
 import { strToU8, zipSync } from 'fflate'
 import { sha256Hex } from '@dajiaohuang/orbcraft/data/verified'
+import { WorkerRpc } from '@dajiaohuang/orbcraft/render/worker'
+import type { QueryPackageRequest } from '../workers/queryPackage.worker'
 import manifest from '../../data/manifest.json'
 import references from '../../data/references.json'
 import type { FossilOccurrence } from '../types'
@@ -286,18 +288,15 @@ export async function createQueryPackage(result: LabResult, release: ReleaseMeta
 async function createQueryPackageInWorker(result: LabResult, release: ReleaseMetadata): Promise<Uint8Array> {
   if (typeof Worker === 'undefined') return createQueryPackage(result, release)
   const files = await createQueryPackageFiles(result, release)
-  return new Promise((resolve, reject) => {
-    const worker = new Worker(new URL('../workers/queryPackage.worker.ts', import.meta.url), { type: 'module' })
-    worker.onmessage = (event: MessageEvent<Uint8Array>) => {
-      worker.terminate()
-      resolve(event.data)
-    }
-    worker.onerror = (event) => {
-      worker.terminate()
-      reject(new Error(event.message || 'Query package worker failed'))
-    }
-    worker.postMessage(files, Object.values(files).map((file) => file.buffer))
+  const rpc = new WorkerRpc<QueryPackageRequest, Uint8Array>({
+    create: () => new Worker(new URL('../workers/queryPackage.worker.ts', import.meta.url), { type: 'module' }),
+    workerError: (event) => new Error(event.message || 'Query package worker failed'),
   })
+  try {
+    return await rpc.call({ files }, { transfer: Object.values(files).map((file) => file.buffer) })
+  } finally {
+    rpc.fail(new DOMException('Query package finished', 'AbortError'))
+  }
 }
 
 export async function downloadQueryPackage(result: LabResult): Promise<void> {
