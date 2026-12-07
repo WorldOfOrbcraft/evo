@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react'
-import { formatAge, localized, measureKey, parseRef } from '@dajiaohuang/orbcraft/content'
+import { formatTime, localized, measureKey, parseRef } from '@dajiaohuang/orbcraft/content'
 import type { ContentEvent, Measure } from '@dajiaohuang/orbcraft/content'
+import { evoWorld } from '../../../config/evo-world.mjs'
 import { EventLedger, EvidenceList } from '@dajiaohuang/orbcraft/react/content'
 import { useI18n } from '../../i18n'
 import { extinctionCatalogue, extinctionEvidence, extinctionScene, extinctionTimeUnit } from '../../services/extinctions'
@@ -9,10 +10,7 @@ import './ExtinctionLedgerPage.css'
 
 const comparison = extinctionCatalogue.flatMap(event => event.measures ?? [])
   .find(item => item.scope.en === 'Marine genera (Sepkoski 1996 compilation)')
-const metricZh: Record<string, string> = {
-  'family-loss': '科损失', 'genus-loss': '属损失', 'species-loss': '种损失',
-  'taxon-disappearance': '类群消失', duration: '时长', 'pulse-count': '脉冲数', 'phase-gap': '阶段间隔', 'recovery-time': '恢复时间',
-}
+const durationZh = evoWorld.registry.metrics.get('duration')?.label.zh
 const methodZh: Record<string, string> = {
   'Approximate observed absence from successor assemblage': '后续组合中未见的近似比例',
   'Sepkoski (1996), as tabulated by Bond & Grasby (2017), Table 2, column a': 'Sepkoski（1996）汇编，见 Bond 与 Grasby（2017）表 2 的 a 列',
@@ -31,7 +29,7 @@ const methodZh: Record<string, string> = {
 }
 
 function localizeMeasure(item: Measure): Measure {
-  return { ...item, metric: metricZh[item.metric] ?? item.metric, method: item.method && (methodZh[item.method] ?? item.method) }
+  return { ...item, metric: evoWorld.registry.metrics.get(item.metric)?.label.zh ?? item.metric, method: item.method && (methodZh[item.method] ?? item.method) }
 }
 
 const chineseCatalogue = extinctionCatalogue.map(event => ({
@@ -68,7 +66,7 @@ function EventLimits({ event, zh }: { event: ContentEvent; zh: boolean }) {
   const losses = event.measures?.filter(measure => measure.unit === '%') ?? []
   const gaps = [
     !losses.length && (zh ? '损失比例' : 'loss percentage'),
-    !event.measures?.some(measure => measure.metric === 'duration' || measure.metric === '时长') && (zh ? '灭绝时长' : 'extinction duration'),
+    !event.measures?.some(measure => measure.metric === 'duration' || measure.metric === durationZh) && (zh ? '灭绝时长' : 'extinction duration'),
     !event.recovery?.length && (zh ? '恢复时间' : 'recovery time'),
     !event.causes?.length && (zh ? '成因证据链' : 'causal evidence'),
   ].filter(Boolean)
@@ -123,7 +121,7 @@ export function ExtinctionLedgerPage({ id, claimId }: { id: string | null; claim
           <h2>{localized(selected.title, language)}</h2>
           <a href={buildRouteHash('extinctions')}>{zh ? '关闭证据' : 'Close evidence'}</a>
         </header>
-        <p>{formatAge(selected.time, language)}{selected.time.uncertaintyLevel === '2sigma' ? ' · 2σ' : ''}</p>
+        <p>{formatTime(selected.time, evoWorld.time, { language })}{selected.time.uncertaintyLevel === '2sigma' ? ' · 2σ' : ''}</p>
         <EventLinks event={selected} zh={zh} />
         {selected.phases && <ul className="extinction-phase-links">
           {selected.phases.map(phase => <li key={phase.id}>

@@ -7,7 +7,7 @@
 - [ICS 2026/06](https://stratigraphy.org/chart/) 是正式年代表。运行 `node scripts/sync-ics-time-scale.mjs` 更新 `config/ics-time-scale.json`，可用 `--input` 指定本地 TTL 镜像，用 `--base` 指定带已有中文名和印刷版界线的档案。同步保留 TTL SHA-256、原始概念和每个单元的底界证据。前寒武纪超宙作为分组元数据保留。
 - 新增的正式亚世来自 [ICS 第四纪分委员会](https://quaternary.stratigraphy.org/major-divisions) 和 [Aubry 等的新近纪亚世批准文件](https://doi.org/10.18814/epiiugs/2022/022008)。亚世位于世与阶之间。晚更新世亚世的名称已批准，底界仍为暂定值。全新世使用 ICS 图表显示的舍入值，冰芯和洞穴原始定年请以相应 GSSP 发表资料为准。
 - 灭绝结算源在 `config/extinction-content.mjs`。科学量度引用可复查的论文和位置，图集定位窗口带有 `editorial-window` 与编辑用途说明。研究使用的本地年龄模型与 ICS 全球界线年龄分别保留。
-- 托管应用构建输出 `/evo/packs/ics-2026-06.json` 和 `/evo/packs/extinctions.json`。两份内容包使用 Orbcraft 的 `validateContentPack` 与稳定序列化。内容摘要写入 `/evo/deployment.json`，Homo 可按该 SHA-256 固定版本。
+- 托管应用构建输出 `/evo/packs/ics-2026-06.json` 和 `/evo/packs/extinctions.json`。两份内容包声明 Evo 的 Earth 世界实例、现代地球坐标框及地球时间系统，并使用由 core、deep-time 和 Evo 指标扩展组成的词汇表校验。属、种、科损失使用百分比，时长、阶段间隔和恢复时间使用千年。研究原文的口径与引文保留在各量度中。内容摘要写入 `/evo/deployment.json`，Homo 可按该 SHA-256 固定版本。
 - 托管应用以 Neon 原有应用文档为底本，将该发布版本的年代表与结算应用到只读接口。manifest 计数和校验和对应接口输出。岩相重建和化石样本仍由现有资料发布范围限定。
 
 ## 当前互相可比的损失估计
