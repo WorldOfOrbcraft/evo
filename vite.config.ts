@@ -152,6 +152,9 @@ export default defineConfig(({ mode, command }) => {
       manifest: true,
       rolldownOptions: {
         output: {
+          // Entry-aware names can include a virtual module's path separator
+          // on Linux. Keep chunks flat for the static host and Workbox.
+          chunkFileNames: ({ name }) => `assets/${name.replace(/[^\w.~-]+/g, '_')}-[hash].js`,
           codeSplitting: {
             groups: [
               { name: 'vendor', test: /node_modules[\\/]/, entriesAware: true },

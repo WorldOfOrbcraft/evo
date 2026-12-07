@@ -1,4 +1,4 @@
-import { mkdir, copyFile, writeFile, cp } from 'node:fs/promises'
+import { access, mkdir, copyFile, readFile, writeFile, cp } from 'node:fs/promises'
 import { execFileSync } from 'node:child_process'
 import { build } from 'vite'
 import release from '../hosted-data.json' with { type: 'json' }
@@ -10,6 +10,11 @@ process.env.VITE_EVO_API_BASE_URL ??= '/api'
 const output = 'site/evo'
 await mkdir(output, { recursive: true })
 await build({ mode: 'hosted', build: { outDir: output, emptyOutDir: true } })
+const html = await readFile(output + '/index.html', 'utf8')
+for (const [, asset] of html.matchAll(/(?:src|href)="\/evo\/(assets\/[^"]+)"/g)) {
+  if (!/^assets\/[\w.~%-]+$/.test(asset)) throw new Error(`Unexpected entry asset path: ${asset}`)
+  await access(output + '/' + asset)
+}
 for (const file of ['cache-lifecycle.js', 'favicon.svg', 'social-card.svg']) {
   await copyFile('public/' + file, output + '/' + file)
 }
