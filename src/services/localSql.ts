@@ -1,5 +1,6 @@
 import { IdleResource } from '@dajiaohuang/orbcraft/data/cache'
 import { Admission, deadlineSignal, raceAbort } from '@dajiaohuang/orbcraft/data/concurrency'
+import { fetchText, fetchVerified } from '@dajiaohuang/orbcraft/data/verified'
 import type { FossilOccurrence } from '../types'
 import { resolvePeriodInfo } from './geology'
 import { sqlTextAndCode } from '../utils/sqlText'
@@ -17,6 +18,9 @@ export interface LocalSqlResult {
 
 const MAX_SQL_LENGTH = 20_000
 const MAX_PREVIEW_ROWS = 500
+// Bounds the bundled engine files of native builds (the wasm is about 40 MB).
+const BUNDLED_SQL_MAX_BYTES = 128 * 1024 * 1024
+const bundledSqlUnavailable = () => new Error('Bundled SQL engine is unavailable. Reinstall this application build.')
 interface SqlRuntime {
   db: DuckDbInstance
   worker: Worker
@@ -93,10 +97,11 @@ async function createRuntime(): Promise<SqlRuntime> {
   let source = `importScripts(${JSON.stringify(bundle.mainWorker)});`
   let nativeModuleUrl: string | undefined
   if (native) {
-    const responses = await Promise.all([fetch(bundle.mainWorker), fetch(bundle.mainModule)])
-    if (responses.some(response => !response.ok)) throw new Error('Bundled SQL engine is unavailable. Reinstall this application build.')
-    source = await responses[0].text()
-    const wasm = await responses[1].arrayBuffer()
+    const [workerSource, wasm] = await Promise.all([
+      fetchText(bundle.mainWorker, { maximumBytes: BUNDLED_SQL_MAX_BYTES, createError: bundledSqlUnavailable }),
+      fetchVerified({ url: bundle.mainModule }, { maximumBytes: BUNDLED_SQL_MAX_BYTES, createError: bundledSqlUnavailable }),
+    ])
+    source = workerSource
     // Blob URLs work in both Android HTTPS and iOS capacitor:// workers;
     // the engine never has to fetch a custom-scheme URL from its own worker.
     nativeModuleUrl = URL.createObjectURL(new Blob([wasm], { type: 'application/wasm' }))
@@ -232,9 +237,10 @@ export function exportLocalSqlParquet(sql: string, records: readonly FossilOccur
     const output = `evo-sql-${crypto.randomUUID()}.parquet`
     try {
       if (import.meta.env.VITE_NATIVE_APP === 'true' && !engine.parquetLoaded) {
-        const response = await fetch(new URL('sql/parquet.duckdb_extension.wasm', document.baseURI))
-        if (!response.ok) throw new Error('Bundled Parquet extension is unavailable. Reinstall this application build.')
-        const extensionUrl = URL.createObjectURL(new Blob([await response.arrayBuffer()], { type: 'application/wasm' }))
+        const extension = await fetchVerified({ url: new URL('sql/parquet.duckdb_extension.wasm', document.baseURI).href }, {
+          maximumBytes: BUNDLED_SQL_MAX_BYTES, createError: () => new Error('Bundled Parquet extension is unavailable. Reinstall this application build.'),
+        })
+        const extensionUrl = URL.createObjectURL(new Blob([extension], { type: 'application/wasm' }))
         try {
           // DuckDB derives the extension entry point from the final path name.
           // The fragment preserves that name while fetching the same blob bytes.

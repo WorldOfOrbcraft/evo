@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { frameCoalesce } from '@dajiaohuang/orbcraft/data/concurrency'
-import { useDebouncedValue } from '@dajiaohuang/orbcraft/react'
+import { useDebouncedValue } from '@dajiaohuang/orbcraft/react/hooks'
 import { searchCatalogue, searchStaticData } from '../../data-client/staticDataClient'
 import type { CatalogueRecord, CatalogueRuntimeManifest, CatalogueTargetRecord } from '../../data-client/types'
 import { buildRouteHash, isKnownRouteHash, parseRouteHash, type AppRoute } from '../../utils/routing'

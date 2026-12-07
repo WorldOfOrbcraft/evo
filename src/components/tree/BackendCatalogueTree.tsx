@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { useDebouncedValue } from '@dajiaohuang/orbcraft/react'
+import { useDebouncedValue } from '@dajiaohuang/orbcraft/react/hooks'
 import { Generation, KeyedGenerations } from '@dajiaohuang/orbcraft/render/worker'
 import {
   loadBackendCatalogueChildren,

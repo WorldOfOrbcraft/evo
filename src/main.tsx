@@ -4,6 +4,7 @@ import './index.css'
 import App from './App'
 import { I18nProvider } from './i18n'
 import { registerSW } from 'virtual:pwa-register'
+import { poll } from '@dajiaohuang/orbcraft/data/concurrency'
 import { initializeNativeRuntime } from './platform/nativeRuntime'
 import { frontendContract } from './platform/frontendContract'
 
@@ -32,12 +33,8 @@ if (import.meta.env.VITE_NATIVE_APP === 'true') {
       void updateSW(true)
     },
     onRegisteredSW(_url, registration) {
-      const check = () => {
-        if (document.visibilityState === 'visible') void registration?.update().catch(() => undefined)
-      }
-      check()
-      document.addEventListener('visibilitychange', check)
-      window.addEventListener('online', check)
+      // Check now, when the page becomes visible or comes back online, and hourly while visible.
+      if (registration) poll(async () => { await registration.update() }, 60 * 60 * 1000, { whenVisible: true, refreshOn: [[window, 'online']] })
     },
     onOfflineReady() {
       document.documentElement.dataset.offlineReady = 'true'
