@@ -139,8 +139,11 @@ export function ExplorerWorkspace({ params, syncRoute = true }: ExplorerWorkspac
 
   const currentAge = useAppStore((state) => state.currentAge)
   const currentPeriod = useAppStore((state) => state.currentPeriod)
+  const currentSubperiod = useAppStore((state) => state.currentSubperiod)
   const currentEpoch = useAppStore((state) => state.currentEpoch)
+  const currentSubepoch = useAppStore((state) => state.currentSubepoch)
   const currentAgeUnit = useAppStore((state) => state.currentAgeUnit)
+  const currentSubage = useAppStore((state) => state.currentSubage)
   const currentEra = useAppStore((state) => state.currentEra)
   const currentEon = useAppStore((state) => state.currentEon)
   const selectedNodeId = useAppStore((state) => state.selectedNodeId)
@@ -166,7 +169,7 @@ export function ExplorerWorkspace({ params, syncRoute = true }: ExplorerWorkspac
   const periodOccurrences = useAppStore((state) => (
     currentPeriod ? state.occurrencesByInterval[currentPeriod] : undefined
   ))
-  const localizedTimeContext = [currentEon, currentEra, currentPeriod, currentEpoch, currentAgeUnit]
+  const localizedTimeContext = [currentEon, currentEra, currentPeriod, currentSubperiod, currentEpoch, currentSubepoch, currentAgeUnit, currentSubage]
     .filter((name): name is string => Boolean(name))
     .map((name) => {
       const unit = timeScaleUnits.find((candidate) => candidate.nam === name)
@@ -267,7 +270,7 @@ export function ExplorerWorkspace({ params, syncRoute = true }: ExplorerWorkspac
     // Never let an asynchronous data update replace that pending navigation.
     if (window.location.hash !== appliedHash.current) return
     const hash = buildRouteHash(dashboard ? 'home' : 'explore', {
-      age: currentAge.toFixed(1),
+      age: Number(currentAge.toFixed(6)),
       view,
       taxon: selectedNodeId,
       mapNode: mapSelection?.id,

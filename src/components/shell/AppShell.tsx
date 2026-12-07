@@ -17,6 +17,7 @@ interface AppShellProps {
 const navItems: Array<{ route: AppRoute; label: string; labelZh: string; activeRoutes: AppRoute[] }> = [
   { route: 'home', label: 'Paleomap', labelZh: '古地图', activeRoutes: ['home', 'explore'] },
   { route: 'catalog', label: 'Groups & species', labelZh: '类群与物种', activeRoutes: ['catalog', 'registry', 'taxa', 'events'] },
+  { route: 'extinctions', label: 'Extinctions', labelZh: '灭绝结算', activeRoutes: ['extinctions'] },
   { route: 'research', label: 'Tools', labelZh: '工具', activeRoutes: ['research', 'compare', 'lab'] },
 ]
 const moreItems: Array<{ route: AppRoute; label: string; activeRoutes: AppRoute[] }> = [

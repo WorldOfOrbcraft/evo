@@ -1,0 +1,158 @@
+import { useEffect, useRef } from 'react'
+import { formatAge, localized, measureKey, parseRef } from '@dajiaohuang/orbcraft/content'
+import type { ContentEvent, Measure } from '@dajiaohuang/orbcraft/content'
+import { EventLedger, EvidenceList } from '@dajiaohuang/orbcraft/react/content'
+import { useI18n } from '../../i18n'
+import { extinctionCatalogue, extinctionEvidence, extinctionScene, extinctionTimeUnit } from '../../services/extinctions'
+import { buildRouteHash } from '../../utils/routing'
+import './ExtinctionLedgerPage.css'
+
+const comparison = extinctionCatalogue.flatMap(event => event.measures ?? [])
+  .find(item => item.scope.en === 'Marine genera (Sepkoski 1996 compilation)')
+const metricZh: Record<string, string> = {
+  'family-loss': '科损失', 'genus-loss': '属损失', 'species-loss': '种损失',
+  'taxon-disappearance': '类群消失', duration: '时长', 'pulse-count': '脉冲数', 'phase-gap': '阶段间隔', 'recovery-time': '恢复时间',
+}
+const methodZh: Record<string, string> = {
+  'Approximate observed absence from successor assemblage': '后续组合中未见的近似比例',
+  'Sepkoski (1996), as tabulated by Bond & Grasby (2017), Table 2, column a': 'Sepkoski（1996）汇编，见 Bond 与 Grasby（2017）表 2 的 a 列',
+  'Correlated fossil turnover horizons': '化石更替层位对比',
+  'Published taxon-range compilation': '已发表的类群化石延限汇编',
+  'Nonparametric age–depth model; mean and interquartile range': '非参数年龄—深度模型的均值和四分位区间',
+  'Nonparametric age–depth model; median and interquartile range': '非参数年龄—深度模型的中位数和四分位区间',
+  'Background-extinction correction and clustered rarefaction': '校正背景灭绝和聚集损失的稀释法',
+  'U–Pb ash-bed brackets; published 60 ± 48 ka': '铀铅法测定火山灰上下界，论文报告为 60 ± 48 千年',
+  'Review synthesis of trophic complexity and diversity': '营养结构复杂度与多样性综述',
+  'Fossil-data meta-analysis; abstract and Fig. 4': '化石数据荟萃分析，见摘要与图 4',
+  'Approximate section-level biostratigraphic duration': '当地剖面生物地层给出的近似时长',
+  'Faunal series against a dated, regional stratigraphic record': '以区域地层定年对照动物群序列',
+  'Published range across deep-sea assemblages': '研究报告的深海化石组合范围',
+  'Taxon inventory summarized in Svenning et al., Table 1': 'Svenning 等表 1 的类群清单',
+}
+
+function localizeMeasure(item: Measure): Measure {
+  return { ...item, metric: metricZh[item.metric] ?? item.metric, method: item.method && (methodZh[item.method] ?? item.method) }
+}
+
+const chineseCatalogue = extinctionCatalogue.map(event => ({
+  ...event,
+  measures: event.measures?.map(localizeMeasure),
+  recovery: event.recovery?.map(localizeMeasure),
+  phases: event.phases?.map(phase => ({ ...phase, measures: phase.measures?.map(localizeMeasure) })),
+}))
+
+function EventLinks({ event, zh }: { event: ContentEvent; zh: boolean }) {
+  const unit = extinctionTimeUnit(event)
+  const stratigraphy = unit?.baseBoundary
+  const unitName = zh ? unit?.namZh ?? unit?.nam : unit?.nam
+  return <>
+    {unitName && <p className="extinction-stratigraphy">
+      {event.boundary && stratigraphy ? <>
+        {zh ? '关联界线 · ' : 'Boundary · '}
+        <a href={stratigraphy.sourceUrl} target="_blank" rel="noreferrer">
+          {unitName}{zh ? '底界' : ' base'}
+        </a>
+        {' · '}{stratigraphy.approximate ? '~' : ''}{stratigraphy.valueMa}
+        {stratigraphy.uncertaintyMa === null ? '' : ` ± ${stratigraphy.uncertaintyMa}`} Ma
+        {' · '}{stratigraphy.definitionType === 'unratified' ? zh ? 'GSSP 未批准' : 'GSSP unratified' : stratigraphy.definitionType}
+      </> : <>{zh ? '地层背景 · ' : 'Stratigraphic context · '}{unitName}</>}
+    </p>}
+    <div className="extinction-actions">
+      <a href={extinctionScene(event, 'map')}>{zh ? '跳到古地图' : 'Jump to paleomap'}</a>
+      <a href={extinctionScene(event, 'tree')}>{zh ? '跳到物种树' : 'Jump to species tree'}</a>
+    </div>
+  </>
+}
+
+function EventLimits({ event, zh }: { event: ContentEvent; zh: boolean }) {
+  const losses = event.measures?.filter(measure => measure.unit === '%') ?? []
+  const gaps = [
+    !losses.length && (zh ? '损失比例' : 'loss percentage'),
+    !event.measures?.some(measure => measure.metric === 'duration' || measure.metric === '时长') && (zh ? '灭绝时长' : 'extinction duration'),
+    !event.recovery?.length && (zh ? '恢复时间' : 'recovery time'),
+    !event.causes?.length && (zh ? '成因证据链' : 'causal evidence'),
+  ].filter(Boolean)
+  return <div className="extinction-limits">
+    {event.time.basis === 'editorial-window' && <small>{zh ? '年代为图集定位窗口。' : 'The age is an atlas placement window.'}</small>}
+    {event.time.basis === 'stratigraphic' && event.time.older === event.time.younger &&
+      <small>{zh ? '显示单点年代，整个事件可跨越多个层位。' : 'The displayed point anchors an event that can span several horizons.'}</small>}
+    {losses.some(measure => measure.low === undefined && measure.high === undefined) &&
+      <small>{zh ? '部分百分比为点估计，现有引文未提供区间。' : 'Some percentages are point estimates whose cited sources give no interval.'}</small>}
+    {gaps.length > 0 && <small>{zh ? '本看板未收录' : 'Unquantified or unassessed here: '}{gaps.join(zh ? '、' : ', ')}{zh ? '。' : '.'}</small>}
+  </div>
+}
+
+export function ExtinctionLedgerPage({ id, claimId }: { id: string | null; claimId: string | null }) {
+  const { language } = useI18n()
+  const zh = language === 'zh'
+  const selected = extinctionCatalogue.find(event => event.id === id)
+  const detail = useRef<HTMLElement>(null)
+  const heading = useRef<HTMLHeadingElement>(null)
+  const localeComparison = comparison && measureKey(zh ? localizeMeasure(comparison) : comparison)
+  // A selection from a timeline marker, card or measure citation opens the same evidence panel.
+  useEffect(() => {
+    if (selected) {
+      detail.current?.scrollIntoView({ block: 'start' })
+      detail.current?.focus({ preventScroll: true })
+    } else heading.current?.focus({ preventScroll: true })
+  }, [selected, claimId])
+
+  const claimLink = (measureClaimId: string) => {
+    const subject = extinctionEvidence.claims.get(measureClaimId)?.subject
+    const eventId = subject && parseRef(subject)?.id
+    return eventId ? <a className="extinction-citation" href={buildRouteHash('extinctions', { id: eventId, claim: measureClaimId })}>
+      {zh ? '引文' : 'Citation'}
+    </a> : null
+  }
+  const claimOrder = claimId && selected?.claims.includes(claimId)
+    ? [claimId, ...selected.claims.filter(id => id !== claimId)]
+    : selected?.claims ?? []
+
+  return <main className="extinction-workspace">
+    <div className="extinction-layout">
+      <header className="extinction-header">
+        <h1 ref={heading} tabIndex={-1}>{zh ? '灭绝结算看板' : 'Extinction ledger'}</h1>
+        <a href={buildRouteHash('home')}>{zh ? '返回古地图' : 'Back to the paleomap'}</a>
+      </header>
+      <p className="extinction-method-note">{zh
+        ? '按年代浏览，或在相同类群、统计口径与单位内比较严重程度。地区记录和全局估计各有适用范围。'
+        : 'Browse by age, or compare severity within a shared taxonomic group, sampling scope and unit.'}</p>
+
+      {selected && <section className="extinction-detail" ref={detail} tabIndex={-1} aria-label={zh ? '事件证据' : 'Event evidence'}>
+        <header className="extinction-header">
+          <h2>{localized(selected.title, language)}</h2>
+          <a href={buildRouteHash('extinctions')}>{zh ? '关闭证据' : 'Close evidence'}</a>
+        </header>
+        <p>{formatAge(selected.time, language)}{selected.time.uncertaintyLevel === '2sigma' ? ' · 2σ' : ''}</p>
+        <EventLinks event={selected} zh={zh} />
+        {selected.phases && <ul className="extinction-phase-links">
+          {selected.phases.map(phase => <li key={phase.id}>
+            <a href={extinctionScene(selected, 'map', (phase.time.older + phase.time.younger) / 2)}>{localized(phase.label, language)}</a>
+          </li>)}
+        </ul>}
+        {selected.participants?.length ? <ul className="extinction-participants">
+          {selected.participants.map(participant => {
+            const role = participant.role === 'survivor' ? zh ? '幸存' : 'Surviving'
+              : participant.role === 'radiated' ? zh ? '辐射' : 'Radiating' : zh ? '受影响' : 'Affected'
+            const taxonId = parseRef(participant.ref)?.id
+            return <li key={participant.ref}>
+              {role}{' · '}
+              <a href={buildRouteHash('pbdb', { id: `txn:${taxonId}` })}>{localized(participant.label, language)}</a>
+            </li>
+          })}
+        </ul> : null}
+        <EventLimits event={selected} zh={zh} />
+        <h3>{zh ? '证据与出处' : 'Evidence and sources'}</h3>
+        <EvidenceList claimIds={claimOrder} index={extinctionEvidence} language={language} />
+      </section>}
+
+      <EventLedger key={language} events={zh ? chineseCatalogue : extinctionCatalogue} language={language}
+        initialComparison={localeComparison} selected={selected?.id}
+        labels={{ sortDuration: zh ? '时间窗跨度' : 'Time window span' }}
+        onSelect={event => { window.location.hash = buildRouteHash('extinctions', { id: event.id }) }}
+        renderClaim={claimLink}
+        renderActions={event => <><EventLinks event={event} zh={zh} /><EventLimits event={event} zh={zh} /></>}
+      />
+    </div>
+  </main>
+}
