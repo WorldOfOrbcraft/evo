@@ -747,7 +747,7 @@ declare module '*/data/events~timeline.json' {
 // Derived from events.json: every event without its evidence, uncertainty,
 // claim ids and reading material (the events page's first view).
 declare module '*/data/events~outline.json' {
-  const value: { id: string; title: string; titleZh: string; category: string; startAge: number; endAge: number; regions: string[]; clades: string[]; summary: string; summaryZh: string }[]
+  const value: { id: string; title: string; titleZh: string; category: string; startAge: number; endAge: number; regions: string[]; clades: string[]; summary: string; summaryZh: string; settlement?: true }[]
   export default value
 }
 
@@ -759,6 +759,17 @@ declare module '*/data/events~evidence.json' {
     claims: import('./catalog').EvidenceClaim[]
     claimStatementsZh: Record<string, string>
     references: import('./catalog').ReferenceRecord[]
+  }
+  export default value
+}
+
+// Built by scripts/extinction-outline.mjs: outlines (outlineContentPack, no
+// summaries) of the extinction and Earth-system event packs.
+declare module 'virtual:evo-extinction-outline' {
+  const value: {
+    extinctionEvents: import('@dajiaohuang/orbcraft/content').ContentEvent[]
+    earthEvents: import('@dajiaohuang/orbcraft/content').ContentEvent[]
+    contextUnits: Record<string, string>
   }
   export default value
 }

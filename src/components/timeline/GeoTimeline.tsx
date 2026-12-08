@@ -5,9 +5,8 @@ import type { TimeWindow } from '@dajiaohuang/orbcraft/content'
 import { useAppStore } from '../../store'
 import { EARTH_HISTORY_TOTAL_MA, PHANEROZOIC_TOTAL_MA } from '../../constants'
 import eventsData from '../../../data/events~timeline.json'
-import { mergeExtinctionEvents } from '../../../config/application-catalogue.mjs'
 import { timeScaleUnits } from '../../services/geology'
-import { extinctionAnchor, extinctionCatalogue, geologicalChronology } from '../../services/extinctions'
+import { extinctionAnchor, extinctionOutlines, geologicalChronology, mergeExtinctionTimeline } from '../../services/extinctionTime'
 import { useI18n } from '../../i18n'
 import { buildRouteHash } from '../../utils/routing'
 
@@ -16,11 +15,11 @@ const PADDING_X = 8
 const TRACK_TOP = 36
 const TRACK_HEIGHT = 11
 const MARKER_Y = 115
-const events = mergeExtinctionEvents(eventsData)
+const events = mergeExtinctionTimeline(eventsData)
 const eventsById = new Map(events.map(event => [event.id, event]))
 const eventGroups = [...new Set(events.map(event => event.category))]
   .map(category => [category, events.filter(event => event.category === category)] as const)
-const extinctionMarkers = extinctionCatalogue.map(event => ({ event, bp: extinctionAnchor(event) }))
+const extinctionMarkers = extinctionOutlines.map(event => ({ event, bp: extinctionAnchor(event) }))
 
 export function GeoTimeline() {
   const { language, t } = useI18n()
