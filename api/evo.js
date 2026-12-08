@@ -119,22 +119,23 @@ async function sendDocument(request, response, path) {
     return
   }
   const derived = derivedDocuments.get(path)
-  const stored = derived?.source ?? path
-  const eventPath = isCatalogueManifest(path) ? 'events.json' : stored
+  const stored = derived?.sources ?? [path]
+  const eventPath = isCatalogueManifest(path) ? 'events.json' : stored[0]
   let rows
   try {
-    rows = await documentRows([...new Set([stored, eventPath])])
+    rows = await documentRows([...new Set([...stored, eventPath])])
   } catch (error) {
     if (Date.now() >= databaseDownUntil) databaseDownUntil = Date.now() + DATABASE_RETRY_MS
     console.error(`application document ${path}: database read failed (${error?.message ?? error}); serving the snapshot`)
     if (!await sendSnapshot(request, response, path)) throw error
     return
   }
-  const row = rows.get(stored)
-  if (!row) throw failure(404, `Application document ${path} was not found`)
+  const sourceRows = stored.map(source => rows.get(source))
+  if (sourceRows.some(row => !row)) throw failure(404, `Application document ${path} was not found`)
+  const row = sourceRows[0]
   const eventRow = rows.get(eventPath)
   if (!eventRow) throw failure(503, 'The application event catalogue is unavailable')
-  const { sha256, body } = derived ? projectDerived(path, derived, row)
+  const { sha256, body } = derived ? projectDerived(path, derived, sourceRows)
     : catalogueDocumentPaths.has(path) ? projectCatalogueDocument(path, row, eventRow)
     : { sha256: row.sha256, body: Buffer.from(row.body, 'base64') }
   sendCached(request, response, { etag: sha256, body, gzip: true, cacheControl: DOCUMENT_CACHE })
@@ -142,12 +143,13 @@ async function sendDocument(request, response, path) {
 
 // A derived document is projected once per stored revision and warm instance.
 const derivedCache = new Map()
-function projectDerived(path, derived, row) {
+function projectDerived(path, derived, rows) {
+  const source = rows.map(row => row.sha256).join(':')
   const cached = derivedCache.get(path)
-  if (cached?.source === row.sha256) return cached.document
-  const json = JSON.stringify(derived.project(JSON.parse(gunzipSync(Buffer.from(row.body, 'base64')))))
+  if (cached?.source === source) return cached.document
+  const json = JSON.stringify(derived.project(...rows.map(row => JSON.parse(gunzipSync(Buffer.from(row.body, 'base64'))))))
   const document = { sha256: createHash('sha256').update(json).digest('hex'), body: gzipSync(json) }
-  derivedCache.set(path, { source: row.sha256, document })
+  derivedCache.set(path, { source, document })
   return document
 }
 
@@ -160,13 +162,17 @@ async function documentRows(paths) {
   }
   if (missing.length && Date.now() < databaseDownUntil) throw new Error('database marked unavailable after a recent failure')
   if (missing.length) {
-    // At most two paths (a document and the event catalogue); the IN form is the
-    // shape the Neon HTTP driver has served in production.
+    // Paths are read two at a time with the IN form, the shape the Neon HTTP
+    // driver has served in production; a derived document may read five.
     const sql = database()
-    for (const row of await sql`SELECT path, sha256, encode(body_gzip, 'base64') AS body
-      FROM evo_site.application_document WHERE path IN (${missing[0]}, ${missing[1] ?? missing[0]})`) {
-      rows.set(row.path, row)
-      rowCache.set(row.path, { at: now, row })
+    const pairs = []
+    for (let index = 0; index < missing.length; index += 2) pairs.push([missing[index], missing[index + 1] ?? missing[index]])
+    for (const result of await Promise.all(pairs.map(([first, second]) => sql`SELECT path, sha256, encode(body_gzip, 'base64') AS body
+      FROM evo_site.application_document WHERE path IN (${first}, ${second})`))) {
+      for (const row of result) {
+        rows.set(row.path, row)
+        rowCache.set(row.path, { at: now, row })
+      }
     }
   }
   return rows

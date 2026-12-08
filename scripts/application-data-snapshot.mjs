@@ -45,7 +45,7 @@ export async function writeApplicationDataSnapshot({ root = process.cwd(), outpu
     let body, digest
     const derived = derivedDocuments.get(path)
     if (derived) {
-      body = Buffer.from(JSON.stringify(derived.project(JSON.parse(sources.get(derived.source))))); digest = sha256(body)
+      body = Buffer.from(JSON.stringify(derived.project(...derived.sources.map(source => JSON.parse(sources.get(source)))))); digest = sha256(body)
     } else if (catalogueDocumentPaths.has(path)) {
       const projected = path === 'time-scale.json' ? projectCatalogueDocument(path)
         : projectCatalogueDocument(path, row(path), isCatalogueManifest(path) ? row('events.json') : undefined)

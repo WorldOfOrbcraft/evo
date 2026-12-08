@@ -17,7 +17,7 @@ const ExplorerWorkspace = lazy(() => import('./components/explorer/ExplorerWorks
   .then((module) => ({ default: module.ExplorerWorkspace })))
 const InformationPage = lazy(() => import('./components/reading/InformationPage')
   .then((module) => ({ default: module.InformationPage })))
-const EventPage = lazy(() => import('./components/catalog/CatalogPages')
+const EventPage = lazy(() => import('./components/catalog/EventPages')
   .then((module) => ({ default: module.EventPage })))
 const ExtinctionLedgerPage = lazy(() => import('./components/extinctions/ExtinctionLedgerPage')
   .then((module) => ({ default: module.ExtinctionLedgerPage })))
@@ -65,7 +65,7 @@ export default function App() {
 
     const intentAtRequest = useAppStore.getState().selectionIntentVersion
     let active = true
-    void import('./services/catalog').then(({ getTaxonProfile }) => {
+    void import('./services/catalogProfiles').then(({ getTaxonProfile }) => {
       if (!active || useAppStore.getState().selectionIntentVersion !== intentAtRequest) return
       const treeNodeId = getTaxonProfile(id)?.treeNodeId
       if (treeNodeId) useAppStore.getState().selectNode(treeNodeId)
@@ -119,9 +119,9 @@ export default function App() {
       applyMetadata(language === 'zh' ? '专题暂时下线' : 'Topics are temporarily offline', fallbackDescription)
     } else if (id && (route === 'taxa' || route === 'events')) {
       applyMetadata(null, fallbackDescription)
-      void import('./services/catalog').then(({ getEvolutionEvent, getTaxonProfile }) => {
+      void Promise.all([import('./services/catalogProfiles'), route === 'events' ? import('./services/eventOutline') : null]).then(([{ getTaxonProfile }, outlines]) => {
         const profile = route === 'taxa' ? getTaxonProfile(id) : null
-        const event = route === 'events' ? getEvolutionEvent(id) : null
+        const event = outlines?.getEventOutline(id) ?? null
         const entityTitle = profile?.scientificName ?? (event ? (language === 'zh' ? event.titleZh : event.title) : null)
         const description = profile?.readerSections?.find(section => section.id === 'reading-introduction')?.text[language] ?? profile?.overview ?? event?.summary ?? fallbackDescription
         applyMetadata(entityTitle, description)

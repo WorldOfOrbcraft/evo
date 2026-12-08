@@ -1,4 +1,4 @@
-import { storedDocumentPath } from './document-projections.mjs'
+import { storedDocumentPaths } from './document-projections.mjs'
 import { readFile, readdir } from 'node:fs/promises'
 import { dirname, join, relative, resolve, sep } from 'node:path'
 
@@ -21,5 +21,5 @@ export async function applicationDataPaths(root) {
 
 /** Stored documents only: the ones Neon holds and the data origin publishes. */
 export async function storedApplicationDataPaths(root) {
-  return [...new Set((await applicationDataPaths(root)).map(storedDocumentPath))].sort()
+  return [...new Set((await applicationDataPaths(root)).flatMap(storedDocumentPaths))].sort()
 }

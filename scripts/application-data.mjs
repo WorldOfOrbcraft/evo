@@ -47,9 +47,9 @@ export function applicationDataPlugin(root) {
     load(id) {
       if (id.startsWith(derivedPrefix)) {
         const derived = derivedDocuments.get(id.slice(derivedPrefix.length))
-        const source = resolve(root, 'data', derived.source)
-        this.addWatchFile(source)
-        const encoded = encodeApplicationData(derived.project(JSON.parse(readFileSync(source, 'utf8'))))
+        const sources = derived.sources.map(source => resolve(root, 'data', source))
+        for (const source of sources) this.addWatchFile(source)
+        const encoded = encodeApplicationData(derived.project(...sources.map(source => JSON.parse(readFileSync(source, 'utf8')))))
         return `import { gunzipSync, strFromU8 } from 'fflate';
 const bytes = Uint8Array.from(atob('${encoded}'), value => value.charCodeAt(0));
 export default JSON.parse(strFromU8(gunzipSync(bytes)));`

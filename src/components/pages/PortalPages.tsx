@@ -1,140 +1,14 @@
-import { useEffect, useState } from 'react'
 import manifest from '../../../data/manifest.json'
-import { loadPackageRegistry, loadPackageResearchExamples } from '../../data-client/staticDataClient'
-import type { RuntimeResearchExample } from '../../data-client/types'
-import { evolutionEvents, taxonProfiles } from '../../services/catalog'
-import { buildEvidenceIssueUrl, getEntityPublication, getPackagePublication } from '../../services/publication'
+import { buildEvidenceIssueUrl } from '../../services/publication'
 import type { AppRoute } from '../../utils/routing'
 import { useI18n } from '../../i18n'
-import { EvidenceIssueLink } from '../common/EvidenceIssueLink'
-import { isNativeCore, isPagesPreview, isPreviewPackageAllowed } from '../../config/pagesPreview'
-import { ReadingCards } from '../reading/ReadingPages'
+import { isPagesPreview } from '../../config/pagesPreview'
 import './PortalPages.css'
 
 interface PortalPageProps {
   onNavigate: (route: AppRoute, params?: Record<string, string>) => void
 }
 
-
-type CatalogResearchPreset = RuntimeResearchExample & { packageId: string }
-
-export function CatalogHubPage({ onNavigate }: PortalPageProps) {
-  const { language, t } = useI18n()
-  const [researchPresets, setResearchPresets] = useState<CatalogResearchPreset[]>([])
-  const [researchPresetError, setResearchPresetError] = useState(false)
-  const [researchExpanded, setResearchExpanded] = useState(false)
-  const flagship = getPackagePublication('perissodactyla')
-  const flagshipProfileCount = taxonProfiles.filter((profile) => getEntityPublication(profile.treeNodeId ?? profile.id)?.packageId === 'perissodactyla').length
-  const staticCatalogBase = `${import.meta.env.BASE_URL}${language === 'zh' ? 'zh/' : ''}`
-  const previewLockedCards = [
-    ['Geological intervals', 'Time-scale directory', 'The preview keeps time context in the Explorer; the complete interval directory is available in the full Web edition.'],
-    ['Formations', 'Formation directory', 'Formation-level browsing is available in the full Web edition.'],
-    ['Localities', 'Locality directory', 'Locality-level browsing is available in the full Web edition.'],
-    ['Traits', 'Trait directory', 'Trait-level browsing is available in the full Web edition.'],
-    ['References', 'Reference directory', 'Reference-level browsing is available in the full Web edition.'],
-    ['Media', 'Media directory', 'Media browsing is available in the full Web edition.'],
-    ['Datasets', 'Dataset registry', 'Release and download browsing is available in the full Web edition.'],
-  ] as const
-
-  useEffect(() => {
-    if (!researchExpanded) return
-    let cancelled = false
-    loadPackageRegistry()
-      .then((registry) => Promise.all(registry.packages.filter((entry) => !isPagesPreview || isPreviewPackageAllowed(entry.id)).map(async (entry) => {
-        const payload = await loadPackageResearchExamples(entry.id)
-        return payload.examples.map((example) => ({ ...example, packageId: entry.id }))
-      })))
-      .then((groups) => {
-        if (!cancelled) setResearchPresets(groups.flat())
-      })
-      .catch(() => {
-        if (!cancelled) setResearchPresetError(true)
-      })
-    return () => { cancelled = true }
-  }, [researchExpanded])
-
-  return (
-    <main className="portal-page">
-      <header className="portal-hero portal-hero--catalog">
-        <span className="section-label">{language === 'zh' ? '类群与物种' : 'Groups and species'}</span>
-        <h1>{language === 'zh' ? '沿着生命的分支继续阅读' : 'Read along the branches of life'}</h1>
-        <p>{language === 'zh' ? '从生命树出发，探索类群之间的关系，并在浮窗中查看 Wikipedia 链接。' : 'Explore relationships in the tree of life and open Wikipedia links from the reading window.'}</p>
-        <div className="portal-actions">
-          <button className="button button--primary" onClick={() => onNavigate('home', { view: 'tree' })}>{language === 'zh' ? '浏览物种树' : 'Browse the tree of life'}</button>
-          <button className="button button--ghost" onClick={() => onNavigate('events')}>{t('Browse evolutionary events')}</button>
-          <button className="button button--ghost" onClick={() => onNavigate('stories')}>{t('Follow a field story')}</button>
-        </div>
-      </header>
-
-      <section className="portal-section">
-        <h2>{language === 'zh' ? '先读一个问题' : 'Start with a question'}</h2>
-        <ReadingCards />
-      </section>
-
-      <details className="portal-section portal-featured">
-        <summary>{language === 'zh' ? '奇蹄目资料与来源概况' : 'Perissodactyl material and source overview'}</summary>
-        <div className="portal-section__heading"><span>01</span><div><small>{t('Selected pathway')}</small><h2>{t('Perissodactyla reading pathway')}</h2></div></div>
-        {flagship && <EvidenceIssueLink entityId="perissodactyla" />}
-        <div className="portal-featured__grid">
-          <article><strong>{flagshipProfileCount}</strong><span>{t('rich taxon dossiers')}</span></article>
-          <article><strong>{manifest.records.evidenceClaims}</strong><span>{t('atlas claim records')}</span></article>
-          <article><strong>{manifest.records.references}</strong><span>{t('linked references')}</span></article>
-        </div>
-        <p>{t('The flagship has complete paginated occurrence retrieval and claim-level source links.')}</p>
-        <button className="text-action" onClick={() => onNavigate('home', { view: 'tree' })}>{language === 'zh' ? '在物种树中浏览' : 'Browse the tree of life'} →</button>
-      </details>
-
-      <details className="portal-section">
-        <summary>{language === 'zh' ? '按年代、地点和原始资料查阅' : 'Look up times, places and source material'}</summary>
-        <div className="portal-section__heading"><span>02</span><div><small>{t('Ways in')}</small><h2>{t('Choose the object you need')}</h2></div></div>
-        <div className="portal-card-grid portal-card-grid--catalog">
-          {isPagesPreview ? <>
-            <a href="#/home?view=tree"><small>{t('Taxa')}</small><h3>{language === 'zh' ? '物种树' : 'Tree of life'}</h3><p>{language === 'zh' ? '浏览类群并查看 Wikipedia 链接。' : 'Browse taxa and open Wikipedia links.'}</p><i>→</i></a>
-            <a href={isNativeCore ? '#/events' : `${staticCatalogBase}events/`}><small>{t('Events')}</small><h3>{evolutionEvents.length} {t('selected events')}</h3><p>{t('Selected event context remains available in this core edition.')}</p><i>→</i></a>
-            {previewLockedCards.map(([label, title, description]) => <article className="portal-card portal-card--locked" key={label} aria-disabled="true"><small>{t(label)}</small><h3>{t(title)}</h3><p>{t(description)}</p><i aria-hidden="true">—</i></article>)}
-          </> : <>
-          <a href="#/home?view=tree"><small>{t('Taxa')}</small><h3>{language === 'zh' ? '物种树' : 'Tree of life'}</h3><p>{language === 'zh' ? '浏览类群并查看 Wikipedia 链接。' : 'Browse taxa and open Wikipedia links.'}</p><i>→</i></a>
-          <a href={`${staticCatalogBase}events/`}><small>{t('Events')}</small><h3>{evolutionEvents.length} {t('bounded events')}</h3><p>{t('Observations, interpretations and unresolved questions kept separate.')}</p><i>→</i></a>
-          <a href={`${staticCatalogBase}intervals/`}><small>{t('Geological intervals')}</small><h3>{manifest.records.timeScaleUnits} {t('versioned units')}</h3><p>{t('ICS-bound ages, hierarchy, uncertainty and source locators.')}</p><i>→</i></a>
-          <a href={`${staticCatalogBase}formations/`}><small>{t('Formations')}</small><h3>{manifest.records.formationNames} {t('stable entries')}</h3><p>{t('Filter occurrence records by named formation without implying absence.')}</p><i>→</i></a>
-          <a href={`${staticCatalogBase}localities/`}><small>{t('Localities')}</small><h3>{manifest.records.fossilCollections} {t('stable entries')}</h3><p>{t('Inspect locality and collection fields with spatial precision limits.')}</p><i>→</i></a>
-          <a href={`${staticCatalogBase}traits/`}><small>{t('Traits')}</small><h3>{manifest.records.traitTerms} {t('stable entries')}</h3><p>{t('Morphology and ecology remain linked to their package evidence.')}</p><i>→</i></a>
-          <a href={`${staticCatalogBase}references/`}><small>{t('References')}</small><h3>{manifest.records.references} {t('source records')}</h3><p>{t('Roles, fitness, identifiers and stable citation pages.')}</p><i>→</i></a>
-          <a href={`${staticCatalogBase}media/`}><small>{t('Media')}</small><h3>{manifest.records.mediaAssets} {t('rights-aware records')}</h3><p>{t('Attribution, rights and represented taxon remain visible.')}</p><i>→</i></a>
-          <a href={`${staticCatalogBase}datasets/`}><small>{t('Datasets')}</small><h3>{manifest.records.dataPackages} {t('static packages')}</h3><p>{t('Versions, checksums and offline downloads.')}</p><i>→</i></a>
-          </>}
-        </div>
-      </details>
-
-      <details className="portal-section" onToggle={event => { if (event.target === event.currentTarget) setResearchExpanded(event.currentTarget.open) }}>
-        <summary>{language === 'zh' ? '进一步探索：研究中的地图与比较' : 'Explore further: maps and comparisons from studies'}</summary>
-        <div className="portal-section__heading"><span>04</span><div><small>{t('Research presets')}</small><h2>{t('Open a source-bound evidence inspection route')}</h2></div></div>
-        <p className="research-preset-boundary">{t('These presets open the claims and occurrence context published by each package. They are not package-specific phylogenies or complete histories of the groups.')}</p>
-        {researchPresetError
-          ? <p className="research-preset-state" role="alert">{t('Research presets are temporarily unavailable.')}</p>
-          : researchPresets.length === 0
-            ? <p className="research-preset-state" role="status">{t('Loading research presets…')}</p>
-            : <div className="research-preset-grid">
-              {researchPresets.map((example) => (
-                <article className="research-preset-card" key={`${example.packageId}:${example.id}`}>
-                  <div className="research-preset-card__meta">
-                    <span>{example.packageId}</span>
-                  </div>
-                  <h3>{language === 'zh' ? example.title.zh : example.title.en}</h3>
-                  <p>{language === 'zh' ? example.description.zh : example.description.en}</p>
-                  <div className="research-preset-card__limitations">
-                    <strong>{t('Limitations')}</strong>
-                    {example.limitations.map((limitation) => <p key={limitation}>{t(limitation)}</p>)}
-                  </div>
-                  <a className="text-action" href={example.route}>{t('Open research preset')} →</a>
-                </article>
-              ))}
-            </div>}
-      </details>
-
-    </main>
-  )
-}
 
 export function ResearchHubPage({ onNavigate }: PortalPageProps) {
   const { language } = useI18n()
