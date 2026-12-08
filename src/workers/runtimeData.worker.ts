@@ -4,6 +4,7 @@ import { ByteCache, CacheGroup } from '@dajiaohuang/orbcraft/data/cache'
 import { linkSignals } from '@dajiaohuang/orbcraft/data/concurrency'
 import { serveWorkerRpc } from '@dajiaohuang/orbcraft/render/worker'
 import { fetchVerified, parseVerifiedJson } from '@dajiaohuang/orbcraft/data/verified'
+import { packReply, replyTransfer } from '../utils/packedGeometry'
 import { createRuntimeRowIndex, RUNTIME_FILE_MAX_BYTES, runtimeDataError, type RuntimeRowQuery } from '../data-client/runtimeQueries'
 
 /** `{id, ...RuntimeWorkerRequest}` calls from the page's WorkerRpc; `{clearIndexes: true}` is a plain message. */
@@ -33,7 +34,9 @@ serveWorkerRpc<RuntimeWorkerRequest, unknown>(async ({ url, sha256, sourceSha256
   const link = linkSignals([callSignal, workerCaches.signal])
   const { signal } = link
   try {
-    if (!query) return (await loadJson(url, sha256, sourceSha256, mediaType, signal)).data
+    // A map frame's coordinates go back in one transferred buffer: a structured clone of the
+    // 65 Ma coastlines took 28.8 ms of the page's main thread at 4x CPU slowdown, unpacking 18.5.
+    if (!query) return packReply((await loadJson(url, sha256, sourceSha256, mediaType, signal)).data)
     // Concurrent queries of one file share a single download and index.
     const index = await indexes.get({ resource: url, version: `${sha256 ?? ''}#${sourceSha256 ?? ''}`, part: mediaType ?? '' }, async loadSignal => {
       const { jsonBytes, data } = await loadJson(url, sha256, sourceSha256, mediaType, loadSignal)
@@ -46,6 +49,7 @@ serveWorkerRpc<RuntimeWorkerRequest, unknown>(async ({ url, sha256, sourceSha256
     link.unlink()
   }
 }, {
+  transfer: replyTransfer,
   decode(message) {
     const { id, cancel, clearIndexes, ...request } = message as RuntimeWorkerRequest & { id?: number; cancel?: boolean; clearIndexes?: boolean }
     if (clearIndexes) { workerCaches.clear(); return undefined }

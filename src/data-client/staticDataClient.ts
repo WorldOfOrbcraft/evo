@@ -6,6 +6,7 @@ import { compareCodeUnits, findRangeShard, hashShardPrefix, nearestIndex, prefix
 import { fetchVerifiedJson, parseVerifiedJson, verifyResponse } from '@dajiaohuang/orbcraft/data/verified'
 import { WorkerRpc } from '@dajiaohuang/orbcraft/render/worker'
 import { compareCatalogueRecords, createRuntimeRowIndex, RUNTIME_FILE_MAX_BYTES, runtimeDataError, type RuntimeRowQuery, type RuntimeRowResult } from './runtimeQueries'
+import { unpackReply } from '../utils/packedGeometry'
 import { isPbdbTaxonId, pbdbClassificationId } from '../utils/pbdbIdentity.mjs'
 import type { PbdbReaderIndexEntry, PbdbReaderManifest, PbdbReaderRecord } from './pbdbReaderTypes'
 import type {
@@ -129,12 +130,12 @@ async function loadWithWorker<T>(file: RuntimeFile, query?: RuntimeRowQuery, sig
   const cleared = runtimeCaches.signal
   const link = linkSignals([signal, cleared])
   try {
-    return stillCurrent(await runtimeRpc.call({ url, sha256: file.sha256, sourceSha256: file.sourceSha256, mediaType: file.mediaType, ...(query ? { query } : {}) }, {
+    return stillCurrent(unpackReply(await runtimeRpc.call({ url, sha256: file.sha256, sourceSha256: file.sourceSha256, mediaType: file.mediaType, ...(query ? { query } : {}) }, {
       signal: link.signal,
       timeoutMs: 60_000,
       abortError: () => cleared.aborted ? runtimeCacheCleared() : new DOMException('Query cancelled', 'AbortError'),
       timeoutError: () => new Error(`Runtime data request timed out: ${file.url}`),
-    }) as T)
+    })) as T)
   } finally {
     link.unlink()
   }
