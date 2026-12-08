@@ -1,4 +1,6 @@
-// Application documents derived from a stored one. The API (from the Neon row),
+import { mergeExtinctionEvents } from '../config/application-catalogue.mjs'
+
+// Application documents derived from stored ones. The API (from the Neon row),
 // the static snapshot and the local-data plugin apply the same projection, so
 // a derived document is identical wherever it is read.
 //
@@ -31,10 +33,14 @@ const timelineEvent = event => Object.fromEntries(TIMELINE_FIELDS.filter(field =
 // The events page shows the directory and an event's heading, time, places and
 // branches first (the outline), and its observations, uncertainty, claims and
 // sources once the evidence document has arrived. Outline and evidence together
-// give back exactly the event the full catalogue builds (src/services/eventCatalogue.ts).
+// give back the event the full catalogue builds (src/services/catalog.ts), with
+// the extinction settlements merged in as the catalogue does, each reduced to
+// `settlement: true` (the ledger holds the settlement itself). referenceIds are
+// left to the evidence document, which computes them from the event's claims.
 const EVIDENCE_FIELDS = ['claimIds', 'evidenceItems', 'uncertaintyItems', 'readerSections', 'readerSources']
-// The evidence document computes referenceIds from the event's claims, as the full catalogue does.
-const outlineEvent = event => Object.fromEntries(Object.entries(event).filter(([field]) => field !== 'referenceIds' && !EVIDENCE_FIELDS.includes(field)))
+const outlineEvent = event => Object.fromEntries(Object.entries(event)
+  .filter(([field]) => field !== 'referenceIds' && !EVIDENCE_FIELDS.includes(field))
+  .map(([field, value]) => [field, field === 'settlement' ? true : value]))
 
 function eventEvidence(events, claims, references, statementsZh, rationalesZh) {
   const claimById = new Map(claims.map(claim => [claim.id, claim]))
@@ -63,7 +69,7 @@ function eventEvidence(events, claims, references, statementsZh, rationalesZh) {
 // A derived document reads one or more stored documents, in `sources` order.
 export const derivedDocuments = new Map([
   ['events~timeline.json', { sources: ['events.json'], project: events => events.map(timelineEvent) }],
-  ['events~outline.json', { sources: ['events.json'], project: events => events.map(outlineEvent) }],
+  ['events~outline.json', { sources: ['events.json'], project: events => mergeExtinctionEvents(events).map(outlineEvent) }],
   ['events~evidence.json', { sources: ['events.json', 'evidence/claims.json', 'references.json', 'evidence/claim-statements.zh.json', 'evidence/claim-rationales.zh.json'], project: eventEvidence }],
   ['registry/taxon-profiles~core.json', { sources: ['registry/taxon-profiles.json'], project: profiles => profiles.map(profileCore) }],
   ['registry/taxon-profiles~details.json', { sources: ['registry/taxon-profiles.json'], project: profiles => profiles.map(profileDetails).filter(details => Object.keys(details).length > 1) }],

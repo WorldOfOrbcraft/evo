@@ -3,7 +3,7 @@ import type { EventOutline } from './eventOutline'
 
 export interface EventEvidence {
   /** The full event: its outline with the evidence fields put back. */
-  event: EvolutionEvent
+  event: Omit<EvolutionEvent, 'settlement'> & Pick<EventOutline, 'settlement'>
   /** Claims whose subject is this event, with their Chinese rationale. */
   claims: EvidenceClaim[]
   references: (ids: string[]) => ReferenceRecord[]
@@ -39,7 +39,7 @@ export function eventEvidence(outline: EventOutline): EventEvidence | null {
     claimIds: [], evidenceItems: [], uncertaintyItems: [],
     confidence: 'low', referenceIds: [],
     ...record,
-  } as EvolutionEvent
+  } as EventEvidence['event']
   const subject = `event:${outline.id}`
   return {
     event,
