@@ -22,7 +22,7 @@ rtk npm run dev
 rtk npm run check
 ~~~
 
-`npm run check` 一次跑完全部检查：严格类型检查、部署脚本语法、内容包校验、托管构建和性能预算。单项可用 `node scripts/check.mjs --skip build,perf` 跳过。同一提交重复构建得到逐字节相同的 `site/evo`（构建时间取提交时间，或 `SOURCE_DATE_EPOCH` / `BUILD_TIMESTAMP`）。
+`npm run check` 一次跑完全部检查：严格类型检查、部署脚本语法、内容包校验、托管构建和性能预算。单项可用 `node scripts/check.mjs --skip build,perf` 跳过。同一提交在同一操作系统上重复构建得到逐字节相同的 `site/evo`（构建时间取提交时间，或 `SOURCE_DATE_EPOCH` / `BUILD_TIMESTAMP`）。内容包与快照跨平台一致；Windows 与 Linux（Vercel）上虚拟模块的分块文件名不同，内容哈希相同。
 
 | 前缀 | 用途 | 例子 |
 | --- | --- | --- |

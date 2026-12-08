@@ -108,7 +108,7 @@ async function searchNames(sql, query) {
 // Neon documents pass through as gzip. The deployment owns the current
 // chronology and extinction projections, which accompany the matching site build.
 async function sendDocument(request, response, path) {
-  if (path.length > 200 || !/^[A-Za-z0-9._-]+(\/[A-Za-z0-9._-]+)*\.json$/.test(path) || path.includes('..')) throw failure(400, 'Invalid document path')
+  if (path.length > 200 || !/^[A-Za-z0-9._~-]+(\/[A-Za-z0-9._~-]+)*\.json$/.test(path) || path.includes('..')) throw failure(400, 'Invalid document path')
   if (path === 'time-scale.json') {
     const { sha256, body } = projectCatalogueDocument(path)
     sendCached(request, response, { etag: sha256, body, gzip: true, cacheControl: DOCUMENT_CACHE })
@@ -121,6 +121,7 @@ async function sendDocument(request, response, path) {
   try {
     rows = await documentRows([...new Set([stored, eventPath])])
   } catch (error) {
+    console.error(`application document ${path}: database read failed (${error?.message ?? error}); serving the snapshot`)
     if (!await sendSnapshot(request, response, path)) throw error
     return
   }
@@ -153,9 +154,11 @@ async function documentRows(paths) {
     else missing.push(path)
   }
   if (missing.length) {
+    // At most two paths (a document and the event catalogue); the IN form is the
+    // shape the Neon HTTP driver has served in production.
     const sql = database()
     for (const row of await sql`SELECT path, sha256, encode(body_gzip, 'base64') AS body
-      FROM evo_site.application_document WHERE path = ANY(${missing})`) {
+      FROM evo_site.application_document WHERE path IN (${missing[0]}, ${missing[1] ?? missing[0]})`) {
       rows.set(row.path, row)
       rowCache.set(row.path, { at: now, row })
     }
