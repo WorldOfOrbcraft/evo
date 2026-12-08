@@ -26,6 +26,21 @@ test('rejects references missing from the pinned English revision', () => {
   }), /English citation 3 is absent from revision 42/)
 })
 
+test('preserves translated table cells, nested branches and pinned references', () => {
+  const doc = new JSDOM(mergeWikipediaReadingZh({
+    ...fixture,
+    sections: [{ heading: '补充', paragraphs: [{
+      text: '补译内容', references: [2],
+      table: { caption: '物种数', columns: ['类群', '数目'], rows: [['鸟纲', '3']] },
+      tree: [{ label: '恐龙总目', children: [{ label: '兽脚类', children: [{ label: '鸟纲' }] }] }],
+    }] }],
+  })).window.document
+  assert.equal(doc.querySelector('table caption').textContent, '物种数')
+  assert.deepEqual([...doc.querySelectorAll('table tbody td')].map(cell => cell.textContent), ['鸟纲', '3'])
+  assert.equal(doc.querySelector('section > ul > li > ul > li > ul > li').textContent, '鸟纲')
+  assert.equal(doc.querySelector('section a[href="#evo-en-cite-2"]').textContent, '[英 2]')
+})
+
 test('resolves a citation whose original anchor contains a literal percent sign', () => {
   const content = mergeWikipediaReadingZh({
     ...fixture,
@@ -50,6 +65,20 @@ test('keeps paragraph source links that occur in the verified English source', (
   assert.deepEqual([...section.querySelectorAll('small a')].map(link => [link.textContent, link.href]), [
     ['来源研究', url], ['固定版本', 'https://en.wikipedia.org/w/index.php?oldid=42'],
   ])
+})
+
+test('renders inline external links found in the pinned revision', () => {
+  const url = 'https://doi.org/10.0000/example'
+  const html = mergeWikipediaReadingZh({
+    ...fixture,
+    sections: [{ heading: '补充', paragraphs: [{
+      text: `[来源研究](${url})、[未核实](https://example.org/absent)`,
+      sourceLinks: [{ label: '来源研究', url }],
+    }] }],
+  })
+  const section = new JSDOM(html).window.document.querySelector('section')
+  assert.equal(section.querySelector('p a').href, url)
+  assert.equal(section.querySelectorAll('a').length, 1)
 })
 
 test('keeps letter and grouped note references distinct from numbered references', () => {

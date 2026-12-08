@@ -29,11 +29,11 @@ export function buildWikipediaReading(pages, out) {
   const files = new Map()
   const paths = new Map()
   for (const page of pages) {
-    const { namespace, id, language, title, sources, html, changes, additionalAttribution, relatedSources = [] } = page
+    const { namespace, id, language, title, sources, html, changes, additionalAttribution, relatedSources = [], authored = false } = page
     if (!Object.hasOwn(manifest.entries, namespace) || !['en', 'zh'].includes(language)
       || typeof id !== 'string' || !id.length
       || typeof title !== 'string' || !title.trim() || typeof changes !== 'string' || !changes.trim()
-      || !Array.isArray(sources) || !sources.length || !Array.isArray(relatedSources) || typeof html !== 'string') {
+      || !Array.isArray(sources) || (!authored && !sources.length) || !Array.isArray(relatedSources) || typeof html !== 'string') {
       throw new Error('Invalid Wikipedia reading page')
     }
     const segment = wikipediaReadingPath(id)
@@ -50,11 +50,39 @@ export function buildWikipediaReading(pages, out) {
       if (typeof source.reason !== 'string' || !source.reason.trim()) throw new Error('Related Wikipedia source needs a scope reason')
       return sourceLinks(source, zh).replace('</li>', ` <small>${escape(source.reason)}</small></li>`)
     }).join('')
+    if (namespace === 'atlas' && (relatedSources.length || (authored && sources.length))) {
+      const relatedAtlas = manifest.relatedAtlas ??= Object.create(null)
+      const entries = relatedAtlas[id] ??= []
+      for (const { language, title, revisionId } of [...relatedSources, ...(authored ? sources : [])]) {
+        if (!entries.some(source => source.language === language && source.title === title && source.revisionId === revisionId)) {
+          entries.push({ language, title, revisionId })
+        }
+      }
+    }
     const related = relatedLinks ? `<p>${zh ? '维基百科相关阅读' : 'Related Wikipedia articles'}</p><ul>${relatedLinks}</ul>` : ''
-    const content = new JSDOM(cleanHtml(html, `https://${firstSource.language}.wikipedia.org`)).window.document.body
+    const content = new JSDOM(cleanHtml(html, firstSource ? `https://${firstSource.language}.wikipedia.org` : 'https://evo.invalid')).window.document.body
     if (!content.textContent.trim()) throw new Error(`Empty Wikipedia reading page: ${id}/${language}`)
     if (zh && [title, changes, content.textContent, additionalAttribution].some(value => /\?{4,}|\uFFFD/u.test(value ?? ''))) {
       throw new Error(`Corrupted Chinese text in Wikipedia reading page: ${id}/${language}`)
+    }
+    for (const link of content.querySelectorAll('cite a:not([href])')) {
+      const doi = link.textContent.trim()
+      if (!/^10\.\d{4,9}\/[^\s<>"\u0000-\u001f]+$/u.test(doi)) continue
+      link.href = 'https://doi.org/' + doi.split('/').map(encodeURIComponent).join('/')
+      link.rel = 'noreferrer'
+    }
+    for (const link of content.querySelectorAll('a[href]')) {
+      const href = link.getAttribute('href')
+      if (!/^https?:\/\//i.test(href)) continue
+      const url = new URL(href)
+      if (!url.hostname.endsWith('.wikipedia.org') || url.pathname !== '/w/index.php'
+        || url.searchParams.get('action') !== 'edit' || url.searchParams.get('redlink') !== '1') continue
+      const label = content.ownerDocument.createElement('span')
+      for (const name of ['id', 'lang', 'dir']) {
+        if (link.hasAttribute(name)) label.setAttribute(name, link.getAttribute(name))
+      }
+      label.append(...link.childNodes)
+      link.replaceWith(label)
     }
     const anchors = new Set()
     for (const element of content.querySelectorAll('[id]')) {
@@ -92,8 +120,8 @@ th, td { padding: .25rem .5rem; text-align: start; }
 <header>
 <nav><a href="../../../../?lang=${language}">Evo</a></nav>
 <h1>${escape(title)}</h1>
-<p>${zh ? '来源：维基百科贡献者' : 'Source: Wikipedia contributors'} · <a href="${licenseUrl}">CC BY-SA 4.0</a></p>
-<ul>${links}</ul>
+${!authored ? `<p>${zh ? '来源：维基百科贡献者' : 'Source: Wikipedia contributors'} · <a href="${licenseUrl}">CC BY-SA 4.0</a></p>` : links ? `<p>${zh ? '维基百科相关阅读' : 'Related Wikipedia articles'}</p>` : ''}
+${links ? `<ul>${links}</ul>` : ''}
 ${related}
 ${attribution}
 <p>${escape(changes)}</p>

@@ -4,6 +4,43 @@ import { cleanHtml, wikipediaFragmentId } from './fetch-wikipedia-reading.mjs'
 const enOrigin = 'https://en.wikipedia.org'
 const zhOrigin = 'https://zh.wikipedia.org'
 
+function renderTree(document, branches) {
+  if (!Array.isArray(branches) || !branches.length) throw new Error('Invalid translated tree')
+  const list = document.createElement('ul')
+  for (const { label, children } of branches) {
+    if (typeof label !== 'string' || !label.trim()) throw new Error('Missing translated tree label')
+    const item = document.createElement('li')
+    item.textContent = label
+    if (children !== undefined) item.append(renderTree(document, children))
+    list.append(item)
+  }
+  return list
+}
+
+function renderTable(document, { caption, columns, rows }) {
+  if (typeof caption !== 'string' || !caption.trim() || !Array.isArray(columns) || !columns.length
+    || !Array.isArray(rows) || !rows.length) throw new Error('Invalid translated table')
+  const table = document.createElement('table')
+  table.createCaption().textContent = caption
+  const header = table.createTHead().insertRow()
+  for (const column of columns) {
+    if (typeof column !== 'string' || !column.trim()) throw new Error('Invalid translated table column')
+    const cell = document.createElement('th')
+    cell.scope = 'col'
+    cell.textContent = column
+    header.append(cell)
+  }
+  const body = table.createTBody()
+  for (const values of rows) {
+    if (!Array.isArray(values) || values.length !== columns.length || values.some(value => typeof value !== 'string')) {
+      throw new Error('Invalid translated table row')
+    }
+    const row = body.insertRow()
+    for (const value of values) row.insertCell().textContent = value
+  }
+  return table
+}
+
 // The translation editor cites displayed reference labels from this exact English revision.
 export function mergeWikipediaReadingZh({ chineseHtml, englishHtml, englishRevision, sections }) {
   if (!Number.isSafeInteger(englishRevision) || englishRevision < 1 || !sections.length) {
@@ -34,13 +71,14 @@ export function mergeWikipediaReadingZh({ chineseHtml, englishHtml, englishRevis
     title.id = `evo-english-translation-${index + 1}`
     title.textContent = heading
     section.append(title)
-    for (const { text, references = [], sourceLinks = [] } of paragraphs) {
+    for (const { text, references = [], sourceLinks = [], table, tree } of paragraphs) {
       if (typeof text !== 'string' || !text.trim() || !Array.isArray(references) || !Array.isArray(sourceLinks)) {
         throw new Error(`Invalid translation paragraph in ${heading}`)
       }
       const paragraph = document.createElement('p')
       let offset = 0
-      for (const match of text.matchAll(/\[([^\]\n]+)\]\((https:\/\/en\.wikipedia\.org\/wiki\/[^\s)]+)\)/g)) {
+      for (const match of text.matchAll(/\[([^\]\n]+)\]\((https?:\/\/[^\s)]+)\)/g)) {
+        if (!sourceUrls.has(match[2]) && !match[2].startsWith(`${enOrigin}/wiki/`)) continue
         paragraph.append(text.slice(offset, match.index))
         const anchor = document.createElement('a')
         anchor.href = match[2]
@@ -61,6 +99,8 @@ export function mergeWikipediaReadingZh({ chineseHtml, englishHtml, englishRevis
         paragraph.append(superscript)
       }
       section.append(paragraph)
+      if (table !== undefined) section.append(renderTable(document, table))
+      if (tree !== undefined) section.append(renderTree(document, tree))
       const sourceList = document.createElement('small')
       const linked = new Set([...paragraph.querySelectorAll('a')].map(link => link.getAttribute('href')))
       for (const source of sourceLinks) {
