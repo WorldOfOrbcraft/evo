@@ -1,10 +1,11 @@
-import { useEffect, useMemo, useRef } from 'react'
-import { formatTime, localized, measureKey, parseRef } from '@dajiaohuang/orbcraft/content'
-import type { ContentEvent, Measure } from '@dajiaohuang/orbcraft/content'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { formatTime, ledgerComparisons, localized, measureKey, parseRef } from '@dajiaohuang/orbcraft/content'
+import type { ClaimIndex, ContentEvent, Measure } from '@dajiaohuang/orbcraft/content'
+import type { EventLedgerState } from '@dajiaohuang/orbcraft/react/content'
 import { evoWorld } from '../../../config/evo-world.mjs'
 import { EventLedger, EvidenceList } from '@dajiaohuang/orbcraft/react/content'
 import { useI18n } from '../../i18n'
-import { extinctionCatalogue, extinctionEvidence, extinctionScene, extinctionTimeUnit, ledgerCatalogue, ledgerRelations } from '../../services/extinctions'
+import { eventOfClaim, extinctionCatalogue, extinctionScene, extinctionTimeUnit, ledgerCatalogue, ledgerRelations, loadEventEvidence } from '../../services/extinctions'
 import { LedgerCompare, LedgerData, LedgerToolbar, CompareToggle } from './LedgerControls'
 import { filterLedger, ledgerViewParams, readLedgerView } from './ledgerView'
 import { buildRouteHash } from '../../utils/routing'
@@ -82,6 +83,10 @@ function EventLimits({ event, zh }: { event: ContentEvent; zh: boolean }) {
   </div>
 }
 
+// Cards rendered in the first commit and added per frame after it: more than a desktop
+// first screen holds (two rows of four), so later rows arrive below the fold.
+const LEDGER_ROWS_PER_FRAME = 12
+
 export function ExtinctionLedgerPage({ params }: { params: URLSearchParams }) {
   const { language } = useI18n()
   const zh = language === 'zh'
@@ -99,6 +104,28 @@ export function ExtinctionLedgerPage({ params }: { params: URLSearchParams }) {
     if (push) window.location.hash = hash
     else window.location.replace(hash)
   }
+  const events = useMemo(() => zh ? visible.map(localizeEvent) : visible, [visible, zh])
+  // The route keeps the sort order, the comparison and the layout; the ledger shows them
+  // and reports a change through onStateChange. Without a measure in the route the ledger
+  // compares by the default measure, or by the first comparable one when that is filtered out.
+  const shownComparison = localeComparison ?? ledgerComparisons(events)[0]?.key ?? null
+  const onLedgerChange = (state: EventLedgerState) => {
+    const picked = state.comparison === shownComparison ? undefined
+      : visible.flatMap(event => event.measures ?? []).find(item => measureKey(zh ? localizeMeasure(item) : item) === state.comparison)
+    route({ sort: state.sort === 'age' ? null : state.sort, view: state.view === 'cards' ? null : state.view,
+      measure: picked ? measureKey(picked) : view.measure || null })
+  }
+  // An event's claims and sources arrive with its evidence chunk; until then the panel says so.
+  const [evidence, setEvidence] = useState<{ id: string; index?: ClaimIndex; failed?: boolean } | null>(null)
+  const [attempt, setAttempt] = useState(0)
+  useEffect(() => {
+    if (!selected) return
+    let current = true
+    loadEventEvidence(selected.id).then(index => current && setEvidence({ id: selected.id, index }),
+      () => current && setEvidence({ id: selected.id, failed: true }))
+    return () => { current = false }
+  }, [selected, attempt])
+  const selectedEvidence = evidence && selected && evidence.id === selected.id ? evidence : null
   // A selection from a timeline marker, card or measure citation opens the same evidence panel.
   useEffect(() => {
     if (selected) {
@@ -107,17 +134,16 @@ export function ExtinctionLedgerPage({ params }: { params: URLSearchParams }) {
     } else heading.current?.focus({ preventScroll: true })
   }, [selected, claimId])
 
-  const claimLink = (measureClaimId: string) => {
-    const subject = extinctionEvidence.claims.get(measureClaimId)?.subject
-    const eventId = subject && parseRef(subject)?.id
-    return eventId ? <a className="extinction-citation" href={buildRouteHash('extinctions', { ...ledgerViewParams(view), id: eventId, claim: measureClaimId })}>
+  const viewParams = useMemo(() => ledgerViewParams(view), [view])
+  const claimLink = useCallback((measureClaimId: string) => {
+    const eventId = eventOfClaim(measureClaimId)
+    return eventId ? <a className="extinction-citation" href={buildRouteHash('extinctions', { ...viewParams, id: eventId, claim: measureClaimId })}>
       {zh ? '引文' : 'Citation'}
     </a> : null
-  }
+  }, [viewParams, zh])
   const claimOrder = claimId && selected?.claims.includes(claimId)
     ? [claimId, ...selected.claims.filter(id => id !== claimId)]
     : selected?.claims ?? []
-  const events = zh ? visible.map(localizeEvent) : visible
 
   return <main className="extinction-workspace">
     <div className="extinction-layout">
@@ -159,12 +185,16 @@ export function ExtinctionLedgerPage({ params }: { params: URLSearchParams }) {
         <EventLimits event={selected} zh={zh} />
         <RelatedEvents event={selected} view={view} zh={zh} />
         <h3>{zh ? '证据与出处' : 'Evidence and sources'}</h3>
-        <EvidenceList claimIds={claimOrder} index={extinctionEvidence} language={language} />
+        {selectedEvidence?.index ? <EvidenceList claimIds={claimOrder} index={selectedEvidence.index} language={language} />
+          : selectedEvidence?.failed ? <p className="extinction-evidence-status" role="alert">
+            {zh ? '证据与出处未能载入。' : 'The evidence and sources could not be loaded.'}{' '}
+            <button type="button" className="ledger-link" onClick={() => setAttempt(value => value + 1)}>{zh ? '重试' : 'Try again'}</button>
+          </p>
+          : <p className="extinction-evidence-status" role="status" aria-busy="true">{zh ? '正在载入证据与出处…' : 'Loading the evidence and sources…'}</p>}
       </section>}
 
-      {events.length ? <EventLedger key={`${language}|${view.sort}|${view.view}|${localeComparison ?? ''}`}
-        events={events} language={language}
-        initialComparison={localeComparison} initialSort={view.sort} initialView={view.view} selected={selected?.id}
+      {events.length ? <EventLedger events={events} language={language} progressive={LEDGER_ROWS_PER_FRAME}
+        sort={view.sort} view={view.view} comparison={shownComparison} onStateChange={onLedgerChange} selected={selected?.id}
         labels={{ sortDuration: zh ? '时间窗跨度' : 'Time window span' }}
         onSelect={event => route({ id: event.id, claim: null }, true)}
         renderClaim={claimLink}

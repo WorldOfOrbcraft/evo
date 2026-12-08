@@ -774,6 +774,16 @@ declare module 'virtual:evo-extinction-outline' {
   export default value
 }
 
+// Built by scripts/extinction-outline.mjs: the ledger's events and relations
+// without their claims and sources, and a loader of each event's evidence.
+declare module 'virtual:evo-ledger' {
+  type Content = import('@dajiaohuang/orbcraft/content').ContentPack
+  export const extinctionEvents: import('@dajiaohuang/orbcraft/content').ContentEvent[]
+  export const earthEvents: import('@dajiaohuang/orbcraft/content').ContentEvent[]
+  export const relations: import('@dajiaohuang/orbcraft/content').ContentRelation[]
+  export const evidence: Record<string, () => Promise<{ default: { claims: Content['claims']; sources: Content['sources'] } }>>
+}
+
 // The application-data loader (scripts/hosted-application-data.mjs); a no-op
 // when documents are bundled from a local data/ directory.
 declare module 'virtual:evo-application-data' {
