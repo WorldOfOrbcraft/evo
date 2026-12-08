@@ -1,16 +1,18 @@
-import { useEffect, useState } from 'react'
+import { lazy, Suspense, useEffect, useState } from 'react'
 import { eventOutlines, getEventOutline, type EventOutline } from '../../services/eventOutline'
 import { eventEvidence, eventEvidenceLoaded, loadEventEvidence, type EventEvidence } from '../../services/eventEvidence'
 import type { AppRoute } from '../../utils/routing'
 import type { ReferenceRecord } from '../../types'
 import { useI18n } from '../../i18n'
 import './CatalogPages.css'
-import { LocalTreePanel } from '../tree/LocalTreePanel'
 import { NodeReadingSections } from '../reading/NodeReadingSections'
 
 // The events directory and an event's heading come from the event outlines
 // (events~outline.json); an event's observations, uncertainty and sources wait
 // for its full record (events~evidence.json), which is read when an event opens.
+// The local trees need the taxon profiles and navigation tree, so they load
+// after the heading has been shown.
+const LocalTreePanel = lazy(() => import('../tree/LocalTreePanel').then(module => ({ default: module.LocalTreePanel })))
 
 interface EventPageProps {
   id: string | null
@@ -89,7 +91,7 @@ function EventRecord({ outline: event, onNavigate }: { outline: EventOutline; on
         <article><span>{t('Regions')}</span><p>{event.regions.map((item) => t(item)).join(' · ')}</p></article>
         <article><span>{t('Affected branches')}</span><p>{event.clades.map((item) => t(item)).join(' · ')}</p></article>
       </section>
-      {event.clades.map(clade => <LocalTreePanel key={clade} nodeId={clade} />)}
+      {event.clades.length > 0 && <Suspense fallback={null}>{event.clades.map(clade => <LocalTreePanel key={clade} nodeId={clade} />)}</Suspense>}
 
       <div className="catalog-body catalog-body--wide">
         <div className="catalog-content">

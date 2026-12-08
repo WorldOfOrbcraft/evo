@@ -28,6 +28,13 @@ const LabPage = lazy(() => import('./components/workbench/WorkbenchPages')
 const ResearchHubPage = lazy(() => import('./components/pages/PortalPages')
   .then((module) => ({ default: module.ResearchHubPage })))
 
+// Rendered after a routed page inside the same Suspense boundary, so its effect
+// runs once the page itself has been committed.
+function PageCommitted({ onCommit }: { onCommit: () => void }) {
+  useEffect(() => { onCommit() }, [onCommit])
+  return null
+}
+
 function RouteLoading() {
   const { t } = useI18n()
   return (
@@ -53,6 +60,14 @@ export default function App() {
     isNativeCore && isBackendConfigured(),
   )
   const extinctionBoard = route === 'extinctions' && !previewLocked
+  // A page opened directly (a reading route or the ledger) is shown before the
+  // map and tree behind it start loading, so its documents do not share the
+  // network and main thread with theirs; the map then loads as before.
+  const [mapReleased, setMapReleased] = useState(exploring || previewLocked)
+  const releaseMap = useCallback(() => {
+    requestAnimationFrame(() => setTimeout(() => setMapReleased(true), 0))
+  }, [])
+  if (!mapReleased && (exploring || previewLocked)) setMapReleased(true)
   const loadIntervals = useAppStore((s) => s.loadIntervals)
 
   useEffect(() => {
@@ -179,14 +194,18 @@ export default function App() {
   else if (route === 'compare') page = <ComparePage params={routeState.params} onNavigate={navigate} />
   else if (route === 'lab') page = <LabPage params={routeState.params} onNavigate={navigate} />
   else page = null
+  const nothingToShowFirst = !mapReleased && !page && !extinctionBoard
+  useEffect(() => { if (nothingToShowFirst) releaseMap() }, [nothingToShowFirst, releaseMap])
+  if (page && !mapReleased) page = <>{page}<PageCommitted onCommit={releaseMap} /></>
 
   return (
     <ErrorBoundary>
       <AppShell route={route} onNavigate={navigate} immersive focused>
           <div className="atlas-reading-workspace">
-            <div className="atlas-reading-map" hidden={extinctionBoard}><Suspense fallback={<RouteLoading />}>{!previewLocked && <ExplorerWorkspace params={explorerRoute.params} syncRoute={exploring} />}</Suspense></div>
+            <div className="atlas-reading-map" hidden={extinctionBoard}><Suspense fallback={<RouteLoading />}>{!previewLocked && (mapReleased ? <ExplorerWorkspace params={explorerRoute.params} syncRoute={exploring} /> : <RouteLoading />)}</Suspense></div>
             {extinctionBoard && <Suspense fallback={<RouteLoading />}>
               <ExtinctionLedgerPage params={routeState.params} />
+              {!mapReleased && <PageCommitted onCommit={releaseMap} />}
             </Suspense>}
             <ReadingWindow routeKey={buildRouteHash(route, Object.fromEntries(routeState.params))} page={page}
               closeLabel={route === 'compare' && comparisonOrigin ? language === 'zh' ? '关闭比较，回到原文' : 'Close comparison and return to the article' : undefined}
