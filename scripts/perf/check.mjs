@@ -30,11 +30,11 @@ export const BUDGETS = {
   ledgerRouteGzip: 100 * KiB, // the extinction ledger: cards without their evidence
   ledgerEvidenceChunkGzip: 10 * KiB, // the largest of the ledger's per-event evidence chunks
   ledgerEvidenceGzip: 200 * KiB, // all of them
-  snapshotDocuments: 26, // 22 hosted documents plus the derived taxon-profile, timeline and event projections
+  snapshotDocuments: 27, // 22 hosted documents plus the derived taxon-profile (core, details, names), timeline and event projections
 }
 // Application documents the home route reads at start (measured by scripts/perf/pages.mjs).
 const HOME_DOCUMENTS = ['manifest-summary.json', 'events~timeline.json', 'time-scale.json', 'navigation/atlas-ontology.json',
-  'registry/taxon-profiles~core.json', 'registry/package-registry.json', 'period-map-metadata.json', 'pages-preview.json']
+  'registry/taxon-profiles~names.json', 'registry/package-registry.json', 'period-map-metadata.json', 'pages-preview.json']
 
 const gzip = async file => gzipSync(await readFile(file), { level: 9 }).byteLength
 const html = await readFile(join(dir, 'index.html'), 'utf8')

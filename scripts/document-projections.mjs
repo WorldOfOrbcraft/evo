@@ -19,6 +19,10 @@ function profileCore(profile) {
   return core
 }
 
+// The map's navigator labels and searches tree nodes by a profile's Chinese
+// name before anything else of the profile is needed: id → common name (zh).
+const profileNames = profiles => Object.fromEntries(profiles.filter(profile => profile.commonNameZh).map(profile => [profile.id, profile.commonNameZh]))
+
 function profileDetails(profile) {
   const details = { id: profile.id }
   for (const field of DETAIL_FIELDS) if (profile[field] !== undefined) details[field] = profile[field]
@@ -72,6 +76,7 @@ export const derivedDocuments = new Map([
   ['events~outline.json', { sources: ['events.json'], project: events => mergeExtinctionEvents(events).map(outlineEvent) }],
   ['events~evidence.json', { sources: ['events.json', 'evidence/claims.json', 'references.json', 'evidence/claim-statements.zh.json', 'evidence/claim-rationales.zh.json'], project: eventEvidence }],
   ['registry/taxon-profiles~core.json', { sources: ['registry/taxon-profiles.json'], project: profiles => profiles.map(profileCore) }],
+  ['registry/taxon-profiles~names.json', { sources: ['registry/taxon-profiles.json'], project: profileNames }],
   ['registry/taxon-profiles~details.json', { sources: ['registry/taxon-profiles.json'], project: profiles => profiles.map(profileDetails).filter(details => Object.keys(details).length > 1) }],
 ])
 

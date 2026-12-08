@@ -29,6 +29,12 @@ export function hostedApplicationData(root) {
         return `import { fetchVerified } from '@dajiaohuang/orbcraft/data/verified'
 const read = url => fetchVerified({ url }, { maximumBytes: 256 * 1024 * 1024, createError: failure => new Error(url + (failure.kind === 'http' ? ': HTTP ' + failure.status : ': response exceeds its size limit')) })
 async function load(path) {
+  // A request index.html started (scripts/early-start.mjs); on failure, read as usual.
+  const early = globalThis.__evoEarly?.[path]
+  if (early) {
+    delete globalThis.__evoEarly[path]
+    try { return await early } catch {}
+  }
   try {
     return await read('/evo/application-data/' + path)
   } catch (error) {
