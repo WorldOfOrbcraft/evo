@@ -28,6 +28,7 @@ test('publishes the bilingual provenance, local citations and manifest entry', t
   }], out)
   assert.equal(manifest.entries.atlas.example.zh, true)
   assert.equal(manifest.entries.atlas.example.en, true)
+  assert.deepEqual(manifest.relatedAtlas.example, [{ language: 'zh', title: '相关条目', revisionId: 789 }])
   const html = readFileSync(join(out, 'atlas', 'example', 'zh', 'index.html'), 'utf8')
   for (const marker of ['lang="zh-Hans"', '示例 &amp; 测试', 'oldid=123', 'oldid=456', 'action=history',
     '/wiki/Example_species', 'CC BY-SA 4.0', page.changes, 'href="#cite_note-1"', 'id="cite_note-1"',
@@ -45,6 +46,29 @@ test('rejects invalid identities and duplicate pages before writing', () => {
   assert.throws(() => buildWikipediaReading([page, page], tmpdir()), /Duplicate Wikipedia reading page/)
   assert.throws(() => buildWikipediaReading([{ ...page, sources: [{ language: 'en', title: 'Example', revisionId: 0 }] }]), /source identity/)
   assert.throws(() => buildWikipediaReading([{ ...page, html: '<p><a href="#missing">Text</a></p>' }]), /Missing anchor #missing/)
+})
+
+test('renders Wikipedia red links as text and keeps their fragment targets', t => {
+  const out = mkdtempSync(join(tmpdir(), 'evo-reading-redlink-'))
+  t.after(() => rmSync(out, { recursive: true }))
+  buildWikipediaReading([{ ...page, html: '<p><a href="#taxon">See taxon</a>'
+    + '<a id="taxon" href="/w/index.php?title=Missing&amp;redlink=1&amp;action=edit"><i>Missing</i></a>'
+    + '<a href="/wiki/Present">Present</a></p>' }], out)
+  const html = readFileSync(join(out, 'atlas', 'example', 'zh', 'index.html'), 'utf8')
+  assert.match(html, /<span id="taxon"><i>Missing<\/i><\/span>/)
+  assert.match(html, /href="https:\/\/zh\.wikipedia\.org\/wiki\/Present"/)
+  assert.doesNotMatch(html, /redlink=1/)
+})
+
+test('links bare DOI identifiers within citations', t => {
+  const out = mkdtempSync(join(tmpdir(), 'evo-reading-doi-'))
+  t.after(() => rmSync(out, { recursive: true }))
+  buildWikipediaReading([{ ...page, html: '<p><cite><a>10.7554/eLife.80092</a></cite>'
+    + '<a>10.7554/outside-citation</a><cite><a>10.invalid</a></cite></p>' }], out)
+  const html = readFileSync(join(out, 'atlas', 'example', 'zh', 'index.html'), 'utf8')
+  assert.match(html, /href="https:\/\/doi\.org\/10\.7554\/eLife\.80092"/)
+  assert.match(html, /<a>10\.7554\/outside-citation<\/a>/)
+  assert.match(html, /<a>10\.invalid<\/a>/)
 })
 
 test('rejects damaged Chinese text before publishing a bilingual batch', t => {
