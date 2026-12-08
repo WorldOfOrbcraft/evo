@@ -15,7 +15,7 @@ export function hostedApplicationData(root) {
     name: 'evo-hosted-application-data',
     enforce: 'pre',
     resolveId(source, importer) {
-      if (source === loader) return loader
+      if (source === loader || source === 'virtual:evo-application-data') return loader
       if (!importer || !source.startsWith('.') || !/\.json(?:\?raw)?$/.test(source)) return
       const [path, query] = source.split('?')
       const file = resolve(dirname(importer), path)
@@ -28,12 +28,27 @@ export function hostedApplicationData(root) {
         // Documents are stored as at most 4 MiB of gzip; the limit only stops a runaway body.
         return `import { fetchVerified } from '@dajiaohuang/orbcraft/data/verified'
 const read = url => fetchVerified({ url }, { maximumBytes: 256 * 1024 * 1024, createError: failure => new Error(url + (failure.kind === 'http' ? ': HTTP ' + failure.status : ': response exceeds its size limit')) })
-export async function loadApplicationDocument(path) {
+async function load(path) {
   try {
     return await read('/evo/application-data/' + path)
   } catch (error) {
     try { return await read('/evo/application-data-snapshot/' + path) } catch { throw error }
   }
+}
+// One request per document: a prefetch and the module that reads it share it.
+const requests = new Map()
+export function loadApplicationDocument(path) {
+  let request = requests.get(path)
+  if (!request) {
+    request = load(path)
+    requests.set(path, request)
+    request.catch(() => requests.delete(path))
+  }
+  return request
+}
+/** Starts reading documents a lazily loaded module will import, so they load in parallel. */
+export function prefetchApplicationDocuments(paths) {
+  for (const path of paths) loadApplicationDocument(path).catch(() => {})
 }`
       }
       if (!id.startsWith(prefix)) return

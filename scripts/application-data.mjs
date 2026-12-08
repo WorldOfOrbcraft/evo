@@ -33,6 +33,8 @@ export function applicationDataPlugin(root) {
     name: 'evo-application-data',
     enforce: 'pre',
     resolveId(source, importer) {
+      // Local documents are bundled; there is nothing to prefetch.
+      if (source === 'virtual:evo-application-data') return '\0evo:application-prefetch'
       // Explicit raw imports retain the full source manifest for query exports.
       if (!importer || source.includes('?') || !source.endsWith('.json')) return
       const path = normalize(resolve(dirname(importer.split('?')[0]), source))
@@ -45,6 +47,7 @@ export function applicationDataPlugin(root) {
       }
     },
     load(id) {
+      if (id === '\0evo:application-prefetch') return 'export function prefetchApplicationDocuments() {}'
       if (id.startsWith(derivedPrefix)) {
         const derived = derivedDocuments.get(id.slice(derivedPrefix.length))
         const sources = derived.sources.map(source => resolve(root, 'data', source))
