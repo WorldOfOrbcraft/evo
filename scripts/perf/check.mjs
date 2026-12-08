@@ -27,6 +27,9 @@ export const BUDGETS = {
   eventsRouteGzip: 120 * KiB, // events directory and headings (outline, no evidence)
   researchRouteGzip: 20 * KiB, // research hub
   eventEvidenceGzip: 255 * KiB, // an opened event's evidence, claims and sources
+  ledgerRouteGzip: 100 * KiB, // the extinction ledger: cards without their evidence
+  ledgerEvidenceChunkGzip: 10 * KiB, // the largest of the ledger's per-event evidence chunks
+  ledgerEvidenceGzip: 200 * KiB, // all of them
   snapshotDocuments: 26, // 22 hosted documents plus the derived taxon-profile, timeline and event projections
 }
 // Application documents the home route reads at start (measured by scripts/perf/pages.mjs).
@@ -38,9 +41,14 @@ const html = await readFile(join(dir, 'index.html'), 'utf8')
 const first = ['index.html', ...new Set([...html.matchAll(/(?:src|href)="\/evo\/([^"]+\.(?:js|css))"/g)].map(match => match[1]))]
 let firstGzip = 0
 for (const path of first) firstGzip += await gzip(join(dir, path))
-const scripts = []
-for (const name of await readdir(join(dir, 'assets'))) if (name.endsWith('.js')) scripts.push({ name, gzip: await gzip(join(dir, 'assets', name)) })
+// The ledger's evidence chunks (one per event, claims and sources) are data, not code:
+// they are measured on their own and left out of the script totals.
+const manifest = JSON.parse(await readFile(join(dir, '.vite/manifest.json'), 'utf8'))
+const evidenceFiles = new Set(Object.values(manifest).filter(chunk => chunk.src?.startsWith('virtual:evo-ledger-evidence/')).map(chunk => chunk.file.slice('assets/'.length)))
+const scripts = [], evidence = []
+for (const name of await readdir(join(dir, 'assets'))) if (name.endsWith('.js')) (evidenceFiles.has(name) ? evidence : scripts).push({ name, gzip: await gzip(join(dir, 'assets', name)) })
 scripts.sort((a, b) => b.gzip - a.gzip)
+evidence.sort((a, b) => b.gzip - a.gzip)
 let packs = 0
 for (const name of await readdir(join(dir, 'packs'))) packs += await gzip(join(dir, 'packs', name))
 const snapshot = JSON.parse(await readFile(join(dir, 'application-data-snapshot/index.json'), 'utf8'))
@@ -52,7 +60,6 @@ for (const path of HOME_DOCUMENTS) {
 
 // A lazily loaded entry's chunks beyond the first screen and the application
 // documents those chunks read (from the Vite manifest).
-const manifest = JSON.parse(await readFile(join(dir, '.vite/manifest.json'), 'utf8'))
 const closure = (key, seen = new Set()) => {
   if (seen.has(key)) return seen
   seen.add(key)
@@ -89,6 +96,9 @@ const measured = {
   eventsRouteGzip: await routeGzip('src/components/catalog/EventPages.tsx'),
   researchRouteGzip: await routeGzip('src/components/pages/PortalPages.tsx'),
   eventEvidenceGzip: await gzip(join(dir, 'application-data-snapshot/events~evidence.json')),
+  ledgerRouteGzip: await routeGzip('src/components/extinctions/ExtinctionLedgerPage.tsx'),
+  ledgerEvidenceChunkGzip: evidence[0]?.gzip ?? 0,
+  ledgerEvidenceGzip: evidence.reduce((sum, chunk) => sum + chunk.gzip, 0),
   snapshotDocuments: Object.keys(snapshot.documents).length,
 }
 let failed = 0

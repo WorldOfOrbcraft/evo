@@ -1,5 +1,5 @@
-import { ledgerComparisons, localized, measureKey, measureValue } from '@dajiaohuang/orbcraft/content'
-import type { ContentEvent, LedgerSort, Measure } from '@dajiaohuang/orbcraft/content'
+import { createScanSearch, ledgerComparisons, localized, measureKey, measureValue } from '@dajiaohuang/orbcraft/content'
+import type { ContentEvent, LedgerSort, Measure, ScanSearch, SearchDocument } from '@dajiaohuang/orbcraft/content'
 
 // View state of the ledger, kept in the route hash so every view is a deep link:
 //   #/extinctions?kind=extinction,volcanic&q=anoxia&metric=genus-loss&cause=leading
@@ -47,25 +47,34 @@ export function ledgerViewParams(view: LedgerView, extra: Record<string, string 
   }
 }
 
-function eventText(event: ContentEvent): string {
-  const parts = [event.id, event.title.en, event.title.zh, ...(event.regions ?? []),
-    ...(event.causes ?? []).flatMap(cause => [cause.label.en, cause.label.zh]),
-    ...(event.measures ?? []).flatMap(measure => [measure.metric, measure.scope.en, measure.scope.zh]),
-    ...(event.participants ?? []).flatMap(participant => participant.label ? [participant.label.en, participant.label.zh] : [])]
-  return parts.filter(Boolean).join('\n').toLowerCase()
+// The search box (q): every word must occur, in lower case, inside the id, a title, a
+// region, a cause, a measure's metric or scope, or a participant. Orbcraft
+// createScanSearch, folding by lower case only, as the board has always matched.
+const values = (...texts: (string | undefined)[]) => texts.filter((text): text is string => Boolean(text))
+export const ledgerSearchDocument = (event: ContentEvent): SearchDocument => ({ ref: event.ref, fields: {
+  id: event.id,
+  title: values(event.title.en, event.title.zh),
+  regions: event.regions ?? [],
+  causes: (event.causes ?? []).flatMap(cause => values(cause.label.en, cause.label.zh)),
+  measures: (event.measures ?? []).flatMap(measure => values(measure.metric, measure.scope.en, measure.scope.zh)),
+  participants: (event.participants ?? []).flatMap(participant => participant.label ? values(participant.label.en, participant.label.zh) : []),
+} })
+const searches = new WeakMap<readonly ContentEvent[], ScanSearch>()
+/** Positions of the events that match the query, or null for an empty query. */
+export function ledgerMatches(events: readonly ContentEvent[], query: string): Set<number> | null {
+  if (!query.trim()) return null
+  let search = searches.get(events)
+  if (!search) searches.set(events, search = createScanSearch(events.map(ledgerSearchDocument), { fold: text => text.toLowerCase() }))
+  return new Set(search.search(query, { limit: Infinity }).map(hit => hit.index))
 }
 
 export function filterLedger(events: readonly ContentEvent[], view: LedgerView): ContentEvent[] {
-  const terms = view.query.toLowerCase().split(/\s+/).filter(Boolean)
-  return events.filter(event => {
+  const found = ledgerMatches(events, view.query)
+  return events.filter((event, index) => {
     if (view.kinds.length && !view.kinds.includes(event.kind)) return false
     if (view.metric && ![...(event.measures ?? []), ...(event.recovery ?? [])].some(measure => measure.metric === view.metric)) return false
     if (view.cause && !(event.causes ?? []).some(cause => cause.status === view.cause)) return false
-    if (terms.length) {
-      const text = eventText(event)
-      if (!terms.every(term => text.includes(term))) return false
-    }
-    return true
+    return !found || found.has(index)
   })
 }
 
