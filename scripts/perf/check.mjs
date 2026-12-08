@@ -3,7 +3,7 @@
 //
 //   node scripts/perf/check.mjs [--dir site/evo]
 //
-// Budgets record the results of the third round, 2026-12-09 (Orbcraft 0.14.1),
+// Budgets record the results of the fourth round, 2026-12-09 (Orbcraft 0.14.2),
 // with about 5–10% headroom (15% on the 2.6 KiB evidence chunk); raise one only with a measured reason written into
 // docs/performance.md.
 import { readFile, readdir, stat } from 'node:fs/promises'
@@ -16,24 +16,24 @@ const KiB = 1024
 
 export const BUDGETS = {
   firstScreenRequests: 18,
-  firstScreenGzip: 138 * KiB,
+  firstScreenGzip: 126 * KiB,
   largestScriptGzip: 330 * KiB, // the DuckDB SQL worker, loaded only by the data lab
   largestPageChunkGzip: 110 * KiB, // any chunk other than the SQL worker
-  scriptsGzip: 1100 * KiB,
+  scriptsGzip: 1060 * KiB,
   contentPacksGzip: 120 * KiB,
-  homeApplicationDataGzip: 105 * KiB, // documents the map and tree read at start
+  homeApplicationDataGzip: 88 * KiB, // documents the map and tree read at start
   // Scripts a route adds to the first screen plus the documents they read.
-  mapRouteGzip: 128 * KiB, // ExplorerWorkspace: map, timeline and tree behind every page
-  eventsRouteGzip: 120 * KiB, // events directory and headings (outline, no evidence)
-  researchRouteGzip: 20 * KiB, // research hub
+  mapRouteGzip: 122 * KiB, // ExplorerWorkspace: map, timeline and tree behind every page
+  eventsRouteGzip: 116 * KiB, // events directory and headings (outline, no evidence)
+  researchRouteGzip: 15 * KiB, // research hub
   eventEvidenceGzip: 255 * KiB, // an opened event's evidence, claims and sources
-  ledgerRouteGzip: 70 * KiB, // the extinction ledger: cards without their evidence
+  ledgerRouteGzip: 69 * KiB, // the extinction ledger: cards without their evidence
   ledgerEvidenceChunkGzip: 3 * KiB, // the largest of the ledger's per-event evidence chunks
   ledgerEvidenceGzip: 96 * KiB, // all of them
-  snapshotDocuments: 27, // 22 hosted documents plus the derived taxon-profile (core, details, names), timeline and event projections
+  snapshotDocuments: 26, // 21 hosted documents plus the derived taxon-profile (core, details, names), timeline and event projections
 }
 // Application documents the home route reads at start (measured by scripts/perf/pages.mjs).
-const HOME_DOCUMENTS = ['manifest-summary.json', 'events~timeline.json', 'time-scale.json', 'navigation/atlas-ontology.json',
+const HOME_DOCUMENTS = ['manifest-summary.json', 'events~timeline.json', 'navigation/atlas-ontology.json',
   'registry/taxon-profiles~names.json', 'registry/package-registry.json', 'period-map-metadata.json', 'pages-preview.json']
 
 const gzip = async file => gzipSync(await readFile(file), { level: 9 }).byteLength

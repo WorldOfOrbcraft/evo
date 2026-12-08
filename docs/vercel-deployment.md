@@ -22,6 +22,9 @@ after `npm run check` passes on the commit you push. Vercel installs with
   with the start-up projections applied. `/api/evo` serves the same documents from
   Neon and falls back to this snapshot when the database is unavailable
   (`X-Evo-Source: snapshot`); `npm run data:snapshot:verify` compares the two.
+  Every snapshot document has a Brotli copy beside it (`<path>.br`, quality 11),
+  which the API sends as it is to clients that accept Brotli; the CDN's own
+  compression is about a third larger on the larger documents.
 
 `DEPLOYMENT_COMMIT_SHA` names the source commit (the upload has no `.git`) and
 `BUILD_TIMESTAMP` keeps `release.json` identical to a local build of that commit.

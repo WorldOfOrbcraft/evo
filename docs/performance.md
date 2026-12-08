@@ -21,7 +21,7 @@ connection set-up, which once inflated home's desktop FCP to 2.3 s.
 
 ## Budgets (`scripts/perf/check.mjs`)
 
-Tightened in the third round (Orbcraft 0.14.1) to its results with 5–10 % headroom
+Tightened in the fourth round (Orbcraft 0.14.2) to its results with 5–10 % headroom
 (15 % on the 2.6 KiB evidence chunk).
 A route budget is the gzip size of the scripts a lazily loaded entry adds to the
 first screen plus the application documents those scripts read.
@@ -29,20 +29,20 @@ first screen plus the application documents those scripts read.
 | Budget | Limit | Now |
 | --- | --- | --- |
 | First-screen requests | 18 | 17 |
-| First-screen gzip | 138 KiB | 130.1 KiB |
+| First-screen gzip | 126 KiB | 118.8 KiB |
 | Largest script (DuckDB SQL worker, data lab only) | 330 KiB | 316.5 KiB |
 | Largest other chunk | 110 KiB | 101.9 KiB |
-| All scripts (without the ledger's evidence chunks) | 1100 KiB | 1084.0 KiB |
+| All scripts (without the ledger's evidence chunks) | 1060 KiB | 1018.8 KiB |
 | Content packs | 120 KiB | 112.8 KiB |
-| Application data read at start (map and tree) | 105 KiB | 97.1 KiB |
-| Map route (map, timeline and tree behind every page) | 128 KiB | 118.2 KiB |
-| Events route (directory and headings) | 120 KiB | 109.2 KiB |
-| Research route | 20 KiB | 13.0 KiB |
+| Application data read at start (map and tree) | 88 KiB | 82.9 KiB |
+| Map route (map, timeline and tree behind every page) | 122 KiB | 114.2 KiB |
+| Events route (directory and headings) | 116 KiB | 109.0 KiB |
+| Research route | 15 KiB | 12.9 KiB |
 | Event evidence document (loaded when an event opens) | 255 KiB | 234.0 KiB |
-| Extinction ledger route (cards without their evidence) | 70 KiB | 63.8 KiB |
+| Extinction ledger route (cards without their evidence) | 69 KiB | 64.3 KiB |
 | Largest ledger evidence chunk (one event's claims and sources) | 3 KiB | 2.6 KiB |
 | All ledger evidence chunks | 96 KiB | 89.6 KiB |
-| Snapshot documents | 27 | 27 |
+| Snapshot documents | 26 | 26 |
 
 `npm run perf:bundle` also lists, for every lazily loaded entry, the chunks it adds
 to the first screen, their gzip size and the documents they read.
@@ -258,3 +258,103 @@ noise (runs 102, 129, 100 ms before; 98, 115, 151 ms after).
   events are in two chunks; all scripts grew from 1046.5 to 1084.0 KiB gzip.
 * Mobile TTI (7.8–9.1 s) is the end of the map's later loading (release data
   and its drawing), not of the page's own content.
+
+## Fourth round, 2026-12-09 (Orbcraft 0.14.2)
+
+Measured locally with `perf:serve` (application data from the build's snapshot;
+the production database was not touched) on one machine shared with other
+builds, alternating the build of `6ed1948` (before, end of the third round) and
+of this round (after), one run per invocation, three each, median. Raw runs:
+`docs/perf/round4-pages.json`; bundles: `docs/perf/round4-before-bundle.json`,
+`docs/perf/round4-after-bundle.json`. Local preview as in the third round:
+`node scripts/check.mjs`, then `node scripts/perf/serve.mjs --port 52943 --dir site`.
+
+### What changed
+
+* **Orbcraft 0.14.2** ships one file per source module. Without a change, the
+  vendor group's merging of small entry-aware groups put map modules, Capacitor's
+  web shims and workbox-window into the ledger route (63.8 → 74.1 KiB gzip). The
+  modules the first screen reads (data loading, worker RPC) now form one
+  `vendor~index~orbcraft` chunk and the rest of Orbcraft is grouped by the
+  entries that use it without merging (`vite.config.ts`). The seven root-entry
+  imports (`createProjection`, `circularMeanLongitude`, `qualityPresets`,
+  `equalAreaCell`, `sphericalMapCollection` and the projection helpers) have no
+  narrower public entry; with per-module files they bring only
+  `core/projection`, `core/sphere`, `core/quality` and
+  `geometry/projectionGeometry` (5.0 kB together) and d3-geo. Orbcraft modules in
+  the first screen: 11 (41.7 kB) → 10 (35.5 kB), the largest `data-verified`,
+  `data-cache`, `data-concurrency`, `render/workerRpc`, `data-stream`.
+* **d3-geo out of the first screen**: the store took a projection change and
+  normalized the view itself, which imported Orbcraft's projections and d3-geo
+  (12.5 KiB gzip) into the first screen; the map and the route now pass the
+  normalized view (first screen 129.1 → 118.4 KiB gzip).
+* **No Intl.NumberFormat at start**: the language context created one on its
+  first render (24–28 ms at 4× CPU slowdown, inside the first long task). It is
+  now created on the first `number()` that needs one, and non-negative safe
+  integers are grouped without it, as Orbcraft's `formatAgeValue` does (identical
+  text for 5,000,100 values in en-US and zh-CN). Home creates none.
+* **Catalogue without the extinction content**: `events.json` already holds the
+  settlements as the API and the snapshot serve it (merging again gives the same
+  231 events byte for byte); the local data plugin merges them at build time and
+  the catalogue no longer imports `config/extinction-content.mjs` (catalogue
+  scripts 70.1 → 1.7 KiB gzip; all scripts 1084.0 → 1018.8).
+* **Time scale**: `src/constants.ts` read two numbers from the `time-scale.json`
+  document, the same JSON as the ICS chart the geology chunk holds; it reads the
+  chart, so the first screen no longer requests that document (application data
+  at start 97.1 → 82.9 KiB gzip, one API request fewer).
+* **Map worker replies**: the runtime-data worker returns a map frame packed
+  (`packReply`, transferred buffers). Receiving the 65 Ma coastlines (2,547
+  features) took 28.8 ms of the main thread at 4× CPU slowdown as a structured
+  clone and takes 18.5 ms with unpacking (median of seven alternating runs).
+* **Brotli for application documents**: the snapshot writes `<path>.br` (quality
+  11) beside every document and `/api/evo` sends it as it is to clients that
+  accept Brotli when it answers from the snapshot. The CDN's own compression
+  sent `navigation/atlas-ontology.json` as 56.0 kB (34.6 at quality 11),
+  `events~timeline.json` 16.4 (12.9) and `time-scale.json` 15.5 (10.6). Static
+  scripts stay with the CDN's compression (the React chunk 58.4 kB instead of 49.3).
+* Not applicable here: 0.14.2's region culling and `createViewRaster` fixes (the
+  map uses its own vector scenes and worker; no `drawRegions`, painter or view
+  raster). Ledger searches: the same hits, scores and order for 1,980 queries;
+  per query 26.2 → 15.8 µs (board) and 6.5 → 4.2 µs (site search) under Node.
+  `outlineContentPack`'s `places`/`relations` options change nothing in
+  `virtual:evo-extinction-outline` (it holds events only).
+
+### Pages, before → after (median of 3)
+
+| Route | Profile | LCP | TBT | TTI | FCP | Transferred |
+| --- | --- | --- | --- | --- | --- | --- |
+| home | mobile | 2.47 → 2.35 s (−5 %) | 83 → 87 ms | 7.76 → 7.79 s | 1668 → 1364 ms | 337 → 285 KB |
+| home | desktop | 408 → 412 ms | 0 → 0 | 96 → 92 ms | 96 → 92 ms | 341 → 290 KB |
+| extinctions | mobile | 2.40 → 2.17 s (−10 %) | 104 → 77 ms | 8.80 → 8.58 s | 1400 → 1224 ms | 379 → 337 KB |
+| extinctions | desktop | 408 → 400 ms | 0 → 0 | 88 → 80 ms | 88 → 80 ms | 379 → 337 KB |
+| events | mobile | 2.46 → 2.32 s (−5 %) | 178 → 204 ms | 9.06 → 9.09 s | 1456 → 1288 ms | 442 → 390 KB |
+| events | desktop | 392 → 400 ms | 0 → 0 | 76 → 96 ms | 76 → 96 ms | 442 → 390 KB |
+| research | mobile | 2.48 → 2.08 s (−16 %) | 158 → 261 ms | 9.11 → 8.68 s | 1444 → 1292 ms | 341 → 289 KB |
+| research | desktop | 376 → 364 ms | 0 → 0 | 76 → 68 ms | 76 → 68 ms | 341 → 289 KB |
+| info | mobile | 2.24 → 2.02 s (−10 %) | 102 → 184 ms | 8.37 → 8.26 s | 1504 → 1424 ms | 355 → 303 KB |
+| info | desktop | 380 → 372 ms | 0 → 0 | 92 → 104 ms | 92 → 104 ms | 355 → 303 KB |
+
+Home's mobile LCP runs were 2480, 2468, 2396 ms before and 2248, 2352, 2620
+after. TBT on this machine drifts with the other builds running on it: research
+mobile in five more alternating runs was 136 → 177 ms (before 115–238, after
+43–197), and a build without the d3-geo change alternated with this round gave
+249 and 245 ms an hour later, so the TBT differences above are within the noise;
+the first screen's long task no longer holds the 24–28 ms number formatter.
+
+### Remaining
+
+* The map's first coastline frame still waits for release data outside this
+  repository: the whole map manifest (895 kB, 177 kB Brotli at quality 11, about
+  206 kB from the CDN) and the 65 Ma coastline (649 kB gzip). The first frame needs
+  three layers' 65 Ma entries and the manifest's metadata, 3.4 kB (1.2 kB Brotli),
+  or 10.7 kB (2.3 kB) with every frame age of those layers for later selection;
+  the coastline layer's full frame list is 91 kB (20 kB). Splitting the manifest
+  is a decision about the data release.
+* Mobile TTI (7.8–9.1 s) is still the end of the map's later loading.
+* The ledger route's chunk is mostly its events (`virtual:evo-ledger`, 36 KiB
+  gzip of 64.3); its LCP element is the page's method note, rendered with the page.
+* Orbcraft gaps met: `sendCached` (`/server`) passes gzip bodies through but has
+  no pre-encoded Brotli body, so `api/evo.js` writes that answer itself;
+  `localeNumber` (`content/numberFormat`) is not exported, so the integer
+  grouping is repeated in `src/i18n/index.tsx`.
+

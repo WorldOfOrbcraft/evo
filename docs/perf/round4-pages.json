@@ -1,0 +1,7454 @@
+{
+ "measuredAt": "2026-12-09",
+ "method": "perf:serve on one machine, application data from the build snapshot; before = 6ed1948 (Orbcraft 0.14.1), after = this round; alternating, one run per invocation, three each; research mobile also five alternating runs (r-*)",
+ "runs": {
+  "f-before-1": {
+   "info/mobile": {
+    "fcp": 1504,
+    "lcp": 2256,
+    "cls": 0,
+    "tbt": 102,
+    "longTasks": 4,
+    "tti": 8189,
+    "settledMs": 10092,
+    "requests": 55,
+    "transferBytes": 355228,
+    "jsHeapMB": 29.6,
+    "byKind": {
+     "other": {
+      "requests": 2,
+      "bytes": 2424,
+      "failed": 0,
+      "slowestMs": 172
+     },
+     "assets": {
+      "requests": 44,
+      "bytes": 254435,
+      "failed": 0,
+      "slowestMs": 887
+     },
+     "applicationData": {
+      "requests": 8,
+      "bytes": 94459,
+      "failed": 0,
+      "slowestMs": 983
+     },
+     "releaseData": {
+      "requests": 1,
+      "bytes": 3910,
+      "failed": 0,
+      "slowestMs": 204
+     }
+    },
+    "applicationData": [
+     {
+      "path": "pages-preview.json",
+      "bytes": 2347,
+      "ms": 827,
+      "status": 200
+     },
+     {
+      "path": "period-map-metadata.json",
+      "bytes": 1507,
+      "ms": 920,
+      "status": 200
+     },
+     {
+      "path": "time-scale.json",
+      "bytes": 12716,
+      "ms": 983,
+      "status": 200
+     },
+     {
+      "path": "registry/taxon-profiles~names.json",
+      "bytes": 8723,
+      "ms": 277,
+      "status": 200
+     },
+     {
+      "path": "navigation/atlas-ontology.json",
+      "bytes": 44819,
+      "ms": 814,
+      "status": 200
+     },
+     {
+      "path": "events~timeline.json",
+      "bytes": 14537,
+      "ms": 561,
+      "status": 200
+     },
+     {
+      "path": "registry/package-registry.json",
+      "bytes": 7247,
+      "ms": 451,
+      "status": 200
+     },
+     {
+      "path": "manifest-summary.json",
+      "bytes": 2563,
+      "ms": 482,
+      "status": 200
+     }
+    ],
+    "interaction": {},
+    "samples": 1
+   },
+   "info/desktop": {
+    "fcp": 92,
+    "lcp": 372,
+    "cls": 0,
+    "tbt": 0,
+    "longTasks": 0,
+    "tti": 92,
+    "settledMs": 2924,
+    "requests": 55,
+    "transferBytes": 355228,
+    "jsHeapMB": 33.4,
+    "byKind": {
+     "other": {
+      "requests": 2,
+      "bytes": 2424,
+      "failed": 0,
+      "slowestMs": 1
+     },
+     "assets": {
+      "requests": 44,
+      "bytes": 254435,
+      "failed": 0,
+      "slowestMs": 10
+     },
+     "applicationData": {
+      "requests": 8,
+      "bytes": 94459,
+      "failed": 0,
+      "slowestMs": 9
+     },
+     "releaseData": {
+      "requests": 1,
+      "bytes": 3910,
+      "failed": 0,
+      "slowestMs": 45
+     }
+    },
+    "applicationData": [
+     {
+      "path": "pages-preview.json",
+      "bytes": 2347,
+      "ms": 9,
+      "status": 200
+     },
+     {
+      "path": "period-map-metadata.json",
+      "bytes": 1507,
+      "ms": 9,
+      "status": 200
+     },
+     {
+      "path": "time-scale.json",
+      "bytes": 12716,
+      "ms": 9,
+      "status": 200
+     },
+     {
+      "path": "manifest-summary.json",
+      "bytes": 2563,
+      "ms": 1,
+      "status": 200
+     },
+     {
+      "path": "registry/taxon-profiles~names.json",
+      "bytes": 8723,
+      "ms": 4,
+      "status": 200
+     },
+     {
+      "path": "navigation/atlas-ontology.json",
+      "bytes": 44819,
+      "ms": 6,
+      "status": 200
+     },
+     {
+      "path": "events~timeline.json",
+      "bytes": 14537,
+      "ms": 4,
+      "status": 200
+     },
+     {
+      "path": "registry/package-registry.json",
+      "bytes": 7247,
+      "ms": 4,
+      "status": 200
+     }
+    ],
+    "interaction": {
+     "timelineDrag": {
+      "frames": 33,
+      "p50": 16.7,
+      "p95": 16.8,
+      "p99": 16.8
+     },
+     "timelineZoom": {
+      "frames": 41,
+      "p50": 16.7,
+      "p95": 16.8,
+      "p99": 16.8
+     }
+    },
+    "samples": 1
+   },
+   "home/mobile": {
+    "fcp": 1728,
+    "lcp": 2480,
+    "cls": 0,
+    "tbt": 30,
+    "longTasks": 2,
+    "tti": 7759,
+    "settledMs": 9550,
+    "requests": 50,
+    "transferBytes": 336848,
+    "jsHeapMB": 30.1,
+    "byKind": {
+     "other": {
+      "requests": 3,
+      "bytes": 3058,
+      "failed": 0,
+      "slowestMs": 891
+     },
+     "assets": {
+      "requests": 38,
+      "bytes": 235421,
+      "failed": 0,
+      "slowestMs": 1894
+     },
+     "applicationData": {
+      "requests": 8,
+      "bytes": 94459,
+      "failed": 0,
+      "slowestMs": 1563
+     },
+     "releaseData": {
+      "requests": 1,
+      "bytes": 3910,
+      "failed": 0,
+      "slowestMs": 174
+     }
+    },
+    "applicationData": [
+     {
+      "path": "pages-preview.json",
+      "bytes": 2347,
+      "ms": 939,
+      "status": 200
+     },
+     {
+      "path": "period-map-metadata.json",
+      "bytes": 1507,
+      "ms": 1016,
+      "status": 200
+     },
+     {
+      "path": "time-scale.json",
+      "bytes": 12716,
+      "ms": 1219,
+      "status": 200
+     },
+     {
+      "path": "events~timeline.json",
+      "bytes": 14537,
+      "ms": 1277,
+      "status": 200
+     },
+     {
+      "path": "manifest-summary.json",
+      "bytes": 2563,
+      "ms": 1045,
+      "status": 200
+     },
+     {
+      "path": "navigation/atlas-ontology.json",
+      "bytes": 44819,
+      "ms": 1563,
+      "status": 200
+     },
+     {
+      "path": "registry/package-registry.json",
+      "bytes": 7247,
+      "ms": 1233,
+      "status": 200
+     },
+     {
+      "path": "registry/taxon-profiles~names.json",
+      "bytes": 8723,
+      "ms": 1341,
+      "status": 200
+     }
+    ],
+    "interaction": {},
+    "samples": 1
+   },
+   "home/desktop": {
+    "fcp": 92,
+    "lcp": 408,
+    "cls": 0,
+    "tbt": 0,
+    "longTasks": 0,
+    "tti": 92,
+    "settledMs": 2506,
+    "requests": 57,
+    "transferBytes": 341286,
+    "jsHeapMB": 32.2,
+    "byKind": {
+     "other": {
+      "requests": 3,
+      "bytes": 3058,
+      "failed": 0,
+      "slowestMs": 1
+     },
+     "assets": {
+      "requests": 38,
+      "bytes": 235421,
+      "failed": 0,
+      "slowestMs": 17
+     },
+     "applicationData": {
+      "requests": 8,
+      "bytes": 94459,
+      "failed": 0,
+      "slowestMs": 13
+     },
+     "releaseData": {
+      "requests": 1,
+      "bytes": 3910,
+      "failed": 0,
+      "slowestMs": 50
+     }
+    },
+    "applicationData": [
+     {
+      "path": "pages-preview.json",
+      "bytes": 2347,
+      "ms": 8,
+      "status": 200
+     },
+     {
+      "path": "period-map-metadata.json",
+      "bytes": 1507,
+      "ms": 8,
+      "status": 200
+     },
+     {
+      "path": "time-scale.json",
+      "bytes": 12716,
+      "ms": 9,
+      "status": 200
+     },
+     {
+      "path": "events~timeline.json",
+      "bytes": 14537,
+      "ms": 9,
+      "status": 200
+     },
+     {
+      "path": "manifest-summary.json",
+      "bytes": 2563,
+      "ms": 10,
+      "status": 200
+     },
+     {
+      "path": "navigation/atlas-ontology.json",
+      "bytes": 44819,
+      "ms": 11,
+      "status": 200
+     },
+     {
+      "path": "registry/package-registry.json",
+      "bytes": 7247,
+      "ms": 11,
+      "status": 200
+     },
+     {
+      "path": "registry/taxon-profiles~names.json",
+      "bytes": 8723,
+      "ms": 13,
+      "status": 200
+     }
+    ],
+    "interaction": {
+     "timelineDrag": {
+      "frames": 32,
+      "p50": 16.7,
+      "p95": 16.8,
+      "p99": 16.8
+     },
+     "timelineZoom": {
+      "frames": 40,
+      "p50": 16.7,
+      "p95": 16.8,
+      "p99": 16.8
+     },
+     "mapDrag": {
+      "frames": 40,
+      "p50": 16.7,
+      "p95": 16.8,
+      "p99": 16.8
+     },
+     "mapZoom": {
+      "frames": 46,
+      "p50": 16.7,
+      "p95": 16.8,
+      "p99": 16.9
+     }
+    },
+    "samples": 1
+   },
+   "extinctions/mobile": {
+    "fcp": 1560,
+    "lcp": 2776,
+    "cls": 0,
+    "tbt": 104,
+    "longTasks": 4,
+    "tti": 9245,
+    "settledMs": 10899,
+    "requests": 53,
+    "transferBytes": 378717,
+    "jsHeapMB": 19.7,
+    "byKind": {
+     "other": {
+      "requests": 2,
+      "bytes": 2424,
+      "failed": 0,
+      "slowestMs": 182
+     },
+     "assets": {
+      "requests": 42,
+      "bytes": 277924,
+      "failed": 0,
+      "slowestMs": 860
+     },
+     "applicationData": {
+      "requests": 8,
+      "bytes": 94459,
+      "failed": 0,
+      "slowestMs": 1006
+     },
+     "releaseData": {
+      "requests": 1,
+      "bytes": 3910,
+      "failed": 0,
+      "slowestMs": 196
+     }
+    },
+    "applicationData": [
+     {
+      "path": "pages-preview.json",
+      "bytes": 2347,
+      "ms": 851,
+      "status": 200
+     },
+     {
+      "path": "period-map-metadata.json",
+      "bytes": 1507,
+      "ms": 928,
+      "status": 200
+     },
+     {
+      "path": "time-scale.json",
+      "bytes": 12716,
+      "ms": 1006,
+      "status": 200
+     },
+     {
+      "path": "manifest-summary.json",
+      "bytes": 2563,
+      "ms": 190,
+      "status": 200
+     },
+     {
+      "path": "registry/taxon-profiles~names.json",
+      "bytes": 8723,
+      "ms": 338,
+      "status": 200
+     },
+     {
+      "path": "navigation/atlas-ontology.json",
+      "bytes": 44819,
+      "ms": 660,
+      "status": 200
+     },
+     {
+      "path": "events~timeline.json",
+      "bytes": 14537,
+      "ms": 458,
+      "status": 200
+     },
+     {
+      "path": "registry/package-registry.json",
+      "bytes": 7247,
+      "ms": 334,
+      "status": 200
+     }
+    ],
+    "interaction": {},
+    "samples": 1
+   },
+   "extinctions/desktop": {
+    "fcp": 88,
+    "lcp": 424,
+    "cls": 0,
+    "tbt": 0,
+    "longTasks": 0,
+    "tti": 88,
+    "settledMs": 2917,
+    "requests": 53,
+    "transferBytes": 378717,
+    "jsHeapMB": 15.9,
+    "byKind": {
+     "other": {
+      "requests": 2,
+      "bytes": 2424,
+      "failed": 0,
+      "slowestMs": 1
+     },
+     "assets": {
+      "requests": 42,
+      "bytes": 277924,
+      "failed": 0,
+      "slowestMs": 9
+     },
+     "applicationData": {
+      "requests": 8,
+      "bytes": 94459,
+      "failed": 0,
+      "slowestMs": 8
+     },
+     "releaseData": {
+      "requests": 1,
+      "bytes": 3910,
+      "failed": 0,
+      "slowestMs": 42
+     }
+    },
+    "applicationData": [
+     {
+      "path": "pages-preview.json",
+      "bytes": 2347,
+      "ms": 7,
+      "status": 200
+     },
+     {
+      "path": "period-map-metadata.json",
+      "bytes": 1507,
+      "ms": 7,
+      "status": 200
+     },
+     {
+      "path": "time-scale.json",
+      "bytes": 12716,
+      "ms": 8,
+      "status": 200
+     },
+     {
+      "path": "manifest-summary.json",
+      "bytes": 2563,
+      "ms": 1,
+      "status": 200
+     },
+     {
+      "path": "registry/taxon-profiles~names.json",
+      "bytes": 8723,
+      "ms": 3,
+      "status": 200
+     },
+     {
+      "path": "navigation/atlas-ontology.json",
+      "bytes": 44819,
+      "ms": 4,
+      "status": 200
+     },
+     {
+      "path": "events~timeline.json",
+      "bytes": 14537,
+      "ms": 3,
+      "status": 200
+     },
+     {
+      "path": "registry/package-registry.json",
+      "bytes": 7247,
+      "ms": 3,
+      "status": 200
+     }
+    ],
+    "interaction": {},
+    "samples": 1
+   },
+   "events/mobile": {
+    "fcp": 1508,
+    "lcp": 2476,
+    "cls": 0,
+    "tbt": 181,
+    "longTasks": 5,
+    "tti": 9060,
+    "settledMs": 10716,
+    "requests": 56,
+    "transferBytes": 441865,
+    "jsHeapMB": 26,
+    "byKind": {
+     "other": {
+      "requests": 2,
+      "bytes": 2424,
+      "failed": 0,
+      "slowestMs": 181
+     },
+     "assets": {
+      "requests": 44,
+      "bytes": 248213,
+      "failed": 0,
+      "slowestMs": 854
+     },
+     "applicationData": {
+      "requests": 9,
+      "bytes": 187318,
+      "failed": 0,
+      "slowestMs": 987
+     },
+     "releaseData": {
+      "requests": 1,
+      "bytes": 3910,
+      "failed": 0,
+      "slowestMs": 207
+     }
+    },
+    "applicationData": [
+     {
+      "path": "pages-preview.json",
+      "bytes": 2347,
+      "ms": 844,
+      "status": 200
+     },
+     {
+      "path": "period-map-metadata.json",
+      "bytes": 1507,
+      "ms": 926,
+      "status": 200
+     },
+     {
+      "path": "time-scale.json",
+      "bytes": 12716,
+      "ms": 987,
+      "status": 200
+     },
+     {
+      "path": "events~outline.json",
+      "bytes": 92859,
+      "ms": 906,
+      "status": 200
+     },
+     {
+      "path": "manifest-summary.json",
+      "bytes": 2563,
+      "ms": 214,
+      "status": 200
+     },
+     {
+      "path": "registry/taxon-profiles~names.json",
+      "bytes": 8723,
+      "ms": 356,
+      "status": 200
+     },
+     {
+      "path": "navigation/atlas-ontology.json",
+      "bytes": 44819,
+      "ms": 716,
+      "status": 200
+     },
+     {
+      "path": "events~timeline.json",
+      "bytes": 14537,
+      "ms": 480,
+      "status": 200
+     },
+     {
+      "path": "registry/package-registry.json",
+      "bytes": 7247,
+      "ms": 353,
+      "status": 200
+     }
+    ],
+    "interaction": {},
+    "samples": 1
+   },
+   "events/desktop": {
+    "fcp": 76,
+    "lcp": 392,
+    "cls": 0,
+    "tbt": 0,
+    "longTasks": 0,
+    "tti": 76,
+    "settledMs": 2895,
+    "requests": 56,
+    "transferBytes": 441865,
+    "jsHeapMB": 17.5,
+    "byKind": {
+     "other": {
+      "requests": 2,
+      "bytes": 2424,
+      "failed": 0,
+      "slowestMs": 1
+     },
+     "assets": {
+      "requests": 44,
+      "bytes": 248213,
+      "failed": 0,
+      "slowestMs": 9
+     },
+     "applicationData": {
+      "requests": 9,
+      "bytes": 187318,
+      "failed": 0,
+      "slowestMs": 8
+     },
+     "releaseData": {
+      "requests": 1,
+      "bytes": 3910,
+      "failed": 0,
+      "slowestMs": 48
+     }
+    },
+    "applicationData": [
+     {
+      "path": "pages-preview.json",
+      "bytes": 2347,
+      "ms": 8,
+      "status": 200
+     },
+     {
+      "path": "period-map-metadata.json",
+      "bytes": 1507,
+      "ms": 8,
+      "status": 200
+     },
+     {
+      "path": "time-scale.json",
+      "bytes": 12716,
+      "ms": 8,
+      "status": 200
+     },
+     {
+      "path": "events~outline.json",
+      "bytes": 92859,
+      "ms": 3,
+      "status": 200
+     },
+     {
+      "path": "manifest-summary.json",
+      "bytes": 2563,
+      "ms": 1,
+      "status": 200
+     },
+     {
+      "path": "registry/taxon-profiles~names.json",
+      "bytes": 8723,
+      "ms": 3,
+      "status": 200
+     },
+     {
+      "path": "navigation/atlas-ontology.json",
+      "bytes": 44819,
+      "ms": 4,
+      "status": 200
+     },
+     {
+      "path": "events~timeline.json",
+      "bytes": 14537,
+      "ms": 3,
+      "status": 200
+     },
+     {
+      "path": "registry/package-registry.json",
+      "bytes": 7247,
+      "ms": 3,
+      "status": 200
+     }
+    ],
+    "interaction": {
+     "timelineDrag": {
+      "frames": 31,
+      "p50": 16.7,
+      "p95": 16.8,
+      "p99": 16.8
+     },
+     "timelineZoom": {
+      "frames": 45,
+      "p50": 16.7,
+      "p95": 16.8,
+      "p99": 16.9
+     }
+    },
+    "samples": 1
+   },
+   "research/mobile": {
+    "fcp": 1444,
+    "lcp": 2444,
+    "cls": 0,
+    "tbt": 158,
+    "longTasks": 4,
+    "tti": 9108,
+    "settledMs": 10743,
+    "requests": 51,
+    "transferBytes": 340633,
+    "jsHeapMB": 29.4,
+    "byKind": {
+     "other": {
+      "requests": 2,
+      "bytes": 2424,
+      "failed": 0,
+      "slowestMs": 177
+     },
+     "assets": {
+      "requests": 40,
+      "bytes": 239840,
+      "failed": 0,
+      "slowestMs": 860
+     },
+     "applicationData": {
+      "requests": 8,
+      "bytes": 94459,
+      "failed": 0,
+      "slowestMs": 1008
+     },
+     "releaseData": {
+      "requests": 1,
+      "bytes": 3910,
+      "failed": 0,
+      "slowestMs": 199
+     }
+    },
+    "applicationData": [
+     {
+      "path": "pages-preview.json",
+      "bytes": 2347,
+      "ms": 852,
+      "status": 200
+     },
+     {
+      "path": "period-map-metadata.json",
+      "bytes": 1507,
+      "ms": 947,
+      "status": 200
+     },
+     {
+      "path": "time-scale.json",
+      "bytes": 12716,
+      "ms": 1008,
+      "status": 200
+     },
+     {
+      "path": "manifest-summary.json",
+      "bytes": 2563,
+      "ms": 183,
+      "status": 200
+     },
+     {
+      "path": "registry/package-registry.json",
+      "bytes": 7247,
+      "ms": 200,
+      "status": 200
+     },
+     {
+      "path": "registry/taxon-profiles~names.json",
+      "bytes": 8723,
+      "ms": 351,
+      "status": 200
+     },
+     {
+      "path": "navigation/atlas-ontology.json",
+      "bytes": 44819,
+      "ms": 672,
+      "status": 200
+     },
+     {
+      "path": "events~timeline.json",
+      "bytes": 14537,
+      "ms": 460,
+      "status": 200
+     }
+    ],
+    "interaction": {},
+    "samples": 1
+   },
+   "research/desktop": {
+    "fcp": 76,
+    "lcp": 376,
+    "cls": 0,
+    "tbt": 0,
+    "longTasks": 0,
+    "tti": 76,
+    "settledMs": 2920,
+    "requests": 51,
+    "transferBytes": 340633,
+    "jsHeapMB": 31.9,
+    "byKind": {
+     "other": {
+      "requests": 2,
+      "bytes": 2424,
+      "failed": 0,
+      "slowestMs": 1
+     },
+     "assets": {
+      "requests": 40,
+      "bytes": 239840,
+      "failed": 0,
+      "slowestMs": 8
+     },
+     "applicationData": {
+      "requests": 8,
+      "bytes": 94459,
+      "failed": 0,
+      "slowestMs": 7
+     },
+     "releaseData": {
+      "requests": 1,
+      "bytes": 3910,
+      "failed": 0,
+      "slowestMs": 54
+     }
+    },
+    "applicationData": [
+     {
+      "path": "pages-preview.json",
+      "bytes": 2347,
+      "ms": 6,
+      "status": 200
+     },
+     {
+      "path": "period-map-metadata.json",
+      "bytes": 1507,
+      "ms": 7,
+      "status": 200
+     },
+     {
+      "path": "time-scale.json",
+      "bytes": 12716,
+      "ms": 7,
+      "status": 200
+     },
+     {
+      "path": "manifest-summary.json",
+      "bytes": 2563,
+      "ms": 1,
+      "status": 200
+     },
+     {
+      "path": "registry/package-registry.json",
+      "bytes": 7247,
+      "ms": 1,
+      "status": 200
+     },
+     {
+      "path": "registry/taxon-profiles~names.json",
+      "bytes": 8723,
+      "ms": 1,
+      "status": 200
+     },
+     {
+      "path": "navigation/atlas-ontology.json",
+      "bytes": 44819,
+      "ms": 3,
+      "status": 200
+     },
+     {
+      "path": "events~timeline.json",
+      "bytes": 14537,
+      "ms": 2,
+      "status": 200
+     }
+    ],
+    "interaction": {
+     "timelineDrag": {
+      "frames": 32,
+      "p50": 16.7,
+      "p95": 16.8,
+      "p99": 16.8
+     },
+     "timelineZoom": {
+      "frames": 38,
+      "p50": 16.7,
+      "p95": 16.8,
+      "p99": 16.8
+     }
+    },
+    "samples": 1
+   }
+  },
+  "f-before-2": {
+   "info/mobile": {
+    "fcp": 1456,
+    "lcp": 2240,
+    "cls": 0,
+    "tbt": 265,
+    "longTasks": 5,
+    "tti": 8368,
+    "settledMs": 10036,
+    "requests": 55,
+    "transferBytes": 355228,
+    "jsHeapMB": 29.7,
+    "byKind": {
+     "other": {
+      "requests": 2,
+      "bytes": 2424,
+      "failed": 0,
+      "slowestMs": 178
+     },
+     "assets": {
+      "requests": 44,
+      "bytes": 254435,
+      "failed": 0,
+      "slowestMs": 873
+     },
+     "applicationData": {
+      "requests": 8,
+      "bytes": 94459,
+      "failed": 0,
+      "slowestMs": 987
+     },
+     "releaseData": {
+      "requests": 1,
+      "bytes": 3910,
+      "failed": 0,
+      "slowestMs": 201
+     }
+    },
+    "applicationData": [
+     {
+      "path": "pages-preview.json",
+      "bytes": 2347,
+      "ms": 835,
+      "status": 200
+     },
+     {
+      "path": "period-map-metadata.json",
+      "bytes": 1507,
+      "ms": 911,
+      "status": 200
+     },
+     {
+      "path": "time-scale.json",
+      "bytes": 12716,
+      "ms": 987,
+      "status": 200
+     },
+     {
+      "path": "registry/taxon-profiles~names.json",
+      "bytes": 8723,
+      "ms": 271,
+      "status": 200
+     },
+     {
+      "path": "navigation/atlas-ontology.json",
+      "bytes": 44819,
+      "ms": 805,
+      "status": 200
+     },
+     {
+      "path": "events~timeline.json",
+      "bytes": 14537,
+      "ms": 568,
+      "status": 200
+     },
+     {
+      "path": "registry/package-registry.json",
+      "bytes": 7247,
+      "ms": 457,
+      "status": 200
+     },
+     {
+      "path": "manifest-summary.json",
+      "bytes": 2563,
+      "ms": 472,
+      "status": 200
+     }
+    ],
+    "interaction": {},
+    "samples": 1
+   },
+   "info/desktop": {
+    "fcp": 96,
+    "lcp": 380,
+    "cls": 0,
+    "tbt": 0,
+    "longTasks": 0,
+    "tti": 96,
+    "settledMs": 2914,
+    "requests": 55,
+    "transferBytes": 355228,
+    "jsHeapMB": 33.2,
+    "byKind": {
+     "other": {
+      "requests": 2,
+      "bytes": 2424,
+      "failed": 0,
+      "slowestMs": 1
+     },
+     "assets": {
+      "requests": 44,
+      "bytes": 254435,
+      "failed": 0,
+      "slowestMs": 10
+     },
+     "applicationData": {
+      "requests": 8,
+      "bytes": 94459,
+      "failed": 0,
+      "slowestMs": 8
+     },
+     "releaseData": {
+      "requests": 1,
+      "bytes": 3910,
+      "failed": 0,
+      "slowestMs": 53
+     }
+    },
+    "applicationData": [
+     {
+      "path": "pages-preview.json",
+      "bytes": 2347,
+      "ms": 8,
+      "status": 200
+     },
+     {
+      "path": "period-map-metadata.json",
+      "bytes": 1507,
+      "ms": 8,
+      "status": 200
+     },
+     {
+      "path": "time-scale.json",
+      "bytes": 12716,
+      "ms": 8,
+      "status": 200
+     },
+     {
+      "path": "manifest-summary.json",
+      "bytes": 2563,
+      "ms": 1,
+      "status": 200
+     },
+     {
+      "path": "registry/taxon-profiles~names.json",
+      "bytes": 8723,
+      "ms": 3,
+      "status": 200
+     },
+     {
+      "path": "navigation/atlas-ontology.json",
+      "bytes": 44819,
+      "ms": 5,
+      "status": 200
+     },
+     {
+      "path": "events~timeline.json",
+      "bytes": 14537,
+      "ms": 3,
+      "status": 200
+     },
+     {
+      "path": "registry/package-registry.json",
+      "bytes": 7247,
+      "ms": 3,
+      "status": 200
+     }
+    ],
+    "interaction": {
+     "timelineDrag": {
+      "frames": 32,
+      "p50": 16.7,
+      "p95": 16.8,
+      "p99": 16.8
+     },
+     "timelineZoom": {
+      "frames": 38,
+      "p50": 16.7,
+      "p95": 16.8,
+      "p99": 16.9
+     }
+    },
+    "samples": 1
+   },
+   "home/mobile": {
+    "fcp": 1668,
+    "lcp": 2468,
+    "cls": 0,
+    "tbt": 133,
+    "longTasks": 3,
+    "tti": 7675,
+    "settledMs": 9493,
+    "requests": 50,
+    "transferBytes": 336848,
+    "jsHeapMB": 30.9,
+    "byKind": {
+     "other": {
+      "requests": 3,
+      "bytes": 3058,
+      "failed": 0,
+      "slowestMs": 897
+     },
+     "assets": {
+      "requests": 38,
+      "bytes": 235421,
+      "failed": 0,
+      "slowestMs": 1898
+     },
+     "applicationData": {
+      "requests": 8,
+      "bytes": 94459,
+      "failed": 0,
+      "slowestMs": 1556
+     },
+     "releaseData": {
+      "requests": 1,
+      "bytes": 3910,
+      "failed": 0,
+      "slowestMs": 192
+     }
+    },
+    "applicationData": [
+     {
+      "path": "pages-preview.json",
+      "bytes": 2347,
+      "ms": 945,
+      "status": 200
+     },
+     {
+      "path": "period-map-metadata.json",
+      "bytes": 1507,
+      "ms": 1007,
+      "status": 200
+     },
+     {
+      "path": "time-scale.json",
+      "bytes": 12716,
+      "ms": 1227,
+      "status": 200
+     },
+     {
+      "path": "events~timeline.json",
+      "bytes": 14537,
+      "ms": 1291,
+      "status": 200
+     },
+     {
+      "path": "manifest-summary.json",
+      "bytes": 2563,
+      "ms": 1068,
+      "status": 200
+     },
+     {
+      "path": "navigation/atlas-ontology.json",
+      "bytes": 44819,
+      "ms": 1556,
+      "status": 200
+     },
+     {
+      "path": "registry/package-registry.json",
+      "bytes": 7247,
+      "ms": 1242,
+      "status": 200
+     },
+     {
+      "path": "registry/taxon-profiles~names.json",
+      "bytes": 8723,
+      "ms": 1337,
+      "status": 200
+     }
+    ],
+    "interaction": {},
+    "samples": 1
+   },
+   "home/desktop": {
+    "fcp": 96,
+    "lcp": 412,
+    "cls": 0,
+    "tbt": 0,
+    "longTasks": 0,
+    "tti": 96,
+    "settledMs": 2498,
+    "requests": 58,
+    "transferBytes": 341920,
+    "jsHeapMB": 32.2,
+    "byKind": {
+     "other": {
+      "requests": 3,
+      "bytes": 3058,
+      "failed": 0,
+      "slowestMs": 1
+     },
+     "assets": {
+      "requests": 38,
+      "bytes": 235421,
+      "failed": 0,
+      "slowestMs": 17
+     },
+     "applicationData": {
+      "requests": 8,
+      "bytes": 94459,
+      "failed": 0,
+      "slowestMs": 12
+     },
+     "releaseData": {
+      "requests": 1,
+      "bytes": 3910,
+      "failed": 0,
+      "slowestMs": 56
+     }
+    },
+    "applicationData": [
+     {
+      "path": "pages-preview.json",
+      "bytes": 2347,
+      "ms": 8,
+      "status": 200
+     },
+     {
+      "path": "period-map-metadata.json",
+      "bytes": 1507,
+      "ms": 8,
+      "status": 200
+     },
+     {
+      "path": "time-scale.json",
+      "bytes": 12716,
+      "ms": 9,
+      "status": 200
+     },
+     {
+      "path": "events~timeline.json",
+      "bytes": 14537,
+      "ms": 9,
+      "status": 200
+     },
+     {
+      "path": "manifest-summary.json",
+      "bytes": 2563,
+      "ms": 10,
+      "status": 200
+     },
+     {
+      "path": "navigation/atlas-ontology.json",
+      "bytes": 44819,
+      "ms": 11,
+      "status": 200
+     },
+     {
+      "path": "registry/package-registry.json",
+      "bytes": 7247,
+      "ms": 11,
+      "status": 200
+     },
+     {
+      "path": "registry/taxon-profiles~names.json",
+      "bytes": 8723,
+      "ms": 12,
+      "status": 200
+     }
+    ],
+    "interaction": {
+     "timelineDrag": {
+      "frames": 32,
+      "p50": 16.7,
+      "p95": 16.8,
+      "p99": 16.8
+     },
+     "timelineZoom": {
+      "frames": 39,
+      "p50": 16.7,
+      "p95": 16.8,
+      "p99": 16.9
+     },
+     "mapDrag": {
+      "frames": 40,
+      "p50": 16.7,
+      "p95": 16.7,
+      "p99": 16.8
+     },
+     "mapZoom": {
+      "frames": 46,
+      "p50": 16.7,
+      "p95": 16.7,
+      "p99": 16.7
+     }
+    },
+    "samples": 1
+   },
+   "extinctions/mobile": {
+    "fcp": 1400,
+    "lcp": 2300,
+    "cls": 0,
+    "tbt": 100,
+    "longTasks": 3,
+    "tti": 8737,
+    "settledMs": 10511,
+    "requests": 53,
+    "transferBytes": 378717,
+    "jsHeapMB": 19.7,
+    "byKind": {
+     "other": {
+      "requests": 2,
+      "bytes": 2424,
+      "failed": 0,
+      "slowestMs": 179
+     },
+     "assets": {
+      "requests": 42,
+      "bytes": 277924,
+      "failed": 0,
+      "slowestMs": 867
+     },
+     "applicationData": {
+      "requests": 8,
+      "bytes": 94459,
+      "failed": 0,
+      "slowestMs": 1017
+     },
+     "releaseData": {
+      "requests": 1,
+      "bytes": 3910,
+      "failed": 0,
+      "slowestMs": 203
+     }
+    },
+    "applicationData": [
+     {
+      "path": "pages-preview.json",
+      "bytes": 2347,
+      "ms": 845,
+      "status": 200
+     },
+     {
+      "path": "period-map-metadata.json",
+      "bytes": 1507,
+      "ms": 955,
+      "status": 200
+     },
+     {
+      "path": "time-scale.json",
+      "bytes": 12716,
+      "ms": 1017,
+      "status": 200
+     },
+     {
+      "path": "manifest-summary.json",
+      "bytes": 2563,
+      "ms": 199,
+      "status": 200
+     },
+     {
+      "path": "registry/taxon-profiles~names.json",
+      "bytes": 8723,
+      "ms": 354,
+      "status": 200
+     },
+     {
+      "path": "navigation/atlas-ontology.json",
+      "bytes": 44819,
+      "ms": 658,
+      "status": 200
+     },
+     {
+      "path": "events~timeline.json",
+      "bytes": 14537,
+      "ms": 467,
+      "status": 200
+     },
+     {
+      "path": "registry/package-registry.json",
+      "bytes": 7247,
+      "ms": 336,
+      "status": 200
+     }
+    ],
+    "interaction": {},
+    "samples": 1
+   },
+   "extinctions/desktop": {
+    "fcp": 92,
+    "lcp": 408,
+    "cls": 0,
+    "tbt": 0,
+    "longTasks": 0,
+    "tti": 92,
+    "settledMs": 2921,
+    "requests": 53,
+    "transferBytes": 378717,
+    "jsHeapMB": 16,
+    "byKind": {
+     "other": {
+      "requests": 2,
+      "bytes": 2424,
+      "failed": 0,
+      "slowestMs": 2
+     },
+     "assets": {
+      "requests": 42,
+      "bytes": 277924,
+      "failed": 0,
+      "slowestMs": 13
+     },
+     "applicationData": {
+      "requests": 8,
+      "bytes": 94459,
+      "failed": 0,
+      "slowestMs": 10
+     },
+     "releaseData": {
+      "requests": 1,
+      "bytes": 3910,
+      "failed": 0,
+      "slowestMs": 50
+     }
+    },
+    "applicationData": [
+     {
+      "path": "pages-preview.json",
+      "bytes": 2347,
+      "ms": 10,
+      "status": 200
+     },
+     {
+      "path": "period-map-metadata.json",
+      "bytes": 1507,
+      "ms": 10,
+      "status": 200
+     },
+     {
+      "path": "time-scale.json",
+      "bytes": 12716,
+      "ms": 10,
+      "status": 200
+     },
+     {
+      "path": "manifest-summary.json",
+      "bytes": 2563,
+      "ms": 1,
+      "status": 200
+     },
+     {
+      "path": "registry/taxon-profiles~names.json",
+      "bytes": 8723,
+      "ms": 4,
+      "status": 200
+     },
+     {
+      "path": "navigation/atlas-ontology.json",
+      "bytes": 44819,
+      "ms": 4,
+      "status": 200
+     },
+     {
+      "path": "events~timeline.json",
+      "bytes": 14537,
+      "ms": 3,
+      "status": 200
+     },
+     {
+      "path": "registry/package-registry.json",
+      "bytes": 7247,
+      "ms": 3,
+      "status": 200
+     }
+    ],
+    "interaction": {},
+    "samples": 1
+   },
+   "events/mobile": {
+    "fcp": 1456,
+    "lcp": 2456,
+    "cls": 0,
+    "tbt": 178,
+    "longTasks": 5,
+    "tti": 9034,
+    "settledMs": 10738,
+    "requests": 56,
+    "transferBytes": 441865,
+    "jsHeapMB": 26.5,
+    "byKind": {
+     "other": {
+      "requests": 2,
+      "bytes": 2424,
+      "failed": 0,
+      "slowestMs": 179
+     },
+     "assets": {
+      "requests": 44,
+      "bytes": 248213,
+      "failed": 0,
+      "slowestMs": 858
+     },
+     "applicationData": {
+      "requests": 9,
+      "bytes": 187318,
+      "failed": 0,
+      "slowestMs": 996
+     },
+     "releaseData": {
+      "requests": 1,
+      "bytes": 3910,
+      "failed": 0,
+      "slowestMs": 208
+     }
+    },
+    "applicationData": [
+     {
+      "path": "pages-preview.json",
+      "bytes": 2347,
+      "ms": 841,
+      "status": 200
+     },
+     {
+      "path": "period-map-metadata.json",
+      "bytes": 1507,
+      "ms": 934,
+      "status": 200
+     },
+     {
+      "path": "time-scale.json",
+      "bytes": 12716,
+      "ms": 996,
+      "status": 200
+     },
+     {
+      "path": "events~outline.json",
+      "bytes": 92859,
+      "ms": 892,
+      "status": 200
+     },
+     {
+      "path": "manifest-summary.json",
+      "bytes": 2563,
+      "ms": 218,
+      "status": 200
+     },
+     {
+      "path": "registry/taxon-profiles~names.json",
+      "bytes": 8723,
+      "ms": 354,
+      "status": 200
+     },
+     {
+      "path": "navigation/atlas-ontology.json",
+      "bytes": 44819,
+      "ms": 700,
+      "status": 200
+     },
+     {
+      "path": "events~timeline.json",
+      "bytes": 14537,
+      "ms": 477,
+      "status": 200
+     },
+     {
+      "path": "registry/package-registry.json",
+      "bytes": 7247,
+      "ms": 338,
+      "status": 200
+     }
+    ],
+    "interaction": {},
+    "samples": 1
+   },
+   "events/desktop": {
+    "fcp": 96,
+    "lcp": 416,
+    "cls": 0,
+    "tbt": 0,
+    "longTasks": 0,
+    "tti": 96,
+    "settledMs": 2916,
+    "requests": 56,
+    "transferBytes": 441865,
+    "jsHeapMB": 17.5,
+    "byKind": {
+     "other": {
+      "requests": 2,
+      "bytes": 2424,
+      "failed": 0,
+      "slowestMs": 2
+     },
+     "assets": {
+      "requests": 44,
+      "bytes": 248213,
+      "failed": 0,
+      "slowestMs": 10
+     },
+     "applicationData": {
+      "requests": 9,
+      "bytes": 187318,
+      "failed": 0,
+      "slowestMs": 7
+     },
+     "releaseData": {
+      "requests": 1,
+      "bytes": 3910,
+      "failed": 0,
+      "slowestMs": 40
+     }
+    },
+    "applicationData": [
+     {
+      "path": "pages-preview.json",
+      "bytes": 2347,
+      "ms": 7,
+      "status": 200
+     },
+     {
+      "path": "period-map-metadata.json",
+      "bytes": 1507,
+      "ms": 7,
+      "status": 200
+     },
+     {
+      "path": "time-scale.json",
+      "bytes": 12716,
+      "ms": 7,
+      "status": 200
+     },
+     {
+      "path": "events~outline.json",
+      "bytes": 92859,
+      "ms": 4,
+      "status": 200
+     },
+     {
+      "path": "manifest-summary.json",
+      "bytes": 2563,
+      "ms": 1,
+      "status": 200
+     },
+     {
+      "path": "registry/taxon-profiles~names.json",
+      "bytes": 8723,
+      "ms": 3,
+      "status": 200
+     },
+     {
+      "path": "navigation/atlas-ontology.json",
+      "bytes": 44819,
+      "ms": 4,
+      "status": 200
+     },
+     {
+      "path": "events~timeline.json",
+      "bytes": 14537,
+      "ms": 3,
+      "status": 200
+     },
+     {
+      "path": "registry/package-registry.json",
+      "bytes": 7247,
+      "ms": 3,
+      "status": 200
+     }
+    ],
+    "interaction": {
+     "timelineDrag": {
+      "frames": 31,
+      "p50": 16.7,
+      "p95": 16.8,
+      "p99": 17
+     },
+     "timelineZoom": {
+      "frames": 44,
+      "p50": 16.7,
+      "p95": 16.8,
+      "p99": 16.9
+     }
+    },
+    "samples": 1
+   },
+   "research/mobile": {
+    "fcp": 1496,
+    "lcp": 2476,
+    "cls": 0,
+    "tbt": 143,
+    "longTasks": 4,
+    "tti": 9084,
+    "settledMs": 10698,
+    "requests": 51,
+    "transferBytes": 340633,
+    "jsHeapMB": 29.2,
+    "byKind": {
+     "other": {
+      "requests": 2,
+      "bytes": 2424,
+      "failed": 0,
+      "slowestMs": 179
+     },
+     "assets": {
+      "requests": 40,
+      "bytes": 239840,
+      "failed": 0,
+      "slowestMs": 869
+     },
+     "applicationData": {
+      "requests": 8,
+      "bytes": 94459,
+      "failed": 0,
+      "slowestMs": 996
+     },
+     "releaseData": {
+      "requests": 1,
+      "bytes": 3910,
+      "failed": 0,
+      "slowestMs": 182
+     }
+    },
+    "applicationData": [
+     {
+      "path": "pages-preview.json",
+      "bytes": 2347,
+      "ms": 855,
+      "status": 200
+     },
+     {
+      "path": "period-map-metadata.json",
+      "bytes": 1507,
+      "ms": 933,
+      "status": 200
+     },
+     {
+      "path": "time-scale.json",
+      "bytes": 12716,
+      "ms": 996,
+      "status": 200
+     },
+     {
+      "path": "manifest-summary.json",
+      "bytes": 2563,
+      "ms": 182,
+      "status": 200
+     },
+     {
+      "path": "registry/package-registry.json",
+      "bytes": 7247,
+      "ms": 188,
+      "status": 200
+     },
+     {
+      "path": "registry/taxon-profiles~names.json",
+      "bytes": 8723,
+      "ms": 342,
+      "status": 200
+     },
+     {
+      "path": "navigation/atlas-ontology.json",
+      "bytes": 44819,
+      "ms": 672,
+      "status": 200
+     },
+     {
+      "path": "events~timeline.json",
+      "bytes": 14537,
+      "ms": 452,
+      "status": 200
+     }
+    ],
+    "interaction": {},
+    "samples": 1
+   },
+   "research/desktop": {
+    "fcp": 76,
+    "lcp": 376,
+    "cls": 0,
+    "tbt": 0,
+    "longTasks": 0,
+    "tti": 76,
+    "settledMs": 2902,
+    "requests": 51,
+    "transferBytes": 340633,
+    "jsHeapMB": 32.6,
+    "byKind": {
+     "other": {
+      "requests": 2,
+      "bytes": 2424,
+      "failed": 0,
+      "slowestMs": 1
+     },
+     "assets": {
+      "requests": 40,
+      "bytes": 239840,
+      "failed": 0,
+      "slowestMs": 10
+     },
+     "applicationData": {
+      "requests": 8,
+      "bytes": 94459,
+      "failed": 0,
+      "slowestMs": 8
+     },
+     "releaseData": {
+      "requests": 1,
+      "bytes": 3910,
+      "failed": 0,
+      "slowestMs": 51
+     }
+    },
+    "applicationData": [
+     {
+      "path": "pages-preview.json",
+      "bytes": 2347,
+      "ms": 7,
+      "status": 200
+     },
+     {
+      "path": "period-map-metadata.json",
+      "bytes": 1507,
+      "ms": 8,
+      "status": 200
+     },
+     {
+      "path": "time-scale.json",
+      "bytes": 12716,
+      "ms": 8,
+      "status": 200
+     },
+     {
+      "path": "manifest-summary.json",
+      "bytes": 2563,
+      "ms": 1,
+      "status": 200
+     },
+     {
+      "path": "registry/package-registry.json",
+      "bytes": 7247,
+      "ms": 2,
+      "status": 200
+     },
+     {
+      "path": "registry/taxon-profiles~names.json",
+      "bytes": 8723,
+      "ms": 2,
+      "status": 200
+     },
+     {
+      "path": "navigation/atlas-ontology.json",
+      "bytes": 44819,
+      "ms": 3,
+      "status": 200
+     },
+     {
+      "path": "events~timeline.json",
+      "bytes": 14537,
+      "ms": 2,
+      "status": 200
+     }
+    ],
+    "interaction": {
+     "timelineDrag": {
+      "frames": 32,
+      "p50": 16.7,
+      "p95": 16.8,
+      "p99": 17
+     },
+     "timelineZoom": {
+      "frames": 39,
+      "p50": 16.7,
+      "p95": 16.8,
+      "p99": 16.9
+     }
+    },
+    "samples": 1
+   }
+  },
+  "f-before-3": {
+   "info/mobile": {
+    "fcp": 1540,
+    "lcp": 2240,
+    "cls": 0,
+    "tbt": 28,
+    "longTasks": 2,
+    "tti": 8397,
+    "settledMs": 10263,
+    "requests": 55,
+    "transferBytes": 355228,
+    "jsHeapMB": 30.7,
+    "byKind": {
+     "other": {
+      "requests": 2,
+      "bytes": 2424,
+      "failed": 0,
+      "slowestMs": 179
+     },
+     "assets": {
+      "requests": 44,
+      "bytes": 254435,
+      "failed": 0,
+      "slowestMs": 918
+     },
+     "applicationData": {
+      "requests": 8,
+      "bytes": 94459,
+      "failed": 0,
+      "slowestMs": 984
+     },
+     "releaseData": {
+      "requests": 1,
+      "bytes": 3910,
+      "failed": 0,
+      "slowestMs": 194
+     }
+    },
+    "applicationData": [
+     {
+      "path": "pages-preview.json",
+      "bytes": 2347,
+      "ms": 831,
+      "status": 200
+     },
+     {
+      "path": "period-map-metadata.json",
+      "bytes": 1507,
+      "ms": 923,
+      "status": 200
+     },
+     {
+      "path": "time-scale.json",
+      "bytes": 12716,
+      "ms": 984,
+      "status": 200
+     },
+     {
+      "path": "registry/taxon-profiles~names.json",
+      "bytes": 8723,
+      "ms": 469,
+      "status": 200
+     },
+     {
+      "path": "navigation/atlas-ontology.json",
+      "bytes": 44819,
+      "ms": 829,
+      "status": 200
+     },
+     {
+      "path": "events~timeline.json",
+      "bytes": 14537,
+      "ms": 592,
+      "status": 200
+     },
+     {
+      "path": "registry/package-registry.json",
+      "bytes": 7247,
+      "ms": 498,
+      "status": 200
+     },
+     {
+      "path": "manifest-summary.json",
+      "bytes": 2563,
+      "ms": 452,
+      "status": 200
+     }
+    ],
+    "interaction": {},
+    "samples": 1
+   },
+   "info/desktop": {
+    "fcp": 88,
+    "lcp": 388,
+    "cls": 0,
+    "tbt": 0,
+    "longTasks": 0,
+    "tti": 88,
+    "settledMs": 2894,
+    "requests": 55,
+    "transferBytes": 355228,
+    "jsHeapMB": 31.9,
+    "byKind": {
+     "other": {
+      "requests": 2,
+      "bytes": 2424,
+      "failed": 0,
+      "slowestMs": 1
+     },
+     "assets": {
+      "requests": 44,
+      "bytes": 254435,
+      "failed": 0,
+      "slowestMs": 9
+     },
+     "applicationData": {
+      "requests": 8,
+      "bytes": 94459,
+      "failed": 0,
+      "slowestMs": 8
+     },
+     "releaseData": {
+      "requests": 1,
+      "bytes": 3910,
+      "failed": 0,
+      "slowestMs": 43
+     }
+    },
+    "applicationData": [
+     {
+      "path": "pages-preview.json",
+      "bytes": 2347,
+      "ms": 7,
+      "status": 200
+     },
+     {
+      "path": "period-map-metadata.json",
+      "bytes": 1507,
+      "ms": 8,
+      "status": 200
+     },
+     {
+      "path": "time-scale.json",
+      "bytes": 12716,
+      "ms": 8,
+      "status": 200
+     },
+     {
+      "path": "manifest-summary.json",
+      "bytes": 2563,
+      "ms": 1,
+      "status": 200
+     },
+     {
+      "path": "registry/taxon-profiles~names.json",
+      "bytes": 8723,
+      "ms": 3,
+      "status": 200
+     },
+     {
+      "path": "navigation/atlas-ontology.json",
+      "bytes": 44819,
+      "ms": 4,
+      "status": 200
+     },
+     {
+      "path": "events~timeline.json",
+      "bytes": 14537,
+      "ms": 3,
+      "status": 200
+     },
+     {
+      "path": "registry/package-registry.json",
+      "bytes": 7247,
+      "ms": 3,
+      "status": 200
+     }
+    ],
+    "interaction": {
+     "timelineDrag": {
+      "frames": 33,
+      "p50": 16.7,
+      "p95": 16.7,
+      "p99": 16.8
+     },
+     "timelineZoom": {
+      "frames": 41,
+      "p50": 16.7,
+      "p95": 16.8,
+      "p99": 16.8
+     }
+    },
+    "samples": 1
+   },
+   "home/mobile": {
+    "fcp": 1632,
+    "lcp": 2396,
+    "cls": 0,
+    "tbt": 83,
+    "longTasks": 4,
+    "tti": 7813,
+    "settledMs": 9494,
+    "requests": 50,
+    "transferBytes": 336848,
+    "jsHeapMB": 31.1,
+    "byKind": {
+     "other": {
+      "requests": 3,
+      "bytes": 3058,
+      "failed": 0,
+      "slowestMs": 929
+     },
+     "assets": {
+      "requests": 38,
+      "bytes": 235421,
+      "failed": 0,
+      "slowestMs": 1885
+     },
+     "applicationData": {
+      "requests": 8,
+      "bytes": 94459,
+      "failed": 0,
+      "slowestMs": 1577
+     },
+     "releaseData": {
+      "requests": 1,
+      "bytes": 3910,
+      "failed": 0,
+      "slowestMs": 181
+     }
+    },
+    "applicationData": [
+     {
+      "path": "pages-preview.json",
+      "bytes": 2347,
+      "ms": 965,
+      "status": 200
+     },
+     {
+      "path": "period-map-metadata.json",
+      "bytes": 1507,
+      "ms": 996,
+      "status": 200
+     },
+     {
+      "path": "time-scale.json",
+      "bytes": 12716,
+      "ms": 1199,
+      "status": 200
+     },
+     {
+      "path": "events~timeline.json",
+      "bytes": 14537,
+      "ms": 1260,
+      "status": 200
+     },
+     {
+      "path": "manifest-summary.json",
+      "bytes": 2563,
+      "ms": 1041,
+      "status": 200
+     },
+     {
+      "path": "navigation/atlas-ontology.json",
+      "bytes": 44819,
+      "ms": 1577,
+      "status": 200
+     },
+     {
+      "path": "registry/package-registry.json",
+      "bytes": 7247,
+      "ms": 1275,
+      "status": 200
+     },
+     {
+      "path": "registry/taxon-profiles~names.json",
+      "bytes": 8723,
+      "ms": 1323,
+      "status": 200
+     }
+    ],
+    "interaction": {},
+    "samples": 1
+   },
+   "home/desktop": {
+    "fcp": 108,
+    "lcp": 408,
+    "cls": 0,
+    "tbt": 0,
+    "longTasks": 0,
+    "tti": 108,
+    "settledMs": 2548,
+    "requests": 57,
+    "transferBytes": 341286,
+    "jsHeapMB": 32.9,
+    "byKind": {
+     "other": {
+      "requests": 3,
+      "bytes": 3058,
+      "failed": 0,
+      "slowestMs": 1
+     },
+     "assets": {
+      "requests": 38,
+      "bytes": 235421,
+      "failed": 0,
+      "slowestMs": 17
+     },
+     "applicationData": {
+      "requests": 8,
+      "bytes": 94459,
+      "failed": 0,
+      "slowestMs": 12
+     },
+     "releaseData": {
+      "requests": 1,
+      "bytes": 3910,
+      "failed": 0,
+      "slowestMs": 46
+     }
+    },
+    "applicationData": [
+     {
+      "path": "pages-preview.json",
+      "bytes": 2347,
+      "ms": 7,
+      "status": 200
+     },
+     {
+      "path": "period-map-metadata.json",
+      "bytes": 1507,
+      "ms": 8,
+      "status": 200
+     },
+     {
+      "path": "time-scale.json",
+      "bytes": 12716,
+      "ms": 9,
+      "status": 200
+     },
+     {
+      "path": "events~timeline.json",
+      "bytes": 14537,
+      "ms": 9,
+      "status": 200
+     },
+     {
+      "path": "manifest-summary.json",
+      "bytes": 2563,
+      "ms": 9,
+      "status": 200
+     },
+     {
+      "path": "navigation/atlas-ontology.json",
+      "bytes": 44819,
+      "ms": 12,
+      "status": 200
+     },
+     {
+      "path": "registry/package-registry.json",
+      "bytes": 7247,
+      "ms": 11,
+      "status": 200
+     },
+     {
+      "path": "registry/taxon-profiles~names.json",
+      "bytes": 8723,
+      "ms": 11,
+      "status": 200
+     }
+    ],
+    "interaction": {
+     "timelineDrag": {
+      "frames": 31,
+      "p50": 16.6,
+      "p95": 16.9,
+      "p99": 33.7
+     },
+     "timelineZoom": {
+      "frames": 39,
+      "p50": 16.7,
+      "p95": 16.8,
+      "p99": 16.9
+     },
+     "mapDrag": {
+      "frames": 40,
+      "p50": 16.7,
+      "p95": 16.8,
+      "p99": 16.8
+     },
+     "mapZoom": {
+      "frames": 45,
+      "p50": 16.7,
+      "p95": 16.8,
+      "p99": 16.8
+     }
+    },
+    "samples": 1
+   },
+   "extinctions/mobile": {
+    "fcp": 1388,
+    "lcp": 2404,
+    "cls": 0,
+    "tbt": 107,
+    "longTasks": 3,
+    "tti": 8800,
+    "settledMs": 10538,
+    "requests": 53,
+    "transferBytes": 378717,
+    "jsHeapMB": 19.8,
+    "byKind": {
+     "other": {
+      "requests": 2,
+      "bytes": 2424,
+      "failed": 0,
+      "slowestMs": 181
+     },
+     "assets": {
+      "requests": 42,
+      "bytes": 277924,
+      "failed": 0,
+      "slowestMs": 825
+     },
+     "applicationData": {
+      "requests": 8,
+      "bytes": 94459,
+      "failed": 0,
+      "slowestMs": 987
+     },
+     "releaseData": {
+      "requests": 1,
+      "bytes": 3910,
+      "failed": 0,
+      "slowestMs": 196
+     }
+    },
+    "applicationData": [
+     {
+      "path": "pages-preview.json",
+      "bytes": 2347,
+      "ms": 830,
+      "status": 200
+     },
+     {
+      "path": "period-map-metadata.json",
+      "bytes": 1507,
+      "ms": 924,
+      "status": 200
+     },
+     {
+      "path": "time-scale.json",
+      "bytes": 12716,
+      "ms": 987,
+      "status": 200
+     },
+     {
+      "path": "manifest-summary.json",
+      "bytes": 2563,
+      "ms": 220,
+      "status": 200
+     },
+     {
+      "path": "registry/taxon-profiles~names.json",
+      "bytes": 8723,
+      "ms": 353,
+      "status": 200
+     },
+     {
+      "path": "navigation/atlas-ontology.json",
+      "bytes": 44819,
+      "ms": 659,
+      "status": 200
+     },
+     {
+      "path": "events~timeline.json",
+      "bytes": 14537,
+      "ms": 469,
+      "status": 200
+     },
+     {
+      "path": "registry/package-registry.json",
+      "bytes": 7247,
+      "ms": 336,
+      "status": 200
+     }
+    ],
+    "interaction": {},
+    "samples": 1
+   },
+   "extinctions/desktop": {
+    "fcp": 72,
+    "lcp": 388,
+    "cls": 0,
+    "tbt": 0,
+    "longTasks": 0,
+    "tti": 72,
+    "settledMs": 2944,
+    "requests": 53,
+    "transferBytes": 378717,
+    "jsHeapMB": 15.9,
+    "byKind": {
+     "other": {
+      "requests": 2,
+      "bytes": 2424,
+      "failed": 0,
+      "slowestMs": 1
+     },
+     "assets": {
+      "requests": 42,
+      "bytes": 277924,
+      "failed": 0,
+      "slowestMs": 9
+     },
+     "applicationData": {
+      "requests": 8,
+      "bytes": 94459,
+      "failed": 0,
+      "slowestMs": 8
+     },
+     "releaseData": {
+      "requests": 1,
+      "bytes": 3910,
+      "failed": 0,
+      "slowestMs": 49
+     }
+    },
+    "applicationData": [
+     {
+      "path": "pages-preview.json",
+      "bytes": 2347,
+      "ms": 7,
+      "status": 200
+     },
+     {
+      "path": "period-map-metadata.json",
+      "bytes": 1507,
+      "ms": 7,
+      "status": 200
+     },
+     {
+      "path": "time-scale.json",
+      "bytes": 12716,
+      "ms": 8,
+      "status": 200
+     },
+     {
+      "path": "manifest-summary.json",
+      "bytes": 2563,
+      "ms": 1,
+      "status": 200
+     },
+     {
+      "path": "registry/taxon-profiles~names.json",
+      "bytes": 8723,
+      "ms": 3,
+      "status": 200
+     },
+     {
+      "path": "navigation/atlas-ontology.json",
+      "bytes": 44819,
+      "ms": 4,
+      "status": 200
+     },
+     {
+      "path": "events~timeline.json",
+      "bytes": 14537,
+      "ms": 3,
+      "status": 200
+     },
+     {
+      "path": "registry/package-registry.json",
+      "bytes": 7247,
+      "ms": 3,
+      "status": 200
+     }
+    ],
+    "interaction": {},
+    "samples": 1
+   },
+   "events/mobile": {
+    "fcp": 1408,
+    "lcp": 2456,
+    "cls": 0,
+    "tbt": 165,
+    "longTasks": 4,
+    "tti": 9140,
+    "settledMs": 10812,
+    "requests": 56,
+    "transferBytes": 441865,
+    "jsHeapMB": 26.5,
+    "byKind": {
+     "other": {
+      "requests": 2,
+      "bytes": 2424,
+      "failed": 0,
+      "slowestMs": 179
+     },
+     "assets": {
+      "requests": 44,
+      "bytes": 248213,
+      "failed": 0,
+      "slowestMs": 861
+     },
+     "applicationData": {
+      "requests": 9,
+      "bytes": 187318,
+      "failed": 0,
+      "slowestMs": 991
+     },
+     "releaseData": {
+      "requests": 1,
+      "bytes": 3910,
+      "failed": 0,
+      "slowestMs": 175
+     }
+    },
+    "applicationData": [
+     {
+      "path": "pages-preview.json",
+      "bytes": 2347,
+      "ms": 852,
+      "status": 200
+     },
+     {
+      "path": "period-map-metadata.json",
+      "bytes": 1507,
+      "ms": 929,
+      "status": 200
+     },
+     {
+      "path": "time-scale.json",
+      "bytes": 12716,
+      "ms": 991,
+      "status": 200
+     },
+     {
+      "path": "events~outline.json",
+      "bytes": 92859,
+      "ms": 885,
+      "status": 200
+     },
+     {
+      "path": "manifest-summary.json",
+      "bytes": 2563,
+      "ms": 241,
+      "status": 200
+     },
+     {
+      "path": "registry/taxon-profiles~names.json",
+      "bytes": 8723,
+      "ms": 356,
+      "status": 200
+     },
+     {
+      "path": "navigation/atlas-ontology.json",
+      "bytes": 44819,
+      "ms": 723,
+      "status": 200
+     },
+     {
+      "path": "events~timeline.json",
+      "bytes": 14537,
+      "ms": 467,
+      "status": 200
+     },
+     {
+      "path": "registry/package-registry.json",
+      "bytes": 7247,
+      "ms": 337,
+      "status": 200
+     }
+    ],
+    "interaction": {},
+    "samples": 1
+   },
+   "events/desktop": {
+    "fcp": 76,
+    "lcp": 392,
+    "cls": 0,
+    "tbt": 0,
+    "longTasks": 0,
+    "tti": 76,
+    "settledMs": 3150,
+    "requests": 56,
+    "transferBytes": 441865,
+    "jsHeapMB": 17.4,
+    "byKind": {
+     "other": {
+      "requests": 2,
+      "bytes": 2424,
+      "failed": 0,
+      "slowestMs": 1
+     },
+     "assets": {
+      "requests": 44,
+      "bytes": 248213,
+      "failed": 0,
+      "slowestMs": 9
+     },
+     "applicationData": {
+      "requests": 9,
+      "bytes": 187318,
+      "failed": 0,
+      "slowestMs": 7
+     },
+     "releaseData": {
+      "requests": 1,
+      "bytes": 3910,
+      "failed": 0,
+      "slowestMs": 78
+     }
+    },
+    "applicationData": [
+     {
+      "path": "pages-preview.json",
+      "bytes": 2347,
+      "ms": 7,
+      "status": 200
+     },
+     {
+      "path": "period-map-metadata.json",
+      "bytes": 1507,
+      "ms": 7,
+      "status": 200
+     },
+     {
+      "path": "time-scale.json",
+      "bytes": 12716,
+      "ms": 7,
+      "status": 200
+     },
+     {
+      "path": "events~outline.json",
+      "bytes": 92859,
+      "ms": 3,
+      "status": 200
+     },
+     {
+      "path": "manifest-summary.json",
+      "bytes": 2563,
+      "ms": 1,
+      "status": 200
+     },
+     {
+      "path": "registry/taxon-profiles~names.json",
+      "bytes": 8723,
+      "ms": 3,
+      "status": 200
+     },
+     {
+      "path": "navigation/atlas-ontology.json",
+      "bytes": 44819,
+      "ms": 4,
+      "status": 200
+     },
+     {
+      "path": "events~timeline.json",
+      "bytes": 14537,
+      "ms": 3,
+      "status": 200
+     },
+     {
+      "path": "registry/package-registry.json",
+      "bytes": 7247,
+      "ms": 3,
+      "status": 200
+     }
+    ],
+    "interaction": {
+     "timelineDrag": {
+      "frames": 34,
+      "p50": 16.7,
+      "p95": 16.8,
+      "p99": 16.8
+     },
+     "timelineZoom": {
+      "frames": 46,
+      "p50": 16.7,
+      "p95": 16.8,
+      "p99": 16.8
+     }
+    },
+    "samples": 1
+   },
+   "research/mobile": {
+    "fcp": 1392,
+    "lcp": 2476,
+    "cls": 0,
+    "tbt": 165,
+    "longTasks": 4,
+    "tti": 9194,
+    "settledMs": 10910,
+    "requests": 51,
+    "transferBytes": 340633,
+    "jsHeapMB": 29.9,
+    "byKind": {
+     "other": {
+      "requests": 2,
+      "bytes": 2424,
+      "failed": 0,
+      "slowestMs": 170
+     },
+     "assets": {
+      "requests": 40,
+      "bytes": 239840,
+      "failed": 0,
+      "slowestMs": 852
+     },
+     "applicationData": {
+      "requests": 8,
+      "bytes": 94459,
+      "failed": 0,
+      "slowestMs": 985
+     },
+     "releaseData": {
+      "requests": 1,
+      "bytes": 3910,
+      "failed": 0,
+      "slowestMs": 171
+     }
+    },
+    "applicationData": [
+     {
+      "path": "pages-preview.json",
+      "bytes": 2347,
+      "ms": 846,
+      "status": 200
+     },
+     {
+      "path": "period-map-metadata.json",
+      "bytes": 1507,
+      "ms": 923,
+      "status": 200
+     },
+     {
+      "path": "time-scale.json",
+      "bytes": 12716,
+      "ms": 985,
+      "status": 200
+     },
+     {
+      "path": "manifest-summary.json",
+      "bytes": 2563,
+      "ms": 177,
+      "status": 200
+     },
+     {
+      "path": "registry/package-registry.json",
+      "bytes": 7247,
+      "ms": 210,
+      "status": 200
+     },
+     {
+      "path": "registry/taxon-profiles~names.json",
+      "bytes": 8723,
+      "ms": 352,
+      "status": 200
+     },
+     {
+      "path": "navigation/atlas-ontology.json",
+      "bytes": 44819,
+      "ms": 677,
+      "status": 200
+     },
+     {
+      "path": "events~timeline.json",
+      "bytes": 14537,
+      "ms": 459,
+      "status": 200
+     }
+    ],
+    "interaction": {},
+    "samples": 1
+   },
+   "research/desktop": {
+    "fcp": 80,
+    "lcp": 380,
+    "cls": 0,
+    "tbt": 0,
+    "longTasks": 0,
+    "tti": 80,
+    "settledMs": 2960,
+    "requests": 51,
+    "transferBytes": 340633,
+    "jsHeapMB": 32.9,
+    "byKind": {
+     "other": {
+      "requests": 2,
+      "bytes": 2424,
+      "failed": 0,
+      "slowestMs": 1
+     },
+     "assets": {
+      "requests": 40,
+      "bytes": 239840,
+      "failed": 0,
+      "slowestMs": 10
+     },
+     "applicationData": {
+      "requests": 8,
+      "bytes": 94459,
+      "failed": 0,
+      "slowestMs": 8
+     },
+     "releaseData": {
+      "requests": 1,
+      "bytes": 3910,
+      "failed": 0,
+      "slowestMs": 68
+     }
+    },
+    "applicationData": [
+     {
+      "path": "pages-preview.json",
+      "bytes": 2347,
+      "ms": 8,
+      "status": 200
+     },
+     {
+      "path": "period-map-metadata.json",
+      "bytes": 1507,
+      "ms": 8,
+      "status": 200
+     },
+     {
+      "path": "time-scale.json",
+      "bytes": 12716,
+      "ms": 8,
+      "status": 200
+     },
+     {
+      "path": "manifest-summary.json",
+      "bytes": 2563,
+      "ms": 1,
+      "status": 200
+     },
+     {
+      "path": "registry/package-registry.json",
+      "bytes": 7247,
+      "ms": 1,
+      "status": 200
+     },
+     {
+      "path": "registry/taxon-profiles~names.json",
+      "bytes": 8723,
+      "ms": 3,
+      "status": 200
+     },
+     {
+      "path": "navigation/atlas-ontology.json",
+      "bytes": 44819,
+      "ms": 4,
+      "status": 200
+     },
+     {
+      "path": "events~timeline.json",
+      "bytes": 14537,
+      "ms": 3,
+      "status": 200
+     }
+    ],
+    "interaction": {
+     "timelineDrag": {
+      "frames": 33,
+      "p50": 16.7,
+      "p95": 16.8,
+      "p99": 16.8
+     },
+     "timelineZoom": {
+      "frames": 41,
+      "p50": 16.7,
+      "p95": 16.8,
+      "p99": 16.8
+     }
+    },
+    "samples": 1
+   }
+  },
+  "f-after-1": {
+   "info/mobile": {
+    "fcp": 1424,
+    "lcp": 2040,
+    "cls": 0,
+    "tbt": 37,
+    "longTasks": 4,
+    "tti": 8264,
+    "settledMs": 10066,
+    "requests": 56,
+    "transferBytes": 303071,
+    "jsHeapMB": 18.9,
+    "byKind": {
+     "other": {
+      "requests": 2,
+      "bytes": 2396,
+      "failed": 0,
+      "slowestMs": 171
+     },
+     "assets": {
+      "requests": 46,
+      "bytes": 215022,
+      "failed": 0,
+      "slowestMs": 828
+     },
+     "applicationData": {
+      "requests": 7,
+      "bytes": 81743,
+      "failed": 0,
+      "slowestMs": 863
+     },
+     "releaseData": {
+      "requests": 1,
+      "bytes": 3910,
+      "failed": 0,
+      "slowestMs": 174
+     }
+    },
+    "applicationData": [
+     {
+      "path": "pages-preview.json",
+      "bytes": 2347,
+      "ms": 816,
+      "status": 200
+     },
+     {
+      "path": "period-map-metadata.json",
+      "bytes": 1507,
+      "ms": 863,
+      "status": 200
+     },
+     {
+      "path": "manifest-summary.json",
+      "bytes": 2563,
+      "ms": 169,
+      "status": 200
+     },
+     {
+      "path": "registry/taxon-profiles~names.json",
+      "bytes": 8723,
+      "ms": 413,
+      "status": 200
+     },
+     {
+      "path": "navigation/atlas-ontology.json",
+      "bytes": 44819,
+      "ms": 743,
+      "status": 200
+     },
+     {
+      "path": "events~timeline.json",
+      "bytes": 14537,
+      "ms": 520,
+      "status": 200
+     },
+     {
+      "path": "registry/package-registry.json",
+      "bytes": 7247,
+      "ms": 426,
+      "status": 200
+     }
+    ],
+    "interaction": {},
+    "samples": 1
+   },
+   "info/desktop": {
+    "fcp": 68,
+    "lcp": 368,
+    "cls": 0,
+    "tbt": 0,
+    "longTasks": 0,
+    "tti": 68,
+    "settledMs": 2918,
+    "requests": 56,
+    "transferBytes": 303071,
+    "jsHeapMB": 26.4,
+    "byKind": {
+     "other": {
+      "requests": 2,
+      "bytes": 2396,
+      "failed": 0,
+      "slowestMs": 2
+     },
+     "assets": {
+      "requests": 46,
+      "bytes": 215022,
+      "failed": 0,
+      "slowestMs": 10
+     },
+     "applicationData": {
+      "requests": 7,
+      "bytes": 81743,
+      "failed": 0,
+      "slowestMs": 8
+     },
+     "releaseData": {
+      "requests": 1,
+      "bytes": 3910,
+      "failed": 0,
+      "slowestMs": 52
+     }
+    },
+    "applicationData": [
+     {
+      "path": "pages-preview.json",
+      "bytes": 2347,
+      "ms": 8,
+      "status": 200
+     },
+     {
+      "path": "period-map-metadata.json",
+      "bytes": 1507,
+      "ms": 8,
+      "status": 200
+     },
+     {
+      "path": "manifest-summary.json",
+      "bytes": 2563,
+      "ms": 1,
+      "status": 200
+     },
+     {
+      "path": "registry/taxon-profiles~names.json",
+      "bytes": 8723,
+      "ms": 3,
+      "status": 200
+     },
+     {
+      "path": "navigation/atlas-ontology.json",
+      "bytes": 44819,
+      "ms": 4,
+      "status": 200
+     },
+     {
+      "path": "events~timeline.json",
+      "bytes": 14537,
+      "ms": 3,
+      "status": 200
+     },
+     {
+      "path": "registry/package-registry.json",
+      "bytes": 7247,
+      "ms": 3,
+      "status": 200
+     }
+    ],
+    "interaction": {
+     "timelineDrag": {
+      "frames": 33,
+      "p50": 16.7,
+      "p95": 16.8,
+      "p99": 16.9
+     },
+     "timelineZoom": {
+      "frames": 39,
+      "p50": 16.7,
+      "p95": 16.8,
+      "p99": 16.9
+     }
+    },
+    "samples": 1
+   },
+   "home/mobile": {
+    "fcp": 1364,
+    "lcp": 2248,
+    "cls": 0,
+    "tbt": 45,
+    "longTasks": 2,
+    "tti": 7592,
+    "settledMs": 9264,
+    "requests": 51,
+    "transferBytes": 284778,
+    "jsHeapMB": 18.1,
+    "byKind": {
+     "other": {
+      "requests": 3,
+      "bytes": 3030,
+      "failed": 0,
+      "slowestMs": 899
+     },
+     "assets": {
+      "requests": 40,
+      "bytes": 196095,
+      "failed": 0,
+      "slowestMs": 1794
+     },
+     "applicationData": {
+      "requests": 7,
+      "bytes": 81743,
+      "failed": 0,
+      "slowestMs": 1425
+     },
+     "releaseData": {
+      "requests": 1,
+      "bytes": 3910,
+      "failed": 0,
+      "slowestMs": 182
+     }
+    },
+    "applicationData": [
+     {
+      "path": "pages-preview.json",
+      "bytes": 2347,
+      "ms": 853,
+      "status": 200
+     },
+     {
+      "path": "period-map-metadata.json",
+      "bytes": 1507,
+      "ms": 949,
+      "status": 200
+     },
+     {
+      "path": "events~timeline.json",
+      "bytes": 14537,
+      "ms": 1217,
+      "status": 200
+     },
+     {
+      "path": "manifest-summary.json",
+      "bytes": 2563,
+      "ms": 981,
+      "status": 200
+     },
+     {
+      "path": "navigation/atlas-ontology.json",
+      "bytes": 44819,
+      "ms": 1425,
+      "status": 200
+     },
+     {
+      "path": "registry/package-registry.json",
+      "bytes": 7247,
+      "ms": 1123,
+      "status": 200
+     },
+     {
+      "path": "registry/taxon-profiles~names.json",
+      "bytes": 8723,
+      "ms": 1185,
+      "status": 200
+     }
+    ],
+    "interaction": {},
+    "samples": 1
+   },
+   "home/desktop": {
+    "fcp": 92,
+    "lcp": 412,
+    "cls": 0,
+    "tbt": 0,
+    "longTasks": 0,
+    "tti": 92,
+    "settledMs": 2713,
+    "requests": 59,
+    "transferBytes": 289850,
+    "jsHeapMB": 23.6,
+    "byKind": {
+     "other": {
+      "requests": 3,
+      "bytes": 3030,
+      "failed": 0,
+      "slowestMs": 1
+     },
+     "assets": {
+      "requests": 40,
+      "bytes": 196095,
+      "failed": 0,
+      "slowestMs": 18
+     },
+     "applicationData": {
+      "requests": 7,
+      "bytes": 81743,
+      "failed": 0,
+      "slowestMs": 13
+     },
+     "releaseData": {
+      "requests": 1,
+      "bytes": 3910,
+      "failed": 0,
+      "slowestMs": 82
+     }
+    },
+    "applicationData": [
+     {
+      "path": "pages-preview.json",
+      "bytes": 2347,
+      "ms": 8,
+      "status": 200
+     },
+     {
+      "path": "period-map-metadata.json",
+      "bytes": 1507,
+      "ms": 10,
+      "status": 200
+     },
+     {
+      "path": "events~timeline.json",
+      "bytes": 14537,
+      "ms": 10,
+      "status": 200
+     },
+     {
+      "path": "manifest-summary.json",
+      "bytes": 2563,
+      "ms": 10,
+      "status": 200
+     },
+     {
+      "path": "navigation/atlas-ontology.json",
+      "bytes": 44819,
+      "ms": 11,
+      "status": 200
+     },
+     {
+      "path": "registry/package-registry.json",
+      "bytes": 7247,
+      "ms": 13,
+      "status": 200
+     },
+     {
+      "path": "registry/taxon-profiles~names.json",
+      "bytes": 8723,
+      "ms": 13,
+      "status": 200
+     }
+    ],
+    "interaction": {
+     "timelineDrag": {
+      "frames": 33,
+      "p50": 16.7,
+      "p95": 16.9,
+      "p99": 16.9
+     },
+     "timelineZoom": {
+      "frames": 41,
+      "p50": 16.7,
+      "p95": 16.8,
+      "p99": 16.9
+     },
+     "mapDrag": {
+      "frames": 40,
+      "p50": 16.7,
+      "p95": 16.8,
+      "p99": 16.8
+     },
+     "mapZoom": {
+      "frames": 46,
+      "p50": 16.7,
+      "p95": 16.8,
+      "p99": 16.8
+     }
+    },
+    "samples": 1
+   },
+   "extinctions/mobile": {
+    "fcp": 1200,
+    "lcp": 2116,
+    "cls": 0,
+    "tbt": 77,
+    "longTasks": 1,
+    "tti": 8527,
+    "settledMs": 10427,
+    "requests": 55,
+    "transferBytes": 336588,
+    "jsHeapMB": 21.5,
+    "byKind": {
+     "other": {
+      "requests": 2,
+      "bytes": 2396,
+      "failed": 0,
+      "slowestMs": 180
+     },
+     "assets": {
+      "requests": 45,
+      "bytes": 248539,
+      "failed": 0,
+      "slowestMs": 782
+     },
+     "applicationData": {
+      "requests": 7,
+      "bytes": 81743,
+      "failed": 0,
+      "slowestMs": 853
+     },
+     "releaseData": {
+      "requests": 1,
+      "bytes": 3910,
+      "failed": 0,
+      "slowestMs": 234
+     }
+    },
+    "applicationData": [
+     {
+      "path": "pages-preview.json",
+      "bytes": 2347,
+      "ms": 791,
+      "status": 200
+     },
+     {
+      "path": "period-map-metadata.json",
+      "bytes": 1507,
+      "ms": 853,
+      "status": 200
+     },
+     {
+      "path": "manifest-summary.json",
+      "bytes": 2563,
+      "ms": 211,
+      "status": 200
+     },
+     {
+      "path": "registry/taxon-profiles~names.json",
+      "bytes": 8723,
+      "ms": 343,
+      "status": 200
+     },
+     {
+      "path": "navigation/atlas-ontology.json",
+      "bytes": 44819,
+      "ms": 673,
+      "status": 200
+     },
+     {
+      "path": "events~timeline.json",
+      "bytes": 14537,
+      "ms": 467,
+      "status": 200
+     },
+     {
+      "path": "registry/package-registry.json",
+      "bytes": 7247,
+      "ms": 340,
+      "status": 200
+     }
+    ],
+    "interaction": {},
+    "samples": 1
+   },
+   "extinctions/desktop": {
+    "fcp": 80,
+    "lcp": 412,
+    "cls": 0,
+    "tbt": 0,
+    "longTasks": 0,
+    "tti": 80,
+    "settledMs": 2908,
+    "requests": 55,
+    "transferBytes": 336588,
+    "jsHeapMB": 22.6,
+    "byKind": {
+     "other": {
+      "requests": 2,
+      "bytes": 2396,
+      "failed": 0,
+      "slowestMs": 3
+     },
+     "assets": {
+      "requests": 45,
+      "bytes": 248539,
+      "failed": 0,
+      "slowestMs": 10
+     },
+     "applicationData": {
+      "requests": 7,
+      "bytes": 81743,
+      "failed": 0,
+      "slowestMs": 8
+     },
+     "releaseData": {
+      "requests": 1,
+      "bytes": 3910,
+      "failed": 0,
+      "slowestMs": 49
+     }
+    },
+    "applicationData": [
+     {
+      "path": "pages-preview.json",
+      "bytes": 2347,
+      "ms": 8,
+      "status": 200
+     },
+     {
+      "path": "period-map-metadata.json",
+      "bytes": 1507,
+      "ms": 8,
+      "status": 200
+     },
+     {
+      "path": "manifest-summary.json",
+      "bytes": 2563,
+      "ms": 1,
+      "status": 200
+     },
+     {
+      "path": "registry/taxon-profiles~names.json",
+      "bytes": 8723,
+      "ms": 3,
+      "status": 200
+     },
+     {
+      "path": "navigation/atlas-ontology.json",
+      "bytes": 44819,
+      "ms": 4,
+      "status": 200
+     },
+     {
+      "path": "events~timeline.json",
+      "bytes": 14537,
+      "ms": 3,
+      "status": 200
+     },
+     {
+      "path": "registry/package-registry.json",
+      "bytes": 7247,
+      "ms": 5,
+      "status": 200
+     }
+    ],
+    "interaction": {},
+    "samples": 1
+   },
+   "events/mobile": {
+    "fcp": 1336,
+    "lcp": 2404,
+    "cls": 0,
+    "tbt": 212,
+    "longTasks": 4,
+    "tti": 9265,
+    "settledMs": 10908,
+    "requests": 57,
+    "transferBytes": 389674,
+    "jsHeapMB": 15,
+    "byKind": {
+     "other": {
+      "requests": 2,
+      "bytes": 2396,
+      "failed": 0,
+      "slowestMs": 178
+     },
+     "assets": {
+      "requests": 46,
+      "bytes": 208766,
+      "failed": 0,
+      "slowestMs": 813
+     },
+     "applicationData": {
+      "requests": 8,
+      "bytes": 174602,
+      "failed": 0,
+      "slowestMs": 851
+     },
+     "releaseData": {
+      "requests": 1,
+      "bytes": 3910,
+      "failed": 0,
+      "slowestMs": 189
+     }
+    },
+    "applicationData": [
+     {
+      "path": "pages-preview.json",
+      "bytes": 2347,
+      "ms": 804,
+      "status": 200
+     },
+     {
+      "path": "period-map-metadata.json",
+      "bytes": 1507,
+      "ms": 851,
+      "status": 200
+     },
+     {
+      "path": "events~outline.json",
+      "bytes": 92859,
+      "ms": 837,
+      "status": 200
+     },
+     {
+      "path": "manifest-summary.json",
+      "bytes": 2563,
+      "ms": 196,
+      "status": 200
+     },
+     {
+      "path": "registry/taxon-profiles~names.json",
+      "bytes": 8723,
+      "ms": 347,
+      "status": 200
+     },
+     {
+      "path": "navigation/atlas-ontology.json",
+      "bytes": 44819,
+      "ms": 675,
+      "status": 200
+     },
+     {
+      "path": "events~timeline.json",
+      "bytes": 14537,
+      "ms": 469,
+      "status": 200
+     },
+     {
+      "path": "registry/package-registry.json",
+      "bytes": 7247,
+      "ms": 343,
+      "status": 200
+     }
+    ],
+    "interaction": {},
+    "samples": 1
+   },
+   "events/desktop": {
+    "fcp": 96,
+    "lcp": 412,
+    "cls": 0,
+    "tbt": 0,
+    "longTasks": 0,
+    "tti": 96,
+    "settledMs": 2953,
+    "requests": 57,
+    "transferBytes": 389674,
+    "jsHeapMB": 27.9,
+    "byKind": {
+     "other": {
+      "requests": 2,
+      "bytes": 2396,
+      "failed": 0,
+      "slowestMs": 1
+     },
+     "assets": {
+      "requests": 46,
+      "bytes": 208766,
+      "failed": 0,
+      "slowestMs": 10
+     },
+     "applicationData": {
+      "requests": 8,
+      "bytes": 174602,
+      "failed": 0,
+      "slowestMs": 7
+     },
+     "releaseData": {
+      "requests": 1,
+      "bytes": 3910,
+      "failed": 0,
+      "slowestMs": 65
+     }
+    },
+    "applicationData": [
+     {
+      "path": "pages-preview.json",
+      "bytes": 2347,
+      "ms": 7,
+      "status": 200
+     },
+     {
+      "path": "period-map-metadata.json",
+      "bytes": 1507,
+      "ms": 7,
+      "status": 200
+     },
+     {
+      "path": "events~outline.json",
+      "bytes": 92859,
+      "ms": 3,
+      "status": 200
+     },
+     {
+      "path": "manifest-summary.json",
+      "bytes": 2563,
+      "ms": 1,
+      "status": 200
+     },
+     {
+      "path": "registry/taxon-profiles~names.json",
+      "bytes": 8723,
+      "ms": 3,
+      "status": 200
+     },
+     {
+      "path": "navigation/atlas-ontology.json",
+      "bytes": 44819,
+      "ms": 4,
+      "status": 200
+     },
+     {
+      "path": "events~timeline.json",
+      "bytes": 14537,
+      "ms": 3,
+      "status": 200
+     },
+     {
+      "path": "registry/package-registry.json",
+      "bytes": 7247,
+      "ms": 3,
+      "status": 200
+     }
+    ],
+    "interaction": {
+     "timelineDrag": {
+      "frames": 32,
+      "p50": 16.7,
+      "p95": 16.8,
+      "p99": 16.8
+     },
+     "timelineZoom": {
+      "frames": 44,
+      "p50": 16.7,
+      "p95": 16.8,
+      "p99": 16.8
+     }
+    },
+    "samples": 1
+   },
+   "research/mobile": {
+    "fcp": 1392,
+    "lcp": 2140,
+    "cls": 0,
+    "tbt": 223,
+    "longTasks": 6,
+    "tti": 9007,
+    "settledMs": 10604,
+    "requests": 52,
+    "transferBytes": 288542,
+    "jsHeapMB": 18.8,
+    "byKind": {
+     "other": {
+      "requests": 2,
+      "bytes": 2396,
+      "failed": 0,
+      "slowestMs": 178
+     },
+     "assets": {
+      "requests": 42,
+      "bytes": 200493,
+      "failed": 0,
+      "slowestMs": 791
+     },
+     "applicationData": {
+      "requests": 7,
+      "bytes": 81743,
+      "failed": 0,
+      "slowestMs": 838
+     },
+     "releaseData": {
+      "requests": 1,
+      "bytes": 3910,
+      "failed": 0,
+      "slowestMs": 179
+     }
+    },
+    "applicationData": [
+     {
+      "path": "pages-preview.json",
+      "bytes": 2347,
+      "ms": 793,
+      "status": 200
+     },
+     {
+      "path": "period-map-metadata.json",
+      "bytes": 1507,
+      "ms": 838,
+      "status": 200
+     },
+     {
+      "path": "manifest-summary.json",
+      "bytes": 2563,
+      "ms": 172,
+      "status": 200
+     },
+     {
+      "path": "registry/package-registry.json",
+      "bytes": 7247,
+      "ms": 205,
+      "status": 200
+     },
+     {
+      "path": "registry/taxon-profiles~names.json",
+      "bytes": 8723,
+      "ms": 319,
+      "status": 200
+     },
+     {
+      "path": "navigation/atlas-ontology.json",
+      "bytes": 44819,
+      "ms": 732,
+      "status": 200
+     },
+     {
+      "path": "events~timeline.json",
+      "bytes": 14537,
+      "ms": 455,
+      "status": 200
+     }
+    ],
+    "interaction": {},
+    "samples": 1
+   },
+   "research/desktop": {
+    "fcp": 76,
+    "lcp": 360,
+    "cls": 0,
+    "tbt": 0,
+    "longTasks": 0,
+    "tti": 76,
+    "settledMs": 2943,
+    "requests": 52,
+    "transferBytes": 288542,
+    "jsHeapMB": 23,
+    "byKind": {
+     "other": {
+      "requests": 2,
+      "bytes": 2396,
+      "failed": 0,
+      "slowestMs": 2
+     },
+     "assets": {
+      "requests": 42,
+      "bytes": 200493,
+      "failed": 0,
+      "slowestMs": 9
+     },
+     "applicationData": {
+      "requests": 7,
+      "bytes": 81743,
+      "failed": 0,
+      "slowestMs": 7
+     },
+     "releaseData": {
+      "requests": 1,
+      "bytes": 3910,
+      "failed": 0,
+      "slowestMs": 56
+     }
+    },
+    "applicationData": [
+     {
+      "path": "pages-preview.json",
+      "bytes": 2347,
+      "ms": 7,
+      "status": 200
+     },
+     {
+      "path": "period-map-metadata.json",
+      "bytes": 1507,
+      "ms": 7,
+      "status": 200
+     },
+     {
+      "path": "manifest-summary.json",
+      "bytes": 2563,
+      "ms": 1,
+      "status": 200
+     },
+     {
+      "path": "registry/package-registry.json",
+      "bytes": 7247,
+      "ms": 1,
+      "status": 200
+     },
+     {
+      "path": "registry/taxon-profiles~names.json",
+      "bytes": 8723,
+      "ms": 3,
+      "status": 200
+     },
+     {
+      "path": "navigation/atlas-ontology.json",
+      "bytes": 44819,
+      "ms": 4,
+      "status": 200
+     },
+     {
+      "path": "events~timeline.json",
+      "bytes": 14537,
+      "ms": 3,
+      "status": 200
+     }
+    ],
+    "interaction": {
+     "timelineDrag": {
+      "frames": 33,
+      "p50": 16.7,
+      "p95": 16.8,
+      "p99": 34.1
+     },
+     "timelineZoom": {
+      "frames": 40,
+      "p50": 16.7,
+      "p95": 16.8,
+      "p99": 16.8
+     }
+    },
+    "samples": 1
+   }
+  },
+  "f-after-2": {
+   "info/mobile": {
+    "fcp": 1296,
+    "lcp": 1896,
+    "cls": 0,
+    "tbt": 228,
+    "longTasks": 4,
+    "tti": 8235,
+    "settledMs": 10003,
+    "requests": 56,
+    "transferBytes": 303071,
+    "jsHeapMB": 18.9,
+    "byKind": {
+     "other": {
+      "requests": 2,
+      "bytes": 2396,
+      "failed": 0,
+      "slowestMs": 179
+     },
+     "assets": {
+      "requests": 46,
+      "bytes": 215022,
+      "failed": 0,
+      "slowestMs": 912
+     },
+     "applicationData": {
+      "requests": 7,
+      "bytes": 81743,
+      "failed": 0,
+      "slowestMs": 855
+     },
+     "releaseData": {
+      "requests": 1,
+      "bytes": 3910,
+      "failed": 0,
+      "slowestMs": 204
+     }
+    },
+    "applicationData": [
+     {
+      "path": "pages-preview.json",
+      "bytes": 2347,
+      "ms": 793,
+      "status": 200
+     },
+     {
+      "path": "period-map-metadata.json",
+      "bytes": 1507,
+      "ms": 855,
+      "status": 200
+     },
+     {
+      "path": "manifest-summary.json",
+      "bytes": 2563,
+      "ms": 171,
+      "status": 200
+     },
+     {
+      "path": "registry/taxon-profiles~names.json",
+      "bytes": 8723,
+      "ms": 473,
+      "status": 200
+     },
+     {
+      "path": "navigation/atlas-ontology.json",
+      "bytes": 44819,
+      "ms": 792,
+      "status": 200
+     },
+     {
+      "path": "events~timeline.json",
+      "bytes": 14537,
+      "ms": 601,
+      "status": 200
+     },
+     {
+      "path": "registry/package-registry.json",
+      "bytes": 7247,
+      "ms": 491,
+      "status": 200
+     }
+    ],
+    "interaction": {},
+    "samples": 1
+   },
+   "info/desktop": {
+    "fcp": 104,
+    "lcp": 388,
+    "cls": 0,
+    "tbt": 0,
+    "longTasks": 0,
+    "tti": 104,
+    "settledMs": 2913,
+    "requests": 56,
+    "transferBytes": 303071,
+    "jsHeapMB": 24.1,
+    "byKind": {
+     "other": {
+      "requests": 2,
+      "bytes": 2396,
+      "failed": 0,
+      "slowestMs": 2
+     },
+     "assets": {
+      "requests": 46,
+      "bytes": 215022,
+      "failed": 0,
+      "slowestMs": 12
+     },
+     "applicationData": {
+      "requests": 7,
+      "bytes": 81743,
+      "failed": 0,
+      "slowestMs": 9
+     },
+     "releaseData": {
+      "requests": 1,
+      "bytes": 3910,
+      "failed": 0,
+      "slowestMs": 44
+     }
+    },
+    "applicationData": [
+     {
+      "path": "pages-preview.json",
+      "bytes": 2347,
+      "ms": 9,
+      "status": 200
+     },
+     {
+      "path": "period-map-metadata.json",
+      "bytes": 1507,
+      "ms": 9,
+      "status": 200
+     },
+     {
+      "path": "manifest-summary.json",
+      "bytes": 2563,
+      "ms": 1,
+      "status": 200
+     },
+     {
+      "path": "registry/taxon-profiles~names.json",
+      "bytes": 8723,
+      "ms": 4,
+      "status": 200
+     },
+     {
+      "path": "navigation/atlas-ontology.json",
+      "bytes": 44819,
+      "ms": 5,
+      "status": 200
+     },
+     {
+      "path": "events~timeline.json",
+      "bytes": 14537,
+      "ms": 4,
+      "status": 200
+     },
+     {
+      "path": "registry/package-registry.json",
+      "bytes": 7247,
+      "ms": 4,
+      "status": 200
+     }
+    ],
+    "interaction": {
+     "timelineDrag": {
+      "frames": 32,
+      "p50": 16.7,
+      "p95": 16.8,
+      "p99": 16.8
+     },
+     "timelineZoom": {
+      "frames": 40,
+      "p50": 16.7,
+      "p95": 16.8,
+      "p99": 16.8
+     }
+    },
+    "samples": 1
+   },
+   "home/mobile": {
+    "fcp": 1304,
+    "lcp": 2352,
+    "cls": 0,
+    "tbt": 87,
+    "longTasks": 2,
+    "tti": 7788,
+    "settledMs": 9474,
+    "requests": 51,
+    "transferBytes": 284778,
+    "jsHeapMB": 18,
+    "byKind": {
+     "other": {
+      "requests": 3,
+      "bytes": 3030,
+      "failed": 0,
+      "slowestMs": 903
+     },
+     "assets": {
+      "requests": 40,
+      "bytes": 196095,
+      "failed": 0,
+      "slowestMs": 1820
+     },
+     "applicationData": {
+      "requests": 7,
+      "bytes": 81743,
+      "failed": 0,
+      "slowestMs": 1432
+     },
+     "releaseData": {
+      "requests": 1,
+      "bytes": 3910,
+      "failed": 0,
+      "slowestMs": 196
+     }
+    },
+    "applicationData": [
+     {
+      "path": "pages-preview.json",
+      "bytes": 2347,
+      "ms": 852,
+      "status": 200
+     },
+     {
+      "path": "period-map-metadata.json",
+      "bytes": 1507,
+      "ms": 945,
+      "status": 200
+     },
+     {
+      "path": "events~timeline.json",
+      "bytes": 14537,
+      "ms": 1212,
+      "status": 200
+     },
+     {
+      "path": "manifest-summary.json",
+      "bytes": 2563,
+      "ms": 977,
+      "status": 200
+     },
+     {
+      "path": "navigation/atlas-ontology.json",
+      "bytes": 44819,
+      "ms": 1432,
+      "status": 200
+     },
+     {
+      "path": "registry/package-registry.json",
+      "bytes": 7247,
+      "ms": 1117,
+      "status": 200
+     },
+     {
+      "path": "registry/taxon-profiles~names.json",
+      "bytes": 8723,
+      "ms": 1179,
+      "status": 200
+     }
+    ],
+    "interaction": {},
+    "samples": 1
+   },
+   "home/desktop": {
+    "fcp": 100,
+    "lcp": 416,
+    "cls": 0,
+    "tbt": 0,
+    "longTasks": 0,
+    "tti": 100,
+    "settledMs": 2733,
+    "requests": 59,
+    "transferBytes": 289850,
+    "jsHeapMB": 23.9,
+    "byKind": {
+     "other": {
+      "requests": 3,
+      "bytes": 3030,
+      "failed": 0,
+      "slowestMs": 1
+     },
+     "assets": {
+      "requests": 40,
+      "bytes": 196095,
+      "failed": 0,
+      "slowestMs": 18
+     },
+     "applicationData": {
+      "requests": 7,
+      "bytes": 81743,
+      "failed": 0,
+      "slowestMs": 12
+     },
+     "releaseData": {
+      "requests": 1,
+      "bytes": 3910,
+      "failed": 0,
+      "slowestMs": 111
+     }
+    },
+    "applicationData": [
+     {
+      "path": "pages-preview.json",
+      "bytes": 2347,
+      "ms": 8,
+      "status": 200
+     },
+     {
+      "path": "period-map-metadata.json",
+      "bytes": 1507,
+      "ms": 9,
+      "status": 200
+     },
+     {
+      "path": "events~timeline.json",
+      "bytes": 14537,
+      "ms": 11,
+      "status": 200
+     },
+     {
+      "path": "manifest-summary.json",
+      "bytes": 2563,
+      "ms": 10,
+      "status": 200
+     },
+     {
+      "path": "navigation/atlas-ontology.json",
+      "bytes": 44819,
+      "ms": 12,
+      "status": 200
+     },
+     {
+      "path": "registry/package-registry.json",
+      "bytes": 7247,
+      "ms": 11,
+      "status": 200
+     },
+     {
+      "path": "registry/taxon-profiles~names.json",
+      "bytes": 8723,
+      "ms": 11,
+      "status": 200
+     }
+    ],
+    "interaction": {
+     "timelineDrag": {
+      "frames": 34,
+      "p50": 16.7,
+      "p95": 16.8,
+      "p99": 16.8
+     },
+     "timelineZoom": {
+      "frames": 41,
+      "p50": 16.7,
+      "p95": 16.7,
+      "p99": 16.8
+     },
+     "mapDrag": {
+      "frames": 40,
+      "p50": 16.7,
+      "p95": 16.8,
+      "p99": 16.8
+     },
+     "mapZoom": {
+      "frames": 45,
+      "p50": 16.7,
+      "p95": 16.8,
+      "p99": 16.8
+     }
+    },
+    "samples": 1
+   },
+   "extinctions/mobile": {
+    "fcp": 1396,
+    "lcp": 2296,
+    "cls": 0,
+    "tbt": 91,
+    "longTasks": 3,
+    "tti": 8788,
+    "settledMs": 10481,
+    "requests": 55,
+    "transferBytes": 336588,
+    "jsHeapMB": 21.4,
+    "byKind": {
+     "other": {
+      "requests": 2,
+      "bytes": 2396,
+      "failed": 0,
+      "slowestMs": 172
+     },
+     "assets": {
+      "requests": 45,
+      "bytes": 248539,
+      "failed": 0,
+      "slowestMs": 800
+     },
+     "applicationData": {
+      "requests": 7,
+      "bytes": 81743,
+      "failed": 0,
+      "slowestMs": 877
+     },
+     "releaseData": {
+      "requests": 1,
+      "bytes": 3910,
+      "failed": 0,
+      "slowestMs": 223
+     }
+    },
+    "applicationData": [
+     {
+      "path": "pages-preview.json",
+      "bytes": 2347,
+      "ms": 799,
+      "status": 200
+     },
+     {
+      "path": "period-map-metadata.json",
+      "bytes": 1507,
+      "ms": 877,
+      "status": 200
+     },
+     {
+      "path": "manifest-summary.json",
+      "bytes": 2563,
+      "ms": 241,
+      "status": 200
+     },
+     {
+      "path": "registry/taxon-profiles~names.json",
+      "bytes": 8723,
+      "ms": 356,
+      "status": 200
+     },
+     {
+      "path": "navigation/atlas-ontology.json",
+      "bytes": 44819,
+      "ms": 683,
+      "status": 200
+     },
+     {
+      "path": "events~timeline.json",
+      "bytes": 14537,
+      "ms": 479,
+      "status": 200
+     },
+     {
+      "path": "registry/package-registry.json",
+      "bytes": 7247,
+      "ms": 337,
+      "status": 200
+     }
+    ],
+    "interaction": {},
+    "samples": 1
+   },
+   "extinctions/desktop": {
+    "fcp": 80,
+    "lcp": 396,
+    "cls": 0,
+    "tbt": 0,
+    "longTasks": 0,
+    "tti": 80,
+    "settledMs": 2899,
+    "requests": 55,
+    "transferBytes": 336588,
+    "jsHeapMB": 22.1,
+    "byKind": {
+     "other": {
+      "requests": 2,
+      "bytes": 2396,
+      "failed": 0,
+      "slowestMs": 2
+     },
+     "assets": {
+      "requests": 45,
+      "bytes": 248539,
+      "failed": 0,
+      "slowestMs": 9
+     },
+     "applicationData": {
+      "requests": 7,
+      "bytes": 81743,
+      "failed": 0,
+      "slowestMs": 7
+     },
+     "releaseData": {
+      "requests": 1,
+      "bytes": 3910,
+      "failed": 0,
+      "slowestMs": 50
+     }
+    },
+    "applicationData": [
+     {
+      "path": "pages-preview.json",
+      "bytes": 2347,
+      "ms": 7,
+      "status": 200
+     },
+     {
+      "path": "period-map-metadata.json",
+      "bytes": 1507,
+      "ms": 7,
+      "status": 200
+     },
+     {
+      "path": "manifest-summary.json",
+      "bytes": 2563,
+      "ms": 1,
+      "status": 200
+     },
+     {
+      "path": "registry/taxon-profiles~names.json",
+      "bytes": 8723,
+      "ms": 2,
+      "status": 200
+     },
+     {
+      "path": "navigation/atlas-ontology.json",
+      "bytes": 44819,
+      "ms": 3,
+      "status": 200
+     },
+     {
+      "path": "events~timeline.json",
+      "bytes": 14537,
+      "ms": 2,
+      "status": 200
+     },
+     {
+      "path": "registry/package-registry.json",
+      "bytes": 7247,
+      "ms": 6,
+      "status": 200
+     }
+    ],
+    "interaction": {},
+    "samples": 1
+   },
+   "events/mobile": {
+    "fcp": 1288,
+    "lcp": 2324,
+    "cls": 0,
+    "tbt": 167,
+    "longTasks": 4,
+    "tti": 9094,
+    "settledMs": 10838,
+    "requests": 57,
+    "transferBytes": 389674,
+    "jsHeapMB": 19.6,
+    "byKind": {
+     "other": {
+      "requests": 2,
+      "bytes": 2396,
+      "failed": 0,
+      "slowestMs": 173
+     },
+     "assets": {
+      "requests": 46,
+      "bytes": 208766,
+      "failed": 0,
+      "slowestMs": 808
+     },
+     "applicationData": {
+      "requests": 8,
+      "bytes": 174602,
+      "failed": 0,
+      "slowestMs": 858
+     },
+     "releaseData": {
+      "requests": 1,
+      "bytes": 3910,
+      "failed": 0,
+      "slowestMs": 213
+     }
+    },
+    "applicationData": [
+     {
+      "path": "pages-preview.json",
+      "bytes": 2347,
+      "ms": 796,
+      "status": 200
+     },
+     {
+      "path": "period-map-metadata.json",
+      "bytes": 1507,
+      "ms": 858,
+      "status": 200
+     },
+     {
+      "path": "events~outline.json",
+      "bytes": 92859,
+      "ms": 852,
+      "status": 200
+     },
+     {
+      "path": "manifest-summary.json",
+      "bytes": 2563,
+      "ms": 183,
+      "status": 200
+     },
+     {
+      "path": "registry/taxon-profiles~names.json",
+      "bytes": 8723,
+      "ms": 344,
+      "status": 200
+     },
+     {
+      "path": "navigation/atlas-ontology.json",
+      "bytes": 44819,
+      "ms": 672,
+      "status": 200
+     },
+     {
+      "path": "events~timeline.json",
+      "bytes": 14537,
+      "ms": 466,
+      "status": 200
+     },
+     {
+      "path": "registry/package-registry.json",
+      "bytes": 7247,
+      "ms": 340,
+      "status": 200
+     }
+    ],
+    "interaction": {},
+    "samples": 1
+   },
+   "events/desktop": {
+    "fcp": 100,
+    "lcp": 400,
+    "cls": 0,
+    "tbt": 0,
+    "longTasks": 0,
+    "tti": 100,
+    "settledMs": 3122,
+    "requests": 57,
+    "transferBytes": 389674,
+    "jsHeapMB": 29.2,
+    "byKind": {
+     "other": {
+      "requests": 2,
+      "bytes": 2396,
+      "failed": 0,
+      "slowestMs": 2
+     },
+     "assets": {
+      "requests": 46,
+      "bytes": 208766,
+      "failed": 0,
+      "slowestMs": 9
+     },
+     "applicationData": {
+      "requests": 8,
+      "bytes": 174602,
+      "failed": 0,
+      "slowestMs": 6
+     },
+     "releaseData": {
+      "requests": 1,
+      "bytes": 3910,
+      "failed": 0,
+      "slowestMs": 123
+     }
+    },
+    "applicationData": [
+     {
+      "path": "pages-preview.json",
+      "bytes": 2347,
+      "ms": 5,
+      "status": 200
+     },
+     {
+      "path": "period-map-metadata.json",
+      "bytes": 1507,
+      "ms": 6,
+      "status": 200
+     },
+     {
+      "path": "events~outline.json",
+      "bytes": 92859,
+      "ms": 3,
+      "status": 200
+     },
+     {
+      "path": "manifest-summary.json",
+      "bytes": 2563,
+      "ms": 1,
+      "status": 200
+     },
+     {
+      "path": "registry/taxon-profiles~names.json",
+      "bytes": 8723,
+      "ms": 3,
+      "status": 200
+     },
+     {
+      "path": "navigation/atlas-ontology.json",
+      "bytes": 44819,
+      "ms": 4,
+      "status": 200
+     },
+     {
+      "path": "events~timeline.json",
+      "bytes": 14537,
+      "ms": 3,
+      "status": 200
+     },
+     {
+      "path": "registry/package-registry.json",
+      "bytes": 7247,
+      "ms": 3,
+      "status": 200
+     }
+    ],
+    "interaction": {
+     "timelineDrag": {
+      "frames": 32,
+      "p50": 16.7,
+      "p95": 16.9,
+      "p99": 34.5
+     },
+     "timelineZoom": {
+      "frames": 44,
+      "p50": 16.7,
+      "p95": 16.8,
+      "p99": 17
+     }
+    },
+    "samples": 1
+   },
+   "research/mobile": {
+    "fcp": 1292,
+    "lcp": 2056,
+    "cls": 0,
+    "tbt": 261,
+    "longTasks": 5,
+    "tti": 8681,
+    "settledMs": 10407,
+    "requests": 52,
+    "transferBytes": 288542,
+    "jsHeapMB": 18.9,
+    "byKind": {
+     "other": {
+      "requests": 2,
+      "bytes": 2396,
+      "failed": 0,
+      "slowestMs": 175
+     },
+     "assets": {
+      "requests": 42,
+      "bytes": 200493,
+      "failed": 0,
+      "slowestMs": 780
+     },
+     "applicationData": {
+      "requests": 7,
+      "bytes": 81743,
+      "failed": 0,
+      "slowestMs": 859
+     },
+     "releaseData": {
+      "requests": 1,
+      "bytes": 3910,
+      "failed": 0,
+      "slowestMs": 234
+     }
+    },
+    "applicationData": [
+     {
+      "path": "pages-preview.json",
+      "bytes": 2347,
+      "ms": 784,
+      "status": 200
+     },
+     {
+      "path": "period-map-metadata.json",
+      "bytes": 1507,
+      "ms": 859,
+      "status": 200
+     },
+     {
+      "path": "manifest-summary.json",
+      "bytes": 2563,
+      "ms": 178,
+      "status": 200
+     },
+     {
+      "path": "registry/package-registry.json",
+      "bytes": 7247,
+      "ms": 199,
+      "status": 200
+     },
+     {
+      "path": "registry/taxon-profiles~names.json",
+      "bytes": 8723,
+      "ms": 316,
+      "status": 200
+     },
+     {
+      "path": "navigation/atlas-ontology.json",
+      "bytes": 44819,
+      "ms": 718,
+      "status": 200
+     },
+     {
+      "path": "events~timeline.json",
+      "bytes": 14537,
+      "ms": 451,
+      "status": 200
+     }
+    ],
+    "interaction": {},
+    "samples": 1
+   },
+   "research/desktop": {
+    "fcp": 64,
+    "lcp": 364,
+    "cls": 0,
+    "tbt": 0,
+    "longTasks": 0,
+    "tti": 64,
+    "settledMs": 2904,
+    "requests": 52,
+    "transferBytes": 288542,
+    "jsHeapMB": 25.2,
+    "byKind": {
+     "other": {
+      "requests": 2,
+      "bytes": 2396,
+      "failed": 0,
+      "slowestMs": 1
+     },
+     "assets": {
+      "requests": 42,
+      "bytes": 200493,
+      "failed": 0,
+      "slowestMs": 9
+     },
+     "applicationData": {
+      "requests": 7,
+      "bytes": 81743,
+      "failed": 0,
+      "slowestMs": 7
+     },
+     "releaseData": {
+      "requests": 1,
+      "bytes": 3910,
+      "failed": 0,
+      "slowestMs": 37
+     }
+    },
+    "applicationData": [
+     {
+      "path": "pages-preview.json",
+      "bytes": 2347,
+      "ms": 7,
+      "status": 200
+     },
+     {
+      "path": "period-map-metadata.json",
+      "bytes": 1507,
+      "ms": 7,
+      "status": 200
+     },
+     {
+      "path": "manifest-summary.json",
+      "bytes": 2563,
+      "ms": 1,
+      "status": 200
+     },
+     {
+      "path": "registry/package-registry.json",
+      "bytes": 7247,
+      "ms": 1,
+      "status": 200
+     },
+     {
+      "path": "registry/taxon-profiles~names.json",
+      "bytes": 8723,
+      "ms": 2,
+      "status": 200
+     },
+     {
+      "path": "navigation/atlas-ontology.json",
+      "bytes": 44819,
+      "ms": 5,
+      "status": 200
+     },
+     {
+      "path": "events~timeline.json",
+      "bytes": 14537,
+      "ms": 4,
+      "status": 200
+     }
+    ],
+    "interaction": {
+     "timelineDrag": {
+      "frames": 32,
+      "p50": 16.7,
+      "p95": 16.8,
+      "p99": 16.9
+     },
+     "timelineZoom": {
+      "frames": 38,
+      "p50": 16.7,
+      "p95": 16.8,
+      "p99": 16.8
+     }
+    },
+    "samples": 1
+   }
+  },
+  "f-after-3": {
+   "info/mobile": {
+    "fcp": 1456,
+    "lcp": 2024,
+    "cls": 0,
+    "tbt": 184,
+    "longTasks": 4,
+    "tti": 8637,
+    "settledMs": 10298,
+    "requests": 56,
+    "transferBytes": 303071,
+    "jsHeapMB": 18.3,
+    "byKind": {
+     "other": {
+      "requests": 2,
+      "bytes": 2396,
+      "failed": 0,
+      "slowestMs": 176
+     },
+     "assets": {
+      "requests": 46,
+      "bytes": 215022,
+      "failed": 0,
+      "slowestMs": 891
+     },
+     "applicationData": {
+      "requests": 7,
+      "bytes": 81743,
+      "failed": 0,
+      "slowestMs": 854
+     },
+     "releaseData": {
+      "requests": 1,
+      "bytes": 3910,
+      "failed": 0,
+      "slowestMs": 195
+     }
+    },
+    "applicationData": [
+     {
+      "path": "pages-preview.json",
+      "bytes": 2347,
+      "ms": 807,
+      "status": 200
+     },
+     {
+      "path": "period-map-metadata.json",
+      "bytes": 1507,
+      "ms": 854,
+      "status": 200
+     },
+     {
+      "path": "manifest-summary.json",
+      "bytes": 2563,
+      "ms": 171,
+      "status": 200
+     },
+     {
+      "path": "registry/taxon-profiles~names.json",
+      "bytes": 8723,
+      "ms": 478,
+      "status": 200
+     },
+     {
+      "path": "navigation/atlas-ontology.json",
+      "bytes": 44819,
+      "ms": 788,
+      "status": 200
+     },
+     {
+      "path": "events~timeline.json",
+      "bytes": 14537,
+      "ms": 600,
+      "status": 200
+     },
+     {
+      "path": "registry/package-registry.json",
+      "bytes": 7247,
+      "ms": 474,
+      "status": 200
+     }
+    ],
+    "interaction": {},
+    "samples": 1
+   },
+   "info/desktop": {
+    "fcp": 104,
+    "lcp": 372,
+    "cls": 0,
+    "tbt": 0,
+    "longTasks": 0,
+    "tti": 104,
+    "settledMs": 2918,
+    "requests": 56,
+    "transferBytes": 303071,
+    "jsHeapMB": 26.5,
+    "byKind": {
+     "other": {
+      "requests": 2,
+      "bytes": 2396,
+      "failed": 0,
+      "slowestMs": 1
+     },
+     "assets": {
+      "requests": 46,
+      "bytes": 215022,
+      "failed": 0,
+      "slowestMs": 9
+     },
+     "applicationData": {
+      "requests": 7,
+      "bytes": 81743,
+      "failed": 0,
+      "slowestMs": 7
+     },
+     "releaseData": {
+      "requests": 1,
+      "bytes": 3910,
+      "failed": 0,
+      "slowestMs": 38
+     }
+    },
+    "applicationData": [
+     {
+      "path": "pages-preview.json",
+      "bytes": 2347,
+      "ms": 7,
+      "status": 200
+     },
+     {
+      "path": "period-map-metadata.json",
+      "bytes": 1507,
+      "ms": 7,
+      "status": 200
+     },
+     {
+      "path": "manifest-summary.json",
+      "bytes": 2563,
+      "ms": 1,
+      "status": 200
+     },
+     {
+      "path": "registry/taxon-profiles~names.json",
+      "bytes": 8723,
+      "ms": 2,
+      "status": 200
+     },
+     {
+      "path": "navigation/atlas-ontology.json",
+      "bytes": 44819,
+      "ms": 3,
+      "status": 200
+     },
+     {
+      "path": "events~timeline.json",
+      "bytes": 14537,
+      "ms": 2,
+      "status": 200
+     },
+     {
+      "path": "registry/package-registry.json",
+      "bytes": 7247,
+      "ms": 5,
+      "status": 200
+     }
+    ],
+    "interaction": {
+     "timelineDrag": {
+      "frames": 33,
+      "p50": 16.7,
+      "p95": 16.8,
+      "p99": 16.8
+     },
+     "timelineZoom": {
+      "frames": 40,
+      "p50": 16.7,
+      "p95": 16.8,
+      "p99": 16.8
+     }
+    },
+    "samples": 1
+   },
+   "home/mobile": {
+    "fcp": 1384,
+    "lcp": 2620,
+    "cls": 0,
+    "tbt": 176,
+    "longTasks": 3,
+    "tti": 7983,
+    "settledMs": 9670,
+    "requests": 51,
+    "transferBytes": 284778,
+    "jsHeapMB": 18.5,
+    "byKind": {
+     "other": {
+      "requests": 3,
+      "bytes": 3030,
+      "failed": 0,
+      "slowestMs": 902
+     },
+     "assets": {
+      "requests": 40,
+      "bytes": 196095,
+      "failed": 0,
+      "slowestMs": 1819
+     },
+     "applicationData": {
+      "requests": 7,
+      "bytes": 81743,
+      "failed": 0,
+      "slowestMs": 1448
+     },
+     "releaseData": {
+      "requests": 1,
+      "bytes": 3910,
+      "failed": 0,
+      "slowestMs": 174
+     }
+    },
+    "applicationData": [
+     {
+      "path": "pages-preview.json",
+      "bytes": 2347,
+      "ms": 850,
+      "status": 200
+     },
+     {
+      "path": "period-map-metadata.json",
+      "bytes": 1507,
+      "ms": 966,
+      "status": 200
+     },
+     {
+      "path": "events~timeline.json",
+      "bytes": 14537,
+      "ms": 1190,
+      "status": 200
+     },
+     {
+      "path": "manifest-summary.json",
+      "bytes": 2563,
+      "ms": 984,
+      "status": 200
+     },
+     {
+      "path": "navigation/atlas-ontology.json",
+      "bytes": 44819,
+      "ms": 1448,
+      "status": 200
+     },
+     {
+      "path": "registry/package-registry.json",
+      "bytes": 7247,
+      "ms": 1126,
+      "status": 200
+     },
+     {
+      "path": "registry/taxon-profiles~names.json",
+      "bytes": 8723,
+      "ms": 1170,
+      "status": 200
+     }
+    ],
+    "interaction": {},
+    "samples": 1
+   },
+   "home/desktop": {
+    "fcp": 84,
+    "lcp": 404,
+    "cls": 0,
+    "tbt": 0,
+    "longTasks": 0,
+    "tti": 84,
+    "settledMs": 2717,
+    "requests": 59,
+    "transferBytes": 289850,
+    "jsHeapMB": 23.1,
+    "byKind": {
+     "other": {
+      "requests": 3,
+      "bytes": 3030,
+      "failed": 0,
+      "slowestMs": 2
+     },
+     "assets": {
+      "requests": 40,
+      "bytes": 196095,
+      "failed": 0,
+      "slowestMs": 16
+     },
+     "applicationData": {
+      "requests": 7,
+      "bytes": 81743,
+      "failed": 0,
+      "slowestMs": 11
+     },
+     "releaseData": {
+      "requests": 1,
+      "bytes": 3910,
+      "failed": 0,
+      "slowestMs": 52
+     }
+    },
+    "applicationData": [
+     {
+      "path": "pages-preview.json",
+      "bytes": 2347,
+      "ms": 7,
+      "status": 200
+     },
+     {
+      "path": "period-map-metadata.json",
+      "bytes": 1507,
+      "ms": 8,
+      "status": 200
+     },
+     {
+      "path": "events~timeline.json",
+      "bytes": 14537,
+      "ms": 8,
+      "status": 200
+     },
+     {
+      "path": "manifest-summary.json",
+      "bytes": 2563,
+      "ms": 8,
+      "status": 200
+     },
+     {
+      "path": "navigation/atlas-ontology.json",
+      "bytes": 44819,
+      "ms": 11,
+      "status": 200
+     },
+     {
+      "path": "registry/package-registry.json",
+      "bytes": 7247,
+      "ms": 10,
+      "status": 200
+     },
+     {
+      "path": "registry/taxon-profiles~names.json",
+      "bytes": 8723,
+      "ms": 10,
+      "status": 200
+     }
+    ],
+    "interaction": {
+     "timelineDrag": {
+      "frames": 33,
+      "p50": 16.7,
+      "p95": 16.8,
+      "p99": 16.8
+     },
+     "timelineZoom": {
+      "frames": 40,
+      "p50": 16.7,
+      "p95": 16.8,
+      "p99": 16.9
+     },
+     "mapDrag": {
+      "frames": 40,
+      "p50": 16.7,
+      "p95": 16.8,
+      "p99": 16.8
+     },
+     "mapZoom": {
+      "frames": 45,
+      "p50": 16.7,
+      "p95": 16.8,
+      "p99": 16.9
+     }
+    },
+    "samples": 1
+   },
+   "extinctions/mobile": {
+    "fcp": 1224,
+    "lcp": 2172,
+    "cls": 0,
+    "tbt": 76,
+    "longTasks": 1,
+    "tti": 8576,
+    "settledMs": 10435,
+    "requests": 55,
+    "transferBytes": 336588,
+    "jsHeapMB": 21.4,
+    "byKind": {
+     "other": {
+      "requests": 2,
+      "bytes": 2396,
+      "failed": 0,
+      "slowestMs": 182
+     },
+     "assets": {
+      "requests": 45,
+      "bytes": 248539,
+      "failed": 0,
+      "slowestMs": 788
+     },
+     "applicationData": {
+      "requests": 7,
+      "bytes": 81743,
+      "failed": 0,
+      "slowestMs": 856
+     },
+     "releaseData": {
+      "requests": 1,
+      "bytes": 3910,
+      "failed": 0,
+      "slowestMs": 217
+     }
+    },
+    "applicationData": [
+     {
+      "path": "pages-preview.json",
+      "bytes": 2347,
+      "ms": 790,
+      "status": 200
+     },
+     {
+      "path": "period-map-metadata.json",
+      "bytes": 1507,
+      "ms": 856,
+      "status": 200
+     },
+     {
+      "path": "manifest-summary.json",
+      "bytes": 2563,
+      "ms": 184,
+      "status": 200
+     },
+     {
+      "path": "registry/taxon-profiles~names.json",
+      "bytes": 8723,
+      "ms": 360,
+      "status": 200
+     },
+     {
+      "path": "navigation/atlas-ontology.json",
+      "bytes": 44819,
+      "ms": 657,
+      "status": 200
+     },
+     {
+      "path": "events~timeline.json",
+      "bytes": 14537,
+      "ms": 468,
+      "status": 200
+     },
+     {
+      "path": "registry/package-registry.json",
+      "bytes": 7247,
+      "ms": 342,
+      "status": 200
+     }
+    ],
+    "interaction": {},
+    "samples": 1
+   },
+   "extinctions/desktop": {
+    "fcp": 84,
+    "lcp": 400,
+    "cls": 0,
+    "tbt": 0,
+    "longTasks": 0,
+    "tti": 84,
+    "settledMs": 2896,
+    "requests": 55,
+    "transferBytes": 336588,
+    "jsHeapMB": 23.3,
+    "byKind": {
+     "other": {
+      "requests": 2,
+      "bytes": 2396,
+      "failed": 0,
+      "slowestMs": 2
+     },
+     "assets": {
+      "requests": 45,
+      "bytes": 248539,
+      "failed": 0,
+      "slowestMs": 9
+     },
+     "applicationData": {
+      "requests": 7,
+      "bytes": 81743,
+      "failed": 0,
+      "slowestMs": 7
+     },
+     "releaseData": {
+      "requests": 1,
+      "bytes": 3910,
+      "failed": 0,
+      "slowestMs": 41
+     }
+    },
+    "applicationData": [
+     {
+      "path": "pages-preview.json",
+      "bytes": 2347,
+      "ms": 7,
+      "status": 200
+     },
+     {
+      "path": "period-map-metadata.json",
+      "bytes": 1507,
+      "ms": 7,
+      "status": 200
+     },
+     {
+      "path": "manifest-summary.json",
+      "bytes": 2563,
+      "ms": 1,
+      "status": 200
+     },
+     {
+      "path": "registry/taxon-profiles~names.json",
+      "bytes": 8723,
+      "ms": 2,
+      "status": 200
+     },
+     {
+      "path": "navigation/atlas-ontology.json",
+      "bytes": 44819,
+      "ms": 3,
+      "status": 200
+     },
+     {
+      "path": "events~timeline.json",
+      "bytes": 14537,
+      "ms": 2,
+      "status": 200
+     },
+     {
+      "path": "registry/package-registry.json",
+      "bytes": 7247,
+      "ms": 5,
+      "status": 200
+     }
+    ],
+    "interaction": {},
+    "samples": 1
+   },
+   "events/mobile": {
+    "fcp": 1228,
+    "lcp": 2260,
+    "cls": 0,
+    "tbt": 204,
+    "longTasks": 4,
+    "tti": 9031,
+    "settledMs": 10642,
+    "requests": 57,
+    "transferBytes": 389674,
+    "jsHeapMB": 19.8,
+    "byKind": {
+     "other": {
+      "requests": 2,
+      "bytes": 2396,
+      "failed": 0,
+      "slowestMs": 180
+     },
+     "assets": {
+      "requests": 46,
+      "bytes": 208766,
+      "failed": 0,
+      "slowestMs": 795
+     },
+     "applicationData": {
+      "requests": 8,
+      "bytes": 174602,
+      "failed": 0,
+      "slowestMs": 863
+     },
+     "releaseData": {
+      "requests": 1,
+      "bytes": 3910,
+      "failed": 0,
+      "slowestMs": 205
+     }
+    },
+    "applicationData": [
+     {
+      "path": "pages-preview.json",
+      "bytes": 2347,
+      "ms": 790,
+      "status": 200
+     },
+     {
+      "path": "period-map-metadata.json",
+      "bytes": 1507,
+      "ms": 837,
+      "status": 200
+     },
+     {
+      "path": "events~outline.json",
+      "bytes": 92859,
+      "ms": 863,
+      "status": 200
+     },
+     {
+      "path": "manifest-summary.json",
+      "bytes": 2563,
+      "ms": 185,
+      "status": 200
+     },
+     {
+      "path": "registry/taxon-profiles~names.json",
+      "bytes": 8723,
+      "ms": 353,
+      "status": 200
+     },
+     {
+      "path": "navigation/atlas-ontology.json",
+      "bytes": 44819,
+      "ms": 666,
+      "status": 200
+     },
+     {
+      "path": "events~timeline.json",
+      "bytes": 14537,
+      "ms": 476,
+      "status": 200
+     },
+     {
+      "path": "registry/package-registry.json",
+      "bytes": 7247,
+      "ms": 348,
+      "status": 200
+     }
+    ],
+    "interaction": {},
+    "samples": 1
+   },
+   "events/desktop": {
+    "fcp": 84,
+    "lcp": 400,
+    "cls": 0,
+    "tbt": 0,
+    "longTasks": 0,
+    "tti": 84,
+    "settledMs": 2897,
+    "requests": 57,
+    "transferBytes": 389674,
+    "jsHeapMB": 29.3,
+    "byKind": {
+     "other": {
+      "requests": 2,
+      "bytes": 2396,
+      "failed": 0,
+      "slowestMs": 1
+     },
+     "assets": {
+      "requests": 46,
+      "bytes": 208766,
+      "failed": 0,
+      "slowestMs": 9
+     },
+     "applicationData": {
+      "requests": 8,
+      "bytes": 174602,
+      "failed": 0,
+      "slowestMs": 7
+     },
+     "releaseData": {
+      "requests": 1,
+      "bytes": 3910,
+      "failed": 0,
+      "slowestMs": 41
+     }
+    },
+    "applicationData": [
+     {
+      "path": "pages-preview.json",
+      "bytes": 2347,
+      "ms": 7,
+      "status": 200
+     },
+     {
+      "path": "period-map-metadata.json",
+      "bytes": 1507,
+      "ms": 7,
+      "status": 200
+     },
+     {
+      "path": "events~outline.json",
+      "bytes": 92859,
+      "ms": 4,
+      "status": 200
+     },
+     {
+      "path": "manifest-summary.json",
+      "bytes": 2563,
+      "ms": 1,
+      "status": 200
+     },
+     {
+      "path": "registry/taxon-profiles~names.json",
+      "bytes": 8723,
+      "ms": 3,
+      "status": 200
+     },
+     {
+      "path": "navigation/atlas-ontology.json",
+      "bytes": 44819,
+      "ms": 4,
+      "status": 200
+     },
+     {
+      "path": "events~timeline.json",
+      "bytes": 14537,
+      "ms": 3,
+      "status": 200
+     },
+     {
+      "path": "registry/package-registry.json",
+      "bytes": 7247,
+      "ms": 3,
+      "status": 200
+     }
+    ],
+    "interaction": {
+     "timelineDrag": {
+      "frames": 32,
+      "p50": 16.7,
+      "p95": 16.8,
+      "p99": 16.8
+     },
+     "timelineZoom": {
+      "frames": 46,
+      "p50": 16.7,
+      "p95": 16.7,
+      "p99": 18.2
+     }
+    },
+    "samples": 1
+   },
+   "research/mobile": {
+    "fcp": 1260,
+    "lcp": 2076,
+    "cls": 0,
+    "tbt": 291,
+    "longTasks": 5,
+    "tti": 8680,
+    "settledMs": 10426,
+    "requests": 52,
+    "transferBytes": 288542,
+    "jsHeapMB": 18.8,
+    "byKind": {
+     "other": {
+      "requests": 2,
+      "bytes": 2396,
+      "failed": 0,
+      "slowestMs": 180
+     },
+     "assets": {
+      "requests": 42,
+      "bytes": 200493,
+      "failed": 0,
+      "slowestMs": 783
+     },
+     "applicationData": {
+      "requests": 7,
+      "bytes": 81743,
+      "failed": 0,
+      "slowestMs": 872
+     },
+     "releaseData": {
+      "requests": 1,
+      "bytes": 3910,
+      "failed": 0,
+      "slowestMs": 209
+     }
+    },
+    "applicationData": [
+     {
+      "path": "pages-preview.json",
+      "bytes": 2347,
+      "ms": 792,
+      "status": 200
+     },
+     {
+      "path": "period-map-metadata.json",
+      "bytes": 1507,
+      "ms": 872,
+      "status": 200
+     },
+     {
+      "path": "manifest-summary.json",
+      "bytes": 2563,
+      "ms": 170,
+      "status": 200
+     },
+     {
+      "path": "registry/package-registry.json",
+      "bytes": 7247,
+      "ms": 184,
+      "status": 200
+     },
+     {
+      "path": "registry/taxon-profiles~names.json",
+      "bytes": 8723,
+      "ms": 318,
+      "status": 200
+     },
+     {
+      "path": "navigation/atlas-ontology.json",
+      "bytes": 44819,
+      "ms": 729,
+      "status": 200
+     },
+     {
+      "path": "events~timeline.json",
+      "bytes": 14537,
+      "ms": 444,
+      "status": 200
+     }
+    ],
+    "interaction": {},
+    "samples": 1
+   },
+   "research/desktop": {
+    "fcp": 68,
+    "lcp": 368,
+    "cls": 0,
+    "tbt": 0,
+    "longTasks": 0,
+    "tti": 68,
+    "settledMs": 2923,
+    "requests": 52,
+    "transferBytes": 288542,
+    "jsHeapMB": 23.6,
+    "byKind": {
+     "other": {
+      "requests": 2,
+      "bytes": 2396,
+      "failed": 0,
+      "slowestMs": 1
+     },
+     "assets": {
+      "requests": 42,
+      "bytes": 200493,
+      "failed": 0,
+      "slowestMs": 9
+     },
+     "applicationData": {
+      "requests": 7,
+      "bytes": 81743,
+      "failed": 0,
+      "slowestMs": 7
+     },
+     "releaseData": {
+      "requests": 1,
+      "bytes": 3910,
+      "failed": 0,
+      "slowestMs": 45
+     }
+    },
+    "applicationData": [
+     {
+      "path": "pages-preview.json",
+      "bytes": 2347,
+      "ms": 7,
+      "status": 200
+     },
+     {
+      "path": "period-map-metadata.json",
+      "bytes": 1507,
+      "ms": 7,
+      "status": 200
+     },
+     {
+      "path": "manifest-summary.json",
+      "bytes": 2563,
+      "ms": 1,
+      "status": 200
+     },
+     {
+      "path": "registry/package-registry.json",
+      "bytes": 7247,
+      "ms": 1,
+      "status": 200
+     },
+     {
+      "path": "registry/taxon-profiles~names.json",
+      "bytes": 8723,
+      "ms": 3,
+      "status": 200
+     },
+     {
+      "path": "navigation/atlas-ontology.json",
+      "bytes": 44819,
+      "ms": 4,
+      "status": 200
+     },
+     {
+      "path": "events~timeline.json",
+      "bytes": 14537,
+      "ms": 3,
+      "status": 200
+     }
+    ],
+    "interaction": {
+     "timelineDrag": {
+      "frames": 32,
+      "p50": 16.7,
+      "p95": 16.8,
+      "p99": 16.8
+     },
+     "timelineZoom": {
+      "frames": 41,
+      "p50": 16.7,
+      "p95": 16.8,
+      "p99": 16.8
+     }
+    },
+    "samples": 1
+   }
+  },
+  "r-before-1": {
+   "info/mobile": {
+    "fcp": 1440,
+    "lcp": 2220,
+    "cls": 0,
+    "tbt": 94,
+    "longTasks": 4,
+    "tti": 8383,
+    "settledMs": 10159,
+    "requests": 55,
+    "transferBytes": 355228,
+    "jsHeapMB": 29.4,
+    "byKind": {
+     "other": {
+      "requests": 2,
+      "bytes": 2424,
+      "failed": 0,
+      "slowestMs": 178
+     },
+     "assets": {
+      "requests": 44,
+      "bytes": 254435,
+      "failed": 0,
+      "slowestMs": 885
+     },
+     "applicationData": {
+      "requests": 8,
+      "bytes": 94459,
+      "failed": 0,
+      "slowestMs": 997
+     },
+     "releaseData": {
+      "requests": 1,
+      "bytes": 3910,
+      "failed": 0,
+      "slowestMs": 173
+     }
+    },
+    "applicationData": [
+     {
+      "path": "pages-preview.json",
+      "bytes": 2347,
+      "ms": 842,
+      "status": 200
+     },
+     {
+      "path": "period-map-metadata.json",
+      "bytes": 1507,
+      "ms": 936,
+      "status": 200
+     },
+     {
+      "path": "time-scale.json",
+      "bytes": 12716,
+      "ms": 997,
+      "status": 200
+     },
+     {
+      "path": "registry/taxon-profiles~names.json",
+      "bytes": 8723,
+      "ms": 268,
+      "status": 200
+     },
+     {
+      "path": "navigation/atlas-ontology.json",
+      "bytes": 44819,
+      "ms": 791,
+      "status": 200
+     },
+     {
+      "path": "events~timeline.json",
+      "bytes": 14537,
+      "ms": 578,
+      "status": 200
+     },
+     {
+      "path": "registry/package-registry.json",
+      "bytes": 7247,
+      "ms": 455,
+      "status": 200
+     },
+     {
+      "path": "manifest-summary.json",
+      "bytes": 2563,
+      "ms": 470,
+      "status": 200
+     }
+    ],
+    "interaction": {},
+    "samples": 1
+   },
+   "research/mobile": {
+    "fcp": 1556,
+    "lcp": 2488,
+    "cls": 0,
+    "tbt": 238,
+    "longTasks": 6,
+    "tti": 9048,
+    "settledMs": 10617,
+    "requests": 51,
+    "transferBytes": 340633,
+    "jsHeapMB": 29.5,
+    "byKind": {
+     "other": {
+      "requests": 2,
+      "bytes": 2424,
+      "failed": 0,
+      "slowestMs": 176
+     },
+     "assets": {
+      "requests": 40,
+      "bytes": 239840,
+      "failed": 0,
+      "slowestMs": 838
+     },
+     "applicationData": {
+      "requests": 8,
+      "bytes": 94459,
+      "failed": 0,
+      "slowestMs": 985
+     },
+     "releaseData": {
+      "requests": 1,
+      "bytes": 3910,
+      "failed": 0,
+      "slowestMs": 202
+     }
+    },
+    "applicationData": [
+     {
+      "path": "pages-preview.json",
+      "bytes": 2347,
+      "ms": 846,
+      "status": 200
+     },
+     {
+      "path": "period-map-metadata.json",
+      "bytes": 1507,
+      "ms": 939,
+      "status": 200
+     },
+     {
+      "path": "time-scale.json",
+      "bytes": 12716,
+      "ms": 985,
+      "status": 200
+     },
+     {
+      "path": "manifest-summary.json",
+      "bytes": 2563,
+      "ms": 181,
+      "status": 200
+     },
+     {
+      "path": "registry/package-registry.json",
+      "bytes": 7247,
+      "ms": 210,
+      "status": 200
+     },
+     {
+      "path": "registry/taxon-profiles~names.json",
+      "bytes": 8723,
+      "ms": 342,
+      "status": 200
+     },
+     {
+      "path": "navigation/atlas-ontology.json",
+      "bytes": 44819,
+      "ms": 680,
+      "status": 200
+     },
+     {
+      "path": "events~timeline.json",
+      "bytes": 14537,
+      "ms": 447,
+      "status": 200
+     }
+    ],
+    "interaction": {},
+    "samples": 1
+   }
+  },
+  "r-before-2": {
+   "info/mobile": {
+    "fcp": 1492,
+    "lcp": 2240,
+    "cls": 0,
+    "tbt": 74,
+    "longTasks": 4,
+    "tti": 8151,
+    "settledMs": 9918,
+    "requests": 55,
+    "transferBytes": 355228,
+    "jsHeapMB": 30.7,
+    "byKind": {
+     "other": {
+      "requests": 2,
+      "bytes": 2424,
+      "failed": 0,
+      "slowestMs": 180
+     },
+     "assets": {
+      "requests": 44,
+      "bytes": 254435,
+      "failed": 0,
+      "slowestMs": 888
+     },
+     "applicationData": {
+      "requests": 8,
+      "bytes": 94459,
+      "failed": 0,
+      "slowestMs": 989
+     },
+     "releaseData": {
+      "requests": 1,
+      "bytes": 3910,
+      "failed": 0,
+      "slowestMs": 204
+     }
+    },
+    "applicationData": [
+     {
+      "path": "pages-preview.json",
+      "bytes": 2347,
+      "ms": 843,
+      "status": 200
+     },
+     {
+      "path": "period-map-metadata.json",
+      "bytes": 1507,
+      "ms": 910,
+      "status": 200
+     },
+     {
+      "path": "time-scale.json",
+      "bytes": 12716,
+      "ms": 989,
+      "status": 200
+     },
+     {
+      "path": "registry/taxon-profiles~names.json",
+      "bytes": 8723,
+      "ms": 263,
+      "status": 200
+     },
+     {
+      "path": "navigation/atlas-ontology.json",
+      "bytes": 44819,
+      "ms": 793,
+      "status": 200
+     },
+     {
+      "path": "events~timeline.json",
+      "bytes": 14537,
+      "ms": 564,
+      "status": 200
+     },
+     {
+      "path": "registry/package-registry.json",
+      "bytes": 7247,
+      "ms": 451,
+      "status": 200
+     },
+     {
+      "path": "manifest-summary.json",
+      "bytes": 2563,
+      "ms": 465,
+      "status": 200
+     }
+    ],
+    "interaction": {},
+    "samples": 1
+   },
+   "research/mobile": {
+    "fcp": 1420,
+    "lcp": 2304,
+    "cls": 0,
+    "tbt": 136,
+    "longTasks": 4,
+    "tti": 8895,
+    "settledMs": 10525,
+    "requests": 51,
+    "transferBytes": 340633,
+    "jsHeapMB": 29.2,
+    "byKind": {
+     "other": {
+      "requests": 2,
+      "bytes": 2424,
+      "failed": 0,
+      "slowestMs": 183
+     },
+     "assets": {
+      "requests": 40,
+      "bytes": 239840,
+      "failed": 0,
+      "slowestMs": 844
+     },
+     "applicationData": {
+      "requests": 8,
+      "bytes": 94459,
+      "failed": 0,
+      "slowestMs": 990
+     },
+     "releaseData": {
+      "requests": 1,
+      "bytes": 3910,
+      "failed": 0,
+      "slowestMs": 193
+     }
+    },
+    "applicationData": [
+     {
+      "path": "pages-preview.json",
+      "bytes": 2347,
+      "ms": 843,
+      "status": 200
+     },
+     {
+      "path": "period-map-metadata.json",
+      "bytes": 1507,
+      "ms": 911,
+      "status": 200
+     },
+     {
+      "path": "time-scale.json",
+      "bytes": 12716,
+      "ms": 990,
+      "status": 200
+     },
+     {
+      "path": "manifest-summary.json",
+      "bytes": 2563,
+      "ms": 171,
+      "status": 200
+     },
+     {
+      "path": "registry/package-registry.json",
+      "bytes": 7247,
+      "ms": 201,
+      "status": 200
+     },
+     {
+      "path": "registry/taxon-profiles~names.json",
+      "bytes": 8723,
+      "ms": 346,
+      "status": 200
+     },
+     {
+      "path": "navigation/atlas-ontology.json",
+      "bytes": 44819,
+      "ms": 680,
+      "status": 200
+     },
+     {
+      "path": "events~timeline.json",
+      "bytes": 14537,
+      "ms": 469,
+      "status": 200
+     }
+    ],
+    "interaction": {},
+    "samples": 1
+   }
+  },
+  "r-before-3": {
+   "info/mobile": {
+    "fcp": 1632,
+    "lcp": 2284,
+    "cls": 0,
+    "tbt": 66,
+    "longTasks": 4,
+    "tti": 8501,
+    "settledMs": 10182,
+    "requests": 55,
+    "transferBytes": 355228,
+    "jsHeapMB": 29.7,
+    "byKind": {
+     "other": {
+      "requests": 2,
+      "bytes": 2424,
+      "failed": 0,
+      "slowestMs": 179
+     },
+     "assets": {
+      "requests": 44,
+      "bytes": 254435,
+      "failed": 0,
+      "slowestMs": 845
+     },
+     "applicationData": {
+      "requests": 8,
+      "bytes": 94459,
+      "failed": 0,
+      "slowestMs": 996
+     },
+     "releaseData": {
+      "requests": 1,
+      "bytes": 3910,
+      "failed": 0,
+      "slowestMs": 185
+     }
+    },
+    "applicationData": [
+     {
+      "path": "pages-preview.json",
+      "bytes": 2347,
+      "ms": 828,
+      "status": 200
+     },
+     {
+      "path": "period-map-metadata.json",
+      "bytes": 1507,
+      "ms": 905,
+      "status": 200
+     },
+     {
+      "path": "time-scale.json",
+      "bytes": 12716,
+      "ms": 996,
+      "status": 200
+     },
+     {
+      "path": "registry/taxon-profiles~names.json",
+      "bytes": 8723,
+      "ms": 218,
+      "status": 200
+     },
+     {
+      "path": "navigation/atlas-ontology.json",
+      "bytes": 44819,
+      "ms": 724,
+      "status": 200
+     },
+     {
+      "path": "events~timeline.json",
+      "bytes": 14537,
+      "ms": 508,
+      "status": 200
+     },
+     {
+      "path": "registry/package-registry.json",
+      "bytes": 7247,
+      "ms": 414,
+      "status": 200
+     },
+     {
+      "path": "manifest-summary.json",
+      "bytes": 2563,
+      "ms": 382,
+      "status": 200
+     }
+    ],
+    "interaction": {},
+    "samples": 1
+   },
+   "research/mobile": {
+    "fcp": 1572,
+    "lcp": 2472,
+    "cls": 0,
+    "tbt": 127,
+    "longTasks": 5,
+    "tti": 9063,
+    "settledMs": 10660,
+    "requests": 51,
+    "transferBytes": 340633,
+    "jsHeapMB": 30.6,
+    "byKind": {
+     "other": {
+      "requests": 2,
+      "bytes": 2424,
+      "failed": 0,
+      "slowestMs": 170
+     },
+     "assets": {
+      "requests": 40,
+      "bytes": 239840,
+      "failed": 0,
+      "slowestMs": 832
+     },
+     "applicationData": {
+      "requests": 8,
+      "bytes": 94459,
+      "failed": 0,
+      "slowestMs": 1024
+     },
+     "releaseData": {
+      "requests": 1,
+      "bytes": 3910,
+      "failed": 0,
+      "slowestMs": 190
+     }
+    },
+    "applicationData": [
+     {
+      "path": "pages-preview.json",
+      "bytes": 2347,
+      "ms": 854,
+      "status": 200
+     },
+     {
+      "path": "period-map-metadata.json",
+      "bytes": 1507,
+      "ms": 962,
+      "status": 200
+     },
+     {
+      "path": "time-scale.json",
+      "bytes": 12716,
+      "ms": 1024,
+      "status": 200
+     },
+     {
+      "path": "manifest-summary.json",
+      "bytes": 2563,
+      "ms": 181,
+      "status": 200
+     },
+     {
+      "path": "registry/package-registry.json",
+      "bytes": 7247,
+      "ms": 213,
+      "status": 200
+     },
+     {
+      "path": "registry/taxon-profiles~names.json",
+      "bytes": 8723,
+      "ms": 352,
+      "status": 200
+     },
+     {
+      "path": "navigation/atlas-ontology.json",
+      "bytes": 44819,
+      "ms": 677,
+      "status": 200
+     },
+     {
+      "path": "events~timeline.json",
+      "bytes": 14537,
+      "ms": 471,
+      "status": 200
+     }
+    ],
+    "interaction": {},
+    "samples": 1
+   }
+  },
+  "r-before-4": {
+   "info/mobile": {
+    "fcp": 1484,
+    "lcp": 2232,
+    "cls": 0,
+    "tbt": 143,
+    "longTasks": 4,
+    "tti": 8482,
+    "settledMs": 10110,
+    "requests": 55,
+    "transferBytes": 355228,
+    "jsHeapMB": 30.8,
+    "byKind": {
+     "other": {
+      "requests": 2,
+      "bytes": 2424,
+      "failed": 0,
+      "slowestMs": 179
+     },
+     "assets": {
+      "requests": 44,
+      "bytes": 254435,
+      "failed": 0,
+      "slowestMs": 933
+     },
+     "applicationData": {
+      "requests": 8,
+      "bytes": 94459,
+      "failed": 0,
+      "slowestMs": 1004
+     },
+     "releaseData": {
+      "requests": 1,
+      "bytes": 3910,
+      "failed": 0,
+      "slowestMs": 195
+     }
+    },
+    "applicationData": [
+     {
+      "path": "pages-preview.json",
+      "bytes": 2347,
+      "ms": 847,
+      "status": 200
+     },
+     {
+      "path": "period-map-metadata.json",
+      "bytes": 1507,
+      "ms": 942,
+      "status": 200
+     },
+     {
+      "path": "time-scale.json",
+      "bytes": 12716,
+      "ms": 1004,
+      "status": 200
+     },
+     {
+      "path": "registry/taxon-profiles~names.json",
+      "bytes": 8723,
+      "ms": 424,
+      "status": 200
+     },
+     {
+      "path": "navigation/atlas-ontology.json",
+      "bytes": 44819,
+      "ms": 859,
+      "status": 200
+     },
+     {
+      "path": "events~timeline.json",
+      "bytes": 14537,
+      "ms": 610,
+      "status": 200
+     },
+     {
+      "path": "registry/package-registry.json",
+      "bytes": 7247,
+      "ms": 513,
+      "status": 200
+     },
+     {
+      "path": "manifest-summary.json",
+      "bytes": 2563,
+      "ms": 439,
+      "status": 200
+     }
+    ],
+    "interaction": {},
+    "samples": 1
+   },
+   "research/mobile": {
+    "fcp": 1408,
+    "lcp": 2244,
+    "cls": 0,
+    "tbt": 115,
+    "longTasks": 4,
+    "tti": 8838,
+    "settledMs": 10491,
+    "requests": 51,
+    "transferBytes": 340633,
+    "jsHeapMB": 30.6,
+    "byKind": {
+     "other": {
+      "requests": 2,
+      "bytes": 2424,
+      "failed": 0,
+      "slowestMs": 178
+     },
+     "assets": {
+      "requests": 40,
+      "bytes": 239840,
+      "failed": 0,
+      "slowestMs": 867
+     },
+     "applicationData": {
+      "requests": 8,
+      "bytes": 94459,
+      "failed": 0,
+      "slowestMs": 998
+     },
+     "releaseData": {
+      "requests": 1,
+      "bytes": 3910,
+      "failed": 0,
+      "slowestMs": 186
+     }
+    },
+    "applicationData": [
+     {
+      "path": "pages-preview.json",
+      "bytes": 2347,
+      "ms": 841,
+      "status": 200
+     },
+     {
+      "path": "period-map-metadata.json",
+      "bytes": 1507,
+      "ms": 936,
+      "status": 200
+     },
+     {
+      "path": "time-scale.json",
+      "bytes": 12716,
+      "ms": 998,
+      "status": 200
+     },
+     {
+      "path": "manifest-summary.json",
+      "bytes": 2563,
+      "ms": 171,
+      "status": 200
+     },
+     {
+      "path": "registry/package-registry.json",
+      "bytes": 7247,
+      "ms": 206,
+      "status": 200
+     },
+     {
+      "path": "registry/taxon-profiles~names.json",
+      "bytes": 8723,
+      "ms": 341,
+      "status": 200
+     },
+     {
+      "path": "navigation/atlas-ontology.json",
+      "bytes": 44819,
+      "ms": 670,
+      "status": 200
+     },
+     {
+      "path": "events~timeline.json",
+      "bytes": 14537,
+      "ms": 457,
+      "status": 200
+     }
+    ],
+    "interaction": {},
+    "samples": 1
+   }
+  },
+  "r-before-5": {
+   "info/mobile": {
+    "fcp": 1440,
+    "lcp": 2192,
+    "cls": 0,
+    "tbt": 53,
+    "longTasks": 2,
+    "tti": 8259,
+    "settledMs": 10094,
+    "requests": 55,
+    "transferBytes": 355228,
+    "jsHeapMB": 29.5,
+    "byKind": {
+     "other": {
+      "requests": 2,
+      "bytes": 2424,
+      "failed": 0,
+      "slowestMs": 170
+     },
+     "assets": {
+      "requests": 44,
+      "bytes": 254435,
+      "failed": 0,
+      "slowestMs": 903
+     },
+     "applicationData": {
+      "requests": 8,
+      "bytes": 94459,
+      "failed": 0,
+      "slowestMs": 1001
+     },
+     "releaseData": {
+      "requests": 1,
+      "bytes": 3910,
+      "failed": 0,
+      "slowestMs": 183
+     }
+    },
+    "applicationData": [
+     {
+      "path": "pages-preview.json",
+      "bytes": 2347,
+      "ms": 831,
+      "status": 200
+     },
+     {
+      "path": "period-map-metadata.json",
+      "bytes": 1507,
+      "ms": 925,
+      "status": 200
+     },
+     {
+      "path": "time-scale.json",
+      "bytes": 12716,
+      "ms": 1001,
+      "status": 200
+     },
+     {
+      "path": "registry/taxon-profiles~names.json",
+      "bytes": 8723,
+      "ms": 468,
+      "status": 200
+     },
+     {
+      "path": "navigation/atlas-ontology.json",
+      "bytes": 44819,
+      "ms": 814,
+      "status": 200
+     },
+     {
+      "path": "events~timeline.json",
+      "bytes": 14537,
+      "ms": 594,
+      "status": 200
+     },
+     {
+      "path": "registry/package-registry.json",
+      "bytes": 7247,
+      "ms": 496,
+      "status": 200
+     },
+     {
+      "path": "manifest-summary.json",
+      "bytes": 2563,
+      "ms": 450,
+      "status": 200
+     }
+    ],
+    "interaction": {},
+    "samples": 1
+   },
+   "research/mobile": {
+    "fcp": 1400,
+    "lcp": 2200,
+    "cls": 0,
+    "tbt": 157,
+    "longTasks": 4,
+    "tti": 8773,
+    "settledMs": 10313,
+    "requests": 51,
+    "transferBytes": 340633,
+    "jsHeapMB": 29.2,
+    "byKind": {
+     "other": {
+      "requests": 2,
+      "bytes": 2424,
+      "failed": 0,
+      "slowestMs": 172
+     },
+     "assets": {
+      "requests": 40,
+      "bytes": 239840,
+      "failed": 0,
+      "slowestMs": 851
+     },
+     "applicationData": {
+      "requests": 8,
+      "bytes": 94459,
+      "failed": 0,
+      "slowestMs": 994
+     },
+     "releaseData": {
+      "requests": 1,
+      "bytes": 3910,
+      "failed": 0,
+      "slowestMs": 185
+     }
+    },
+    "applicationData": [
+     {
+      "path": "pages-preview.json",
+      "bytes": 2347,
+      "ms": 853,
+      "status": 200
+     },
+     {
+      "path": "period-map-metadata.json",
+      "bytes": 1507,
+      "ms": 931,
+      "status": 200
+     },
+     {
+      "path": "time-scale.json",
+      "bytes": 12716,
+      "ms": 994,
+      "status": 200
+     },
+     {
+      "path": "manifest-summary.json",
+      "bytes": 2563,
+      "ms": 167,
+      "status": 200
+     },
+     {
+      "path": "registry/package-registry.json",
+      "bytes": 7247,
+      "ms": 214,
+      "status": 200
+     },
+     {
+      "path": "registry/taxon-profiles~names.json",
+      "bytes": 8723,
+      "ms": 348,
+      "status": 200
+     },
+     {
+      "path": "navigation/atlas-ontology.json",
+      "bytes": 44819,
+      "ms": 680,
+      "status": 200
+     },
+     {
+      "path": "events~timeline.json",
+      "bytes": 14537,
+      "ms": 458,
+      "status": 200
+     }
+    ],
+    "interaction": {},
+    "samples": 1
+   }
+  },
+  "r-after-1": {
+   "info/mobile": {
+    "fcp": 1264,
+    "lcp": 1912,
+    "cls": 0,
+    "tbt": 145,
+    "longTasks": 4,
+    "tti": 8179,
+    "settledMs": 9878,
+    "requests": 56,
+    "transferBytes": 303071,
+    "jsHeapMB": 18.8,
+    "byKind": {
+     "other": {
+      "requests": 2,
+      "bytes": 2396,
+      "failed": 0,
+      "slowestMs": 180
+     },
+     "assets": {
+      "requests": 46,
+      "bytes": 215022,
+      "failed": 0,
+      "slowestMs": 903
+     },
+     "applicationData": {
+      "requests": 7,
+      "bytes": 81743,
+      "failed": 0,
+      "slowestMs": 860
+     },
+     "releaseData": {
+      "requests": 1,
+      "bytes": 3910,
+      "failed": 0,
+      "slowestMs": 206
+     }
+    },
+    "applicationData": [
+     {
+      "path": "pages-preview.json",
+      "bytes": 2347,
+      "ms": 797,
+      "status": 200
+     },
+     {
+      "path": "period-map-metadata.json",
+      "bytes": 1507,
+      "ms": 860,
+      "status": 200
+     },
+     {
+      "path": "manifest-summary.json",
+      "bytes": 2563,
+      "ms": 169,
+      "status": 200
+     },
+     {
+      "path": "registry/taxon-profiles~names.json",
+      "bytes": 8723,
+      "ms": 478,
+      "status": 200
+     },
+     {
+      "path": "navigation/atlas-ontology.json",
+      "bytes": 44819,
+      "ms": 831,
+      "status": 200
+     },
+     {
+      "path": "events~timeline.json",
+      "bytes": 14537,
+      "ms": 592,
+      "status": 200
+     },
+     {
+      "path": "registry/package-registry.json",
+      "bytes": 7247,
+      "ms": 492,
+      "status": 200
+     }
+    ],
+    "interaction": {},
+    "samples": 1
+   },
+   "research/mobile": {
+    "fcp": 1288,
+    "lcp": 2088,
+    "cls": 0,
+    "tbt": 43,
+    "longTasks": 3,
+    "tti": 8625,
+    "settledMs": 10497,
+    "requests": 52,
+    "transferBytes": 288542,
+    "jsHeapMB": 26.8,
+    "byKind": {
+     "other": {
+      "requests": 2,
+      "bytes": 2396,
+      "failed": 0,
+      "slowestMs": 180
+     },
+     "assets": {
+      "requests": 42,
+      "bytes": 200493,
+      "failed": 0,
+      "slowestMs": 809
+     },
+     "applicationData": {
+      "requests": 7,
+      "bytes": 81743,
+      "failed": 0,
+      "slowestMs": 881
+     },
+     "releaseData": {
+      "requests": 1,
+      "bytes": 3910,
+      "failed": 0,
+      "slowestMs": 207
+     }
+    },
+    "applicationData": [
+     {
+      "path": "pages-preview.json",
+      "bytes": 2347,
+      "ms": 813,
+      "status": 200
+     },
+     {
+      "path": "period-map-metadata.json",
+      "bytes": 1507,
+      "ms": 881,
+      "status": 200
+     },
+     {
+      "path": "manifest-summary.json",
+      "bytes": 2563,
+      "ms": 173,
+      "status": 200
+     },
+     {
+      "path": "registry/package-registry.json",
+      "bytes": 7247,
+      "ms": 184,
+      "status": 200
+     },
+     {
+      "path": "registry/taxon-profiles~names.json",
+      "bytes": 8723,
+      "ms": 345,
+      "status": 200
+     },
+     {
+      "path": "navigation/atlas-ontology.json",
+      "bytes": 44819,
+      "ms": 728,
+      "status": 200
+     },
+     {
+      "path": "events~timeline.json",
+      "bytes": 14537,
+      "ms": 459,
+      "status": 200
+     }
+    ],
+    "interaction": {},
+    "samples": 1
+   }
+  },
+  "r-after-2": {
+   "info/mobile": {
+    "fcp": 1340,
+    "lcp": 1924,
+    "cls": 0,
+    "tbt": 44,
+    "longTasks": 4,
+    "tti": 8272,
+    "settledMs": 10099,
+    "requests": 56,
+    "transferBytes": 303071,
+    "jsHeapMB": 19,
+    "byKind": {
+     "other": {
+      "requests": 2,
+      "bytes": 2396,
+      "failed": 0,
+      "slowestMs": 182
+     },
+     "assets": {
+      "requests": 46,
+      "bytes": 215022,
+      "failed": 0,
+      "slowestMs": 935
+     },
+     "applicationData": {
+      "requests": 7,
+      "bytes": 81743,
+      "failed": 0,
+      "slowestMs": 860
+     },
+     "releaseData": {
+      "requests": 1,
+      "bytes": 3910,
+      "failed": 0,
+      "slowestMs": 210
+     }
+    },
+    "applicationData": [
+     {
+      "path": "pages-preview.json",
+      "bytes": 2347,
+      "ms": 793,
+      "status": 200
+     },
+     {
+      "path": "period-map-metadata.json",
+      "bytes": 1507,
+      "ms": 860,
+      "status": 200
+     },
+     {
+      "path": "manifest-summary.json",
+      "bytes": 2563,
+      "ms": 205,
+      "status": 200
+     },
+     {
+      "path": "registry/taxon-profiles~names.json",
+      "bytes": 8723,
+      "ms": 505,
+      "status": 200
+     },
+     {
+      "path": "navigation/atlas-ontology.json",
+      "bytes": 44819,
+      "ms": 812,
+      "status": 200
+     },
+     {
+      "path": "events~timeline.json",
+      "bytes": 14537,
+      "ms": 613,
+      "status": 200
+     },
+     {
+      "path": "registry/package-registry.json",
+      "bytes": 7247,
+      "ms": 519,
+      "status": 200
+     }
+    ],
+    "interaction": {},
+    "samples": 1
+   },
+   "research/mobile": {
+    "fcp": 1228,
+    "lcp": 2076,
+    "cls": 0,
+    "tbt": 186,
+    "longTasks": 3,
+    "tti": 8695,
+    "settledMs": 10274,
+    "requests": 52,
+    "transferBytes": 288542,
+    "jsHeapMB": 18.7,
+    "byKind": {
+     "other": {
+      "requests": 2,
+      "bytes": 2396,
+      "failed": 0,
+      "slowestMs": 178
+     },
+     "assets": {
+      "requests": 42,
+      "bytes": 200493,
+      "failed": 0,
+      "slowestMs": 792
+     },
+     "applicationData": {
+      "requests": 7,
+      "bytes": 81743,
+      "failed": 0,
+      "slowestMs": 847
+     },
+     "releaseData": {
+      "requests": 1,
+      "bytes": 3910,
+      "failed": 0,
+      "slowestMs": 190
+     }
+    },
+    "applicationData": [
+     {
+      "path": "pages-preview.json",
+      "bytes": 2347,
+      "ms": 795,
+      "status": 200
+     },
+     {
+      "path": "period-map-metadata.json",
+      "bytes": 1507,
+      "ms": 847,
+      "status": 200
+     },
+     {
+      "path": "manifest-summary.json",
+      "bytes": 2563,
+      "ms": 179,
+      "status": 200
+     },
+     {
+      "path": "registry/package-registry.json",
+      "bytes": 7247,
+      "ms": 197,
+      "status": 200
+     },
+     {
+      "path": "registry/taxon-profiles~names.json",
+      "bytes": 8723,
+      "ms": 331,
+      "status": 200
+     },
+     {
+      "path": "navigation/atlas-ontology.json",
+      "bytes": 44819,
+      "ms": 728,
+      "status": 200
+     },
+     {
+      "path": "events~timeline.json",
+      "bytes": 14537,
+      "ms": 456,
+      "status": 200
+     }
+    ],
+    "interaction": {},
+    "samples": 1
+   }
+  },
+  "r-after-3": {
+   "info/mobile": {
+    "fcp": 1252,
+    "lcp": 1920,
+    "cls": 0,
+    "tbt": 41,
+    "longTasks": 3,
+    "tti": 8104,
+    "settledMs": 9851,
+    "requests": 56,
+    "transferBytes": 303071,
+    "jsHeapMB": 19,
+    "byKind": {
+     "other": {
+      "requests": 2,
+      "bytes": 2396,
+      "failed": 0,
+      "slowestMs": 192
+     },
+     "assets": {
+      "requests": 46,
+      "bytes": 215022,
+      "failed": 0,
+      "slowestMs": 896
+     },
+     "applicationData": {
+      "requests": 7,
+      "bytes": 81743,
+      "failed": 0,
+      "slowestMs": 859
+     },
+     "releaseData": {
+      "requests": 1,
+      "bytes": 3910,
+      "failed": 0,
+      "slowestMs": 189
+     }
+    },
+    "applicationData": [
+     {
+      "path": "pages-preview.json",
+      "bytes": 2347,
+      "ms": 786,
+      "status": 200
+     },
+     {
+      "path": "period-map-metadata.json",
+      "bytes": 1507,
+      "ms": 859,
+      "status": 200
+     },
+     {
+      "path": "manifest-summary.json",
+      "bytes": 2563,
+      "ms": 169,
+      "status": 200
+     },
+     {
+      "path": "registry/taxon-profiles~names.json",
+      "bytes": 8723,
+      "ms": 461,
+      "status": 200
+     },
+     {
+      "path": "navigation/atlas-ontology.json",
+      "bytes": 44819,
+      "ms": 807,
+      "status": 200
+     },
+     {
+      "path": "events~timeline.json",
+      "bytes": 14537,
+      "ms": 586,
+      "status": 200
+     },
+     {
+      "path": "registry/package-registry.json",
+      "bytes": 7247,
+      "ms": 506,
+      "status": 200
+     }
+    ],
+    "interaction": {},
+    "samples": 1
+   },
+   "research/mobile": {
+    "fcp": 1296,
+    "lcp": 2080,
+    "cls": 0,
+    "tbt": 197,
+    "longTasks": 4,
+    "tti": 8734,
+    "settledMs": 10345,
+    "requests": 52,
+    "transferBytes": 288542,
+    "jsHeapMB": 21.3,
+    "byKind": {
+     "other": {
+      "requests": 2,
+      "bytes": 2396,
+      "failed": 0,
+      "slowestMs": 178
+     },
+     "assets": {
+      "requests": 42,
+      "bytes": 200493,
+      "failed": 0,
+      "slowestMs": 793
+     },
+     "applicationData": {
+      "requests": 7,
+      "bytes": 81743,
+      "failed": 0,
+      "slowestMs": 859
+     },
+     "releaseData": {
+      "requests": 1,
+      "bytes": 3910,
+      "failed": 0,
+      "slowestMs": 186
+     }
+    },
+    "applicationData": [
+     {
+      "path": "pages-preview.json",
+      "bytes": 2347,
+      "ms": 797,
+      "status": 200
+     },
+     {
+      "path": "period-map-metadata.json",
+      "bytes": 1507,
+      "ms": 859,
+      "status": 200
+     },
+     {
+      "path": "manifest-summary.json",
+      "bytes": 2563,
+      "ms": 177,
+      "status": 200
+     },
+     {
+      "path": "registry/package-registry.json",
+      "bytes": 7247,
+      "ms": 191,
+      "status": 200
+     },
+     {
+      "path": "registry/taxon-profiles~names.json",
+      "bytes": 8723,
+      "ms": 318,
+      "status": 200
+     },
+     {
+      "path": "navigation/atlas-ontology.json",
+      "bytes": 44819,
+      "ms": 721,
+      "status": 200
+     },
+     {
+      "path": "events~timeline.json",
+      "bytes": 14537,
+      "ms": 451,
+      "status": 200
+     }
+    ],
+    "interaction": {},
+    "samples": 1
+   }
+  },
+  "r-after-4": {
+   "info/mobile": {
+    "fcp": 1280,
+    "lcp": 1912,
+    "cls": 0,
+    "tbt": 118,
+    "longTasks": 4,
+    "tti": 8134,
+    "settledMs": 9810,
+    "requests": 56,
+    "transferBytes": 303071,
+    "jsHeapMB": 19,
+    "byKind": {
+     "other": {
+      "requests": 2,
+      "bytes": 2396,
+      "failed": 0,
+      "slowestMs": 181
+     },
+     "assets": {
+      "requests": 46,
+      "bytes": 215022,
+      "failed": 0,
+      "slowestMs": 913
+     },
+     "applicationData": {
+      "requests": 7,
+      "bytes": 81743,
+      "failed": 0,
+      "slowestMs": 870
+     },
+     "releaseData": {
+      "requests": 1,
+      "bytes": 3910,
+      "failed": 0,
+      "slowestMs": 217
+     }
+    },
+    "applicationData": [
+     {
+      "path": "pages-preview.json",
+      "bytes": 2347,
+      "ms": 785,
+      "status": 200
+     },
+     {
+      "path": "period-map-metadata.json",
+      "bytes": 1507,
+      "ms": 870,
+      "status": 200
+     },
+     {
+      "path": "manifest-summary.json",
+      "bytes": 2563,
+      "ms": 168,
+      "status": 200
+     },
+     {
+      "path": "registry/taxon-profiles~names.json",
+      "bytes": 8723,
+      "ms": 466,
+      "status": 200
+     },
+     {
+      "path": "navigation/atlas-ontology.json",
+      "bytes": 44819,
+      "ms": 810,
+      "status": 200
+     },
+     {
+      "path": "events~timeline.json",
+      "bytes": 14537,
+      "ms": 590,
+      "status": 200
+     },
+     {
+      "path": "registry/package-registry.json",
+      "bytes": 7247,
+      "ms": 496,
+      "status": 200
+     }
+    ],
+    "interaction": {},
+    "samples": 1
+   },
+   "research/mobile": {
+    "fcp": 1208,
+    "lcp": 2072,
+    "cls": 0,
+    "tbt": 177,
+    "longTasks": 4,
+    "tti": 8774,
+    "settledMs": 10500,
+    "requests": 52,
+    "transferBytes": 288542,
+    "jsHeapMB": 21.1,
+    "byKind": {
+     "other": {
+      "requests": 2,
+      "bytes": 2396,
+      "failed": 0,
+      "slowestMs": 178
+     },
+     "assets": {
+      "requests": 42,
+      "bytes": 200493,
+      "failed": 0,
+      "slowestMs": 804
+     },
+     "applicationData": {
+      "requests": 7,
+      "bytes": 81743,
+      "failed": 0,
+      "slowestMs": 829
+     },
+     "releaseData": {
+      "requests": 1,
+      "bytes": 3910,
+      "failed": 0,
+      "slowestMs": 211
+     }
+    },
+    "applicationData": [
+     {
+      "path": "pages-preview.json",
+      "bytes": 2347,
+      "ms": 797,
+      "status": 200
+     },
+     {
+      "path": "period-map-metadata.json",
+      "bytes": 1507,
+      "ms": 829,
+      "status": 200
+     },
+     {
+      "path": "manifest-summary.json",
+      "bytes": 2563,
+      "ms": 180,
+      "status": 200
+     },
+     {
+      "path": "registry/package-registry.json",
+      "bytes": 7247,
+      "ms": 202,
+      "status": 200
+     },
+     {
+      "path": "registry/taxon-profiles~names.json",
+      "bytes": 8723,
+      "ms": 329,
+      "status": 200
+     },
+     {
+      "path": "navigation/atlas-ontology.json",
+      "bytes": 44819,
+      "ms": 722,
+      "status": 200
+     },
+     {
+      "path": "events~timeline.json",
+      "bytes": 14537,
+      "ms": 437,
+      "status": 200
+     }
+    ],
+    "interaction": {},
+    "samples": 1
+   }
+  },
+  "r-after-5": {
+   "info/mobile": {
+    "fcp": 1240,
+    "lcp": 1892,
+    "cls": 0,
+    "tbt": 53,
+    "longTasks": 3,
+    "tti": 8108,
+    "settledMs": 9836,
+    "requests": 56,
+    "transferBytes": 303071,
+    "jsHeapMB": 18.8,
+    "byKind": {
+     "other": {
+      "requests": 2,
+      "bytes": 2396,
+      "failed": 0,
+      "slowestMs": 180
+     },
+     "assets": {
+      "requests": 46,
+      "bytes": 215022,
+      "failed": 0,
+      "slowestMs": 896
+     },
+     "applicationData": {
+      "requests": 7,
+      "bytes": 81743,
+      "failed": 0,
+      "slowestMs": 847
+     },
+     "releaseData": {
+      "requests": 1,
+      "bytes": 3910,
+      "failed": 0,
+      "slowestMs": 188
+     }
+    },
+    "applicationData": [
+     {
+      "path": "pages-preview.json",
+      "bytes": 2347,
+      "ms": 800,
+      "status": 200
+     },
+     {
+      "path": "period-map-metadata.json",
+      "bytes": 1507,
+      "ms": 847,
+      "status": 200
+     },
+     {
+      "path": "manifest-summary.json",
+      "bytes": 2563,
+      "ms": 167,
+      "status": 200
+     },
+     {
+      "path": "registry/taxon-profiles~names.json",
+      "bytes": 8723,
+      "ms": 467,
+      "status": 200
+     },
+     {
+      "path": "navigation/atlas-ontology.json",
+      "bytes": 44819,
+      "ms": 792,
+      "status": 200
+     },
+     {
+      "path": "events~timeline.json",
+      "bytes": 14537,
+      "ms": 590,
+      "status": 200
+     },
+     {
+      "path": "registry/package-registry.json",
+      "bytes": 7247,
+      "ms": 497,
+      "status": 200
+     }
+    ],
+    "interaction": {},
+    "samples": 1
+   },
+   "research/mobile": {
+    "fcp": 1248,
+    "lcp": 2064,
+    "cls": 0,
+    "tbt": 170,
+    "longTasks": 4,
+    "tti": 8678,
+    "settledMs": 10289,
+    "requests": 52,
+    "transferBytes": 288542,
+    "jsHeapMB": 18.2,
+    "byKind": {
+     "other": {
+      "requests": 2,
+      "bytes": 2396,
+      "failed": 0,
+      "slowestMs": 176
+     },
+     "assets": {
+      "requests": 42,
+      "bytes": 200493,
+      "failed": 0,
+      "slowestMs": 787
+     },
+     "applicationData": {
+      "requests": 7,
+      "bytes": 81743,
+      "failed": 0,
+      "slowestMs": 857
+     },
+     "releaseData": {
+      "requests": 1,
+      "bytes": 3910,
+      "failed": 0,
+      "slowestMs": 189
+     }
+    },
+    "applicationData": [
+     {
+      "path": "pages-preview.json",
+      "bytes": 2347,
+      "ms": 795,
+      "status": 200
+     },
+     {
+      "path": "period-map-metadata.json",
+      "bytes": 1507,
+      "ms": 857,
+      "status": 200
+     },
+     {
+      "path": "manifest-summary.json",
+      "bytes": 2563,
+      "ms": 168,
+      "status": 200
+     },
+     {
+      "path": "registry/package-registry.json",
+      "bytes": 7247,
+      "ms": 200,
+      "status": 200
+     },
+     {
+      "path": "registry/taxon-profiles~names.json",
+      "bytes": 8723,
+      "ms": 310,
+      "status": 200
+     },
+     {
+      "path": "navigation/atlas-ontology.json",
+      "bytes": 44819,
+      "ms": 716,
+      "status": 200
+     },
+     {
+      "path": "events~timeline.json",
+      "bytes": 14537,
+      "ms": 448,
+      "status": 200
+     }
+    ],
+    "interaction": {},
+    "samples": 1
+   }
+  }
+ }
+}
