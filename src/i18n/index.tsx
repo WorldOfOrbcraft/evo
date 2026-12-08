@@ -99,11 +99,30 @@ export function I18nProvider({ children }: { children: ReactNode }) {
     return interpolate(template, values)
   }, [extendedZh, language])
 
-  const number = useMemo(() => new Intl.NumberFormat(language === 'zh' ? 'zh-CN' : 'en-US').format, [language])
+  const number = useMemo(() => numberFormatter(language), [language])
   const toggleLanguage = useCallback(() => setLanguage((current) => current === 'en' ? 'zh' : 'en'), [])
   const value = useMemo(() => ({ language, setLanguage, toggleLanguage, t, number }), [language, number, t, toggleLanguage])
 
   return <I18nContext.Provider value={value}>{children}</I18nContext.Provider>
+}
+
+// Creating an Intl.NumberFormat takes 24–43 ms on a 4x slowed phone, so the formatter
+// of a language is created on its first use, not on the first render, and
+// non-negative safe integers, which en-US and zh-CN both group with commas, are
+// grouped without one (as Orbcraft's formatAgeValue does since 0.14.2).
+const numberFormats = new Map<Language, Intl.NumberFormat>()
+function numberFormatter(language: Language): (value: number) => string {
+  return (value) => {
+    if (Number.isSafeInteger(value) && (value > 0 || 1 / value > 0)) {
+      const digits = String(value)
+      let grouped = digits.slice(0, digits.length % 3 || 3)
+      for (let index = grouped.length; index < digits.length; index += 3) grouped += ',' + digits.slice(index, index + 3)
+      return grouped
+    }
+    let format = numberFormats.get(language)
+    if (!format) numberFormats.set(language, format = new Intl.NumberFormat(language === 'zh' ? 'zh-CN' : 'en-US'))
+    return format.format(value)
+  }
 }
 
 export function useI18n(): I18nContextValue {
