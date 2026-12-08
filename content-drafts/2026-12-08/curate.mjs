@@ -44,6 +44,33 @@ function applyReview(entry, review) {
 
 // Editor decisions per entry, applied after the mechanical corrections.
 const decisions = {
+  // P7
+  'chicxulub-impact': entry => {
+    entry.facts.find(fact => fact.id === 'age').zh = '与希克苏鲁伯撞击相关的玻璃质微玻璃陨石的 Ar–Ar 测年给出 66.052 ± 0.031 Ma（2σ）。'
+    for (const measure of entry.measures) if (measure.factId === 'synchrony') { measure.high = measure.value; delete measure.value } // "within 32 kyr" is an upper bound
+  },
+  'deccan-traps': entry => {
+    // "approximately 66 Ma" is the rounded K–Pg age, not a Deccan eruption date.
+    entry.time = { olderMa: 66, youngerMa: 66, basis: 'editorial-window', uncertaintyLevel: 'unstated' }
+    drop(entry, 'measures', measure => measure.metric === 'volume', '75% is a share of the volume, not a volume in km3')
+    drop(entry, 'measures', measure => measure.factId === 'co2-lead', 'the 300 kyr CO2 lead is not the eruption duration')
+  },
+  'emeishan-lip': entry => {
+    Object.assign(entry.facts.find(fact => fact.id === 'dyke-age'), {
+      en: 'Huang et al. note that their ages are consistent with weighted mean zircon U–Pb ages of 259.04 ± 0.25 Ma from the Emeishan dyke, syenite and granite in the Baima area, a result they cite from Shellnutt et al. (2012).',
+      zh: 'Huang 等指出，其年龄与 Shellnutt 等（2012）报告的 Baima 地区峨眉山岩脉、正长岩和花岗岩锆石 U–Pb 加权平均年龄 259.04 ± 0.25 Ma 一致。' })
+    Object.assign(entry.causes[0], { status: 'contributing', en: 'Emeishan volcanism is commonly linked to the end-Guadalupian extinction.', zh: '峨眉山火山活动通常被认为与瓜德鲁普世末灭绝有关。' })
+  },
+  'manicouagan-impact': entry => {
+    Object.assign(entry.time, { olderMa: 215.56, youngerMa: 215.56, olderUncertaintyMa: 0.05, youngerUncertaintyMa: 0.05, uncertaintyLevel: 'unstated' })
+    Object.assign(entry.time.cite, { locator: 'Table 1', quote: '(ID-TIMS, melt-grown zircon) 215.56 ± 0.05' })
+    entry.facts.find(fact => fact.id === 'age-summary').removed = true
+    log.push('drop    manicouagan-impact facts age-summary: restates the superseded ~214 Myr multiple-impact idea as the authors\' age')
+    Object.assign(entry.facts.find(fact => fact.id === 'ejecta-age'), {
+      en: 'The Schmieder and Kring table attributes Late Triassic (Norian) glauconite spherules in the United Kingdom to the Manicouagan impact and lists the same 215.56 ± 0.05 Ma as for the structure itself (U–Pb on melt-grown zircon).',
+      zh: 'Schmieder 与 Kring 的表中将英国晚三叠世（诺利期）的海绿石球粒归于马尼夸甘撞击，所列年龄与撞击构造本身相同，为 215.56 ± 0.05 Ma（撞击熔岩中生长锆石的 U–Pb 年龄）。' })
+    drop(entry, 'measures', measure => measure.factId === 'predates', 'the 14 Myr lead is not a duration of the event')
+  },
   // P8
   'dinosaur-radiation': entry => {
     entry.time.basis = 'editorial-window' // 234–232 Ma dates the Carnian Pluvial Episode, not the diversification itself

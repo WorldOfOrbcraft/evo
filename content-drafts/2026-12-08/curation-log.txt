@@ -34,7 +34,15 @@ editor  middle-miocene-climatic-optimum causes[0].supports[0] causes[0].en and c
 drop    quaternary-megafauna-extinction measures species-loss: the ledger already carries the 81% figure; the 50 kyr window is editorial
 drop    quaternary-megafauna-extinction measures duration: the ledger already carries the 81% figure; the 50 kyr window is editorial
 editor  mammal-radiation-paleogene facts[3].cites[0] facts[3].en and facts[3].zh
-skip    P7-lips-and-impacts: no checker review yet
+editor  chicxulub-impact facts[1].cites[0] facts[1].zh
+drop    deccan-traps measures volume: 75% is a share of the volume, not a volume in km3
+drop    deccan-traps measures duration: the 300 kyr CO2 lead is not the eruption duration
+editor  emeishan-lip facts[1].cites[0] facts[1].en
+editor  emeishan-lip causes[0].supports[0] causes[0].en
+drop    manicouagan-impact facts[1].cites[0]: checker wrong
+editor  manicouagan-impact facts[2].cites[0] facts[2].en
+drop    manicouagan-impact facts age-summary: restates the superseded ~214 Myr multiple-impact idea as the authors' age
+drop    manicouagan-impact measures duration: the 14 Myr lead is not a duration of the event
 editor  dinosaur-radiation facts[2].cites[0] measures[0].value
 editor  mid-eocene-climatic-optimum facts[3].cites[0] facts[3].en / facts[3].zh / measures[2]
 editor  mid-eocene-climatic-optimum causes[0].supports[0] causes[0].status / causes[0].en

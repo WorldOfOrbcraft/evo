@@ -19,7 +19,7 @@ export const evoContentPacks = [
   { ...metadata, id: 'extinctions', version: '2026-12-08.1',
     title: { en: 'Extinction ledger', zh: '灭绝结算' },
     sources: extinctionSources, claims: extinctionClaims, events: extinctionEvents, relations: extinctionRelations },
-  { ...metadata, id: 'earth-events', version: '2026-12-08.1',
+  { ...metadata, id: 'earth-events', version: '2026-12-08.2',
     title: { en: 'Earth-system events', zh: '地球系统事件' },
     sources: earthSources, claims: earthClaims, events: earthEvents, relations: earthRelations },
 ]

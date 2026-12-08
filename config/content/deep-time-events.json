@@ -3674,6 +3674,618 @@
    "package": "P6"
   },
   {
+   "id": "chicxulub-impact",
+   "kind": "impact",
+   "title": {
+    "en": "Chicxulub impact",
+    "zh": "希克苏鲁伯撞击事件"
+   },
+   "icsUnit": "age:maastrichtian",
+   "regions": [
+    "Yucatán Peninsula, Mexico",
+    "Global (K–Pg ejecta layer)"
+   ],
+   "time": {
+    "olderMa": 66.052,
+    "youngerMa": 66.052,
+    "basis": "radiometric",
+    "olderUncertaintyMa": 0.031,
+    "youngerUncertaintyMa": 0.031,
+    "uncertaintyLevel": "2sigma",
+    "cite": {
+     "doi": "10.1089/ast.2019.2085",
+     "title": "Earth's Impact Events Through Geologic Time: A List of Recommended Ages for Terrestrial Impact Structures and Deposits",
+     "authors": "Schmieder & Kring",
+     "year": 2020,
+     "locator": "2.2.2. Ar–Ar ages",
+     "quote": "Precise Ar–Ar ages have been obtained for a number of impacts on Earth, such as 66.052 ± 0.031 Ma for glassy microtektites from the 180 km-diameter Chicxulub crater"
+    }
+   },
+   "facts": [
+    {
+     "id": "diameter",
+     "en": "The Chicxulub crater on the Yucatán Peninsula, Mexico, is about 180 km in diameter.",
+     "zh": "墨西哥尤卡坦半岛的希克苏鲁伯撞击坑直径约 180 千米。",
+     "cites": [
+      {
+       "doi": "10.1089/ast.2019.2085",
+       "title": "Earth's Impact Events Through Geologic Time: A List of Recommended Ages for Terrestrial Impact Structures and Deposits",
+       "authors": "Schmieder & Kring",
+       "year": 2020,
+       "locator": "1. Introduction",
+       "quote": "The 180 km-diameter Chicxulub crater on the Yucatán Peninsula in Mexico is a peak-ring basin"
+      }
+     ]
+    },
+    {
+     "id": "age",
+     "en": "Ar–Ar dating of glassy microtektites from the crater gives 66.052 ± 0.031 Ma.",
+     "zh": "与希克苏鲁伯撞击相关的玻璃质微玻璃陨石的 Ar–Ar 测年给出 66.052 ± 0.031 Ma（2σ）。",
+     "cites": [
+      {
+       "doi": "10.1089/ast.2019.2085",
+       "title": "Earth's Impact Events Through Geologic Time: A List of Recommended Ages for Terrestrial Impact Structures and Deposits",
+       "authors": "Schmieder & Kring",
+       "year": 2020,
+       "locator": "2.2.2. Ar–Ar ages",
+       "quote": "Precise Ar–Ar ages have been obtained for a number of impacts on Earth, such as 66.052 ± 0.031 Ma for glassy microtektites from the 180 km-diameter Chicxulub crater"
+      }
+     ]
+    },
+    {
+     "id": "trigger",
+     "en": "Schulte et al. conclude that the Chicxulub impact triggered the mass extinction, based on a globally distributed ejecta layer whose timing matches the onset of the extinctions.",
+     "zh": "Schulte 等根据全球分布的撞击抛射物层与灭绝开始时间一致，认为希克苏鲁伯撞击引发了这次大灭绝。",
+     "cites": [
+      {
+       "doi": "10.1126/science.1177265",
+       "title": "The Chicxulub asteroid impact and mass extinction at the Cretaceous-Paleogene boundary",
+       "authors": "Schulte et al.",
+       "year": 2010,
+       "locator": "Abstract",
+       "quote": "lead us to conclude that the Chicxulub impact triggered the mass extinction."
+      }
+     ]
+    },
+    {
+     "id": "synchrony",
+     "en": "Ar–Ar data place the Cretaceous–Paleogene boundary and its associated mass extinctions within 32,000 years of the Chicxulub impact.",
+     "zh": "Ar–Ar 数据显示白垩纪—古近纪边界及相关大灭绝与希克苏鲁伯撞击的时差在 32,000 年以内。",
+     "cites": [
+      {
+       "doi": "10.1126/science.1230492",
+       "title": "Time scales of critical events around the Cretaceous-Paleogene boundary",
+       "authors": "Renne et al.",
+       "year": 2013,
+       "locator": "Abstract",
+       "quote": "establish synchrony between the Cretaceous-Paleogene boundary and associated mass extinctions with the Chicxulub bolide impact to within 32,000 years."
+      }
+     ]
+    }
+   ],
+   "measures": [
+    {
+     "metric": "diameter",
+     "scope": {
+      "en": "Chicxulub crater diameter, Yucatán Peninsula (Schmieder & Kring 2020 impact list)",
+      "zh": "希克苏鲁伯撞击坑直径，尤卡坦半岛（Schmieder & Kring 2020 撞击构造表）"
+     },
+     "value": 180,
+     "unit": "km",
+     "method": "Reported crater diameter from impact-structure compilation",
+     "factId": "diameter"
+    },
+    {
+     "metric": "phase-gap",
+     "scope": {
+      "en": "K–Pg mass extinction onset vs Chicxulub impact, 40Ar/39Ar synchrony, global marine and terrestrial records",
+      "zh": "K–Pg 大灭绝开始与希克苏鲁伯撞击的时差，40Ar/39Ar 同步性，全球海洋与陆地记录"
+     },
+     "unit": "kyr",
+     "method": "40Ar/39Ar synchrony; upper bound as stated in abstract",
+     "factId": "synchrony",
+     "high": 32
+    }
+   ],
+   "causes": [
+    {
+     "id": "impact-triggered-kpg",
+     "en": "The Chicxulub impact triggered the K–Pg mass extinction.",
+     "zh": "希克苏鲁伯撞击触发了白垩纪—古近纪大灭绝。",
+     "status": "leading",
+     "supports": [
+      {
+       "doi": "10.1126/science.1177265",
+       "title": "The Chicxulub asteroid impact and mass extinction at the Cretaceous-Paleogene boundary",
+       "authors": "Schulte et al.",
+       "year": 2010,
+       "locator": "Abstract",
+       "quote": "lead us to conclude that the Chicxulub impact triggered the mass extinction."
+      }
+     ],
+     "contradicts": []
+    }
+   ],
+   "package": "P7"
+  },
+  {
+   "id": "deccan-traps",
+   "kind": "volcanic",
+   "title": {
+    "en": "Deccan Traps",
+    "zh": "德干玄武岩"
+   },
+   "icsUnit": "age:maastrichtian",
+   "regions": [
+    "India (Deccan Plateau)"
+   ],
+   "time": {
+    "olderMa": 66,
+    "youngerMa": 66,
+    "basis": "editorial-window",
+    "uncertaintyLevel": "unstated"
+   },
+   "facts": [
+    {
+     "id": "kpg-link",
+     "en": "Deccan volcanism is one of two processes implicated in the K–Pg extinction about 66 million years ago, alongside the Chicxulub impact.",
+     "zh": "德干火山活动与希克苏鲁伯撞击并列，被认为与约 6600 万年前的白垩纪—古近纪灭绝有关。",
+     "cites": [
+      {
+       "doi": "10.1126/science.aau2422",
+       "title": "U-Pb constraints on pulsed eruption of the Deccan Traps across the end-Cretaceous mass extinction",
+       "authors": "Schoene et al.",
+       "year": 2019,
+       "locator": "Abstract",
+       "quote": "which, along with the Chicxulub bolide impact, is implicated in the Cretaceous-Paleogene (K-Pg) extinction approximately 66 million years ago."
+      }
+     ]
+    },
+    {
+     "id": "pulses",
+     "en": "Schoene et al. resolve four high-volume eruptive periods from U–Pb zircon geochronology, one of which starts tens of thousands of years before the bolide impact and extinction.",
+     "zh": "Schoene 等基于 U–Pb 锆石测年识别出四个高体积喷发期，其中一期早于撞击和灭绝数万年开始。",
+     "cites": [
+      {
+       "doi": "10.1126/science.aau2422",
+       "title": "U-Pb constraints on pulsed eruption of the Deccan Traps across the end-Cretaceous mass extinction",
+       "authors": "Schoene et al.",
+       "year": 2019,
+       "locator": "Abstract",
+       "quote": "We estimated Deccan eruption rates with uranium-lead (U-Pb) zircon geochronology and resolved four high-volume eruptive periods."
+      },
+      {
+       "doi": "10.1126/science.aau2422",
+       "title": "U-Pb constraints on pulsed eruption of the Deccan Traps across the end-Cretaceous mass extinction",
+       "authors": "Schoene et al.",
+       "year": 2019,
+       "locator": "Abstract",
+       "quote": "one such pulse initiating tens of thousands of years prior to both the bolide impact and extinction."
+      }
+     ]
+    },
+    {
+     "id": "no-three-pulses",
+     "en": "Sprain et al. find that the Deccan did not erupt in three discrete large pulses, and that over 90% of its volume erupted in under 1 million years, about 75% after the K–Pg boundary.",
+     "zh": "Sprain 等认为德干火山并非三次大型脉冲式喷发；超过 90% 的体积在不足 100 万年内喷出，约 75% 发生在白垩纪—古近纪边界之后。",
+     "cites": [
+      {
+       "doi": "10.1126/science.aav1446",
+       "title": "The eruptive tempo of Deccan volcanism in relation to the Cretaceous-Paleogene boundary",
+       "authors": "Sprain et al.",
+       "year": 2019,
+       "locator": "Abstract",
+       "quote": "We also found that the DT did not erupt in three discrete large pulses and that >90% of DT volume erupted in <1 million years, with ~75% emplaced post-KPB."
+      }
+     ]
+    },
+    {
+     "id": "green-list",
+     "en": "Green et al. count the Deccan Traps among the flood basalts that coincide with mass extinctions, at least four of the five Phanerozoic cases.",
+     "zh": "Green 等将德干玄武岩列为与大灭绝同时的大陆洪水玄武岩之一，显生宙五次大灭绝中至少四次与此类喷发同时。",
+     "cites": [
+      {
+       "doi": "10.1073/pnas.2120441119",
+       "title": "Continental flood basalts drive Phanerozoic extinctions",
+       "authors": "Green et al.",
+       "year": 2022,
+       "locator": "Significance",
+       "quote": "Most remarkably, at least four of the five mass extinctions of the Phanerozoic coincide with flood basalt eruptions: the Deccan Traps at the Cretaceous–Paleogene (K-Pg) boundary"
+      }
+     ]
+    },
+    {
+     "id": "co2-lead",
+     "en": "The apparent highest CO2 flux associated with the Deccan Traps began about 300 kyr before the K–Pg extinction.",
+     "zh": "与德干玄武岩相关的表观最高 CO2 通量始于白垩纪—古近纪灭绝之前约 300 kyr。",
+     "cites": [
+      {
+       "doi": "10.1073/pnas.2120441119",
+       "title": "Continental flood basalts drive Phanerozoic extinctions",
+       "authors": "Green et al.",
+       "year": 2022,
+       "locator": "Bulk Eruptive Rate and Extinction Severity",
+       "quote": "flux (and coincident global warming) associated with the Deccan Traps began ~300 kilo annum (ka) prior to the K-Pg extinction"
+      }
+     ]
+    }
+   ],
+   "measures": [],
+   "causes": [
+    {
+     "id": "deccan-contributing",
+     "en": "Deccan volcanism contributed to environmental deterioration at the K–Pg boundary; its climate role is contested.",
+     "zh": "德干火山活动可能促成了白垩纪—古近纪边界的环境恶化，但其气候作用仍有争议。",
+     "status": "contested",
+     "supports": [
+      {
+       "doi": "10.1126/science.aau2422",
+       "title": "U-Pb constraints on pulsed eruption of the Deccan Traps across the end-Cretaceous mass extinction",
+       "authors": "Schoene et al.",
+       "year": 2019,
+       "locator": "Abstract",
+       "quote": "These findings support extinction models that incorporate both catastrophic events as drivers of environmental deterioration associated with the K-Pg extinction and its aftermath."
+      }
+     ],
+     "contradicts": [
+      {
+       "doi": "10.1126/science.aav1446",
+       "title": "The eruptive tempo of Deccan volcanism in relation to the Cretaceous-Paleogene boundary",
+       "authors": "Sprain et al.",
+       "year": 2019,
+       "locator": "Abstract",
+       "quote": "Late Cretaceous records of climate change coincide temporally with the eruption of the smallest DT phases, suggesting that either the release of climate-modifying gases is not directly related to eruptive volume or DT volcanism was not the source of Late Cretaceous climate change."
+      }
+     ]
+    }
+   ],
+   "package": "P7"
+  },
+  {
+   "id": "emeishan-lip",
+   "kind": "volcanic",
+   "title": {
+    "en": "Emeishan large igneous province",
+    "zh": "峨眉山大火成岩省"
+   },
+   "icsUnit": "age:capitanian",
+   "regions": [
+    "SW China (Emeishan LIP, Baima area)"
+   ],
+   "time": {
+    "olderMa": 259.5,
+    "youngerMa": 259.5,
+    "basis": "radiometric",
+    "olderUncertaintyMa": 2.8,
+    "youngerUncertaintyMa": 2.8,
+    "uncertaintyLevel": "unstated",
+    "cite": {
+     "doi": "10.1038/s41467-026-77506-z",
+     "title": "Late Permian core-surface-magnetosphere conditions revealed by single crystal paleointensities from the Emeishan large igneous province",
+     "authors": "Huang et al.",
+     "year": 2026,
+     "locator": "Geochronology",
+     "quote": "Spot analyses of twenty-one zircon grains from the gabbro sample give a weighted mean age of 259.5 ± 2.8 Ma"
+    }
+   },
+   "facts": [
+    {
+     "id": "u-pb-intrusions",
+     "en": "Zircon U–Pb weighted mean ages are 259.5 ± 2.8 Ma for the Baima gabbro and 260.0 ± 1.8 Ma for the granite.",
+     "zh": "Baima 辉长岩的锆石 U–Pb 加权平均年龄为 259.5 ± 2.8 Ma，花岗岩为 260.0 ± 1.8 Ma。",
+     "cites": [
+      {
+       "doi": "10.1038/s41467-026-77506-z",
+       "title": "Late Permian core-surface-magnetosphere conditions revealed by single crystal paleointensities from the Emeishan large igneous province",
+       "authors": "Huang et al.",
+       "year": 2026,
+       "locator": "Geochronology",
+       "quote": "Spot analyses of twenty-one zircon grains from the gabbro sample give a weighted mean age of 259.5 ± 2.8 Ma"
+      },
+      {
+       "doi": "10.1038/s41467-026-77506-z",
+       "title": "Late Permian core-surface-magnetosphere conditions revealed by single crystal paleointensities from the Emeishan large igneous province",
+       "authors": "Huang et al.",
+       "year": 2026,
+       "locator": "Geochronology",
+       "quote": "the forty-four zircon grains from the granite sample give a weighted mean age of 260.0 ± 1.8 Ma"
+      }
+     ]
+    },
+    {
+     "id": "dyke-age",
+     "en": "Huang et al. note that their ages are consistent with weighted mean zircon U–Pb ages of 259.04 ± 0.25 Ma from the Emeishan dyke, syenite and granite in the Baima area, a result they cite from Shellnutt et al. (2012).",
+     "zh": "Huang 等指出，其年龄与 Shellnutt 等（2012）报告的 Baima 地区峨眉山岩脉、正长岩和花岗岩锆石 U–Pb 加权平均年龄 259.04 ± 0.25 Ma 一致。",
+     "cites": [
+      {
+       "doi": "10.1038/s41467-026-77506-z",
+       "title": "Late Permian core-surface-magnetosphere conditions revealed by single crystal paleointensities from the Emeishan large igneous province",
+       "authors": "Huang et al.",
+       "year": 2026,
+       "locator": "Geochronology",
+       "quote": "weighted mean zircon U-Pb ages of 259.04 ± 0.25 Ma from the ELIP dyke, syenite and granite in the Baima area"
+      }
+     ]
+    },
+    {
+     "id": "capitanian-link",
+     "en": "Huang et al. note that the end-Guadalupian and end-Permian extinctions are commonly linked to emplacement of the Emeishan and Siberian large igneous provinces, the Emeishan one at about 260 Ma.",
+     "zh": "Huang 等指出，瓜德鲁普世末和二叠纪末灭绝通常与峨眉山和西伯利亚大火成岩省的侵位有关，其中峨眉山省约在 260 Ma 侵位。",
+     "cites": [
+      {
+       "doi": "10.1038/s41467-026-77506-z",
+       "title": "Late Permian core-surface-magnetosphere conditions revealed by single crystal paleointensities from the Emeishan large igneous province",
+       "authors": "Huang et al.",
+       "year": 2026,
+       "locator": "Abstract",
+       "quote": "commonly linked to emplacement of the ca. 260 million-year-old Emeishan and ca. 252 million-year-old Siberian large igneous provinces"
+      }
+     ]
+    },
+    {
+     "id": "green-capitanian",
+     "en": "Green et al. associate the Emeishan Province with the severe Capitanian–Wuchiapingian extinction in the late Permian.",
+     "zh": "Green 等将峨眉山省与二叠纪晚期严重的卡皮坦期—吴家坪期灭绝联系起来。",
+     "cites": [
+      {
+       "doi": "10.1073/pnas.2120441119",
+       "title": "Continental flood basalts drive Phanerozoic extinctions",
+       "authors": "Green et al.",
+       "year": 2022,
+       "locator": "Bulk Eruptive Rate and Extinction Severity",
+       "quote": "along with the Emeishan Province that is associated with the severe Capitanian–Wuchiapingian extinction in the late Permian"
+      }
+     ]
+    }
+   ],
+   "measures": [],
+   "causes": [
+    {
+     "id": "emeishan-capitanian-link",
+     "en": "Emeishan volcanism is commonly linked to the end-Guadalupian extinction.",
+     "zh": "峨眉山火山活动通常被认为与瓜德鲁普世末灭绝有关。",
+     "status": "contributing",
+     "supports": [
+      {
+       "doi": "10.1038/s41467-026-77506-z",
+       "title": "Late Permian core-surface-magnetosphere conditions revealed by single crystal paleointensities from the Emeishan large igneous province",
+       "authors": "Huang et al.",
+       "year": 2026,
+       "locator": "Abstract",
+       "quote": "commonly linked to emplacement of the ca. 260 million-year-old Emeishan and ca. 252 million-year-old Siberian large igneous provinces"
+      }
+     ],
+     "contradicts": []
+    }
+   ],
+   "package": "P7"
+  },
+  {
+   "id": "manicouagan-impact",
+   "kind": "impact",
+   "title": {
+    "en": "Manicouagan impact structure",
+    "zh": "马尼夸甘撞击构造"
+   },
+   "icsUnit": "age:norian",
+   "regions": [
+    "Québec, Canada"
+   ],
+   "time": {
+    "olderMa": 215.56,
+    "youngerMa": 215.56,
+    "basis": "radiometric",
+    "olderUncertaintyMa": 0.05,
+    "youngerUncertaintyMa": 0.05,
+    "uncertaintyLevel": "unstated",
+    "cite": {
+     "doi": "10.1089/ast.2019.2085",
+     "title": "Earth's Impact Events Through Geologic Time: A List of Recommended Ages for Terrestrial Impact Structures and Deposits",
+     "authors": "Schmieder & Kring",
+     "year": 2020,
+     "locator": "Table 1",
+     "quote": "(ID-TIMS, melt-grown zircon) 215.56 ± 0.05"
+    }
+   },
+   "facts": [
+    {
+     "id": "diameter",
+     "en": "The Manicouagan impact structure in Québec is about 100 km in diameter.",
+     "zh": "加拿大魁北克的马尼夸甘撞击构造直径约 100 千米。",
+     "cites": [
+      {
+       "doi": "10.1089/ast.2019.2085",
+       "title": "Earth's Impact Events Through Geologic Time: A List of Recommended Ages for Terrestrial Impact Structures and Deposits",
+       "authors": "Schmieder & Kring",
+       "year": 2020,
+       "locator": "2.2. Isotopic ages",
+       "quote": "the 100 km-diameter Manicouagan impact structure in Québec, Canada"
+      }
+     ]
+    },
+    {
+     "id": "ejecta-age",
+     "en": "The Schmieder and Kring table attributes Late Triassic (Norian) glauconite spherules in the United Kingdom to the Manicouagan impact and lists the same 215.56 ± 0.05 Ma as for the structure itself (U–Pb on melt-grown zircon).",
+     "zh": "Schmieder 与 Kring 的表中将英国晚三叠世（诺利期）的海绿石球粒归于马尼夸甘撞击，所列年龄与撞击构造本身相同，为 215.56 ± 0.05 Ma（撞击熔岩中生长锆石的 U–Pb 年龄）。",
+     "cites": [
+      {
+       "doi": "10.1089/ast.2019.2085",
+       "title": "Earth's Impact Events Through Geologic Time: A List of Recommended Ages for Terrestrial Impact Structures and Deposits",
+       "authors": "Schmieder & Kring",
+       "year": 2020,
+       "locator": "Table, distal ejecta list, row 24 (Late Triassic glauconite spherules)",
+       "quote": "215.56 ± 0.05"
+      }
+     ]
+    },
+    {
+     "id": "predates",
+     "en": "Green et al. report that Manicouagan was later found to predate the end-Triassic extinction by about 14 million years.",
+     "zh": "Green 等报告，马尼夸甘撞击被发现早于三叠纪末灭绝约 1400 万年。",
+     "cites": [
+      {
+       "doi": "10.1073/pnas.2120441119",
+       "title": "Continental flood basalts drive Phanerozoic extinctions",
+       "authors": "Green et al.",
+       "year": 2022,
+       "locator": "Quantitative Assessment of Temporal Coincidence",
+       "quote": "later found to predate that extinction by about 14 million y (Myr)"
+      }
+     ]
+    },
+    {
+     "id": "no-extinction",
+     "en": "Where Manicouagan ejecta occur in stratigraphic sections, no significant extinction seems to be associated with the event.",
+     "zh": "在地层剖面中找到马尼夸甘喷出物的位置，似乎没有与该事件相关的显著灭绝。",
+     "cites": [
+      {
+       "doi": "10.1073/pnas.2120441119",
+       "title": "Continental flood basalts drive Phanerozoic extinctions",
+       "authors": "Green et al.",
+       "year": 2022,
+       "locator": "Quantitative Assessment of Temporal Coincidence",
+       "quote": "Where Manicouagan ejecta have been directly located in stratigraphic section, no significant extinction seems to be associated with the event"
+      }
+     ]
+    }
+   ],
+   "measures": [
+    {
+     "metric": "diameter",
+     "scope": {
+      "en": "Manicouagan impact structure diameter, Québec (Schmieder & Kring 2020)",
+      "zh": "马尼夸甘撞击构造直径，魁北克（Schmieder & Kring 2020）"
+     },
+     "value": 100,
+     "unit": "km",
+     "method": "Reported structure diameter from impact-structure compilation",
+     "factId": "diameter"
+    }
+   ],
+   "causes": [],
+   "package": "P7"
+  },
+  {
+   "id": "ontong-java-lip",
+   "kind": "volcanic",
+   "title": {
+    "en": "Ontong Java Plateau",
+    "zh": "翁通爪哇海台"
+   },
+   "icsUnit": "age:hauterivian",
+   "regions": [
+    "Western Pacific (Ontong Java Plateau)"
+   ],
+   "time": {
+    "olderMa": 127.2,
+    "youngerMa": 127.2,
+    "basis": "radiometric",
+    "olderUncertaintyMa": 2.2,
+    "youngerUncertaintyMa": 2.2,
+    "uncertaintyLevel": "2sigma",
+    "cite": {
+     "doi": "10.1073/pnas.2202039119",
+     "title": "Volume and rate of volcanic CO2 emissions governed the severity of past environmental crises",
+     "authors": "Jiang et al.",
+     "year": 2022,
+     "locator": "Main text (OAE 1a discussion)",
+     "quote": "believed to have initiated at ∼127.2 ± 2.2 Ma"
+    }
+   },
+   "facts": [
+    {
+     "id": "onset",
+     "en": "The Ontong Java LIP is believed to have initiated at about 127.2 ± 2.2 Ma, a recalculated age.",
+     "zh": "翁通爪哇海台被认为始于约 127.2 ± 2.2 Ma（为重新计算的年龄）。",
+     "cites": [
+      {
+       "doi": "10.1073/pnas.2202039119",
+       "title": "Volume and rate of volcanic CO2 emissions governed the severity of past environmental crises",
+       "authors": "Jiang et al.",
+       "year": 2022,
+       "locator": "Introduction",
+       "quote": "believed to have initiated at ∼127.2 ± 2.2 Ma"
+      }
+     ]
+    },
+    {
+     "id": "age-caveat",
+     "en": "Jiang et al. note that the groundmass 40Ar/39Ar ages of the Ontong Java LIP may be erroneously young because of cryptic hydrothermal alteration.",
+     "zh": "Jiang 等指出，翁通爪哇海台的石基 40Ar/39Ar 年龄可能因隐蔽的热液蚀变而偏年轻。",
+     "cites": [
+      {
+       "doi": "10.1073/pnas.2202039119",
+       "title": "Volume and rate of volcanic CO2 emissions governed the severity of past environmental crises",
+       "authors": "Jiang et al.",
+       "year": 2022,
+       "locator": "Introduction",
+       "quote": "the former being problematic due to the presence of cryptic hydrothermal alteration, which would make the ages erroneously young"
+      }
+     ]
+    },
+    {
+     "id": "oae1a-belief",
+     "en": "The Kerguelen LIP may have contributed to OAE 1a, a global event previously believed to have been caused by the Ontong Java LIP.",
+     "zh": "Kerguelen LIP 可能促成了 OAE 1a，而该全球事件此前被认为由翁通爪哇海台引起。",
+     "cites": [
+      {
+       "doi": "10.1073/pnas.2202039119",
+       "title": "Volume and rate of volcanic CO2 emissions governed the severity of past environmental crises",
+       "authors": "Jiang et al.",
+       "year": 2022,
+       "locator": "Abstract",
+       "quote": "a global event previously believed to have been caused by the Ontong Java LIP"
+      }
+     ]
+    },
+    {
+     "id": "no-causal",
+     "en": "Jiang et al. state that the lack of reliable isotopic ages for the Ontong Java LIP prevents establishing a causal relationship to OAE 1a.",
+     "zh": "Jiang 等指出，翁通爪哇海台缺乏高精度可靠的同位素年龄，因此无法确立其与 OAE 1a 的因果关系。",
+     "cites": [
+      {
+       "doi": "10.1073/pnas.2202039119",
+       "title": "Volume and rate of volcanic CO2 emissions governed the severity of past environmental crises",
+       "authors": "Jiang et al.",
+       "year": 2022,
+       "locator": "Introduction",
+       "quote": "The lack of high-precision and reliable isotopic ages for the Ontong Java LIP prevents establishing a causal relationship to OAE 1a."
+      }
+     ]
+    }
+   ],
+   "measures": [],
+   "causes": [
+    {
+     "id": "ojp-oae1a-trigger",
+     "en": "Ontong Java Plateau degassing triggered OAE 1a; the link is contested.",
+     "zh": "翁通爪哇海台脱气引发了 OAE 1a，这一联系存在争议。",
+     "status": "contested",
+     "supports": [
+      {
+       "doi": "10.1073/pnas.2202039119",
+       "title": "Volume and rate of volcanic CO2 emissions governed the severity of past environmental crises",
+       "authors": "Jiang et al.",
+       "year": 2022,
+       "locator": "Main text (OAE 1a discussion)",
+       "quote": "The supposed synchronicity and volcanic signatures in sedimentary rocks have led many to believe that OAE 1a was caused by CO2 degassing from the Ontong Java LIP, which is believed to have initiated at ∼127.2 ± 2.2 Ma"
+      }
+     ],
+     "contradicts": [
+      {
+       "doi": "10.1073/pnas.2202039119",
+       "title": "Volume and rate of volcanic CO2 emissions governed the severity of past environmental crises",
+       "authors": "Jiang et al.",
+       "year": 2022,
+       "locator": "Introduction",
+       "quote": "The lack of high-precision and reliable isotopic ages for the Ontong Java LIP prevents establishing a causal relationship to OAE 1a."
+      }
+     ]
+    }
+   ],
+   "package": "P7"
+  },
+  {
    "id": "dinosaur-radiation",
    "kind": "radiation",
    "title": {
@@ -5814,6 +6426,30 @@
    "to": "k-pg-extinction",
    "type": "followed",
    "factId": "kpg-age"
+  },
+  {
+   "from": "chicxulub-impact",
+   "to": "k-pg-extinction",
+   "type": "triggered",
+   "factId": "trigger"
+  },
+  {
+   "from": "deccan-traps",
+   "to": "k-pg-extinction",
+   "type": "coincides-with",
+   "factId": "kpg-link"
+  },
+  {
+   "from": "emeishan-lip",
+   "to": "capitanian-extinction",
+   "type": "coincides-with",
+   "factId": "capitanian-link"
+  },
+  {
+   "from": "manicouagan-impact",
+   "to": "end-triassic-extinction",
+   "type": "preceded",
+   "factId": "predates"
   },
   {
    "from": "dinosaur-radiation",
