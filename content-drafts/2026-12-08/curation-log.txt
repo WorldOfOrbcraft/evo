@@ -1,0 +1,36 @@
+editor  sturtian-glaciation facts[1].cites[0] facts[1].en
+editor  sturtian-glaciation facts[3].cites[0] facts[3].en
+editor  sturtian-glaciation causes[0].supports[0] causes[0].en
+editor  sturtian-glaciation causes[1].supports[0] causes[1].en
+editor  shuram-excursion facts[6].cites[0] facts[6].en
+editor  kalkarindji-lip facts[2].cites[0] facts[2].en
+editor  kalkarindji-lip facts[3].cites[0] facts[3].en
+editor  kalkarindji-lip causes[0].supports[0] causes[0].en
+editor  roece-extinction causes[0].supports[0] causes[0].en
+editor  roece-extinction causes[0].contradicts[0] causes[0].contradicts
+drop    roece-extinction causes[0].contradicts[0]: concerns the LIP–extinction link, not the carbon-cycle claim
+editor  botomian-sinsk-extinction facts[0].cites[0] facts[0].en
+editor  spice-trilobite-turnover facts[2].cites[0] facts[2].en
+drop    gobe-radiation measures duration: the ~30 Myr span is the GOBE concept, not a measured duration
+editor  ordovician-meteor-event time.cite time.uncertaintyLevel (both olderUncertaintyMa and youngerUncertaintyMa 0.3)
+drop    relation ordovician-meteor-event -> gobe-radiation: the source argues the two are unrelated
+drop    late-ordovician-mass-extinction measures pulse-count: the ledger already carries the two-pulse count
+editor  kellwasser-extinction facts[0].cites[0] facts[0].en
+drop    carboniferous-rainforest-collapse measures family-loss: family count change is not a loss percentage
+editor  siberian-traps causes[0].supports[0] causes[0].en and causes[0].zh
+drop    siberian-traps causes sib-trigger: LIP-to-extinction link is carried by the relation
+editor  carnian-pluvial-turnover facts[1].cites[0] measures[0].method
+drop    carnian-pluvial-turnover measures genus-loss: the ledger already carries the 33% figure (its scope is corrected in extinction-content.mjs)
+editor  oae1a-selli time.youngerMa time.youngerMa
+editor  oae1a-selli measures[0].scope measures[0].scope
+editor  cenomanian-turonian-oae2 time.olderMa time.olderMa
+editor  karoo-ferrar-lip measures[0].scope measures[0].scope
+editor  karoo-ferrar-lip facts[5].cites[0] facts[5].en / zh and facts[5].cites[0].locator
+drop    karoo-ferrar-lip causes klip-t-oae: LIP-to-OAE link is carried by the relation
+editor  petm causes[1].supports[0] causes[1].en and causes[1].zh (location)
+editor  columbia-river-basalt causes[0].supports[0] causes[0].en and causes[0].zh
+drop    columbia-river-basalt causes crbg-warming-link: the MMCO link is carried by the relation
+editor  middle-miocene-climatic-optimum causes[0].supports[0] causes[0].en and causes[0].zh
+drop    quaternary-megafauna-extinction measures species-loss: the ledger already carries the 81% figure; the 50 kyr window is editorial
+drop    quaternary-megafauna-extinction measures duration: the ledger already carries the 81% figure; the 50 kyr window is editorial
+editor  mammal-radiation-paleogene facts[3].cites[0] facts[3].en and facts[3].zh

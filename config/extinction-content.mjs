@@ -306,3 +306,111 @@ event('quaternary-megafauna-extinction', 'Late Quaternary megafaunal extinctions
   measures: [measure('species-loss', 'Terrestrial mammalian herbivores ≥1,000 kg through 1000 CE', '截至公元 1000 年、体重至少 1,000 公斤的陆地植食哺乳动物', '%', 'megaherbivores', { value: 81 }, 'Taxon inventory summarized in Svenning et al., Table 1')],
   causes: [cause('human-expansion', 'Human expansion and pressure on large animals', '人类扩张与大型动物承受的压力', 'leading', cite('svenning', 'Causes of the late-Quaternary megafauna extinctions'))],
 })
+
+// ---------------------------------------------------------------------------
+// Reviewed 2026-12 additions (config/content/deep-time-events.json): new facts,
+// measures, hypotheses and published datings for ledger events, new extinction
+// events, Earth-system events (radiations, climate, volcanism, impacts, anoxia)
+// and the relations between events.
+import { deepTimeAdditions, deepTimeEntries, deepTimeRelations, entryContent, linkFor, registerSources, reviewedSources, sourceById, timeOf } from './deep-time-content.mjs'
+
+registerSources(extinctionSources)
+
+const placementClaim = (id, subject, links) => ({ id: `claim:event:${id}:placement`, subject, nature: 'editorial', confidence: 'medium', links,
+  statement: localized('The time window locates the event in the atlas. It does not estimate the duration of the event.',
+    '时间窗口用于在图集中定位事件，事件时长由单独的研究量度给出。') })
+const formatMa = value => String(Number(value.toFixed(3)))
+
+/** A published dating from a reviewed entry, kept beside the ledger's placement. */
+function datingFor(entry, subject) {
+  const { time } = entry
+  if (!time?.cite || time.basis === 'editorial-window') return null
+  const span = time.youngerMa !== undefined && time.youngerMa !== time.olderMa ? `${formatMa(time.olderMa)}–${formatMa(time.youngerMa)}` : formatMa(time.olderMa)
+  const author = time.cite.authors ?? 'The cited study'
+  const claim = { id: `claim:event:${entry.id}:dating-${slugOf(time.cite)}`, subject, nature: 'scientific', confidence: 'medium', links: [linkFor(time.cite)],
+    statement: localized(`${author} (${time.cite.year}) date this interval to ${span} Ma.`, `${author}（${time.cite.year}）将这一时段定年为 ${span} Ma。`) }
+  return { claim, dating: { id: `dating-${slugOf(time.cite)}`, label: localized(`${author} ${time.cite.year}`, `${author} ${time.cite.year}`), time: timeOf(time), claims: [claim.id] } }
+}
+const slugOf = cite => `${(cite.authors ?? 'source').split(/[ ,&]/)[0]}-${cite.year}`.toLowerCase().replace(/[^a-z0-9-]+/g, '')
+
+// The Carnian 33% figure is Sepkoski's data as read by Dal Corso et al. (text and
+// Fig. 4); the 2026-12 check corrected the scope and method that named it otherwise.
+for (const measure of extinctionEvents.find(event => event.id === 'carnian-pluvial-turnover').measures) {
+  if (measure.metric === 'genus-loss') {
+    measure.scope = localized('Marine genera (Sepkoski data, Julian–Tuvalian interval, as cited by Dal Corso et al.)', '海洋属（Sepkoski 数据，朱利安—图瓦尔界线时段，Dal Corso 等引用）')
+    measure.method = 'Sepkoski compilation as cited by Dal Corso et al. (2020), text and Fig. 4'
+  }
+}
+
+for (const addition of deepTimeAdditions) {
+  const event = extinctionEvents.find(item => item.id === addition.id)
+  if (!event) throw new Error(`Reviewed addition for unknown ledger event ${addition.id}`)
+  const { claims, measures, recovery, causes } = entryContent(addition, event.ref)
+  const dating = datingFor(addition, event.ref)
+  if (dating) claims.push(dating.claim)
+  // A reviewed fact that restates an existing claim replaces its citation with
+  // the re-read quote and locator instead of adding a second claim.
+  const fresh = claims.filter(claim => {
+    const existing = extinctionClaims.find(item => item.id === claim.id)
+    if (existing) existing.links = claim.links
+    return !existing
+  })
+  extinctionClaims.push(...fresh)
+  event.claims.push(...fresh.map(claim => claim.id))
+  if (measures.length) event.measures = [...(event.measures ?? []), ...measures]
+  if (recovery.length) event.recovery = [...(event.recovery ?? []), ...recovery]
+  if (causes.length) event.causes = [...(event.causes ?? []), ...causes]
+  if (dating) event.datings = [...(event.datings ?? []), dating.dating]
+}
+
+/** Earth-system events (every reviewed kind other than extinction). */
+export const earthEvents = []
+export const earthClaims = []
+export const earthContextUnits = {}
+
+for (const entry of deepTimeEntries) {
+  const ref = makeRef('evo', 'event', entry.id)
+  const { claims, measures, recovery, causes } = entryContent(entry, ref)
+  const time = timeOf(entry.time)
+  if (entry.time.basis === 'editorial-window') claims.push(placementClaim(entry.id, ref, claims[0].links.map(link => ({ ...link, relation: 'contextualizes' }))))
+  else {
+    const dating = datingFor(entry, ref)
+    if (dating) claims.push(dating.claim)
+  }
+  const event = { id: entry.id, ref, kind: entry.kind, title: entry.title, summary: claims[0].statement, time,
+    ...(entry.regions?.length ? { regions: entry.regions } : {}),
+    ...(measures.length ? { measures } : {}), ...(recovery.length ? { recovery } : {}), ...(causes.length ? { causes } : {}),
+    claims: claims.map(claim => claim.id) }
+  if (entry.kind === 'extinction') {
+    extinctionContextUnits[entry.id] = entry.icsUnit
+    extinctionEvents.push(event)
+    extinctionClaims.push(...claims)
+  } else {
+    earthContextUnits[entry.id] = entry.icsUnit
+    earthEvents.push(event)
+    earthClaims.push(...claims)
+  }
+}
+extinctionEvents.sort((a, b) => b.time.older - a.time.older)
+earthEvents.sort((a, b) => b.time.older - a.time.older)
+
+const ledgerIds = new Set(extinctionEvents.map(event => event.id))
+/** Relations live in the pack that holds their evidence claim (the `from` event's). */
+export const extinctionRelations = []
+export const earthRelations = []
+for (const relation of deepTimeRelations) {
+  const item = { id: `relation:${relation.from}:${relation.type}:${relation.to}`, type: relation.type,
+    from: makeRef('evo', 'event', relation.from), to: makeRef('evo', 'event', relation.to),
+    claims: [[relation.factId, 'cause-' + relation.factId].map(local => `claim:event:${relation.from}:${local}`)
+      .find(id => extinctionClaims.some(claim => claim.id === id) || earthClaims.some(claim => claim.id === id)) ?? `claim:event:${relation.from}:${relation.factId}`] }
+  ;(ledgerIds.has(relation.from) ? extinctionRelations : earthRelations).push(item)
+}
+
+const reviewed = reviewedSources()
+const known = new Set(extinctionSources.map(source => source.id))
+const used = sourceIds => new Set([...sourceIds].flatMap(claim => claim.links.map(link => link.sourceId)))
+const ledgerSourceIds = used(extinctionClaims)
+extinctionSources.push(...reviewed.filter(source => ledgerSourceIds.has(source.id) && !known.has(source.id)))
+const earthSourceIds = used(earthClaims)
+export const earthSources = [...earthSourceIds].map(id => extinctionSources.find(source => source.id === id) ?? sourceById(id)).filter(Boolean)
+  .map(({ existing, ...source }) => source)

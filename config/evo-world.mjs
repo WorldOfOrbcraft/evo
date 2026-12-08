@@ -4,12 +4,20 @@ import { icsScale } from './chrono-scale.mjs'
 /** @type {import('@dajiaohuang/orbcraft/content').ContentProfile} */
 const evoProfile = {
   id: 'evo-extinction-ledger',
-  label: { en: 'Evo extinction ledger', zh: 'Evo 灭绝结算' },
+  label: { en: 'Evo extinction ledger and Earth-system events', zh: 'Evo 灭绝结算与地球系统事件' },
   metrics: [
     { id: 'taxon-disappearance', label: { en: 'Taxon disappearance', zh: '类群消失' }, unit: '%' },
     { id: 'pulse-count', label: { en: 'Pulse count', zh: '脉冲数' }, unit: 'count' },
     { id: 'phase-gap', label: { en: 'Phase gap', zh: '阶段间隔' }, unit: 'kyr' },
     { id: 'recovery-time', label: { en: 'Recovery time', zh: '恢复时间' }, unit: 'kyr' },
+    { id: 'volume', label: { en: 'Volume', zh: '体积' }, unit: 'km3' },
+    { id: 'diameter', label: { en: 'Diameter', zh: '直径' }, unit: 'km' },
+  ],
+  relationTypes: [
+    { id: 'coincides-with', label: { en: 'coincides with', zh: '时间上重合' } },
+    { id: 'triggered', label: { en: 'proposed trigger of', zh: '被提出为诱因' }, inverse: { id: 'triggered-by', label: { en: 'proposed to be triggered by', zh: '被提出由其触发' } } },
+    { id: 'followed', label: { en: 'followed', zh: '发生于其后' }, inverse: { id: 'followed-by', label: { en: 'followed by', zh: '其后发生' } } },
+    { id: 'preceded', label: { en: 'preceded', zh: '发生于其前' }, inverse: { id: 'preceded-by', label: { en: 'preceded by', zh: '其前发生' } } },
   ],
   validators: [(pack, registry) => (pack.events ?? []).flatMap(event => {
     const groups = [

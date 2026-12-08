@@ -1,16 +1,22 @@
 import { fromBP, fromMa, indexClaims, indexChronoScale, midpoint } from '@dajiaohuang/orbcraft/content'
 import type { ContentEvent } from '@dajiaohuang/orbcraft/content'
-import { extinctionClaims, extinctionContextUnits, extinctionEvents, extinctionSources } from '../../config/extinction-content.mjs'
+import { earthClaims, earthContextUnits, earthEvents, earthRelations, earthSources, extinctionClaims, extinctionContextUnits, extinctionEvents, extinctionRelations, extinctionSources } from '../../config/extinction-content.mjs'
 import { icsScale } from '../../config/chrono-scale.mjs'
 import { getTimeUnit } from './geology'
 import { buildRouteHash } from '../utils/routing'
 
 export const extinctionCatalogue: readonly ContentEvent[] = extinctionEvents
-export const extinctionEvidence = indexClaims(extinctionClaims, extinctionSources)
+/** Extinctions and the related Earth-system events shown on the same board. */
+export const ledgerCatalogue: readonly ContentEvent[] = [...extinctionEvents, ...earthEvents].sort((a, b) => b.time.older - a.time.older)
+export const earthEventCatalogue: readonly ContentEvent[] = earthEvents
+export const ledgerRelations = [...extinctionRelations, ...earthRelations]
+const sources = [...extinctionSources, ...earthSources.filter(source => !extinctionSources.some(item => item.id === source.id))]
+export const extinctionEvidence = indexClaims([...extinctionClaims, ...earthClaims], sources)
+const contextUnits: Readonly<Record<string, string>> = { ...extinctionContextUnits, ...earthContextUnits }
 export const geologicalChronology = indexChronoScale(icsScale)
 
 export function extinctionTimeUnit(event: ContentEvent) {
-  return getTimeUnit(event.boundary?.unitId ?? extinctionContextUnits[event.id])
+  return getTimeUnit(event.boundary?.unitId ?? contextUnits[event.id])
 }
 
 export function extinctionAnchor(event: ContentEvent): number {
