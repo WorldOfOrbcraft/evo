@@ -4,6 +4,7 @@ import { defineConfig, type ProxyOptions } from 'vite'
 import react from '@vitejs/plugin-react'
 import { VitePWA } from 'vite-plugin-pwa'
 import { applicationDataPlugin } from './scripts/application-data.mjs'
+import { extinctionOutline } from './scripts/extinction-outline.mjs'
 
 import { hostedApplicationData } from './scripts/hosted-application-data.mjs'
 import { APPLICATION_DATA_CACHE_PREFIX, BOOTSTRAP_CACHE, LAZY_ASSETS_CACHE, RUNTIME_CACHE_PREFIX, SHELL_UPDATE_CACHE, VERSIONED_CACHE_PREFIXES } from './src/config/cacheNames.ts'
@@ -63,6 +64,7 @@ export default defineConfig(({ mode, command }) => {
     publicDir: nativeBuild || hosted ? false : 'public',
     plugins: [
       hostedData ? hostedApplicationData(process.cwd()) : applicationDataPlugin(process.cwd()),
+      extinctionOutline(),
       react(),
       VitePWA({
         disable: nativeBuild,
