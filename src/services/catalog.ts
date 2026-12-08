@@ -2,7 +2,6 @@ import { memoLast } from '@dajiaohuang/orbcraft/data/cache'
 import { getTaxonProfile } from './catalogProfiles'
 export { getTaxonProfile, hasPublishedRange, taxonProfiles } from './catalogProfiles'
 import eventsData from '../../data/events.json'
-import { mergeExtinctionEvents } from '../../config/application-catalogue.mjs'
 import storiesData from '../../data/stories.json'
 import referencesData from '../../data/references.json'
 import placesData from '../../data/places.json'
@@ -23,7 +22,9 @@ import type { TreeNode } from '../types/tree'
 import { isPagesPreview, isPreviewEventAllowed, isPreviewStoryAllowed } from '../config/pagesPreview'
 
 const evidenceClaimById = new Map((evidenceClaimsData as EvidenceClaim[]).map((claim) => [claim.id, claim]))
-const allEvolutionEvents = mergeExtinctionEvents(eventsData).map((event) => {
+// events.json already holds the extinction settlements: the API, the snapshot and
+// the local data plugin merge them (config/application-catalogue.mjs mergeExtinctionEvents).
+const allEvolutionEvents = (eventsData as (Omit<EvolutionEvent, 'confidence' | 'referenceIds'>)[]).map((event) => {
   const eventClaims = event.claimIds.flatMap((claimId) => {
     const claim = evidenceClaimById.get(claimId)
     return claim ? [claim] : []
