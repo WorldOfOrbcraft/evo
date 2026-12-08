@@ -1,0 +1,306 @@
+{
+ "measuredAt": "2026-12-08T15:49:00.510Z",
+ "note": "local perf:serve, snapshot data, median of 3 alternating runs",
+ "table": {
+  "events/desktop": {
+   "samples": {
+    "before": 3,
+    "after": 3
+   },
+   "fcp": {
+    "before": 344,
+    "after": 276
+   },
+   "lcp": {
+    "before": 516,
+    "after": 460
+   },
+   "tbt": {
+    "before": 0,
+    "after": 0
+   },
+   "tti": {
+    "before": 380,
+    "after": 276
+   },
+   "transferBytes": {
+    "before": 1761282,
+    "after": 606210
+   },
+   "requests": {
+    "before": 75,
+    "after": 57
+   }
+  },
+  "events/mobile": {
+   "samples": {
+    "before": 3,
+    "after": 3
+   },
+   "fcp": {
+    "before": 1744,
+    "after": 1712
+   },
+   "lcp": {
+    "before": 15360,
+    "after": 2712
+   },
+   "tbt": {
+    "before": 337,
+    "after": 208
+   },
+   "tti": {
+    "before": 18741,
+    "after": 13774
+   },
+   "transferBytes": {
+    "before": 1761282,
+    "after": 606210
+   },
+   "requests": {
+    "before": 75,
+    "after": 57
+   }
+  },
+  "extinctions/desktop": {
+   "samples": {
+    "before": 3,
+    "after": 3
+   },
+   "fcp": {
+    "before": 328,
+    "after": 332
+   },
+   "lcp": {
+    "before": 508,
+    "after": 584
+   },
+   "tbt": {
+    "before": 0,
+    "after": 0
+   },
+   "tti": {
+    "before": 328,
+    "after": 332
+   },
+   "transferBytes": {
+    "before": 557707,
+    "after": 569962
+   },
+   "requests": {
+    "before": 54,
+    "after": 55
+   }
+  },
+  "extinctions/mobile": {
+   "samples": {
+    "before": 3,
+    "after": 3
+   },
+   "fcp": {
+    "before": 1720,
+    "after": 1660
+   },
+   "lcp": {
+    "before": 3036,
+    "after": 2768
+   },
+   "tbt": {
+    "before": 121,
+    "after": 95
+   },
+   "tti": {
+    "before": 13716,
+    "after": 13561
+   },
+   "transferBytes": {
+    "before": 557707,
+    "after": 569962
+   },
+   "requests": {
+    "before": 54,
+    "after": 55
+   }
+  },
+  "home/desktop": {
+   "samples": {
+    "before": 3,
+    "after": 3
+   },
+   "fcp": {
+    "before": 300,
+    "after": 312
+   },
+   "lcp": {
+    "before": 468,
+    "after": 444
+   },
+   "tbt": {
+    "before": 0,
+    "after": 0
+   },
+   "tti": {
+    "before": 300,
+    "after": 312
+   },
+   "transferBytes": {
+    "before": 552113,
+    "after": 506265
+   },
+   "requests": {
+    "before": 59,
+    "after": 59
+   }
+  },
+  "home/mobile": {
+   "samples": {
+    "before": 3,
+    "after": 3
+   },
+   "fcp": {
+    "before": 1704,
+    "after": 1700
+   },
+   "lcp": {
+    "before": 4576,
+    "after": 3736
+   },
+   "tbt": {
+    "before": 247,
+    "after": 282
+   },
+   "tti": {
+    "before": 13876,
+    "after": 12995
+   },
+   "transferBytes": {
+    "before": 547041,
+    "after": 501193
+   },
+   "requests": {
+    "before": 51,
+    "after": 51
+   }
+  },
+  "info/desktop": {
+   "samples": {
+    "before": 3,
+    "after": 3
+   },
+   "fcp": {
+    "before": 324,
+    "after": 328
+   },
+   "lcp": {
+    "before": 556,
+    "after": 444
+   },
+   "tbt": {
+    "before": 1,
+    "after": 0
+   },
+   "tti": {
+    "before": 494,
+    "after": 328
+   },
+   "transferBytes": {
+    "before": 565759,
+    "after": 519574
+   },
+   "requests": {
+    "before": 56,
+    "after": 56
+   }
+  },
+  "info/mobile": {
+   "samples": {
+    "before": 3,
+    "after": 3
+   },
+   "fcp": {
+    "before": 1740,
+    "after": 1716
+   },
+   "lcp": {
+    "before": 2972,
+    "after": 2528
+   },
+   "tbt": {
+    "before": 189,
+    "after": 197
+   },
+   "tti": {
+    "before": 13882,
+    "after": 13265
+   },
+   "transferBytes": {
+    "before": 565759,
+    "after": 519574
+   },
+   "requests": {
+    "before": 56,
+    "after": 56
+   }
+  },
+  "research/desktop": {
+   "samples": {
+    "before": 3,
+    "after": 3
+   },
+   "fcp": {
+    "before": 276,
+    "after": 284
+   },
+   "lcp": {
+    "before": 504,
+    "after": 432
+   },
+   "tbt": {
+    "before": 0,
+    "after": 0
+   },
+   "tti": {
+    "before": 276,
+    "after": 284
+   },
+   "transferBytes": {
+    "before": 1513959,
+    "after": 504986
+   },
+   "requests": {
+    "before": 69,
+    "after": 52
+   }
+  },
+  "research/mobile": {
+   "samples": {
+    "before": 3,
+    "after": 3
+   },
+   "fcp": {
+    "before": 1720,
+    "after": 1688
+   },
+   "lcp": {
+    "before": 13052,
+    "after": 2716
+   },
+   "tbt": {
+    "before": 363,
+    "after": 180
+   },
+   "tti": {
+    "before": 17697,
+    "after": 13787
+   },
+   "transferBytes": {
+    "before": 1513959,
+    "after": 504986
+   },
+   "requests": {
+    "before": 69,
+    "after": 52
+   }
+  }
+ }
+}
