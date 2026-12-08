@@ -1,0 +1,30 @@
+// One command for every repository check: `npm run check`.
+//
+//   typecheck     tsc -b (strict, both projects)
+//   scripts       node --check over server, config and build scripts
+//   content-packs Orbcraft content-pack validation and Evo evidence rules
+//   build         the hosted build (site/evo), content packs and snapshot
+//   perf          performance budgets over the build (scripts/perf/check.mjs)
+//
+//   node scripts/check.mjs [--skip build,perf]
+import { execFileSync } from 'node:child_process'
+
+const skip = new Set((process.argv[process.argv.indexOf('--skip') + 1] ?? '').split(','))
+const steps = [
+  ['typecheck', ['node_modules/typescript/bin/tsc', '-b', '--pretty', 'false']],
+  ['scripts', ['scripts/check-syntax.mjs']],
+  ['content-packs', ['scripts/validate-platform.mjs', 'content-packs']],
+  ['build', ['scripts/build-hosted-app.mjs']],
+  ['perf', ['scripts/perf/check.mjs']],
+]
+for (const [name, args] of steps) {
+  if (process.argv.includes('--skip') && skip.has(name)) { console.log(`skip ${name}`); continue }
+  const started = performance.now()
+  try {
+    execFileSync(process.execPath, args, { stdio: name === 'build' ? ['ignore', 'ignore', 'inherit'] : 'inherit' })
+  } catch {
+    console.error(`check failed at ${name}`)
+    process.exit(1)
+  }
+  console.log(`ok   ${name} (${((performance.now() - started) / 1000).toFixed(1)} s)`)
+}

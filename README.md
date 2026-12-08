@@ -14,15 +14,25 @@ Evo Atlas 是双语深时探索应用。以全屏古地图和物种树为入口�
 
 ## 开发与验证
 
-使用 Node.js 22（见 `.nvmrc`）：
+使用 Node.js 22（见 `.nvmrc`）。锁文件冻结安装：
 
 ~~~powershell
 rtk npm ci
 rtk npm run dev
-rtk npm run typecheck
+rtk npm run check
 ~~~
 
-应用完整构建使用 `rtk npm run build`；它仍依赖当前冻结科学输入，不等于发布本地 Turso 草稿。修改应用、来源导入或原生工程时，按[贡献说明](CONTRIBUTING.md)运行对应检查。
+`npm run check` 一次跑完全部检查：严格类型检查、部署脚本语法、内容包校验、托管构建和性能预算。单项可用 `node scripts/check.mjs --skip build,perf` 跳过。同一提交重复构建得到逐字节相同的 `site/evo`（构建时间取提交时间，或 `SOURCE_DATE_EPOCH` / `BUILD_TIMESTAMP`）。
+
+| 前缀 | 用途 | 例子 |
+| --- | --- | --- |
+| `check`、`typecheck` | 仓库检查 | `check`、`check:scripts` |
+| `build:*` | 构建网站 | `build:app`（托管应用，输出 `site/evo`）、`build:data` |
+| `perf:*` | 性能测量与预算，见[性能说明](docs/performance.md) | `perf:check`、`perf:bundle`、`perf:pages`、`perf:data`、`perf:serve` |
+| `data:*` | 数据构建、校验与快照核对（多数需要本地 `data/`） | `data:content-packs:validate`、`data:snapshot:verify` |
+| `mobile:*` | 原生工程 | `mobile:build`、`mobile:sync` |
+
+应用完整构建使用 `rtk npm run build`；它仍依赖当前冻结科学输入，不等于发布本地 Turso 草稿。修改应用、来源导入或原生工程时，按[贡献说明](CONTRIBUTING.md)运行对应检查。灭绝结算与地球系统事件的内容、审核流程和缺口见[灭绝结算说明](docs/extinction-ledger.md)。
 
 ## 维护入口
 

@@ -9,4 +9,4 @@ Read [AGENTS.md](AGENTS.md) and [current project scope](docs/project-scope.md) f
 - Keep source imports, queries and reconstruction work separate from website publication. Do not upload databases, credentials, local workspaces, caches or archives into application artifacts.
 - Preserve unrelated changes. Stage exact requested files, inspect the staged diff and run checks appropriate to the change.
 
-Commands: `rtk npm run typecheck` and `rtk npm run build`. See [contributing](CONTRIBUTING.md) for data and publication boundaries.
+Commands: `rtk npm run check` (typecheck, script syntax, content packs, hosted build and performance budgets) and `rtk npm run build`. See [contributing](CONTRIBUTING.md) for data and publication boundaries.

@@ -20,7 +20,10 @@ for (const file of ['cache-lifecycle.js', 'favicon.svg', 'social-card.svg']) {
   await copyFile('public/' + file, output + '/' + file)
 }
 const commit = process.env.VERCEL_GIT_COMMIT_SHA || process.env.DEPLOYMENT_COMMIT_SHA || execFileSync('git', ['rev-parse', 'HEAD'], { encoding: 'utf8' }).trim()
-await writeFile(output + '/release.json', JSON.stringify({ appVersion: metadata.version, datasetVersion: release.datasetVersion, deploymentCommitSha: commit, builtAt: new Date().toISOString() }))
+// The build time is the commit time (or SOURCE_DATE_EPOCH) so a rebuild of one commit is byte-identical.
+const commitTime = () => { try { return execFileSync('git', ['show', '-s', '--format=%cI', commit], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim() } catch { return null } }
+const builtAt = process.env.BUILD_TIMESTAMP || (process.env.SOURCE_DATE_EPOCH ? new Date(Number(process.env.SOURCE_DATE_EPOCH) * 1000).toISOString() : null) || commitTime()
+await writeFile(output + '/release.json', JSON.stringify({ appVersion: metadata.version, datasetVersion: release.datasetVersion, deploymentCommitSha: commit, builtAt, workflowRunId: null }))
 const contentPacks = await writeEvoContentPacks(output + '/packs')
 const snapshot = await writeApplicationDataSnapshot({ output: output + '/application-data-snapshot', release })
 await writeFile(output + '/deployment.json', JSON.stringify({ sourceCommit: commit, datasetVersion: release.datasetVersion, edition: 'full-web', dataRelease: release, contentPacks,
