@@ -1,7 +1,10 @@
+import { createHash } from 'node:crypto'
+import { gunzipSync, gzipSync } from 'node:zlib'
 import { neon } from '@neondatabase/serverless'
 import { lazyOnce } from '@dajiaohuang/orbcraft/data/concurrency'
-import { HttpError, IMMUTABLE_RELEASE, MUTABLE_CONTENT, NO_STORE, parseOffsetPage, readOnlyHandler, sendCached, sendJson } from '@dajiaohuang/orbcraft/server'
+import { HttpError, NO_STORE, cacheControl, parseOffsetPage, readOnlyHandler, sendCached, sendJson } from '@dajiaohuang/orbcraft/server'
 import { catalogueDocumentPaths, isCatalogueManifest, projectCatalogueDocument } from '../scripts/catalogue-documents.mjs'
+import { derivedDocuments } from '../scripts/document-projections.mjs'
 
 // Read-only backend of the hosted site. Neon Postgres holds the catalogue taxonomy
 // (evo_v2.taxon_usage, protocol v1) and the application-data documents
@@ -11,6 +14,18 @@ const DATASET_VERSION = `catalogue-${RELEASE_ALIAS}`
 const PAGE = { default: 200, max: 500 }
 const RECORD_FIELDS = ['id', 'parentId', 'scientificName', 'authorship', 'rank', 'status', 'sourceDatasetId', 'childCount']
 const SEARCH_COUNT_CAP = 10000
+// The catalogue release is immutable and the documents change only with a
+// loader run, which is followed by a deployment (and a fresh CDN cache). The CDN
+// keeps a day, refreshes in the background for a week and keeps answering from
+// its copy for a week while the database is unavailable.
+const RELEASE_CACHE = cacheControl({ public: true, maxAge: 300, sMaxAge: 86400, staleWhileRevalidate: 604800, staleIfError: 604800 })
+const DOCUMENT_CACHE = RELEASE_CACHE
+// A snapshot answer stands in for a failed database read: cache it briefly so
+// the next request tries the database again.
+const FALLBACK_CACHE = cacheControl({ public: true, maxAge: 60, sMaxAge: 60 })
+// A warm instance reuses document rows for ten minutes.
+const ROW_TTL_MS = 10 * 60 * 1000
+const rowCache = new Map()
 const envelope = { schemaVersion: 1, apiVersion: 'v1', protocolVersion: 'v1', datasetVersion: DATASET_VERSION }
 
 let client = null
@@ -90,28 +105,78 @@ async function searchNames(sql, query) {
     ...next }
 }
 
-// Frozen Neon documents pass through as gzip. The deployment owns the current
+// Neon documents pass through as gzip. The deployment owns the current
 // chronology and extinction projections, which accompany the matching site build.
 async function sendDocument(request, response, path) {
   if (path.length > 200 || !/^[A-Za-z0-9._-]+(\/[A-Za-z0-9._-]+)*\.json$/.test(path) || path.includes('..')) throw failure(400, 'Invalid document path')
   if (path === 'time-scale.json') {
     const { sha256, body } = projectCatalogueDocument(path)
-    sendCached(request, response, { etag: sha256, body, gzip: true, cacheControl: MUTABLE_CONTENT })
+    sendCached(request, response, { etag: sha256, body, gzip: true, cacheControl: DOCUMENT_CACHE })
     return
   }
-  const sql = database()
-  const eventPath = isCatalogueManifest(path) ? 'events.json' : path
-  const rows = await sql`SELECT path, sha256, encode(body_gzip, 'base64') AS body
-    FROM evo_site.application_document WHERE path IN (${path}, ${eventPath})`
-  const row = rows.find(entry => entry.path === path)
+  const derived = derivedDocuments.get(path)
+  const stored = derived?.source ?? path
+  const eventPath = isCatalogueManifest(path) ? 'events.json' : stored
+  let rows
+  try {
+    rows = await documentRows([...new Set([stored, eventPath])])
+  } catch (error) {
+    if (!await sendSnapshot(request, response, path)) throw error
+    return
+  }
+  const row = rows.get(stored)
   if (!row) throw failure(404, `Application document ${path} was not found`)
-  const eventRow = rows.find(entry => entry.path === eventPath)
+  const eventRow = rows.get(eventPath)
   if (!eventRow) throw failure(503, 'The application event catalogue is unavailable')
-  const { sha256, body } = catalogueDocumentPaths.has(path)
-    ? projectCatalogueDocument(path, row, eventRow)
+  const { sha256, body } = derived ? projectDerived(path, derived, row)
+    : catalogueDocumentPaths.has(path) ? projectCatalogueDocument(path, row, eventRow)
     : { sha256: row.sha256, body: Buffer.from(row.body, 'base64') }
-  // Content changes with a database write, so the CDN keeps a copy only briefly.
-  sendCached(request, response, { etag: sha256, body, gzip: true, cacheControl: MUTABLE_CONTENT })
+  sendCached(request, response, { etag: sha256, body, gzip: true, cacheControl: DOCUMENT_CACHE })
+}
+
+// A derived document is projected once per stored revision and warm instance.
+const derivedCache = new Map()
+function projectDerived(path, derived, row) {
+  const cached = derivedCache.get(path)
+  if (cached?.source === row.sha256) return cached.document
+  const json = JSON.stringify(derived.project(JSON.parse(gunzipSync(Buffer.from(row.body, 'base64')))))
+  const document = { sha256: createHash('sha256').update(json).digest('hex'), body: gzipSync(json) }
+  derivedCache.set(path, { source: row.sha256, document })
+  return document
+}
+
+async function documentRows(paths) {
+  const now = Date.now(), rows = new Map(), missing = []
+  for (const path of paths) {
+    const cached = rowCache.get(path)
+    if (cached && now - cached.at < ROW_TTL_MS) rows.set(path, cached.row)
+    else missing.push(path)
+  }
+  if (missing.length) {
+    const sql = database()
+    for (const row of await sql`SELECT path, sha256, encode(body_gzip, 'base64') AS body
+      FROM evo_site.application_document WHERE path = ANY(${missing})`) {
+      rows.set(row.path, row)
+      rowCache.set(row.path, { at: now, row })
+    }
+  }
+  return rows
+}
+
+// The build writes the same projected documents to /evo/application-data-snapshot/.
+async function sendSnapshot(request, response, path) {
+  const host = request.headers['x-forwarded-host'] ?? request.headers.host
+  if (!host) return false
+  try {
+    const snapshot = await fetch(`https://${host}/evo/application-data-snapshot/${path}`, { signal: AbortSignal.timeout(8000) })
+    if (!snapshot.ok) return false
+    const body = Buffer.from(await snapshot.arrayBuffer())
+    response.setHeader('X-Evo-Source', 'snapshot')
+    sendCached(request, response, { etag: createHash('sha256').update(body).digest('hex'), body, cacheControl: FALLBACK_CACHE })
+    return true
+  } catch {
+    return false
+  }
 }
 
 // Methods other than GET and HEAD get 405; errors without an HTTP status get a generic 500.
@@ -128,5 +193,5 @@ export default readOnlyHandler(async ({ url, request, response }) => {
   else if (route[0] === 'search' && route[1] === 'names' && route.length === 2) body = await searchNames(sql, url.searchParams)
   else throw failure(404, 'Endpoint not found')
   // One immutable catalogue release: the CDN may answer repeat reads.
-  sendJson(response, 200, body, route[0] === 'health' ? NO_STORE : IMMUTABLE_RELEASE)
+  sendJson(response, 200, body, route[0] === 'health' ? NO_STORE : RELEASE_CACHE)
 }, { internalErrorMessage: 'Evo backend failed to read the catalogue' })

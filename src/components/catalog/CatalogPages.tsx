@@ -12,6 +12,7 @@ import {
   hasPublishedRange,
   taxonProfiles,
 } from '../../services/catalog'
+import '../../services/taxonProfileDetails'
 import { evidenceClaims, getClaimsForSubject } from '../../services/evidence'
 import { getEntityPublication } from '../../services/publication'
 import { loadMediaForEntity, runtimeDataUrl } from '../../data-client/staticDataClient'

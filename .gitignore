@@ -41,3 +41,7 @@ data/node-map/pbdb-exact-*/
 **/__pycache__/
 *.pyc
 ui-deploy-staging-*/
+
+# Build caches and perf scratch output
+.cache/
+docs/perf/*.tmp.json

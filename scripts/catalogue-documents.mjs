@@ -17,7 +17,8 @@ export function projectCatalogueDocument(path, source, eventSource) {
   const key = source.sha256 + (isCatalogueManifest(path) ? ':' + eventSource.sha256 : '')
   const cached = documents.get(path)
   if (cached?.key === key) return cached.document
-  const read = row => JSON.parse(gunzipSync(Buffer.from(row.body, 'base64')))
+  // A Neon row carries base64 gzip; a static snapshot source carries the parsed value.
+  const read = row => row.value ?? JSON.parse(gunzipSync(Buffer.from(row.body, 'base64')))
   let value = read(source)
   if (isCatalogueManifest(path)) {
     const events = projectCatalogueDocument('events.json', eventSource)
