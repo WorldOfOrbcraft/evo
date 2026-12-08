@@ -23,6 +23,7 @@ import type {
 } from '../types/catalog'
 import type { TreeNode } from '../types/tree'
 import { periods, timeScaleUnits } from './geology'
+import { earthEventCatalogue } from './extinctions'
 import { isPagesPreview, isPreviewEventAllowed, isPreviewStoryAllowed } from '../config/pagesPreview'
 
 const evidenceClaimById = new Map((evidenceClaimsData as EvidenceClaim[]).map((claim) => [claim.id, claim]))
@@ -196,6 +197,25 @@ export function searchCatalog(rawQuery: string, limit = 16): SearchResult[] {
       subtitleZh: `${event.startAge}–${event.endAge} Ma`,
       keywords,
       route: `#/events?id=${event.id}`,
+      score: resultScore + 2,
+    })
+  }
+
+  // Reviewed Earth-system events (radiations, climate, volcanism, impacts,
+  // anoxia) open on the extinction ledger, where their evidence is listed.
+  if (!isPagesPreview) for (const event of earthEventCatalogue) {
+    const keywords = `${event.title.en} ${event.title.zh} ${event.kind} ${event.regions?.join(' ') ?? ''}`
+    const resultScore = score(searchable(keywords), query)
+    const span = `${Number((event.time.older / 1e6).toFixed(2))}–${Number((event.time.younger / 1e6).toFixed(2))} Ma`
+    if (resultScore > 0) candidates.push({
+      id: event.id,
+      kind: 'event',
+      title: event.title.en,
+      titleZh: event.title.zh,
+      subtitle: `${event.kind} · ${span}`,
+      subtitleZh: `地球系统事件 · ${span}`,
+      keywords,
+      route: `#/extinctions?id=${event.id}`,
       score: resultScore + 2,
     })
   }

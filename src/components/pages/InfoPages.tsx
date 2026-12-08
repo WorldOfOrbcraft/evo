@@ -10,6 +10,7 @@ import type { AppRoute } from '../../utils/routing'
 import { useI18n } from '../../i18n'
 import { ItisSourceBrowser } from './ItisSourceBrowser'
 import { DatasetVersionComparison } from '../workbench/DatasetVersionComparison'
+import { DeploymentDownloads } from './DeploymentDownloads'
 import './InfoPages.css'
 
 interface PageProps {
@@ -129,6 +130,11 @@ export function DataPage({ onNavigate }: PageProps) {
         <p>{t('App {appVersion} · schema {schemaVersion} · deployment commit {commitSha}', { appVersion: release.appVersion, schemaVersion: manifest.schemaVersion, commitSha: release.deploymentCommitSha })}</p>
         <button className="button button--primary" onClick={() => onNavigate('explore')}>{t('Explore the records')}</button>
       </header>
+
+      <section className="info-section" id="downloads" aria-labelledby="downloads-heading">
+        <h2 id="downloads-heading">{language === 'zh' ? '数据下载' : 'Data downloads'}</h2>
+        <DeploymentDownloads language={language === 'zh' ? 'zh' : 'en'} />
+      </section>
 
       <section className="info-grid info-grid--metrics">
         {Object.entries(manifest.records).map(([key, value]) => (
