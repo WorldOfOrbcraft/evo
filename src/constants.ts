@@ -17,4 +17,7 @@ export const CACHE_TTL = {
 
 export const EARTH_HISTORY_TOTAL_MA = timeScaleData.earthAgeMa;
 export const PHANEROZOIC_TOTAL_MA = timeScaleData.units.find((unit) => unit.oid === 'eon:phanerozoic')?.eag ?? 538.8;
-import timeScaleData from '../data/time-scale.json'
+// The deployment's ICS chart, which the first screen's geology chunk already holds
+// and from which the API projects time-scale.json; reading it here keeps that
+// 12.7 kB document out of the first screen.
+import timeScaleData from '../config/ics-time-scale.json'
