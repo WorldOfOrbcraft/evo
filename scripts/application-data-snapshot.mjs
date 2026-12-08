@@ -9,8 +9,14 @@
 // version, so repeat builds do not download them again. The catalogue
 // documents (events, manifest, time scale) get the same projection the API
 // applies, so both paths serve identical JSON.
+//
+// Every document also gets <path>.br, Brotli at quality 11, which the API sends
+// as it is to clients that accept Brotli when it answers from the snapshot: the
+// CDN's own compression is much weaker (navigation/atlas-ontology.json 56.0 kB on
+// the wire instead of 34.6). Compressed bytes are cached under .cache/ by SHA-256.
 import { createHash } from 'node:crypto'
 import { mkdir, readFile, writeFile } from 'node:fs/promises'
+import { brotliCompressSync, constants } from 'node:zlib'
 import { dirname, join } from 'node:path'
 import { applicationDataPaths, storedApplicationDataPaths } from './application-data-paths.mjs'
 import { derivedDocuments } from './document-projections.mjs'
@@ -27,6 +33,15 @@ async function cachedSource(release, path, cacheRoot) {
   await mkdir(dirname(file), { recursive: true })
   await writeFile(file, bytes)
   return bytes
+}
+
+async function brotli(body, digest, cacheRoot) {
+  const file = join(cacheRoot, 'brotli-q11', digest + '.br')
+  try { return await readFile(file) } catch {}
+  const compressed = brotliCompressSync(body, { params: { [constants.BROTLI_PARAM_QUALITY]: 11, [constants.BROTLI_PARAM_SIZE_HINT]: body.byteLength } })
+  await mkdir(dirname(file), { recursive: true })
+  await writeFile(file, compressed)
+  return compressed
 }
 
 export async function writeApplicationDataSnapshot({ root = process.cwd(), output, release, cacheRoot = join(root, '.cache/application-data') }) {
@@ -56,6 +71,7 @@ export async function writeApplicationDataSnapshot({ root = process.cwd(), outpu
     const target = join(output, path)
     await mkdir(dirname(target), { recursive: true })
     await writeFile(target, body)
+    await writeFile(target + '.br', await brotli(body, digest, cacheRoot))
     documents[path] = { sha256: digest, bytes: body.byteLength }
     bytesWritten += body.byteLength
   }
