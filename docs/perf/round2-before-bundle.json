@@ -1,0 +1,1137 @@
+{
+ "directory": "C:/Windows/TEMP/claude/c3ba9fca7e682202/add73c72-e7ec-4db4-8dc1-33212411b8df/scratchpad/before/site/evo",
+ "totals": {
+  "files": 1586,
+  "raw": 200492044,
+  "gzip": 110237191,
+  "brotli": 104336425
+ },
+ "javascript": {
+  "files": 90,
+  "raw": 3567628,
+  "gzip": 1075701,
+  "brotli": 791394
+ },
+ "css": {
+  "files": 16,
+  "raw": 167122,
+  "gzip": 35566,
+  "brotli": 30570
+ },
+ "packs": {
+  "files": 3,
+  "raw": 542441,
+  "gzip": 115528,
+  "brotli": 78239
+ },
+ "firstScreen": {
+  "requests": 18,
+  "raw": 508019,
+  "gzip": 132607,
+  "brotli": 114283,
+  "files": [
+   "index.html",
+   "assets/index-CUedBg3F.js",
+   "assets/rolldown-runtime-Dl_DZoUm.js",
+   "assets/vendor~index~WorkbenchPages~0evo-hosted-data_text_manifest.json~GlobalSearch~InformationPag~444uqpp2-DN2cMlqh.js",
+   "assets/vendor~index~web~web~web~WorkbenchPages~GlobalSearch~PortalPages~InfoPages~ExplorerWorkspac~ehm7fr6t-BwMlHGFY.js",
+   "assets/vendor~index~SpeciesDetail~EvoTree-Bf8-NYwl.js",
+   "assets/vendor~index~WorkbenchPages~GlobalSearch~PortalPages~ExplorerWorkspace~PaleoMap~DiversityVi~o0p2l51l-DNP6Q031.js",
+   "assets/_evo-hosted-data_loader-Bgn9JfS4.js",
+   "assets/geology-cjIDGJLL.js",
+   "assets/staticDataClient-DrcyMjUk.js",
+   "assets/store-szCPLO4v.js",
+   "assets/ErrorBoundary-DM4agrpr.js",
+   "assets/i18n~index~WorkbenchPages~GlobalSearch~InformationPage~PortalPages~InfoPages~ExtinctionLedg~n16tn6gj-DJEUROJy.js",
+   "assets/pagesPreview-BN9elqKu.js",
+   "assets/routing-HlGgi12a.js",
+   "assets/wikipediaReading-N4iNAm2H.js",
+   "assets/backendClient-DILlBjS0.js",
+   "assets/index-uVXh4D2k.css"
+  ]
+ },
+ "largest": [
+  {
+   "path": "application-data-snapshot/manifest.json",
+   "raw": 7118912,
+   "gzip": 2051454,
+   "brotli": 1789958
+  },
+  {
+   "path": "application-data-snapshot/registry/taxon-profiles~details.json",
+   "raw": 6449280,
+   "gzip": 946383,
+   "brotli": 433064
+  },
+  {
+   "path": "application-data-snapshot/references.json",
+   "raw": 5871248,
+   "gzip": 585167,
+   "brotli": 438348
+  },
+  {
+   "path": "application-data-snapshot/registry/entities/entities.json",
+   "raw": 2274581,
+   "gzip": 207520,
+   "brotli": 124745
+  },
+  {
+   "path": "application-data-snapshot/registry/taxon-profiles~core.json",
+   "raw": 1549712,
+   "gzip": 216138,
+   "brotli": 148341
+  },
+  {
+   "path": "application-data-snapshot/indexes/entity-occurrence-index.json",
+   "raw": 1456235,
+   "gzip": 132129,
+   "brotli": 33796
+  },
+  {
+   "path": "application-data-snapshot/evidence/claims.json",
+   "raw": 1406125,
+   "gzip": 241446,
+   "brotli": 172782
+  },
+  {
+   "path": "assets/sql.worker-CZAtLllR.js",
+   "raw": 1405838,
+   "gzip": 324079,
+   "brotli": 164730
+  },
+  {
+   "path": "wikipedia-reading/atlas/mammalia/zh/index.html",
+   "raw": 1090392,
+   "gzip": 238556,
+   "brotli": 141446
+  },
+  {
+   "path": "application-data-snapshot/navigation/atlas-ontology.json",
+   "raw": 1033729,
+   "gzip": 47334,
+   "brotli": 34583
+  },
+  {
+   "path": "wikipedia-reading/atlas/homo_sapiens/zh/index.html",
+   "raw": 796257,
+   "gzip": 189109,
+   "brotli": 129020
+  },
+  {
+   "path": "application-data-snapshot/events.json",
+   "raw": 637809,
+   "gzip": 181981,
+   "brotli": 139463
+  },
+  {
+   "path": "wikipedia-reading/atlas/dinosauria/en/index.html",
+   "raw": 614858,
+   "gzip": 122978,
+   "brotli": 92721
+  },
+  {
+   "path": "application-data-snapshot/evidence/claim-statements.zh.json",
+   "raw": 574191,
+   "gzip": 207107,
+   "brotli": 152491
+  },
+  {
+   "path": "wikipedia-reading/atlas/homo_sapiens/en/index.html",
+   "raw": 566688,
+   "gzip": 116119,
+   "brotli": 88059
+  },
+  {
+   "path": "wikipedia-reading/atlas/neornithes/en/index.html",
+   "raw": 517386,
+   "gzip": 109729,
+   "brotli": 85483
+  },
+  {
+   "path": "wikipedia-reading/atlas/mammalia/en/index.html",
+   "raw": 514585,
+   "gzip": 105620,
+   "brotli": 81681
+  },
+  {
+   "path": "wikipedia-reading/atlas/neornithes/zh/index.html",
+   "raw": 490365,
+   "gzip": 118331,
+   "brotli": 91492
+  },
+  {
+   "path": "wikipedia-reading/atlas/dinosauria/zh/index.html",
+   "raw": 474150,
+   "gzip": 101405,
+   "brotli": 77817
+  },
+  {
+   "path": "wikipedia-reading/atlas/carcharocles/en/index.html",
+   "raw": 446354,
+   "gzip": 79194,
+   "brotli": 60914
+  }
+ ],
+ "entries": [
+  {
+   "path": "assets/vendor~index~SpeciesDetail~EvoTree-Bf8-NYwl.js",
+   "raw": 182451,
+   "gzip": 56835,
+   "brotli": 49247
+  },
+  {
+   "path": "assets/index-uVXh4D2k.css",
+   "raw": 39426,
+   "gzip": 7744,
+   "brotli": 6895
+  },
+  {
+   "path": "assets/vendor~index~WorkbenchPages~GlobalSearch~PortalPages~ExplorerWorkspace~PaleoMap~DiversityVi~o0p2l51l-DNP6Q031.js",
+   "raw": 28861,
+   "gzip": 11106,
+   "brotli": 10059
+  },
+  {
+   "path": "assets/CatalogPages-DUn9K883.css",
+   "raw": 28065,
+   "gzip": 4913,
+   "brotli": 4293
+  },
+  {
+   "path": "assets/vendor~index~WorkbenchPages~0evo-hosted-data_text_manifest.json~GlobalSearch~InformationPag~444uqpp2-DN2cMlqh.js",
+   "raw": 25314,
+   "gzip": 8912,
+   "brotli": 8018
+  },
+  {
+   "path": "assets/index-CUedBg3F.js",
+   "raw": 24314,
+   "gzip": 8676,
+   "brotli": 7465
+  },
+  {
+   "path": "assets/vendor~index~web~web~web~WorkbenchPages~GlobalSearch~PortalPages~InfoPages~ExplorerWorkspac~ehm7fr6t-BwMlHGFY.js",
+   "raw": 23119,
+   "gzip": 8087,
+   "brotli": 7319
+  },
+  {
+   "path": "assets/WorkbenchPages-DbglYM-T.css",
+   "raw": 22515,
+   "gzip": 4093,
+   "brotli": 3579
+  },
+  {
+   "path": "assets/ExplorerWorkspace-AxyAH7uN.css",
+   "raw": 17870,
+   "gzip": 3655,
+   "brotli": 3153
+  },
+  {
+   "path": "assets/EvoTree-BF-r8-zj.css",
+   "raw": 11944,
+   "gzip": 2562,
+   "brotli": 2205
+  },
+  {
+   "path": "assets/InfoPages-B-CJLoJZ.css",
+   "raw": 11292,
+   "gzip": 2430,
+   "brotli": 2067
+  },
+  {
+   "path": "assets/PortalPages-D_d8q92S.css",
+   "raw": 7815,
+   "gzip": 1658,
+   "brotli": 1405
+  },
+  {
+   "path": "assets/ExtinctionLedgerPage-BiqutV89.css",
+   "raw": 5292,
+   "gzip": 1362,
+   "brotli": 1130
+  },
+  {
+   "path": "assets/GlobalSearch-BNjfoCgZ.css",
+   "raw": 5097,
+   "gzip": 1417,
+   "brotli": 1180
+  },
+  {
+   "path": "assets/PaleoMap-DG576m8K.css",
+   "raw": 4661,
+   "gzip": 1463,
+   "brotli": 1213
+  },
+  {
+   "path": "assets/DiversityView-CggOgnkA.css",
+   "raw": 3641,
+   "gzip": 1112,
+   "brotli": 955
+  },
+  {
+   "path": "assets/ReadingPages-CkK9TQN8.css",
+   "raw": 3265,
+   "gzip": 925,
+   "brotli": 740
+  },
+  {
+   "path": "assets/WikipediaWindow-Bi4DAO30.css",
+   "raw": 2153,
+   "gzip": 783,
+   "brotli": 645
+  },
+  {
+   "path": "assets/LocalTreePanel-BolcZd3T.css",
+   "raw": 1898,
+   "gzip": 653,
+   "brotli": 510
+  },
+  {
+   "path": "assets/NodeReadingSections-Da6xL0cv.css",
+   "raw": 1701,
+   "gzip": 535,
+   "brotli": 419
+  },
+  {
+   "path": "assets/DeploymentDownloads-6BPUA0lA.css",
+   "raw": 487,
+   "gzip": 261,
+   "brotli": 181
+  }
+ ],
+ "allFiles": 1586,
+ "entryChunks": [
+  {
+   "entry": "src/components/workbench/WorkbenchPages.tsx",
+   "chunks": 14,
+   "gzip": 105229,
+   "files": [
+    "assets/WorkbenchPages-IiyY2XAW.js",
+    "assets/catalog-Cagv-kUC.js",
+    "assets/atlas-ontology.json-DZYIy1xP.js",
+    "assets/application-catalogue-D_KGEdEJ.js",
+    "assets/extinctions-mgTm8N8U.js",
+    "assets/vendor~WorkbenchPages~PortalPages~ExtinctionLedgerPage~ExplorerWorkspace~CatalogPages~catalog-BEP6UtPz.js",
+    "assets/claims.json-BNJmR2qo.js",
+    "assets/hypothesis.json-D0IkcI7i.js",
+    "assets/vendor~WorkbenchPages-D4LCHtnt.js",
+    "assets/_evo-hosted-data_json_manifest-summary.json-BUMyrd0-.js",
+    "assets/spatial-D4LyGU4J.js",
+    "assets/release-SPzGfKpR.js",
+    "assets/profileText-BfS_RgVl.js",
+    "assets/ReaderInlineText-MvL8wTjt.js"
+   ],
+   "documents": [
+    "events.json",
+    "evidence/claims.json",
+    "manifest-summary.json",
+    "media.json",
+    "navigation/atlas-ontology.json",
+    "packages/mammalia/perissodactyla/phylogeny/calibrations.json",
+    "packages/mammalia/perissodactyla/phylogeny/hypothesis.json",
+    "places.json",
+    "references.json",
+    "registry/entities/entities.json",
+    "registry/taxon-profiles~core.json",
+    "stories.json"
+   ]
+  },
+  {
+   "entry": "src/components/catalog/CatalogPages.tsx",
+   "chunks": 17,
+   "gzip": 91973,
+   "files": [
+    "assets/CatalogPages-BFNGMpmj.js",
+    "assets/catalog-Cagv-kUC.js",
+    "assets/atlas-ontology.json-DZYIy1xP.js",
+    "assets/application-catalogue-D_KGEdEJ.js",
+    "assets/extinctions-mgTm8N8U.js",
+    "assets/vendor~WorkbenchPages~PortalPages~ExtinctionLedgerPage~ExplorerWorkspace~CatalogPages~catalog-BEP6UtPz.js",
+    "assets/claims.json-BNJmR2qo.js",
+    "assets/hypothesis.json-D0IkcI7i.js",
+    "assets/evidence-DOEN_UI6.js",
+    "assets/publication-BpGw1gvd.js",
+    "assets/_evo-hosted-data_json_manifest-summary.json-BUMyrd0-.js",
+    "assets/EvidenceIssueLink-C-E_iQVE.js",
+    "assets/ReaderInlineText-MvL8wTjt.js",
+    "assets/ReadingPages-CRUVse-y.js",
+    "assets/LocalTreePanel-C_bp85T9.js",
+    "assets/navigationTree-Cd2kDOin.js",
+    "assets/NodeReadingSections-ad0MJrLb.js"
+   ],
+   "documents": [
+    "events.json",
+    "evidence/claim-rationales.zh.json",
+    "evidence/claim-statements.zh.json",
+    "evidence/claims.json",
+    "manifest-summary.json",
+    "media.json",
+    "navigation/atlas-ontology.json",
+    "packages/mammalia/perissodactyla/phylogeny/calibrations.json",
+    "packages/mammalia/perissodactyla/phylogeny/hypothesis.json",
+    "places.json",
+    "reading-guides.json",
+    "references.json",
+    "registry/package-registry.json",
+    "registry/taxon-profiles~core.json",
+    "stories.json"
+   ]
+  },
+  {
+   "entry": "src/components/explorer/ExplorerWorkspace.tsx",
+   "chunks": 11,
+   "gzip": 91671,
+   "files": [
+    "assets/ExplorerWorkspace-DTq5B4MO.js",
+    "assets/atlas-ontology.json-DZYIy1xP.js",
+    "assets/_evo-hosted-data_json_manifest-summary.json-BUMyrd0-.js",
+    "assets/nodeMapStore-DlsNesvN.js",
+    "assets/publication-BpGw1gvd.js",
+    "assets/searchMapNavigation-Dch4dKxa.js",
+    "assets/profileText-BfS_RgVl.js",
+    "assets/vendor~WorkbenchPages~PortalPages~ExtinctionLedgerPage~ExplorerWorkspace~CatalogPages~catalog-BEP6UtPz.js",
+    "assets/application-catalogue-D_KGEdEJ.js",
+    "assets/extinctions-mgTm8N8U.js",
+    "assets/EvidenceIssueLink-C-E_iQVE.js"
+   ],
+   "documents": [
+    "events~timeline.json",
+    "manifest-summary.json",
+    "navigation/atlas-ontology.json",
+    "registry/package-registry.json",
+    "registry/taxon-profiles~core.json"
+   ]
+  },
+  {
+   "entry": "src/components/pages/PortalPages.tsx",
+   "chunks": 14,
+   "gzip": 87974,
+   "files": [
+    "assets/PortalPages-jnXYTIXS.js",
+    "assets/_evo-hosted-data_json_manifest-summary.json-BUMyrd0-.js",
+    "assets/catalog-Cagv-kUC.js",
+    "assets/atlas-ontology.json-DZYIy1xP.js",
+    "assets/application-catalogue-D_KGEdEJ.js",
+    "assets/extinctions-mgTm8N8U.js",
+    "assets/vendor~WorkbenchPages~PortalPages~ExtinctionLedgerPage~ExplorerWorkspace~CatalogPages~catalog-BEP6UtPz.js",
+    "assets/claims.json-BNJmR2qo.js",
+    "assets/hypothesis.json-D0IkcI7i.js",
+    "assets/publication-BpGw1gvd.js",
+    "assets/EvidenceIssueLink-C-E_iQVE.js",
+    "assets/ReadingPages-CRUVse-y.js",
+    "assets/LocalTreePanel-C_bp85T9.js",
+    "assets/navigationTree-Cd2kDOin.js"
+   ],
+   "documents": [
+    "events.json",
+    "evidence/claims.json",
+    "manifest-summary.json",
+    "media.json",
+    "navigation/atlas-ontology.json",
+    "packages/mammalia/perissodactyla/phylogeny/calibrations.json",
+    "packages/mammalia/perissodactyla/phylogeny/hypothesis.json",
+    "places.json",
+    "reading-guides.json",
+    "references.json",
+    "registry/package-registry.json",
+    "registry/taxon-profiles~core.json",
+    "stories.json"
+   ]
+  },
+  {
+   "entry": "src/components/extinctions/ExtinctionLedgerPage.tsx",
+   "chunks": 4,
+   "gzip": 87267,
+   "files": [
+    "assets/ExtinctionLedgerPage-B3oe-pP5.js",
+    "assets/vendor~WorkbenchPages~PortalPages~ExtinctionLedgerPage~ExplorerWorkspace~CatalogPages~catalog-BEP6UtPz.js",
+    "assets/extinctions-mgTm8N8U.js",
+    "assets/DeploymentDownloads-h1r2PGbi.js"
+   ],
+   "documents": []
+  },
+  {
+   "entry": "src/services/catalog.ts",
+   "chunks": 8,
+   "gzip": 81418,
+   "files": [
+    "assets/catalog-Cg9wllYc.js",
+    "assets/atlas-ontology.json-DZYIy1xP.js",
+    "assets/catalog-Cagv-kUC.js",
+    "assets/application-catalogue-D_KGEdEJ.js",
+    "assets/extinctions-mgTm8N8U.js",
+    "assets/vendor~WorkbenchPages~PortalPages~ExtinctionLedgerPage~ExplorerWorkspace~CatalogPages~catalog-BEP6UtPz.js",
+    "assets/claims.json-BNJmR2qo.js",
+    "assets/hypothesis.json-D0IkcI7i.js"
+   ],
+   "documents": [
+    "events.json",
+    "evidence/claims.json",
+    "media.json",
+    "navigation/atlas-ontology.json",
+    "packages/mammalia/perissodactyla/phylogeny/calibrations.json",
+    "packages/mammalia/perissodactyla/phylogeny/hypothesis.json",
+    "places.json",
+    "references.json",
+    "registry/taxon-profiles~core.json",
+    "stories.json"
+   ]
+  },
+  {
+   "entry": "src/components/tree/EvoTree.tsx",
+   "chunks": 10,
+   "gzip": 50682,
+   "files": [
+    "assets/EvoTree-BveLLjft.js",
+    "assets/nodeMapStore-DlsNesvN.js",
+    "assets/atlas-ontology.json-DZYIy1xP.js",
+    "assets/hypothesis.json-D0IkcI7i.js",
+    "assets/profileText-BfS_RgVl.js",
+    "assets/vendor~GlobalSearch~EvoTree-DqaXHova.js",
+    "assets/WikipediaWindow-CHSl3FI8.js",
+    "assets/NodeReadingSections-ad0MJrLb.js",
+    "assets/ReaderInlineText-MvL8wTjt.js",
+    "assets/navigationTree-Cd2kDOin.js"
+   ],
+   "documents": [
+    "mapping.json",
+    "navigation/atlas-ontology.json",
+    "packages/mammalia/perissodactyla/phylogeny/calibrations.json",
+    "packages/mammalia/perissodactyla/phylogeny/hypothesis.json",
+    "registry/taxon-profiles~core.json"
+   ]
+  },
+  {
+   "entry": "src/components/search/GlobalSearch.tsx",
+   "chunks": 4,
+   "gzip": 32206,
+   "files": [
+    "assets/GlobalSearch-C-8LRw37.js",
+    "assets/vendor~GlobalSearch~EvoTree-DqaXHova.js",
+    "assets/searchMapNavigation-Dch4dKxa.js",
+    "assets/_evo-hosted-data_json_manifest-summary.json-BUMyrd0-.js"
+   ],
+   "documents": [
+    "manifest-summary.json"
+   ]
+  },
+  {
+   "entry": "src/components/map/PaleoMap.tsx",
+   "chunks": 4,
+   "gzip": 30321,
+   "files": [
+    "assets/PaleoMap-EKTFK016.js",
+    "assets/vendor~web~web~web~workbox-window.prod.es5~PaleoMap-BwukxXz6.js",
+    "assets/spatial-D4LyGU4J.js",
+    "assets/nodeMapStore-DlsNesvN.js"
+   ],
+   "documents": []
+  },
+  {
+   "entry": "src/components/details/SpeciesDetail.tsx",
+   "chunks": 12,
+   "gzip": 18545,
+   "files": [
+    "assets/SpeciesDetail-8ocnrZPw.js",
+    "assets/_evo-hosted-data_json_manifest-summary.json-BUMyrd0-.js",
+    "assets/atlas-ontology.json-DZYIy1xP.js",
+    "assets/claims.json-BNJmR2qo.js",
+    "assets/spatial-D4LyGU4J.js",
+    "assets/evidence-DOEN_UI6.js",
+    "assets/publication-BpGw1gvd.js",
+    "assets/LocalTreePanel-C_bp85T9.js",
+    "assets/navigationTree-Cd2kDOin.js",
+    "assets/WikipediaWindow-CHSl3FI8.js",
+    "assets/NodeReadingSections-ad0MJrLb.js",
+    "assets/ReaderInlineText-MvL8wTjt.js"
+   ],
+   "documents": [
+    "evidence/claim-rationales.zh.json",
+    "evidence/claims.json",
+    "manifest-summary.json",
+    "mapping.json",
+    "navigation/atlas-ontology.json",
+    "references.json",
+    "registry/package-registry.json",
+    "registry/taxon-profiles~core.json",
+    "tree/evidence.json"
+   ]
+  },
+  {
+   "entry": "src/components/pages/InfoPages.tsx",
+   "chunks": 4,
+   "gzip": 15492,
+   "files": [
+    "assets/InfoPages-BONPBrx5.js",
+    "assets/_evo-hosted-data_json_manifest-summary.json-BUMyrd0-.js",
+    "assets/release-SPzGfKpR.js",
+    "assets/DeploymentDownloads-h1r2PGbi.js"
+   ],
+   "documents": [
+    "manifest-summary.json"
+   ]
+  },
+  {
+   "entry": "src/components/diversity/DiversityView.tsx",
+   "chunks": 2,
+   "gzip": 2700,
+   "files": [
+    "assets/DiversityView-DYOImdne.js",
+    "assets/spatial-D4LyGU4J.js"
+   ],
+   "documents": []
+  },
+  {
+   "entry": "src/components/reading/InformationPage.tsx",
+   "chunks": 1,
+   "gzip": 1535,
+   "files": [
+    "assets/InformationPage-acKa1EkP.js"
+   ],
+   "documents": []
+  }
+ ],
+ "scripts": [
+  {
+   "path": "assets/sql.worker-CZAtLllR.js",
+   "raw": 1405838,
+   "gzip": 324079,
+   "brotli": 164730
+  },
+  {
+   "path": "assets/baseChinese-Bq1Y-qP9.js",
+   "raw": 263424,
+   "gzip": 104340,
+   "brotli": 83303
+  },
+  {
+   "path": "assets/extinctions-mgTm8N8U.js",
+   "raw": 247303,
+   "gzip": 67292,
+   "brotli": 52018
+  },
+  {
+   "path": "assets/vendor~index~SpeciesDetail~EvoTree-Bf8-NYwl.js",
+   "raw": 182451,
+   "gzip": 56835,
+   "brotli": 49247
+  },
+  {
+   "path": "assets/geology-cjIDGJLL.js",
+   "raw": 145153,
+   "gzip": 15050,
+   "brotli": 11190
+  },
+  {
+   "path": "assets/vendor~GlobalSearch~EvoTree-DqaXHova.js",
+   "raw": 85412,
+   "gzip": 27392,
+   "brotli": 24178
+  },
+  {
+   "path": "assets/PaleoMap-EKTFK016.js",
+   "raw": 65664,
+   "gzip": 21372,
+   "brotli": 18746
+  },
+  {
+   "path": "assets/mammalProfilesZh-FdOxcdG3.js",
+   "raw": 59623,
+   "gzip": 22381,
+   "brotli": 18348
+  },
+  {
+   "path": "assets/primatesZh-BiuP7lkT.js",
+   "raw": 51631,
+   "gzip": 20586,
+   "brotli": 17007
+  },
+  {
+   "path": "assets/WorkbenchPages-IiyY2XAW.js",
+   "raw": 50662,
+   "gzip": 15823,
+   "brotli": 13993
+  },
+  {
+   "path": "assets/InfoPages-BONPBrx5.js",
+   "raw": 45118,
+   "gzip": 13439,
+   "brotli": 11374
+  },
+  {
+   "path": "assets/spongesCnidariansZh-BW-V4G7A.js",
+   "raw": 41316,
+   "gzip": 17403,
+   "brotli": 14279
+  },
+  {
+   "path": "assets/crustaceansInsectsZh-CIEMpakK.js",
+   "raw": 39247,
+   "gzip": 15392,
+   "brotli": 12738
+  },
+  {
+   "path": "assets/EvoTree-BveLLjft.js",
+   "raw": 36629,
+   "gzip": 12433,
+   "brotli": 11003
+  },
+  {
+   "path": "assets/paleotopography.worker-CJYk8uyc.js",
+   "raw": 35821,
+   "gzip": 13831,
+   "brotli": 12481
+  },
+  {
+   "path": "assets/plantInvertebrateProfilesZh-DXYEFBkQ.js",
+   "raw": 35484,
+   "gzip": 14795,
+   "brotli": 12200
+  },
+  {
+   "path": "assets/dinosaurZh-DWURfXfw.js",
+   "raw": 35139,
+   "gzip": 13866,
+   "brotli": 11359
+  },
+  {
+   "path": "assets/vertebrateDeepeningZh-iCGl61vS.js",
+   "raw": 32968,
+   "gzip": 13713,
+   "brotli": 11212
+  },
+  {
+   "path": "assets/trilobitesCheliceratesZh-B3ZGNp9f.js",
+   "raw": 32641,
+   "gzip": 12835,
+   "brotli": 10480
+  },
+  {
+   "path": "assets/mapVectors.worker-WO4jR-aK.js",
+   "raw": 32441,
+   "gzip": 12441,
+   "brotli": 11271
+  },
+  {
+   "path": "assets/ExplorerWorkspace-DTq5B4MO.js",
+   "raw": 32101,
+   "gzip": 11097,
+   "brotli": 9706
+  },
+  {
+   "path": "assets/turtleLepidosaurZh-Cvdr0q-p.js",
+   "raw": 32063,
+   "gzip": 12309,
+   "brotli": 10155
+  },
+  {
+   "path": "assets/vendor~index~WorkbenchPages~GlobalSearch~PortalPages~ExplorerWorkspace~PaleoMap~DiversityVi~o0p2l51l-DNP6Q031.js",
+   "raw": 28861,
+   "gzip": 11106,
+   "brotli": 10059
+  },
+  {
+   "path": "assets/vendor~WorkbenchPages~PortalPages~ExtinctionLedgerPage~ExplorerWorkspace~CatalogPages~catalog-BEP6UtPz.js",
+   "raw": 26656,
+   "gzip": 10101,
+   "brotli": 8648
+  },
+  {
+   "path": "assets/carnivoraZh-CWNut-CP.js",
+   "raw": 25759,
+   "gzip": 11155,
+   "brotli": 9085
+  },
+  {
+   "path": "assets/vendor~index~WorkbenchPages~0evo-hosted-data_text_manifest.json~GlobalSearch~InformationPag~444uqpp2-DN2cMlqh.js",
+   "raw": 25314,
+   "gzip": 8912,
+   "brotli": 8018
+  },
+  {
+   "path": "assets/index-CUedBg3F.js",
+   "raw": 24314,
+   "gzip": 8676,
+   "brotli": 7465
+  },
+  {
+   "path": "assets/molluscsBrachiopodsZh-D18blpgJ.js",
+   "raw": 23617,
+   "gzip": 10251,
+   "brotli": 8338
+  },
+  {
+   "path": "assets/marineZh-BfkTL7zr.js",
+   "raw": 23343,
+   "gzip": 10093,
+   "brotli": 8125
+  },
+  {
+   "path": "assets/vendor~index~web~web~web~WorkbenchPages~GlobalSearch~PortalPages~InfoPages~ExplorerWorkspac~ehm7fr6t-BwMlHGFY.js",
+   "raw": 23119,
+   "gzip": 8087,
+   "brotli": 7319
+  },
+  {
+   "path": "assets/issue84Rc45Zh-C_j0vQbq.js",
+   "raw": 23108,
+   "gzip": 10560,
+   "brotli": 8617
+  },
+  {
+   "path": "workbox-35f09345.js",
+   "raw": 22764,
+   "gzip": 7709,
+   "brotli": 6974
+  },
+  {
+   "path": "assets/atlasArchosaurDeepeningZh-BolmpMX6.js",
+   "raw": 21792,
+   "gzip": 10305,
+   "brotli": 8213
+  },
+  {
+   "path": "assets/ExtinctionLedgerPage-B3oe-pP5.js",
+   "raw": 21284,
+   "gzip": 8510,
+   "brotli": 7120
+  },
+  {
+   "path": "assets/cetartiodactylaZh-CjTcSAvQ.js",
+   "raw": 21241,
+   "gzip": 9277,
+   "brotli": 7453
+  },
+  {
+   "path": "assets/vendor~web~web~web~workbox-window.prod.es5~PaleoMap-BwukxXz6.js",
+   "raw": 20810,
+   "gzip": 8224,
+   "brotli": 7394
+  },
+  {
+   "path": "assets/otherMammalsZh-E9bVOHFn.js",
+   "raw": 18731,
+   "gzip": 8625,
+   "brotli": 6977
+  },
+  {
+   "path": "assets/crocBirdZh-CsaOIGmt.js",
+   "raw": 17976,
+   "gzip": 8519,
+   "brotli": 6748
+  },
+  {
+   "path": "assets/SpeciesDetail-8ocnrZPw.js",
+   "raw": 15974,
+   "gzip": 4614,
+   "brotli": 3934
+  },
+  {
+   "path": "assets/runtimeData.worker-Cl77hath.js",
+   "raw": 15474,
+   "gzip": 5710,
+   "brotli": 5219
+  },
+  {
+   "path": "assets/rc77EchinodermsZh-bD6hKH_j.js",
+   "raw": 14303,
+   "gzip": 4664,
+   "brotli": 3711
+  },
+  {
+   "path": "assets/staticDataClient-DrcyMjUk.js",
+   "raw": 12971,
+   "gzip": 4797,
+   "brotli": 4300
+  },
+  {
+   "path": "assets/WikipediaWindow-CHSl3FI8.js",
+   "raw": 12665,
+   "gzip": 5137,
+   "brotli": 4338
+  },
+  {
+   "path": "assets/GlobalSearch-C-8LRw37.js",
+   "raw": 11313,
+   "gzip": 4267,
+   "brotli": 3614
+  },
+  {
+   "path": "assets/rc77PlantsZh-h-Snsz2j.js",
+   "raw": 11225,
+   "gzip": 4543,
+   "brotli": 3600
+  },
+  {
+   "path": "assets/rc77TetrapodProfilesZh-BTHP0hso.js",
+   "raw": 11093,
+   "gzip": 4399,
+   "brotli": 3426
+  },
+  {
+   "path": "assets/queryPackage.worker-CgSWveMR.js",
+   "raw": 10323,
+   "gzip": 5116,
+   "brotli": 4661
+  },
+  {
+   "path": "assets/vendor~WorkbenchPages-D4LCHtnt.js",
+   "raw": 9278,
+   "gzip": 4635,
+   "brotli": 4229
+  },
+  {
+   "path": "assets/store-szCPLO4v.js",
+   "raw": 7624,
+   "gzip": 2831,
+   "brotli": 2558
+  },
+  {
+   "path": "assets/PortalPages-jnXYTIXS.js",
+   "raw": 6955,
+   "gzip": 2809,
+   "brotli": 2113
+  },
+  {
+   "path": "assets/DiversityView-DYOImdne.js",
+   "raw": 6622,
+   "gzip": 2281,
+   "brotli": 2009
+  },
+  {
+   "path": "assets/catalog-Cagv-kUC.js",
+   "raw": 6299,
+   "gzip": 2464,
+   "brotli": 2156
+  },
+  {
+   "path": "assets/CatalogPages-BFNGMpmj.js",
+   "raw": 6267,
+   "gzip": 2388,
+   "brotli": 1978
+  },
+  {
+   "path": "assets/backendClient-DILlBjS0.js",
+   "raw": 5553,
+   "gzip": 2099,
+   "brotli": 1853
+  },
+  {
+   "path": "sw.js",
+   "raw": 4922,
+   "gzip": 1986,
+   "brotli": 1677
+  },
+  {
+   "path": "assets/NodeReadingSections-ad0MJrLb.js",
+   "raw": 4860,
+   "gzip": 1895,
+   "brotli": 1483
+  },
+  {
+   "path": "assets/LocalTreePanel-C_bp85T9.js",
+   "raw": 4164,
+   "gzip": 1969,
+   "brotli": 1679
+  },
+  {
+   "path": "assets/ReaderInlineText-MvL8wTjt.js",
+   "raw": 3994,
+   "gzip": 2217,
+   "brotli": 1763
+  },
+  {
+   "path": "assets/InformationPage-acKa1EkP.js",
+   "raw": 3411,
+   "gzip": 1535,
+   "brotli": 1320
+  },
+  {
+   "path": "assets/i18n~index~WorkbenchPages~GlobalSearch~InformationPage~PortalPages~InfoPages~ExtinctionLedg~n16tn6gj-DJEUROJy.js",
+   "raw": 3329,
+   "gzip": 1595,
+   "brotli": 1391
+  },
+  {
+   "path": "assets/pagesPreview-BN9elqKu.js",
+   "raw": 2871,
+   "gzip": 1565,
+   "brotli": 1268
+  },
+  {
+   "path": "assets/DeploymentDownloads-h1r2PGbi.js",
+   "raw": 2867,
+   "gzip": 1364,
+   "brotli": 1120
+  },
+  {
+   "path": "cache-lifecycle.js",
+   "raw": 2708,
+   "gzip": 1203,
+   "brotli": 977
+  },
+  {
+   "path": "assets/publication-BpGw1gvd.js",
+   "raw": 1465,
+   "gzip": 823,
+   "brotli": 687
+  },
+  {
+   "path": "assets/spatial-D4LyGU4J.js",
+   "raw": 975,
+   "gzip": 419,
+   "brotli": 362
+  },
+  {
+   "path": "assets/ErrorBoundary-DM4agrpr.js",
+   "raw": 826,
+   "gzip": 551,
+   "brotli": 435
+  },
+  {
+   "path": "assets/release-SPzGfKpR.js",
+   "raw": 814,
+   "gzip": 478,
+   "brotli": 400
+  },
+  {
+   "path": "assets/routing-HlGgi12a.js",
+   "raw": 813,
+   "gzip": 459,
+   "brotli": 404
+  },
+  {
+   "path": "assets/wikipediaReading-N4iNAm2H.js",
+   "raw": 790,
+   "gzip": 527,
+   "brotli": 438
+  },
+  {
+   "path": "assets/atlas-ontology.json-DZYIy1xP.js",
+   "raw": 708,
+   "gzip": 453,
+   "brotli": 385
+  },
+  {
+   "path": "assets/EvidenceIssueLink-C-E_iQVE.js",
+   "raw": 609,
+   "gzip": 407,
+   "brotli": 334
+  },
+  {
+   "path": "assets/profileText-BfS_RgVl.js",
+   "raw": 605,
+   "gzip": 321,
+   "brotli": 278
+  },
+  {
+   "path": "assets/rolldown-runtime-Dl_DZoUm.js",
+   "raw": 590,
+   "gzip": 356,
+   "brotli": 318
+  },
+  {
+   "path": "assets/searchMapNavigation-Dch4dKxa.js",
+   "raw": 550,
+   "gzip": 336,
+   "brotli": 290
+  },
+  {
+   "path": "assets/ReadingPages-CRUVse-y.js",
+   "raw": 537,
+   "gzip": 362,
+   "brotli": 304
+  },
+  {
+   "path": "assets/catalog-Cg9wllYc.js",
+   "raw": 512,
+   "gzip": 293,
+   "brotli": 252
+  },
+  {
+   "path": "assets/application-catalogue-D_KGEdEJ.js",
+   "raw": 488,
+   "gzip": 324,
+   "brotli": 303
+  },
+  {
+   "path": "assets/nodeMapStore-DlsNesvN.js",
+   "raw": 482,
+   "gzip": 306,
+   "brotli": 259
+  },
+  {
+   "path": "assets/_evo-hosted-data_loader-Bgn9JfS4.js",
+   "raw": 440,
+   "gzip": 329,
+   "brotli": 266
+  },
+  {
+   "path": "assets/evidence-DOEN_UI6.js",
+   "raw": 420,
+   "gzip": 308,
+   "brotli": 248
+  },
+  {
+   "path": "assets/navigationTree-Cd2kDOin.js",
+   "raw": 419,
+   "gzip": 268,
+   "brotli": 230
+  },
+  {
+   "path": "assets/hypothesis.json-D0IkcI7i.js",
+   "raw": 374,
+   "gzip": 260,
+   "brotli": 215
+  },
+  {
+   "path": "assets/claims.json-BNJmR2qo.js",
+   "raw": 291,
+   "gzip": 231,
+   "brotli": 182
+  },
+  {
+   "path": "assets/entity-occurrence-index.json-lStGs3Y3.js",
+   "raw": 270,
+   "gzip": 224,
+   "brotli": 175
+  },
+  {
+   "path": "assets/_evo-hosted-data_json_manifest-summary.json-BUMyrd0-.js",
+   "raw": 249,
+   "gzip": 211,
+   "brotli": 165
+  },
+  {
+   "path": "assets/_evo-hosted-data_text_manifest.json-CpcXQCeN.js",
+   "raw": 140,
+   "gzip": 142,
+   "brotli": 144
+  },
+  {
+   "path": "assets/web-CijGWsF2.js",
+   "raw": 100,
+   "gzip": 110,
+   "brotli": 104
+  },
+  {
+   "path": "assets/web-Bs14d_np.js",
+   "raw": 95,
+   "gzip": 105,
+   "brotli": 99
+  },
+  {
+   "path": "assets/workbox-window.prod.es5-DygzCv5v.js",
+   "raw": 92,
+   "gzip": 99,
+   "brotli": 82
+  },
+  {
+   "path": "assets/web-B76mbfjV.js",
+   "raw": 91,
+   "gzip": 102,
+   "brotli": 87
+  }
+ ]
+}
