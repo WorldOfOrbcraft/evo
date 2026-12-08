@@ -48,7 +48,13 @@
     "data:normalize:fossils": "node scripts/normalize-fossil-records.mjs",
     "data:split:geojson": "node scripts/subdivide-geojson.mjs",
     "source:size": "node scripts/report-source-size.mjs",
-    "content:references:check": "node scripts/check-content-references.mjs"
+    "content:references:check": "node scripts/check-content-references.mjs",
+    "perf:bundle": "node scripts/perf/bundle.mjs",
+    "perf:pages": "node scripts/perf/pages.mjs",
+    "perf:data": "node scripts/perf/application-data.mjs",
+    "perf:serve": "node scripts/perf/serve.mjs",
+    "perf:check": "node scripts/perf/check.mjs",
+    "data:snapshot:verify": "node scripts/verify-application-data-snapshot.mjs"
   },
   "dependencies": {
     "@capacitor/android": "^8.5.0",
@@ -75,6 +81,7 @@
     "@types/react-dom": "^19.2.3",
     "@vitejs/plugin-react": "^6.0.1",
     "ajv": "^8.20.0",
+    "playwright-core": "^1.57.0",
     "typescript": "~6.0.2",
     "vite": "^8.0.10",
     "vite-plugin-pwa": "^1.3.0",

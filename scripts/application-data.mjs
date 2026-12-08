@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs'
 import { dirname, resolve } from 'node:path'
 import { gzipSync } from 'node:zlib'
+import { derivedDocuments } from './document-projections.mjs'
 
 export function applicationManifest(source) {
   const summary = { ...source }
@@ -19,6 +20,7 @@ export function applicationDataPlugin(root) {
   }
   const manifestPath = resolve(root, 'data/manifest.json')
   const manifestId = '\0evo:application-manifest'
+  const derivedPrefix = '\0evo:application-derived:'
   const compressedSources = new Map([
     ['references', 'data/references.json'],
     ['ontology', 'data/navigation/atlas-ontology.json'],
@@ -35,11 +37,23 @@ export function applicationDataPlugin(root) {
       if (!importer || source.includes('?') || !source.endsWith('.json')) return
       const path = normalize(resolve(dirname(importer.split('?')[0]), source))
       if (path === normalize(manifestPath)) return manifestId
+      for (const name of derivedDocuments.keys()) {
+        if (path === normalize(resolve(root, 'data', name))) return derivedPrefix + name
+      }
       for (const [id, sourcePath] of compressedSources) {
         if (path === normalize(sourcePath)) return id
       }
     },
     load(id) {
+      if (id.startsWith(derivedPrefix)) {
+        const derived = derivedDocuments.get(id.slice(derivedPrefix.length))
+        const source = resolve(root, 'data', derived.source)
+        this.addWatchFile(source)
+        const encoded = encodeApplicationData(derived.project(JSON.parse(readFileSync(source, 'utf8'))))
+        return `import { gunzipSync, strFromU8 } from 'fflate';
+const bytes = Uint8Array.from(atob('${encoded}'), value => value.charCodeAt(0));
+export default JSON.parse(strFromU8(gunzipSync(bytes)));`
+      }
       if (id === manifestId) {
         this.addWatchFile(manifestPath)
         return `export default ${JSON.stringify(applicationManifest(JSON.parse(readFileSync(manifestPath, 'utf8'))))};`

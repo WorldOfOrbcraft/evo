@@ -10,9 +10,10 @@
 import { neon } from '@neondatabase/serverless'
 import { createHash } from 'node:crypto'
 import { gzipSync } from 'node:zlib'
-import { readFile, readdir } from 'node:fs/promises'
-import { dirname, join, relative, resolve, sep } from 'node:path'
+import { readFile } from 'node:fs/promises'
+import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { storedApplicationDataPaths } from '../scripts/application-data-paths.mjs'
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const option = name => { const index = process.argv.indexOf(name); return index < 0 ? null : process.argv[index + 1] }
@@ -23,17 +24,8 @@ const url = process.env.DATABASE_URL_UNPOOLED ?? process.env.DATABASE_URL
 if (!url) throw new Error('DATABASE_URL is not configured')
 const sql = neon(url)
 
-// Same discovery as scripts/build-hosted-data.mjs: every data/*.json that src imports.
-const data = join(root, 'data'), paths = new Set(['manifest-summary.json'])
-for (const source of await readdir(join(root, 'src'), { recursive: true })) {
-  if (!/\.[jt]sx?$/.test(source)) continue
-  const file = join(root, 'src', source)
-  for (const [, path] of (await readFile(file, 'utf8')).matchAll(/['"](\.[^'"\n]+\.json)(?:\?raw)?['"]/g)) {
-    const resolved = resolve(dirname(file), path)
-    if (resolved.startsWith(data + sep)) paths.add(relative(data, resolved).split(sep).join('/'))
-  }
-}
-const selected = [...paths].filter(path => !only || path === only).sort()
+const paths = await storedApplicationDataPaths(root)
+const selected = paths.filter(path => !only || path === only).sort()
 if (!selected.length) throw new Error('No application-data document selected')
 
 async function read(path) {

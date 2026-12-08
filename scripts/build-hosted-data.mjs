@@ -1,8 +1,9 @@
 import './require-local-data.mjs'
-import { cp, mkdir, readFile, readdir, writeFile } from 'node:fs/promises'
-import { resolve, relative, dirname, sep, join } from 'node:path'
+import { cp, mkdir, readFile, writeFile } from 'node:fs/promises'
+import { resolve, dirname, join } from 'node:path'
 import { execFileSync } from 'node:child_process'
 import { applicationManifest } from './application-data.mjs'
+import { storedApplicationDataPaths } from './application-data-paths.mjs'
 
 const run = (...args) => execFileSync(process.execPath, args, { stdio: 'inherit' })
 run('scripts/build-runtime-data.mjs', '--out', 'dist/data', '--profile', 'web-light')
@@ -13,16 +14,7 @@ run('scripts/retire-node-pages.mjs')
 run('scripts/apply-publication-scope.mjs')
 
 const root = resolve('data')
-const inputs = new Set()
-for (const source of await readdir('src', { recursive: true })) {
-  if (!/\.[jt]sx?$/.test(source)) continue
-  const file = join('src', source)
-  const code = await readFile(file, 'utf8')
-  for (const [, path] of code.matchAll(/['"](\.[^'"\n]+\.json)(?:\?raw)?['"]/g)) {
-    const resolved = resolve(dirname(file), path)
-    if (resolved.startsWith(root + sep)) inputs.add(relative(root, resolved))
-  }
-}
+const inputs = (await storedApplicationDataPaths(process.cwd())).filter(path => path !== 'manifest-summary.json')
 for (const path of inputs) {
   const target = join('dist/application-data', path)
   await mkdir(dirname(target), { recursive: true })

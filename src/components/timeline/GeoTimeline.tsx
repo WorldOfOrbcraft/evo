@@ -4,7 +4,7 @@ import { formatAgeValue, fromBP, fromMa, localized, visibleChronoBands, zoomWind
 import type { TimeWindow } from '@dajiaohuang/orbcraft/content'
 import { useAppStore } from '../../store'
 import { EARTH_HISTORY_TOTAL_MA, PHANEROZOIC_TOTAL_MA } from '../../constants'
-import eventsData from '../../../data/events.json'
+import eventsData from '../../../data/events~timeline.json'
 import { mergeExtinctionEvents } from '../../../config/application-catalogue.mjs'
 import { timeScaleUnits } from '../../services/geology'
 import { extinctionAnchor, extinctionCatalogue, geologicalChronology } from '../../services/extinctions'

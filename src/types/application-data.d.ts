@@ -724,3 +724,22 @@ declare module '*/data/tree/evidence.json' {
   export default value
 }
 
+
+// Derived from registry/taxon-profiles.json (scripts/document-projections.mjs):
+// the core keeps every field except the long reading material (only the reading
+// introduction section remains); the details carry that material by profile id.
+declare module '*/data/registry/taxon-profiles~core.json' {
+  const value: import('./catalog').TaxonProfile[]
+  export default value
+}
+
+declare module '*/data/registry/taxon-profiles~details.json' {
+  const value: Pick<import('./catalog').TaxonProfile, 'id' | 'readerSections' | 'readerSources' | 'readerLimitations' | 'readerRelatedPages'>[]
+  export default value
+}
+
+// Derived from events.json: the fields the geological timeline lists.
+declare module '*/data/events~timeline.json' {
+  const value: { id: string; title: string; titleZh: string; category: string; startAge: number; endAge: number }[]
+  export default value
+}

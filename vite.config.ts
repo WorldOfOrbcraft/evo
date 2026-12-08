@@ -157,7 +157,7 @@ export default defineConfig(({ mode, command }) => {
           chunkFileNames: ({ name }) => `assets/${name.replace(/[^\w.~-]+/g, '_')}-[hash].js`,
           codeSplitting: {
             groups: [
-              { name: 'vendor', test: /node_modules[\\/]/, entriesAware: true },
+              { name: 'vendor', test: /node_modules[\\/]/, entriesAware: true, entriesAwareMergeThreshold: 24 * 1024 },
               { name: 'i18n', test: /src[\\/]i18n[\\/]index\.tsx$/, entriesAware: true },
             ],
           },
