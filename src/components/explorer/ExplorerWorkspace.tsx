@@ -6,7 +6,8 @@ import { useNodeMapStore } from '../../store/nodeMapStore'
 import type { TreeDisplayMode, TreeNode } from '../../types'
 import type { FossilMarkerMode } from '../../store/mapSlice'
 import type { CoordinateMode } from '../../utils/spatial'
-import { getTaxonProfile } from '../../services/catalogProfiles'
+import { taxonNameZh } from '../../services/taxonNames'
+import type { TaxonProfile } from '../../types/catalog'
 import { useCatalogContext } from '../../hooks/useCatalogContext'
 import { getEntityPublication } from '../../services/publication'
 import { periods, timeScaleUnits } from '../../services/geology'
@@ -44,6 +45,19 @@ const TUTORIAL_STEPS: Array<{ id: TutorialStepId; title: string; description: st
 const TREE_MODES = new Set<TreeDisplayMode>(['navigation', 'cladogram', 'first-appearance', 'fossil-range', 'calibration', 'radial'])
 const MARKER_MODES = new Set<FossilMarkerMode>(['clusters', 'density', 'points'])
 const COORDINATE_MODES = new Set<CoordinateMode>(['paleo', 'modern'])
+
+// The profile a route names (?profile=), read without holding back the map: the
+// profiles document (about 160 KB) is not needed for the map's first frame.
+function useRouteProfile(id: string | null): { ready: boolean; profile: TaxonProfile | null } {
+  const [loaded, setLoaded] = useState<{ id: string; profile: TaxonProfile | null } | null>(null)
+  useEffect(() => {
+    if (!id) return
+    let current = true
+    void import('../../services/catalogProfiles').then(({ getTaxonProfile }) => { if (current) setLoaded({ id, profile: getTaxonProfile(id) }) })
+    return () => { current = false }
+  }, [id])
+  return !id ? { ready: true, profile: null } : loaded?.id === id ? { ready: true, profile: loaded.profile } : { ready: false, profile: null }
+}
 
 const PaleoMap = lazy(() => import('../map/PaleoMap')
   .then((module) => ({ default: module.PaleoMap })))
@@ -177,7 +191,7 @@ export function ExplorerWorkspace({ params, syncRoute = true }: ExplorerWorkspac
     })
 
   const nodes = useMemo(() => flattenTree(treeData as TreeNode), [])
-  const profileContext = getTaxonProfile(context.profile)
+  const { ready: profileReady, profile: profileContext } = useRouteProfile(context.profile)
   const { event: eventContext, story: storyContext, error: contextError } = useCatalogContext(context.event, context.story)
   const storyStep = storyContext?.steps.find((step) => step.id === context.step)
   const selectedPublication = getEntityPublication(profileContext?.treeNodeId ?? selectedNodeId)
@@ -192,12 +206,12 @@ export function ExplorerWorkspace({ params, syncRoute = true }: ExplorerWorkspac
       return node.name.toLowerCase().includes(needle)
         || node.commonName?.toLowerCase().includes(needle)
         || node.commonNameZh?.toLowerCase().includes(needle)
-        || getTaxonProfile(node.id)?.commonNameZh.includes(needle)
+        || taxonNameZh(node.id)?.includes(needle)
     }).slice(0, 8)
   }, [nodes, query])
 
   const hydrateRoute = useEffectEvent(() => {
-    if (!datasetAccepted || hydratedRoute === initialRoute) return
+    if (!datasetAccepted || !profileReady || hydratedRoute === initialRoute) return
     historySelection.current = null
     appliedHash.current = window.location.hash
     pendingOccurrence.current = initialRoute.params.get('occurrence')
@@ -242,7 +256,7 @@ export function ExplorerWorkspace({ params, syncRoute = true }: ExplorerWorkspac
   })
   // URL navigation is an external event: apply its complete snapshot before writing it back.
   // eslint-disable-next-line react-hooks/set-state-in-effect
-  useEffect(() => { hydrateRoute() }, [initialRoute, datasetAccepted])
+  useEffect(() => { hydrateRoute() }, [initialRoute, datasetAccepted, profileReady])
 
   useEffect(() => {
     if (currentPeriod) void loadOccurrencesForInterval(currentPeriod)
@@ -442,7 +456,7 @@ export function ExplorerWorkspace({ params, syncRoute = true }: ExplorerWorkspac
               >
                 <span className="taxon-node-dot" />
                 <span>
-                  <strong>{language === 'zh' ? (getTaxonProfile(node.id)?.commonNameZh ?? node.commonNameZh ?? node.commonName ?? node.name) : (node.commonName ?? node.name)}</strong>
+                  <strong>{language === 'zh' ? (taxonNameZh(node.id) ?? node.commonNameZh ?? node.commonName ?? node.name) : (node.commonName ?? node.name)}</strong>
                   <small>{node.name}</small>
                 </span>
                 <i>→</i>

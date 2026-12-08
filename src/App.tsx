@@ -16,7 +16,7 @@ import { prefetchApplicationDocuments } from 'virtual:evo-application-data'
 
 // A lazily loaded route starts reading the documents its modules import, which
 // would otherwise be requested one after another as those modules evaluate.
-const ExplorerWorkspace = lazy(() => (prefetchApplicationDocuments(['registry/taxon-profiles~core.json', 'navigation/atlas-ontology.json', 'events~timeline.json', 'registry/package-registry.json', 'manifest-summary.json']), import('./components/explorer/ExplorerWorkspace'))
+const ExplorerWorkspace = lazy(() => (prefetchApplicationDocuments(['registry/taxon-profiles~names.json', 'navigation/atlas-ontology.json', 'events~timeline.json', 'registry/package-registry.json', 'manifest-summary.json']), import('./components/explorer/ExplorerWorkspace'))
   .then((module) => ({ default: module.ExplorerWorkspace })))
 const InformationPage = lazy(() => import('./components/reading/InformationPage')
   .then((module) => ({ default: module.InformationPage })))

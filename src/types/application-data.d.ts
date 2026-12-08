@@ -733,6 +733,12 @@ declare module '*/data/registry/taxon-profiles~core.json' {
   export default value
 }
 
+// Chinese common name of every profile by id, for the map's navigator.
+declare module '*/data/registry/taxon-profiles~names.json' {
+  const value: Record<string, string>
+  export default value
+}
+
 declare module '*/data/registry/taxon-profiles~details.json' {
   const value: Pick<import('./catalog').TaxonProfile, 'id' | 'readerSections' | 'readerSources' | 'readerLimitations' | 'readerRelatedPages'>[]
   export default value
