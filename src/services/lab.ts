@@ -3,7 +3,9 @@ import { sha256Hex } from '@dajiaohuang/orbcraft/data/verified'
 import { WorkerRpc } from '@dajiaohuang/orbcraft/render/worker'
 import type { QueryPackageRequest } from '../workers/queryPackage.worker'
 import manifest from '../../data/manifest.json'
-import references from '../../data/references.json'
+// The reference list (about 570 KiB gzip) is read when a query package is written.
+const loadReferences = () => import('../../data/references.json').then(({ default: references }) => references)
+type References = Awaited<ReturnType<typeof loadReferences>>
 import type { FossilOccurrence } from '../types'
 import { FOSSIL_PERIODS, getFossilsByInterval } from './localFossils'
 import { getSpatialPosition, hasSpatialPosition, type CoordinateMode } from '../utils/spatial'
@@ -198,7 +200,7 @@ export function fossilsToGeoJson(records: FossilOccurrence[], mode: CoordinateMo
   }
 }
 
-function makeBibtex(): string {
+function makeBibtex(references: References): string {
   const pbdb = references.find((reference) => reference.id === 'pbdb-api-2016')
   const ics = references.find((reference) => reference.id === 'ics-2026-06')
   return [
@@ -244,6 +246,7 @@ async function createQueryPackageFiles(result: LabResult, release: ReleaseMetada
   ].join('\n')
 
   const referenceIds = new Set(['pbdb-api-2016', 'ics-2026-06', ...result.records.map((record) => record.referenceId)])
+  const references = await loadReferences()
   const citationRecords = references.filter((reference) => referenceIds.has(reference.id))
   const methods = [
     '# Methods',
@@ -272,7 +275,7 @@ async function createQueryPackageFiles(result: LabResult, release: ReleaseMetada
     'README.md': strToU8(`# Reproducible Evo Atlas query\n\n${readme.split('\n').join('  \n')}\n`),
     'methods.md': strToU8(`${methods}\n`),
     'citations.json': strToU8(JSON.stringify(citationRecords, null, 2)),
-    'citations.bib': strToU8(makeBibtex()),
+    'citations.bib': strToU8(makeBibtex(references)),
     'dataset-manifest.json': strToU8(JSON.stringify(fullSourceManifest, null, 2)),
     'release.json': strToU8(JSON.stringify(release, null, 2)),
   }
