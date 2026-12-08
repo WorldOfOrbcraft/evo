@@ -28,11 +28,46 @@ function profileDetails(profile) {
 const TIMELINE_FIELDS = ['id', 'title', 'titleZh', 'category', 'startAge', 'endAge']
 const timelineEvent = event => Object.fromEntries(TIMELINE_FIELDS.filter(field => event[field] !== undefined).map(field => [field, event[field]]))
 
+// The events page shows the directory and an event's heading, time, places and
+// branches first (the outline), and its observations, uncertainty, claims and
+// sources once the evidence document has arrived. Outline and evidence together
+// give back exactly the event the full catalogue builds (src/services/eventCatalogue.ts).
+const EVIDENCE_FIELDS = ['claimIds', 'evidenceItems', 'uncertaintyItems', 'readerSections', 'readerSources']
+// The evidence document computes referenceIds from the event's claims, as the full catalogue does.
+const outlineEvent = event => Object.fromEntries(Object.entries(event).filter(([field]) => field !== 'referenceIds' && !EVIDENCE_FIELDS.includes(field)))
+
+function eventEvidence(events, claims, references, statementsZh, rationalesZh) {
+  const claimById = new Map(claims.map(claim => [claim.id, claim]))
+  const subjectClaims = claims.filter(claim => typeof claim.subjectId === 'string' && claim.subjectId.startsWith('event:'))
+  const referenceIds = new Set()
+  const records = {}
+  for (const event of events) {
+    const eventClaims = event.claimIds.flatMap(id => claimById.get(id) ?? [])
+    const record = { confidence: eventClaims[0]?.confidence ?? 'low',
+      referenceIds: [...new Set(eventClaims.flatMap(claim => claim.referenceLinks.map(link => link.referenceId)))] }
+    for (const field of EVIDENCE_FIELDS) if (event[field] !== undefined) record[field] = event[field]
+    for (const id of record.referenceIds) referenceIds.add(id)
+    records[event.id] = record
+  }
+  for (const claim of subjectClaims) for (const link of claim.referenceLinks) referenceIds.add(link.referenceId)
+  const statements = {}
+  for (const claim of subjectClaims) if (statementsZh[claim.statement] !== undefined) statements[claim.statement] = statementsZh[claim.statement]
+  return {
+    events: records,
+    claims: subjectClaims.map(claim => rationalesZh[claim.id] === undefined ? claim : { ...claim, confidenceRationaleZh: rationalesZh[claim.id] }),
+    claimStatementsZh: statements,
+    references: references.filter(reference => referenceIds.has(reference.id)),
+  }
+}
+
+// A derived document reads one or more stored documents, in `sources` order.
 export const derivedDocuments = new Map([
-  ['events~timeline.json', { source: 'events.json', project: events => events.map(timelineEvent) }],
-  ['registry/taxon-profiles~core.json', { source: 'registry/taxon-profiles.json', project: profiles => profiles.map(profileCore) }],
-  ['registry/taxon-profiles~details.json', { source: 'registry/taxon-profiles.json', project: profiles => profiles.map(profileDetails).filter(details => Object.keys(details).length > 1) }],
+  ['events~timeline.json', { sources: ['events.json'], project: events => events.map(timelineEvent) }],
+  ['events~outline.json', { sources: ['events.json'], project: events => events.map(outlineEvent) }],
+  ['events~evidence.json', { sources: ['events.json', 'evidence/claims.json', 'references.json', 'evidence/claim-statements.zh.json', 'evidence/claim-rationales.zh.json'], project: eventEvidence }],
+  ['registry/taxon-profiles~core.json', { sources: ['registry/taxon-profiles.json'], project: profiles => profiles.map(profileCore) }],
+  ['registry/taxon-profiles~details.json', { sources: ['registry/taxon-profiles.json'], project: profiles => profiles.map(profileDetails).filter(details => Object.keys(details).length > 1) }],
 ])
 
-/** The stored document a path reads: itself, or the source of a derived document. */
-export const storedDocumentPath = path => derivedDocuments.get(path)?.source ?? path
+/** The stored documents a path reads: itself, or the sources of a derived document. */
+export const storedDocumentPaths = path => derivedDocuments.get(path)?.sources ?? [path]

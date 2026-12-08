@@ -1,9 +1,7 @@
 import { useEffect, useState } from 'react'
 import claimStatementsZh from '../../../data/evidence/claim-statements.zh.json'
 import {
-  evolutionEvents,
   evolutionStories,
-  getEvolutionEvent,
   getEvolutionStory,
   getReferences,
   getTaxonProfile,
@@ -273,95 +271,6 @@ function TaxonDirectory({ onNavigate }: { onNavigate: CatalogPageProps['onNaviga
             </button>
           )
         })}
-      </div>
-    </main>
-  )
-}
-
-export function EventPage({ id, onNavigate }: CatalogPageProps) {
-  const { language, t } = useI18n()
-  const event = getEvolutionEvent(id)
-  if (!event) return <EventDirectory onNavigate={onNavigate} />
-  const midpoint = (event.startAge + event.endAge) / 2
-  const references = getReferences(event.referenceIds)
-  const claims = getClaimsForSubject(`event:${event.id}`)
-
-  return (
-    <main className="catalog-page event-page">
-      <header className="catalog-hero event-hero">
-        <div className="catalog-hero__meta">
-          <span>{t('Event / {category}', { category: t(event.category) })}</span>
-        </div>
-        <h1>{language === 'zh' ? event.titleZh : event.title}</h1>
-        <div className="event-range"><strong>{formatAge(event.startAge, t('Present'))}</strong><span>→</span><strong>{formatAge(event.endAge, t('Present'))}</strong></div>
-        <p className="catalog-dek">{language === 'zh' ? event.summaryZh ?? t(event.summary) : event.summary}</p>
-        <div className="catalog-actions">
-          <button className="button button--primary" onClick={() => onNavigate('explore', {
-            age: midpoint.toFixed(2),
-            older: event.startAge.toFixed(2),
-            younger: event.endAge.toFixed(2),
-            view: 'map',
-            event: event.id,
-          })}>{t('Open time state')}</button>
-          <button className="button button--ghost" onClick={() => onNavigate('compare', { event: event.id })}>{t('Compare windows')}</button>
-          {event.settlement && <button className="button button--ghost" onClick={() => onNavigate('extinctions', { id: event.id })}>
-            {language === 'zh' ? '查看灭绝结算' : 'View extinction settlement'}
-          </button>}
-        </div>
-      </header>
-
-      <section className="event-context-grid">
-        <article><span>{t('Regions')}</span><p>{event.regions.map((item) => t(item)).join(' · ')}</p></article>
-        <article><span>{t('Affected branches')}</span><p>{event.clades.map((item) => t(item)).join(' · ')}</p></article>
-      </section>
-      {event.clades.map(clade => <LocalTreePanel key={clade} nodeId={clade} />)}
-
-      <div className="catalog-body catalog-body--wide">
-        <div className="catalog-content">
-          <section className="catalog-section">
-            <span className="section-label">{t('01 / Observations')}</span>
-            <h2>{language === 'zh' ? '记录中保存了什么' : 'What the record preserves'}</h2>
-            {!event.readerSections?.length && <div className="statement-grid">
-              {event.evidenceItems.map((item, index) => <article key={item.statement}><span>{index + 1}</span><p>{t(item.statement)}</p></article>)}
-            </div>}
-            <NodeReadingSections sections={event.readerSections?.length ? event.readerSections : claims.filter(claim => claim.claimKind === 'scientific').map(claim => ({id: claim.id, topic: claim.claimType, text: {en: claim.statement, zh: generatedClaimStatementsZh[claim.statement] ?? t(claim.statement)}, sourceIds: claim.referenceLinks.map(link => link.referenceId), context: [language === 'zh' ? claim.confidenceRationaleZh : claim.confidenceRationale].filter(Boolean), contextLanguage: language}))} sources={event.readerSources?.length ? event.readerSources : getReferences([...event.referenceIds, ...claims.flatMap(claim => claim.referenceLinks.map(link => link.referenceId))])} language={language} />
-          </section>
-          <section className="catalog-section">
-            <span className="section-label">{t('02 / Uncertainty')}</span>
-            <h2>{language === 'zh' ? '这些变化怎样解释' : 'How are these changes explained?'}</h2>
-            <div className="uncertainty-list">
-              {event.uncertaintyItems.map((item) => <p key={item.statement}>{t(item.statement)}</p>)}
-            </div>
-          </section>
-          <section className="catalog-section">
-            <span className="section-label">{t('03 / Sources')}</span>
-            <h2>{t('Reference ledger')}</h2>
-            <ReferenceList records={references} />
-          </section>
-        </div>
-      </div>
-    </main>
-  )
-}
-
-function EventDirectory({ onNavigate }: { onNavigate: CatalogPageProps['onNavigate'] }) {
-  const { language, t } = useI18n()
-  return (
-    <main className="catalog-page directory-page">
-      <header className="directory-hero">
-        <span className="section-label">{t('Event catalog / 4.567 Ga—Present')}</span>
-        <h1>{t('Turning points in Earth and life.')}</h1>
-        <p>{language === 'zh' ? '从环境变化、化石材料与新结构的出现，认识地球和生命历史中的转折。' : 'Follow environmental changes, fossil material and new structures through turning points in Earth and life.'}</p>
-      </header>
-      <div className="event-directory">
-        {evolutionEvents.map((event, index) => (
-          <button key={event.id} onClick={() => onNavigate('events', { id: event.id })}>
-            <span className="event-directory__index">{String(index + 1).padStart(2, '0')}</span>
-            <div><small>{t(event.category)}</small><h2>{language === 'zh' ? event.titleZh : event.title}</h2><p>{language === 'zh' ? event.summaryZh ?? t(event.summary) : event.summary}</p></div>
-            <strong>{formatAge(event.startAge, t('Present'))}</strong>
-            <i>→</i>
-          </button>
-        ))}
       </div>
     </main>
   )

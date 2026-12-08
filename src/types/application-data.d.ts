@@ -743,3 +743,22 @@ declare module '*/data/events~timeline.json' {
   const value: { id: string; title: string; titleZh: string; category: string; startAge: number; endAge: number }[]
   export default value
 }
+
+// Derived from events.json: every event without its evidence, uncertainty,
+// claim ids and reading material (the events page's first view).
+declare module '*/data/events~outline.json' {
+  const value: { id: string; title: string; titleZh: string; category: string; startAge: number; endAge: number; regions: string[]; clades: string[]; summary: string; summaryZh: string }[]
+  export default value
+}
+
+// Derived from events.json, the claims, references and Chinese claim texts:
+// what an event's evidence sections need, loaded when an event is opened.
+declare module '*/data/events~evidence.json' {
+  const value: {
+    events: Record<string, Pick<import('./catalog').EvolutionEvent, 'confidence' | 'referenceIds' | 'claimIds' | 'evidenceItems' | 'uncertaintyItems' | 'readerSections' | 'readerSources'>>
+    claims: import('./catalog').EvidenceClaim[]
+    claimStatementsZh: Record<string, string>
+    references: import('./catalog').ReferenceRecord[]
+  }
+  export default value
+}
