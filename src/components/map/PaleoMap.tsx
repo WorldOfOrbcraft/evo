@@ -6,6 +6,7 @@ import { useCaoObservations } from '../../hooks/useCaoObservations'
 import { getSpatialPosition, hasSpatialPosition, type CoordinateMode } from '../../utils/spatial'
 import { observationsToGeoJson, visibleCaoObservations } from '../../utils/caoObservations'
 import { resolvePaleotopographyFrame, runtimeDataUrl } from '../../data-client/staticDataClient'
+import { normalizeMapView, type MapProjectionId } from '../../utils/mapProjection'
 import { ProjectedMap } from './ProjectedMap'
 import { NodeMapPanel } from './NodeMapPanel'
 import { nodeMapScene } from './nodeMapScene'
@@ -107,6 +108,7 @@ export function PaleoMap() {
   const selectedNodeId = useAppStore((s) => s.selectedNodeId)
   const mapProjection = useAppStore((s) => s.mapProjection)
   const setMapProjection = useAppStore((s) => s.setMapProjection)
+  const changeProjection = useCallback((projection: MapProjectionId) => setMapProjection(projection, normalizeMapView(useAppStore.getState().viewState, projection)), [setMapProjection])
   const requestedPaleogeographyLayers = useMemo(() => [
     ...(showContinents ? ['coastlines'] as const : []),
     ...(showPlatePolygons ? ['platePolygons'] as const : []),
@@ -231,7 +233,7 @@ export function PaleoMap() {
     <div className="paleo-map" style={{ height: '100%', width: '100%', position: 'relative' }}>
       <ProjectedMap
         timeInteracting={timelineInteracting}
-        projectionId={mapProjection} view={viewState} onViewChange={setViewState} onProjectionChange={setMapProjection}
+        projectionId={mapProjection} view={viewState} onViewChange={setViewState} onProjectionChange={changeProjection}
         panelsVisible={showMapPanels} onTogglePanels={() => setShowMapPanels((visible) => !visible)}
         shapes={combinedShapes} observations={mapObservations} nodePoints={nodeScene.points}
         onSelect={(point) => {
