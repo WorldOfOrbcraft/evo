@@ -11,6 +11,9 @@ import { filterLedger, ledgerViewParams, readLedgerView } from './ledgerView'
 import { buildRouteHash } from '../../utils/routing'
 import './ExtinctionLedgerPage.css'
 
+// Site search over the ledger's events (GlobalSearch imports this chunk for it).
+export { searchLedgerEvents } from '../../services/ledgerSiteSearch'
+
 const comparison = extinctionCatalogue.flatMap(event => event.measures ?? [])
   .find(item => item.scope.en === 'Marine genera (Sepkoski 1996 compilation)')
 const durationZh = evoWorld.registry.metrics.get('duration')?.label.zh

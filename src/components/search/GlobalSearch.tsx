@@ -48,6 +48,7 @@ export function GlobalSearch({ onNavigate }: GlobalSearchProps) {
   const [composing, setComposing] = useState(false)
   const [staticResults, setStaticResults] = useState<SearchResult[] | null>(null)
   const [staticError, setStaticError] = useState(false)
+  const [ledgerResults, setLedgerResults] = useState<SearchResult[]>([])
   const [catalogueResults, setCatalogueResults] = useState<CatalogueRecord[] | null>(null)
   const [catalogueManifest, setCatalogueManifest] = useState<CatalogueRuntimeManifest | null>(null)
   const [catalogueTotalMatches, setCatalogueTotalMatches] = useState(0)
@@ -59,7 +60,7 @@ export function GlobalSearch({ onNavigate }: GlobalSearchProps) {
   const inputRef = useRef<HTMLInputElement>(null)
   const triggerRef = useRef<HTMLButtonElement>(null)
   const panelRef = useRef<HTMLElement>(null)
-  const results = staticResults ?? []
+  const results = staticResults ? [...staticResults, ...ledgerResults] : []
 
   useEffect(() => {
     const controller = new AbortController()
@@ -91,6 +92,15 @@ export function GlobalSearch({ onNavigate }: GlobalSearchProps) {
         }))
       }).catch(() => {
         if (!signal.aborted) { setStaticResults(null); setStaticError(true) }
+      })
+      // Mass extinctions and Earth-system events are not in the release's index. Their search comes with the
+      // ledger page's chunk on the first query (a result opens that page), so the entries and chunks stay as they were.
+      void import('../extinctions/ExtinctionLedgerPage').then(({ searchLedgerEvents }) => {
+        if (signal.aborted) return
+        const locked = isPagesPreview && isPreviewRouteLocked('extinctions', new URLSearchParams(), isPagesPreview, canSearchCompleteRegistry)
+        setLedgerResults(locked ? [] : searchLedgerEvents(normalized, 6))
+      }).catch(() => {
+        if (!signal.aborted) setLedgerResults([])
       })
       if (canSearchCompleteRegistry && normalized.length >= 3) {
         setCatalogueLoading(true)
@@ -187,6 +197,7 @@ export function GlobalSearch({ onNavigate }: GlobalSearchProps) {
   const resetResults = () => {
     setStaticResults(null)
     setStaticError(false)
+    setLedgerResults([])
     setCatalogueResults(null)
     setCatalogueTotalMatches(0)
     setCatalogueTargets({})
