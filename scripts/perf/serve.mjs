@@ -2,7 +2,7 @@
 // matters for measurement: /evo/* static files with brotli or gzip, the
 // application-data documents from the build's snapshot (as the CDN would answer
 // a cached request), /api/* and the remaining vercel.json rewrites proxied to
-// production and the data origin.
+// production and the data origin (text compressed as the CDN compresses it).
 //
 //   node scripts/perf/serve.mjs [--port 4173] [--dir site] [--api https://evo-lovat.vercel.app]
 import { createServer } from 'node:http'
@@ -40,7 +40,7 @@ async function sendFile(request, response, pathname) {
   const type = TYPES[extname(path)] ?? 'application/octet-stream'
   const accept = request.headers['accept-encoding'] ?? ''
   const encoding = /\.(gz|png|wasm)$/.test(path) ? null : accept.includes('br') ? 'br' : accept.includes('gzip') ? 'gzip' : null
-  const key = path + ':' + encoding
+  const key = path + ':' + encoding + ':' + info.mtimeMs
   let body = compressed.get(key)
   if (!body) {
     const bytes = await readFile(path)
@@ -59,8 +59,14 @@ createServer(async (request, response) => {
     const target = rewrite(url.pathname)
     if (target.proxy) {
       const upstream = await fetch(target.proxy + url.search, { headers: { 'accept-encoding': 'identity' } })
-      const body = Buffer.from(await upstream.arrayBuffer())
-      response.writeHead(upstream.status, { 'content-type': upstream.headers.get('content-type') ?? 'application/octet-stream', 'content-length': body.byteLength })
+      const type = upstream.headers.get('content-type') ?? 'application/octet-stream'
+      let body = Buffer.from(await upstream.arrayBuffer())
+      // Text is compressed as the CDN compresses it (production answers JSON with Brotli);
+      // sending it uncompressed made the map's release manifests 4–7 times larger here.
+      const accept = request.headers['accept-encoding'] ?? ''
+      const encoding = /json|text|javascript|xml/.test(type) ? accept.includes('br') ? 'br' : accept.includes('gzip') ? 'gzip' : null : null
+      if (encoding) body = encoding === 'br' ? brotliCompressSync(body, { params: { [constants.BROTLI_PARAM_QUALITY]: 5 } }) : gzipSync(body)
+      response.writeHead(upstream.status, { 'content-type': type, 'content-length': body.byteLength, ...(encoding ? { 'content-encoding': encoding } : {}) })
       response.end(body)
       return
     }
