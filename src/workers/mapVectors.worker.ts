@@ -5,11 +5,22 @@ import { createMapProjection, type MapProjectionId, type MapViewport } from '../
 import { paintMapGeometry, type VectorHit } from '../utils/mapVectorRendering'
 import type { MapViewState } from '../types'
 import type { MapShape } from '../components/map/mapScene'
+import { unpackGeometry, type PackedValue } from '../utils/packedGeometry'
 
 export type WorkerShape = Omit<MapShape, 'point'>
+type SceneShape = WorkerSceneUpdate<WorkerShape>['shapes'][number]
+/** A scene update whose new geometries may travel packed (../utils/packedGeometry). */
+export type PackedSceneUpdate = Omit<WorkerSceneUpdate<WorkerShape>, 'shapes'> & {
+  shapes: (SceneShape | (Omit<SceneShape, 'geometry'> & { geometry: { packed: PackedValue } }))[]
+}
+const unpackScene = (scene: PackedSceneUpdate | undefined): WorkerSceneUpdate<WorkerShape> | undefined => scene && {
+  ...scene,
+  shapes: scene.shapes.map(shape => 'packed' in shape.geometry
+    ? { ...shape, geometry: { value: unpackGeometry(shape.geometry.packed) as WorkerShape['geometry'] } } : shape as SceneShape),
+}
 interface VectorViewport { camera: MapViewState; projectionId: MapProjectionId; size: MapViewport }
 export type VectorRequest =
-  | ({ type: 'render'; id: number; scene?: WorkerSceneUpdate<WorkerShape>; ratio: number; preview: boolean } & VectorViewport)
+  | ({ type: 'render'; id: number; scene?: PackedSceneUpdate; ratio: number; preview: boolean } & VectorViewport)
   | { type: 'display'; frameId: number }
   /** A WorkerRpc call; answered `{id, data: VectorHitReply}`. */
   | { type: 'hit'; id: number; frameId: number; x: number; y: number }
@@ -42,7 +53,7 @@ serveWorkerRpc<HitRequest, VectorHitReply>((request) => ({
 
 function render(request: Extract<VectorRequest, { type: 'render' }>) {
   try {
-    const shapes = scenes.decode(request.scene)
+    const shapes = scenes.decode(unpackScene(request.scene))
     const started = performance.now()
     const { camera, projectionId, size } = request
     if (viewport?.projectionId !== projectionId || viewport.size.width !== size.width || viewport.size.height !== size.height

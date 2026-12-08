@@ -4,7 +4,22 @@ import { LatestFrameScheduler, WorkerRpc, WorkerSceneEncoder, type WorkerRpcRepl
 import type { MapShape, MapPoint } from '../components/map/mapScene'
 import type { MapViewState } from '../types'
 import type { MapProjectionId, MapViewport } from '../utils/mapProjection'
-import type { VectorHitReply, VectorRequest, WorkerShape } from '../workers/mapVectors.worker'
+import type { PackedSceneUpdate, VectorHitReply, VectorRequest, WorkerShape } from '../workers/mapVectors.worker'
+import { packGeometry } from '../utils/packedGeometry'
+
+/** New geometries of a scene update with their coordinates packed, and the buffers to transfer. */
+function packScene(update: ReturnType<WorkerSceneEncoder<WorkerShape>['encode']>): { scene?: PackedSceneUpdate; transfer: Transferable[] } {
+  if (!update) return { transfer: [] }
+  const transfer: Transferable[] = []
+  const shapes = update.shapes.map(shape => {
+    if (!('value' in shape.geometry)) return shape
+    const packed = packGeometry(shape.geometry.value)
+    if (!packed) return shape
+    transfer.push(packed.coordinates.buffer, packed.lengths.buffer)
+    return { ...shape, geometry: { packed } }
+  })
+  return { scene: { ...update, shapes }, transfer }
+}
 
 export interface VectorSnapshot {
   camera: MapViewState; projectionId: MapProjectionId; size: MapViewport; ratio: number; preview: boolean;
@@ -101,10 +116,10 @@ export function useMapVectorWorker(enabled: boolean, onFrame: (frame: VectorFram
     frames = new LatestFrameScheduler<VectorSnapshot, VectorReply>({
       send(id, request) {
         const changed = scene !== request.shapes
-        const nextScene = changed ? scenes.encode(request.shapes.map(({ point: _point, ...shape }) => shape)) : undefined
+        const { scene: nextScene, transfer } = packScene(changed ? scenes.encode(request.shapes.map(({ point: _point, ...shape }) => shape)) : undefined)
         worker.postMessage({ type: 'render', id, camera: request.camera, size: request.size,
           projectionId: request.projectionId, ratio: request.ratio, preview: request.preview,
-          scene: nextScene } satisfies VectorRequest)
+          scene: nextScene } satisfies VectorRequest, transfer)
         scene = request.shapes
       },
       canPresent(snapshot, target) {
