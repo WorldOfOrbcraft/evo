@@ -21,24 +21,28 @@ connection set-up, which once inflated home's desktop FCP to 2.3 s.
 
 ## Budgets (`scripts/perf/check.mjs`)
 
-Tightened in the second round (Orbcraft 0.14.0) to its results with 5–10 % headroom.
+Tightened in the third round (Orbcraft 0.14.1) to its results with 5–10 % headroom
+(15 % on the 2.6 KiB evidence chunk).
 A route budget is the gzip size of the scripts a lazily loaded entry adds to the
 first screen plus the application documents those scripts read.
 
 | Budget | Limit | Now |
 | --- | --- | --- |
 | First-screen requests | 18 | 17 |
-| First-screen gzip | 140 KiB | 129.4 KiB |
+| First-screen gzip | 138 KiB | 130.1 KiB |
 | Largest script (DuckDB SQL worker, data lab only) | 330 KiB | 316.5 KiB |
 | Largest other chunk | 110 KiB | 101.9 KiB |
-| All scripts | 1100 KiB | 1046.5 KiB |
+| All scripts (without the ledger's evidence chunks) | 1100 KiB | 1084.0 KiB |
 | Content packs | 120 KiB | 112.8 KiB |
-| Application data read at start (map and tree) | 320 KiB | 299.4 KiB |
-| Map route (map, timeline and tree behind every page) | 345 KiB | 318.9 KiB |
+| Application data read at start (map and tree) | 105 KiB | 97.1 KiB |
+| Map route (map, timeline and tree behind every page) | 128 KiB | 118.2 KiB |
 | Events route (directory and headings) | 120 KiB | 109.2 KiB |
 | Research route | 20 KiB | 13.0 KiB |
 | Event evidence document (loaded when an event opens) | 255 KiB | 234.0 KiB |
-| Snapshot documents | 26 | 26 |
+| Extinction ledger route (cards without their evidence) | 70 KiB | 63.8 KiB |
+| Largest ledger evidence chunk (one event's claims and sources) | 3 KiB | 2.6 KiB |
+| All ledger evidence chunks | 96 KiB | 89.6 KiB |
+| Snapshot documents | 27 | 27 |
 
 `npm run perf:bundle` also lists, for every lazily loaded entry, the chunks it adds
 to the first screen, their gzip size and the documents they read.
@@ -142,7 +146,8 @@ Raw medians: `docs/perf/round2-pages.json`; bundles: `docs/perf/round2-*-bundle.
   one after another as each module evaluates.
 * **Time cards** on the map find the profiles of an age with Orbcraft
   `createTimeIndex` (2.7 µs per age instead of a 16 µs scan; identical cards for
-  2,000 sampled ages).
+  2,000 sampled ages). Correction (third round): that card component had no
+  importer since 2026-10-29 and never ran on the site; it has been deleted.
 * The first-screen time scale stays in the geology chunk (17 requests).
 
 ### Pages, before → after (median of 3)
@@ -173,3 +178,83 @@ the map's later loading, not of the page.
 * The extinction ledger's chunk carries all ledger content (93 KiB gzip): its
   cards show measures, which an outline does not carry.
 * The compare page still reads the full catalogue (events, references, stories).
+
+## Third round, 2026-12-09 (Orbcraft 0.14.1)
+
+Measured locally with `perf:serve` (application data from the build's snapshot;
+the production database was not touched) on one machine, alternating the build
+of `718f22a` (before, end of the second round) and of this round (after), one
+run per invocation, three each, median. Raw medians: `docs/perf/round3-pages.json`;
+bundles: `docs/perf/round3-before-bundle.json`, `docs/perf/round3-after-bundle.json`.
+
+To preview a build locally: `node scripts/check.mjs` (builds `site/evo`), then
+`node scripts/perf/serve.mjs --port 52932 --dir site` and open
+`http://localhost:52932/evo/`.
+
+### What changed
+
+* **Map without the taxon profiles**: the map behind every page no longer waits
+  for the 163 KB (Brotli) `taxon-profiles~core` document. The navigator's Chinese
+  names come from a derived `registry/taxon-profiles~names.json` (8.7 KB on the
+  wire) and a route's own profile is read beside the map. The documents read at
+  start fall from 299.4 to 97.1 KiB gzip.
+* **Early requests**: `index.html` starts the first screen's documents and, on
+  the map route, preloads the map's chunks and requests its documents while the
+  entry scripts download (`scripts/early-start.mjs`). Before, the documents read
+  with top-level await were requested only after every entry script arrived, and
+  the map's only after those documents and App's first render. The loader takes a
+  started request and sends its own when that one failed, so the snapshot
+  fallback is unchanged.
+* **Map worker messages**: vector scenes go to their worker with all coordinates
+  in one transferred `Float64Array` (`src/utils/packedGeometry.ts`); posting the
+  coastlines took 76.6 ms of the main thread at 4× CPU slowdown, now 6.5–12.4 ms.
+* **Extinction ledger**: the route's chunk carries the events without claims and
+  sources (92.8 → 63.8 KiB gzip); an event's evidence is its own chunk
+  (Orbcraft `splitContentPack`, largest 2.6 KiB) loaded when it opens, behind a
+  loading state. The board searches with `createScanSearch`, `EventLedger` takes
+  sort, comparison and view from the route and renders twelve rows per frame.
+  Site search also finds the ledger's 60 events (no first-screen bytes).
+* **Compare and lab pages** read the event outline and the profiles instead of
+  the full catalogue (route scripts 104.2 → 26.8 KiB gzip).
+* **Measuring**: `perf:pages` settles on Playwright's request events. The page's
+  CDP session sees dedicated worker scripts start but not finish, which held
+  every route to the 45 s settle cap in the earlier rounds (the "TTI" there was
+  the last long task, not a hanging request). `perf:serve` now compresses proxied
+  release data like the CDN (the map's manifest arrives at 206 KB, not 895 KB).
+
+### Pages, before → after (median of 3)
+
+| Route | Profile | LCP | TBT | TTI | Transferred |
+| --- | --- | --- | --- | --- | --- |
+| home | mobile | 3.76 → 2.43 s (−35 %) | 297 → 52 ms | 9.3 → 7.8 s | 492 → 337 KB |
+| home | desktop | 412 → 400 ms | 0 → 0 | 80 → 88 ms | 497 → 341 KB |
+| extinctions | mobile | 2.86 → 2.58 s (−10 %) | 102 → 115 ms | 10.0 → 9.1 s | 561 → 379 KB |
+| extinctions | desktop | 416 → 404 ms | 0 → 0 | 84 → 88 ms | 561 → 379 KB |
+| events | mobile | 2.76 → 2.38 s (−13 %) | 276 → 209 ms | 10.4 → 9.1 s | 597 → 442 KB |
+| events | desktop | 416 → 392 ms | 0 → 0 | 100 → 76 ms | 597 → 442 KB |
+| research | mobile | 2.69 → 2.47 s (−8 %) | 278 → 145 ms | 10.3 → 9.1 s | 496 → 341 KB |
+| research | desktop | 388 → 380 ms | 0 → 0 | 100 → 80 ms | 496 → 341 KB |
+| info | mobile | 2.54 → 2.17 s (−15 %) | 271 → 148 ms | 9.4 → 8.5 s | 510 → 355 KB |
+| info | desktop | 484 → 496 ms | 0 → 0 | 320 → 304 ms | 510 → 355 KB |
+
+Home's three mobile LCP runs were 3788, 3764, 3708 ms before and 2496, 2432,
+2376 ms after. Every route transfers about 155 KB less: the application data
+read at start fell from 252 to 94 KB. The ledger route's scripts fell a further
+25 KB (303 → 278 KB). In the second round its transfer had grown from 545 to
+557 KB: the second round gave the timeline behind every page its own outline of
+the packs (6.5 KB gzip), while the ledger still loaded the full content with
+every claim and source, so the ledger route carried both. The evidence is now
+split off, and the route is 182 KB below where it was. CLS is 0 everywhere; extinctions mobile TBT moved within run-to-run
+noise (runs 102, 129, 100 ms before; 98, 115, 151 ms after).
+
+### Remaining
+
+* The map's first coastline frame waits for release data outside this
+  repository: the map manifest (206 KB Brotli) and the coastline for the age
+  (`ma-0065`, 649 KB gzip). Receiving it from the runtime-data worker costs
+  34–51 ms of the main thread (structured clone of the reply).
+* The catalogue chunk (67 KiB gzip, tree, details and catalogue pages) still
+  holds the extinction content through `mergeExtinctionEvents`, so the ledger's
+  events are in two chunks; all scripts grew from 1046.5 to 1084.0 KiB gzip.
+* Mobile TTI (7.8–9.1 s) is the end of the map's later loading (release data
+  and its drawing), not of the page's own content.

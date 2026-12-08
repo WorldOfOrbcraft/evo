@@ -1,0 +1,527 @@
+{
+  "method": "local perf:serve from the build snapshot, alternating before/after, 3 runs each, median",
+  "before": {
+    "info/desktop": {
+      "samples": 3,
+      "fcp": 320,
+      "lcp": 484,
+      "cls": 0,
+      "tbt": 0,
+      "longTasks": 0,
+      "tti": 320,
+      "settledMs": 2919,
+      "requests": 56,
+      "transferBytes": 510371,
+      "jsHeapMB": 16.4,
+      "assetsBytes": 252377,
+      "applicationDataBytes": 252315,
+      "releaseDataBytes": 3910,
+      "lcpRuns": [
+        484,
+        456,
+        520
+      ],
+      "tbtRuns": [
+        0,
+        0,
+        0
+      ]
+    },
+    "info/mobile": {
+      "samples": 3,
+      "fcp": 1696,
+      "lcp": 2536,
+      "cls": 0,
+      "tbt": 271,
+      "longTasks": 5,
+      "tti": 9446,
+      "settledMs": 11155,
+      "requests": 56,
+      "transferBytes": 510371,
+      "jsHeapMB": 17.9,
+      "assetsBytes": 252377,
+      "applicationDataBytes": 252315,
+      "releaseDataBytes": 3910,
+      "lcpRuns": [
+        2492,
+        2544,
+        2536
+      ],
+      "tbtRuns": [
+        302,
+        224,
+        271
+      ]
+    },
+    "home/desktop": {
+      "samples": 3,
+      "fcp": 80,
+      "lcp": 412,
+      "cls": 0,
+      "tbt": 0,
+      "longTasks": 0,
+      "tti": 80,
+      "settledMs": 2485,
+      "requests": 59,
+      "transferBytes": 497062,
+      "jsHeapMB": 16.1,
+      "assetsBytes": 233362,
+      "applicationDataBytes": 252315,
+      "releaseDataBytes": 3910,
+      "lcpRuns": [
+        396,
+        412,
+        412
+      ],
+      "tbtRuns": [
+        0,
+        0,
+        0
+      ]
+    },
+    "home/mobile": {
+      "samples": 3,
+      "fcp": 1696,
+      "lcp": 3764,
+      "cls": 0,
+      "tbt": 297,
+      "longTasks": 5,
+      "tti": 9253,
+      "settledMs": 10882,
+      "requests": 51,
+      "transferBytes": 491990,
+      "jsHeapMB": 23.6,
+      "assetsBytes": 233362,
+      "applicationDataBytes": 252315,
+      "releaseDataBytes": 3910,
+      "lcpRuns": [
+        3788,
+        3764,
+        3708
+      ],
+      "tbtRuns": [
+        297,
+        312,
+        193
+      ]
+    },
+    "extinctions/desktop": {
+      "samples": 3,
+      "fcp": 84,
+      "lcp": 416,
+      "cls": 0,
+      "tbt": 0,
+      "longTasks": 0,
+      "tti": 84,
+      "settledMs": 2914,
+      "requests": 55,
+      "transferBytes": 560759,
+      "jsHeapMB": 18.3,
+      "assetsBytes": 302765,
+      "applicationDataBytes": 252315,
+      "releaseDataBytes": 3910,
+      "lcpRuns": [
+        416,
+        416,
+        412
+      ],
+      "tbtRuns": [
+        0,
+        0,
+        0
+      ]
+    },
+    "extinctions/mobile": {
+      "samples": 3,
+      "fcp": 1700,
+      "lcp": 2864,
+      "cls": 0,
+      "tbt": 102,
+      "longTasks": 4,
+      "tti": 10031,
+      "settledMs": 11859,
+      "requests": 55,
+      "transferBytes": 560759,
+      "jsHeapMB": 18,
+      "assetsBytes": 302765,
+      "applicationDataBytes": 252315,
+      "releaseDataBytes": 3910,
+      "lcpRuns": [
+        2868,
+        2724,
+        2864
+      ],
+      "tbtRuns": [
+        102,
+        129,
+        100
+      ]
+    },
+    "events/desktop": {
+      "samples": 3,
+      "fcp": 100,
+      "lcp": 416,
+      "cls": 0,
+      "tbt": 0,
+      "longTasks": 0,
+      "tti": 100,
+      "settledMs": 2937,
+      "requests": 57,
+      "transferBytes": 597007,
+      "jsHeapMB": 16.9,
+      "assetsBytes": 246154,
+      "applicationDataBytes": 345174,
+      "releaseDataBytes": 3910,
+      "lcpRuns": [
+        416,
+        416,
+        420
+      ],
+      "tbtRuns": [
+        0,
+        0,
+        0
+      ]
+    },
+    "events/mobile": {
+      "samples": 3,
+      "fcp": 1792,
+      "lcp": 2756,
+      "cls": 0,
+      "tbt": 276,
+      "longTasks": 6,
+      "tti": 10364,
+      "settledMs": 11785,
+      "requests": 57,
+      "transferBytes": 597007,
+      "jsHeapMB": 16.9,
+      "assetsBytes": 246154,
+      "applicationDataBytes": 345174,
+      "releaseDataBytes": 3910,
+      "lcpRuns": [
+        2756,
+        2824,
+        2660
+      ],
+      "tbtRuns": [
+        304,
+        254,
+        276
+      ]
+    },
+    "research/desktop": {
+      "samples": 3,
+      "fcp": 100,
+      "lcp": 388,
+      "cls": 0,
+      "tbt": 0,
+      "longTasks": 0,
+      "tti": 100,
+      "settledMs": 2902,
+      "requests": 52,
+      "transferBytes": 495783,
+      "jsHeapMB": 16.4,
+      "assetsBytes": 237789,
+      "applicationDataBytes": 252315,
+      "releaseDataBytes": 3910,
+      "lcpRuns": [
+        388,
+        400,
+        384
+      ],
+      "tbtRuns": [
+        0,
+        0,
+        0
+      ]
+    },
+    "research/mobile": {
+      "samples": 3,
+      "fcp": 1720,
+      "lcp": 2688,
+      "cls": 0,
+      "tbt": 278,
+      "longTasks": 5,
+      "tti": 10315,
+      "settledMs": 11904,
+      "requests": 52,
+      "transferBytes": 495783,
+      "jsHeapMB": 17.8,
+      "assetsBytes": 237789,
+      "applicationDataBytes": 252315,
+      "releaseDataBytes": 3910,
+      "lcpRuns": [
+        2688,
+        2608,
+        2808
+      ],
+      "tbtRuns": [
+        300,
+        237,
+        278
+      ]
+    }
+  },
+  "after": {
+    "info/desktop": {
+      "samples": 3,
+      "fcp": 304,
+      "lcp": 496,
+      "cls": 0,
+      "tbt": 0,
+      "longTasks": 0,
+      "tti": 304,
+      "settledMs": 2887,
+      "requests": 55,
+      "transferBytes": 355228,
+      "jsHeapMB": 32.6,
+      "assetsBytes": 254435,
+      "applicationDataBytes": 94459,
+      "releaseDataBytes": 3910,
+      "lcpRuns": [
+        504,
+        492,
+        496
+      ],
+      "tbtRuns": [
+        0,
+        0,
+        0
+      ]
+    },
+    "info/mobile": {
+      "samples": 3,
+      "fcp": 1428,
+      "lcp": 2168,
+      "cls": 0,
+      "tbt": 148,
+      "longTasks": 4,
+      "tti": 8485,
+      "settledMs": 10072,
+      "requests": 55,
+      "transferBytes": 355228,
+      "jsHeapMB": 30.5,
+      "assetsBytes": 254435,
+      "applicationDataBytes": 94459,
+      "releaseDataBytes": 3910,
+      "lcpRuns": [
+        2144,
+        2188,
+        2168
+      ],
+      "tbtRuns": [
+        127,
+        148,
+        241
+      ]
+    },
+    "home/desktop": {
+      "samples": 3,
+      "fcp": 88,
+      "lcp": 400,
+      "cls": 0,
+      "tbt": 0,
+      "longTasks": 0,
+      "tti": 88,
+      "settledMs": 2514,
+      "requests": 57,
+      "transferBytes": 341286,
+      "jsHeapMB": 32.7,
+      "assetsBytes": 235421,
+      "applicationDataBytes": 94459,
+      "releaseDataBytes": 3910,
+      "lcpRuns": [
+        420,
+        388,
+        400
+      ],
+      "tbtRuns": [
+        0,
+        0,
+        0
+      ]
+    },
+    "home/mobile": {
+      "samples": 3,
+      "fcp": 1652,
+      "lcp": 2432,
+      "cls": 0,
+      "tbt": 52,
+      "longTasks": 4,
+      "tti": 7805,
+      "settledMs": 9679,
+      "requests": 50,
+      "transferBytes": 336848,
+      "jsHeapMB": 30.8,
+      "assetsBytes": 235421,
+      "applicationDataBytes": 94459,
+      "releaseDataBytes": 3910,
+      "lcpRuns": [
+        2496,
+        2432,
+        2376
+      ],
+      "tbtRuns": [
+        36,
+        52,
+        97
+      ]
+    },
+    "extinctions/desktop": {
+      "samples": 3,
+      "fcp": 88,
+      "lcp": 404,
+      "cls": 0,
+      "tbt": 0,
+      "longTasks": 0,
+      "tti": 88,
+      "settledMs": 2907,
+      "requests": 53,
+      "transferBytes": 378717,
+      "jsHeapMB": 16.1,
+      "assetsBytes": 277924,
+      "applicationDataBytes": 94459,
+      "releaseDataBytes": 3910,
+      "lcpRuns": [
+        400,
+        404,
+        408
+      ],
+      "tbtRuns": [
+        0,
+        0,
+        0
+      ]
+    },
+    "extinctions/mobile": {
+      "samples": 3,
+      "fcp": 1400,
+      "lcp": 2584,
+      "cls": 0,
+      "tbt": 115,
+      "longTasks": 3,
+      "tti": 9076,
+      "settledMs": 10858,
+      "requests": 53,
+      "transferBytes": 378717,
+      "jsHeapMB": 19.7,
+      "assetsBytes": 277924,
+      "applicationDataBytes": 94459,
+      "releaseDataBytes": 3910,
+      "lcpRuns": [
+        2584,
+        2516,
+        2640
+      ],
+      "tbtRuns": [
+        98,
+        115,
+        151
+      ]
+    },
+    "events/desktop": {
+      "samples": 3,
+      "fcp": 76,
+      "lcp": 392,
+      "cls": 0,
+      "tbt": 0,
+      "longTasks": 0,
+      "tti": 76,
+      "settledMs": 2889,
+      "requests": 56,
+      "transferBytes": 441865,
+      "jsHeapMB": 17.5,
+      "assetsBytes": 248213,
+      "applicationDataBytes": 187318,
+      "releaseDataBytes": 3910,
+      "lcpRuns": [
+        404,
+        392,
+        392
+      ],
+      "tbtRuns": [
+        0,
+        0,
+        0
+      ]
+    },
+    "events/mobile": {
+      "samples": 3,
+      "fcp": 1420,
+      "lcp": 2384,
+      "cls": 0,
+      "tbt": 209,
+      "longTasks": 4,
+      "tti": 9101,
+      "settledMs": 10683,
+      "requests": 56,
+      "transferBytes": 441865,
+      "jsHeapMB": 26.2,
+      "assetsBytes": 248213,
+      "applicationDataBytes": 187318,
+      "releaseDataBytes": 3910,
+      "lcpRuns": [
+        2380,
+        2384,
+        2460
+      ],
+      "tbtRuns": [
+        207,
+        209,
+        283
+      ]
+    },
+    "research/desktop": {
+      "samples": 3,
+      "fcp": 80,
+      "lcp": 380,
+      "cls": 0,
+      "tbt": 0,
+      "longTasks": 0,
+      "tti": 80,
+      "settledMs": 2914,
+      "requests": 51,
+      "transferBytes": 340633,
+      "jsHeapMB": 32.2,
+      "assetsBytes": 239840,
+      "applicationDataBytes": 94459,
+      "releaseDataBytes": 3910,
+      "lcpRuns": [
+        372,
+        384,
+        380
+      ],
+      "tbtRuns": [
+        0,
+        0,
+        0
+      ]
+    },
+    "research/mobile": {
+      "samples": 3,
+      "fcp": 1492,
+      "lcp": 2472,
+      "cls": 0,
+      "tbt": 145,
+      "longTasks": 4,
+      "tti": 9140,
+      "settledMs": 10844,
+      "requests": 51,
+      "transferBytes": 340633,
+      "jsHeapMB": 29.5,
+      "assetsBytes": 239840,
+      "applicationDataBytes": 94459,
+      "releaseDataBytes": 3910,
+      "lcpRuns": [
+        2244,
+        2576,
+        2472
+      ],
+      "tbtRuns": [
+        120,
+        228,
+        145
+      ]
+    }
+  }
+}

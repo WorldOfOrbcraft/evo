@@ -3,8 +3,8 @@
 //
 //   node scripts/perf/check.mjs [--dir site/evo]
 //
-// Budgets record the results of the second 2026-12-08 round (Orbcraft 0.14.0)
-// with about 5–10% headroom; raise one only with a measured reason written into
+// Budgets record the results of the third round, 2026-12-09 (Orbcraft 0.14.1),
+// with about 5–10% headroom (15% on the 2.6 KiB evidence chunk); raise one only with a measured reason written into
 // docs/performance.md.
 import { readFile, readdir, stat } from 'node:fs/promises'
 import { gzipSync } from 'node:zlib'
@@ -16,20 +16,20 @@ const KiB = 1024
 
 export const BUDGETS = {
   firstScreenRequests: 18,
-  firstScreenGzip: 140 * KiB,
+  firstScreenGzip: 138 * KiB,
   largestScriptGzip: 330 * KiB, // the DuckDB SQL worker, loaded only by the data lab
   largestPageChunkGzip: 110 * KiB, // any chunk other than the SQL worker
   scriptsGzip: 1100 * KiB,
   contentPacksGzip: 120 * KiB,
-  homeApplicationDataGzip: 320 * KiB, // documents the map and tree read at start
+  homeApplicationDataGzip: 105 * KiB, // documents the map and tree read at start
   // Scripts a route adds to the first screen plus the documents they read.
-  mapRouteGzip: 345 * KiB, // ExplorerWorkspace: map, timeline and tree behind every page
+  mapRouteGzip: 128 * KiB, // ExplorerWorkspace: map, timeline and tree behind every page
   eventsRouteGzip: 120 * KiB, // events directory and headings (outline, no evidence)
   researchRouteGzip: 20 * KiB, // research hub
   eventEvidenceGzip: 255 * KiB, // an opened event's evidence, claims and sources
-  ledgerRouteGzip: 100 * KiB, // the extinction ledger: cards without their evidence
-  ledgerEvidenceChunkGzip: 10 * KiB, // the largest of the ledger's per-event evidence chunks
-  ledgerEvidenceGzip: 200 * KiB, // all of them
+  ledgerRouteGzip: 70 * KiB, // the extinction ledger: cards without their evidence
+  ledgerEvidenceChunkGzip: 3 * KiB, // the largest of the ledger's per-event evidence chunks
+  ledgerEvidenceGzip: 96 * KiB, // all of them
   snapshotDocuments: 27, // 22 hosted documents plus the derived taxon-profile (core, details, names), timeline and event projections
 }
 // Application documents the home route reads at start (measured by scripts/perf/pages.mjs).
