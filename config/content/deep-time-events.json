@@ -3672,6 +3672,390 @@
     }
    ],
    "package": "P6"
+  },
+  {
+   "id": "dinosaur-radiation",
+   "kind": "radiation",
+   "title": {
+    "en": "Dinosaur diversification after the Carnian Pluvial Episode",
+    "zh": "卡尼期雨季事件之后的恐龙多样化"
+   },
+   "icsUnit": "age:carnian",
+   "regions": [
+    "Southern Alps (Italy)"
+   ],
+   "time": {
+    "olderMa": 234,
+    "youngerMa": 232,
+    "basis": "editorial-window",
+    "uncertaintyLevel": "unstated",
+    "cite": {
+     "doi": "10.1038/s41467-018-03996-1",
+     "title": "Dinosaur diversification linked with the Carnian Pluvial Episode",
+     "authors": "Bernardi et al.",
+     "year": 2018,
+     "locator": "Abstract",
+     "quote": "Here we provide evidence that it followed the Carnian Pluvial Episode (CPE), dated to 234–232 Ma, a time when climates switched from arid to humid and back to arid again."
+    }
+   },
+   "facts": [
+    {
+     "id": "origin-245-ma",
+     "en": "Dinosaurs originated about 245 Ma and stayed low in diversity until a Late Triassic diversification.",
+     "zh": "恐龙约在245 Ma起源，此后多样性长期较低，直到晚三叠世才迅速增加。",
+     "cites": [
+      {
+       "doi": "10.1038/s41467-018-03996-1",
+       "title": "Dinosaur diversification linked with the Carnian Pluvial Episode",
+       "authors": "Bernardi et al.",
+       "year": 2018,
+       "locator": "Abstract",
+       "quote": "They originated about 245 Ma, during the recovery from the Permian-Triassic mass extinction, and then remained insignificant until they exploded in diversity and ecological importance during the Late Triassic."
+      }
+     ]
+    },
+    {
+     "id": "followed-cpe",
+     "en": "The authors place the dinosaur diversification after the Carnian Pluvial Episode, which they date to 234–232 Ma.",
+     "zh": "作者认为恐龙多样化发生在卡尼期雨季事件之后，该事件的年龄为234–232 Ma。",
+     "cites": [
+      {
+       "doi": "10.1038/s41467-018-03996-1",
+       "title": "Dinosaur diversification linked with the Carnian Pluvial Episode",
+       "authors": "Bernardi et al.",
+       "year": 2018,
+       "locator": "Abstract",
+       "quote": "Here we provide evidence that it followed the Carnian Pluvial Episode (CPE), dated to 234–232 Ma, a time when climates switched from arid to humid and back to arid again."
+      }
+     ]
+    },
+    {
+     "id": "shift-3-4-myr",
+     "en": "In the Southern Alps, dinosaurs shifted from near absence to ecological dominance within about 3–4 Myr, around the early/late Carnian boundary.",
+     "zh": "在南阿尔卑斯山，恐龙在约3–4 Myr内、大约卡尼期早晚之交前后，由几乎缺失转为生态占优。",
+     "cites": [
+      {
+       "doi": "10.1038/s41467-018-03996-1",
+       "title": "Dinosaur diversification linked with the Carnian Pluvial Episode",
+       "authors": "Bernardi et al.",
+       "year": 2018,
+       "locator": "Section \"Dinosur diversification and the Carnian Pluvial Episode\" (sic, as printed)",
+       "quote": "In a relatively brief interval of about 3-4 myr (around early/late Carnian), dinosaurs shifted from near or complete absence"
+      }
+     ]
+    }
+   ],
+   "measures": [
+    {
+     "metric": "duration",
+     "scope": {
+      "en": "Tetrapod ichnoassemblages, Southern Alps; dinosaur share shift; terrestrial",
+      "zh": "四足动物遗迹组合，南阿尔卑斯山；恐龙比例的转变；陆相"
+     },
+     "low": 3000,
+     "high": 4000,
+     "unit": "kyr",
+     "method": "Midpoint of the stated 3–4 Myr interval; dinosaur-track share across dated Southern Alps sections",
+     "factId": "shift-3-4-myr"
+    }
+   ],
+   "causes": [
+    {
+     "id": "cpe-ecological-reshuffling",
+     "en": "Ecological reshuffling during the Carnian Pluvial Episode may have accelerated the replacement of crurotarsan-dominated faunas by dinosaurs.",
+     "zh": "卡尼期雨季事件引发的生态重组可能加速了恐龙对以鳄类主龙类为主的动物群的取代。",
+     "status": "contributing",
+     "supports": [
+      {
+       "doi": "10.1038/s41467-018-03996-1",
+       "title": "Dinosaur diversification linked with the Carnian Pluvial Episode",
+       "authors": "Bernardi et al.",
+       "year": 2018,
+       "locator": "Results and Discussion, section \"Dinosur diversification and the Carnian Pluvial Episode\" (sic, as printed)",
+       "quote": "that might have been accelerated by the ecological reshuffling ignited by the Carnian Pluvial Episode"
+      }
+     ],
+     "contradicts": []
+    }
+   ],
+   "package": "P8"
+  },
+  {
+   "id": "mid-eocene-climatic-optimum",
+   "kind": "climate",
+   "title": {
+    "en": "Middle Eocene Climatic Optimum",
+    "zh": "中始新世气候适宜期"
+   },
+   "icsUnit": "age:bartonian",
+   "regions": [
+    "Global"
+   ],
+   "time": {
+    "olderMa": 40.2,
+    "youngerMa": 39.7,
+    "basis": "modelled",
+    "uncertaintyLevel": "unstated",
+    "cite": {
+     "doi": "10.1038/s41598-019-45763-2",
+     "title": "Carbon cycle instability and orbital forcing during the Middle Eocene Climatic Optimum",
+     "authors": "Giorgioni et al.",
+     "year": 2019,
+     "locator": "Discussion (age recalibration)",
+     "quote": "the δ13C signature of the MECO can be considered the most variable part of the curves between 40.2 Ma and 39.7 Ma"
+    }
+   },
+   "facts": [
+    {
+     "id": "meco-40ma-500kyr",
+     "en": "The MECO is a global warming event that occurred at about 40 Ma and lasted about 500 kyr.",
+     "zh": "MECO是一次全球变暖事件，发生于约40 Ma，持续约500 kyr。",
+     "cites": [
+      {
+       "doi": "10.1038/s41598-019-45763-2",
+       "title": "Carbon cycle instability and orbital forcing during the Middle Eocene Climatic Optimum",
+       "authors": "Giorgioni et al.",
+       "year": 2019,
+       "locator": "Introduction",
+       "quote": "The Middle Eocene Climatic Optimum (MECO) is a global warming event, which occurred at about 40 Ma and lasted ~500 kyr."
+      },
+      {
+       "doi": "10.1038/s41598-020-63525-3",
+       "title": "Abyssal oceanic circulation and acidification during the Middle Eocene Climatic Optimum (MECO)",
+       "authors": "Cornaggia et al.",
+       "year": 2020,
+       "locator": "Abstract",
+       "quote": "The Middle Eocene Climatic Optimum (MECO) is a global warming event that occurred at around 40 Ma and lasted about 500 kyr."
+      }
+     ]
+    },
+    {
+     "id": "sst-up-to-6c",
+     "en": "Decreasing δ18O values in MECO records are read as sea-surface warming of up to 6 °C.",
+     "zh": "MECO记录中δ18O值的下降被解读为海表升温至多6 °C。",
+     "cites": [
+      {
+       "doi": "10.1038/s41598-019-45763-2",
+       "title": "Carbon cycle instability and orbital forcing during the Middle Eocene Climatic Optimum",
+       "authors": "Giorgioni et al.",
+       "year": 2019,
+       "locator": "Introduction",
+       "quote": "It is characterized by a decrease in oxygen isotope (δ18O) values, suggesting up to 6 °C warming of the sea surface water"
+      }
+     ]
+    },
+    {
+     "id": "neotethys-600kyr",
+     "en": "In the Neo-Tethys Baskil record the MECO warming anomaly lasted about 600 kyr.",
+     "zh": "在新特提斯Baskil记录中，MECO变暖异常持续约600 kyr。",
+     "cites": [
+      {
+       "doi": "10.1038/s41598-019-45763-2",
+       "title": "Carbon cycle instability and orbital forcing during the Middle Eocene Climatic Optimum",
+       "authors": "Giorgioni et al.",
+       "year": 2019,
+       "locator": "Discussion",
+       "quote": "This indicates that the MECO warming anomaly in the Neo-Tethys lasted about 600 kyr"
+      }
+     ]
+    },
+    {
+     "id": "site-172kyr",
+     "en": "At IODP Site U1511 (Tasman abyssal plain, Southern Ocean), a sedimentation rate of 10 m/Myr gives 172 kyr for the MECO interval, against about 500 kyr in most records; the authors attribute the shorter value to a poorly constrained sedimentation rate.",
+     "zh": "在 IODP U1511 站（塔斯曼深海平原，南大洋），按 10 m/Myr 的沉积速率估算 MECO 层段约 172 千年，多数记录约为 500 千年；作者认为较短的数值源于沉积速率约束不佳。",
+     "cites": [
+      {
+       "doi": "10.1038/s41598-020-63525-3",
+       "title": "Abyssal oceanic circulation and acidification during the Middle Eocene Climatic Optimum (MECO)",
+       "authors": "Cornaggia et al.",
+       "year": 2020,
+       "locator": "Discussion",
+       "quote": "the duration of the MECO at this site results 172 kyr, instead of ~500 kyr observed in most of the records"
+      }
+     ]
+    },
+    {
+     "id": "eccentricity-minima",
+     "en": "The MECO occurs soon after a minimum in both 400 kyr and 2.4 Myr eccentricities, which the authors read as a possible causal link.",
+     "zh": "MECO出现在400 kyr与2.4 Myr偏心率同时出现极小值之后不久，作者认为二者可能存在因果联系。",
+     "cites": [
+      {
+       "doi": "10.1038/s41598-019-45763-2",
+       "title": "Carbon cycle instability and orbital forcing during the Middle Eocene Climatic Optimum",
+       "authors": "Giorgioni et al.",
+       "year": 2019,
+       "locator": "Abstract",
+       "quote": "the MECO is characterized by high carbon cycle instability and occurs soon after a minimum in both 400 kyr and 2.4 Myr eccentricities, suggesting a possible causal link"
+      }
+     ]
+    }
+   ],
+   "measures": [
+    {
+     "metric": "duration",
+     "scope": {
+      "en": "MECO warming event; global marine records as summarised in the source introduction",
+      "zh": "MECO变暖事件；全球海洋记录（据源文引言概述）"
+     },
+     "value": 500,
+     "unit": "kyr",
+     "method": "Duration as stated in the source introduction; no method given for the summary value",
+     "factId": "meco-40ma-500kyr"
+    },
+    {
+     "metric": "duration",
+     "scope": {
+      "en": "MECO warming anomaly, Neo-Tethys Baskil section; marine foraminiferal δ18O",
+      "zh": "MECO变暖异常，新特提斯Baskil剖面；海洋有孔虫δ18O"
+     },
+     "value": 600,
+     "unit": "kyr",
+     "method": "Duration of the negative δ18O anomaly in the Baskil section, per the source",
+     "factId": "neotethys-600kyr"
+    },
+    {
+     "metric": "temperature-anomaly",
+     "scope": {
+      "en": "Sea-surface water, MECO; inferred from marine δ18O decreases (summary in Giorgioni et al. 2019)",
+      "zh": "海表水，MECO；由海洋δ18O下降推断（据Giorgioni等，2019概述）"
+     },
+     "value": 6,
+     "unit": "°C",
+     "method": "Stated as 'up to' 6 °C; no lower bound given in the source",
+     "factId": "sst-up-to-6c"
+    }
+   ],
+   "causes": [
+    {
+     "id": "orbital-eccentricity-minima",
+     "en": "A minimum in both the 400 kyr and 2.4 Myr eccentricity cycles shortly before the MECO is read by the authors as a possible cause of its carbon-cycle instability.",
+     "zh": "MECO 前不久 400 千年与 240 万年偏心率周期同时处于极小值，作者认为这可能是其碳循环不稳定的原因之一。",
+     "status": "contributing",
+     "supports": [
+      {
+       "doi": "10.1038/s41598-019-45763-2",
+       "title": "Carbon cycle instability and orbital forcing during the Middle Eocene Climatic Optimum",
+       "authors": "Giorgioni et al.",
+       "year": 2019,
+       "locator": "Abstract",
+       "quote": "the MECO is characterized by high carbon cycle instability and occurs soon after a minimum in both 400 kyr and 2.4 Myr eccentricities, suggesting a possible causal link"
+      }
+     ],
+     "contradicts": []
+    }
+   ],
+   "package": "P8"
+  },
+  {
+   "id": "mid-pleistocene-transition",
+   "kind": "climate",
+   "title": {
+    "en": "Mid-Pleistocene Transition",
+    "zh": "中更新世转型"
+   },
+   "icsUnit": "age:calabrian",
+   "regions": [
+    "Global"
+   ],
+   "time": {
+    "olderMa": 1.2,
+    "youngerMa": 0.65,
+    "basis": "editorial-window",
+    "uncertaintyLevel": "unstated",
+    "cite": {
+     "doi": "10.1038/s41467-026-74759-6",
+     "title": "Insolation-driven northern Atlantic westerly wind patterns shaped the mid-Pleistocene transition in three phases",
+     "authors": "Quan et al.",
+     "year": 2026,
+     "locator": "Introduction",
+     "quote": "The Mid-Pleistocene Transition (MPT, ~1200–650 ka) represents a fundamental shift in Quaternary climate, marking the transition from dominant 41-kyr glacial-interglacial cycles to more prolonged 100-kyr cycles"
+    }
+   },
+   "facts": [
+    {
+     "id": "transition-41-to-100",
+     "en": "The Mid-Pleistocene Transition, about 1200–650 ka, marks the shift from dominant 41-kyr glacial–interglacial cycles to longer 100-kyr cycles.",
+     "zh": "中更新世转型（约1200–650 ka）标志着主导的41-kyr冰期—间冰期旋回转变为更长的100-kyr旋回。",
+     "cites": [
+      {
+       "doi": "10.1038/s41467-026-74759-6",
+       "title": "Insolation-driven northern Atlantic westerly wind patterns shaped the mid-Pleistocene transition in three phases",
+       "authors": "Quan et al.",
+       "year": 2026,
+       "locator": "Introduction",
+       "quote": "The Mid-Pleistocene Transition (MPT, ~1200–650 ka) represents a fundamental shift in Quaternary climate, marking the transition from dominant 41-kyr glacial-interglacial cycles to more prolonged 100-kyr cycles"
+      }
+     ]
+    },
+    {
+     "id": "second-bounds-1250-700",
+     "en": "A second study gives the transition as 1250–700 kyr and reports no significant change in orbital forcing across it.",
+     "zh": "另一项研究给出的转型时段为1250–700 kyr，并报告转型期间轨道强迫没有显著变化。",
+     "cites": [
+      {
+       "doi": "10.1038/s41467-026-71268-4",
+       "title": "Glacial dysoxia in the deep subpolar North Atlantic during the Mid-Pleistocene Transition",
+       "authors": "Hernández-Almeida et al.",
+       "year": 2026,
+       "locator": "Abstract",
+       "quote": "The transition from 41-kyr to 100-kyr climate cycles during the Mid-Pleistocene Transition (MPT; 1250–700 kyr), occurred in the absence of any significant shift in orbital forcing."
+      }
+     ]
+    },
+    {
+     "id": "dominant-100kyr-after-700ka",
+     "en": "The authors attribute the establishment of dominant 100,000-year glacial cycles after about 700 ka to insolation-driven increases in precipitation at ice-sheet margins together with hysteresis-induced stability, which amplified ice-sheet growth.",
+     "zh": "作者将约 700 ka 之后 10 万年冰期旋回占主导，归因于日照驱动的冰盖边缘降水增加，以及滞后效应带来的稳定性，二者共同放大了冰盖增长。",
+     "cites": [
+      {
+       "doi": "10.1038/s41467-026-74759-6",
+       "title": "Insolation-driven northern Atlantic westerly wind patterns shaped the mid-Pleistocene transition in three phases",
+       "authors": "Quan et al.",
+       "year": 2026,
+       "locator": "Discussion",
+       "quote": "led to the establishment of the dominant 100,000-year glacial cycles after ~700 ka"
+      }
+     ]
+    }
+   ],
+   "measures": [],
+   "causes": [
+    {
+     "id": "insolation-amplitude-westerlies",
+     "en": "Changes in boreal summer insolation amplitude may have shifted westerly wind patterns and ice-sheet growth, contributing to the shift to 100-kyr cycles.",
+     "zh": "北半球夏季日照量振幅的变化可能改变了西风模式和冰盖增长，从而促成向100-kyr旋回的转变。",
+     "status": "contributing",
+     "supports": [
+      {
+       "doi": "10.1038/s41467-026-74759-6",
+       "title": "Insolation-driven northern Atlantic westerly wind patterns shaped the mid-Pleistocene transition in three phases",
+       "authors": "Quan et al.",
+       "year": 2026,
+       "locator": "Abstract",
+       "quote": "may have contributed to the transition to 100-kyr glacial cycles"
+      }
+     ],
+     "contradicts": []
+    },
+    {
+     "id": "deep-ocean-carbon-storage",
+     "en": "The leading hypothesis is that increased carbon storage in the deep ocean drove the initiation of 100-kyr glacial cycles during the MPT.",
+     "zh": "目前主流的假说认为，深海碳储存增加驱动了MPT期间10万年冰期旋回的开始。",
+     "status": "leading",
+     "supports": [
+      {
+       "doi": "10.1038/s41467-026-71268-4",
+       "title": "Glacial dysoxia in the deep subpolar North Atlantic during the Mid-Pleistocene Transition",
+       "authors": "Hernández-Almeida et al.",
+       "year": 2026,
+       "locator": "Introduction",
+       "quote": "The leading hypothesis suggests that the initiation of 100-kyr glacial cycles during the MPT was driven by increased carbon storage in the deep ocean"
+      }
+     ],
+     "contradicts": []
+    }
+   ],
+   "package": "P8"
   }
  ],
  "additions": [
@@ -5430,6 +5814,12 @@
    "to": "k-pg-extinction",
    "type": "followed",
    "factId": "kpg-age"
+  },
+  {
+   "from": "dinosaur-radiation",
+   "to": "carnian-pluvial-turnover",
+   "type": "followed",
+   "factId": "followed-cpe"
   }
  ]
 }

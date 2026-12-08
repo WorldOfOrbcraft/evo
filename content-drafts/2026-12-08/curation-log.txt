@@ -34,3 +34,9 @@ editor  middle-miocene-climatic-optimum causes[0].supports[0] causes[0].en and c
 drop    quaternary-megafauna-extinction measures species-loss: the ledger already carries the 81% figure; the 50 kyr window is editorial
 drop    quaternary-megafauna-extinction measures duration: the ledger already carries the 81% figure; the 50 kyr window is editorial
 editor  mammal-radiation-paleogene facts[3].cites[0] facts[3].en and facts[3].zh
+skip    P7-lips-and-impacts: no checker review yet
+editor  dinosaur-radiation facts[2].cites[0] measures[0].value
+editor  mid-eocene-climatic-optimum facts[3].cites[0] facts[3].en / facts[3].zh / measures[2]
+editor  mid-eocene-climatic-optimum causes[0].supports[0] causes[0].status / causes[0].en
+drop    mid-eocene-climatic-optimum measures duration: the authors call the 172 kyr value an artefact of the sedimentation rate
+editor  mid-pleistocene-transition facts[2].cites[0] facts[2].en / facts[2].zh
