@@ -1,5 +1,8 @@
 import { useEffect, useRef, useState, type ChangeEvent, type FormEvent } from 'react'
-import { getEvolutionEvent, getTaxonProfile, taxonProfiles } from '../../services/catalog'
+// The compare page needs an event's time window and the taxon profiles, not the
+// catalogue's claims, references and stories.
+import { getTaxonProfile, taxonProfiles } from '../../services/catalogProfiles'
+import { getEventOutline } from '../../services/eventOutline'
 import {
   downloadQueryPackage,
   diffLabQueries,
@@ -408,7 +411,7 @@ function CompareStats({ left, right, leftLabel, rightLabel }: { left: LabResult 
 
 export function ComparePage({ params, onNavigate }: WorkbenchProps) {
   const { language, number, t } = useI18n()
-  const initialEvent = getEvolutionEvent(params.get('event'))
+  const initialEvent = getEventOutline(params.get('event'))
   const [mode, setMode] = useState<CompareMode>(params.get('left') ? 'taxa' : initialEvent ? 'time' : 'taxa')
   const [leftTaxon, setLeftTaxon] = useState(params.get('left') ?? 'metamynodon')
   const [rightTaxon, setRightTaxon] = useState(params.get('right') ?? 'teleoceras')
