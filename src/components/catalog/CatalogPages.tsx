@@ -12,7 +12,7 @@ import {
   hasPublishedRange,
   taxonProfiles,
 } from '../../services/catalog'
-import '../../services/taxonProfileDetails'
+import { loadTaxonProfileDetails, taxonProfileDetailsLoaded } from '../../services/taxonProfileDetails'
 import { evidenceClaims, getClaimsForSubject } from '../../services/evidence'
 import { getEntityPublication } from '../../services/publication'
 import { loadMediaForEntity, runtimeDataUrl } from '../../data-client/staticDataClient'
@@ -115,6 +115,14 @@ function MissingEntry({ kind, onNavigate }: { kind: string; onNavigate: CatalogP
 }
 
 export function TaxonPage({ id, onNavigate }: CatalogPageProps) {
+  // Reading sections, sources and limits arrive with the details document; the
+  // introduction kept in the start-up profiles shows until then.
+  const [, setDetailsLoaded] = useState(taxonProfileDetailsLoaded)
+  useEffect(() => {
+    let active = true
+    if (!taxonProfileDetailsLoaded) void loadTaxonProfileDetails().then(() => { if (active) setDetailsLoaded(true) }).catch(() => undefined)
+    return () => { active = false }
+  }, [])
   const { language, number, t } = useI18n()
   const profile = getTaxonProfile(id)
   const loadOccurrences = useAppStore((state) => state.loadOccurrencesForEntity)

@@ -1,52 +1,52 @@
 {
  "directory": "site/evo",
  "totals": {
-  "files": 1587,
-  "raw": 200275751,
-  "gzip": 110184340,
-  "brotli": 104299954
+  "files": 1586,
+  "raw": 200407094,
+  "gzip": 110216119,
+  "brotli": 104322309
  },
  "javascript": {
-  "files": 92,
-  "raw": 3465274,
-  "gzip": 1051758,
-  "brotli": 772931
+  "files": 90,
+  "raw": 3532873,
+  "gzip": 1067064,
+  "brotli": 784934
  },
  "css": {
-  "files": 15,
-  "raw": 166635,
-  "gzip": 35305,
-  "brotli": 30389
+  "files": 16,
+  "raw": 167122,
+  "gzip": 35566,
+  "brotli": 30570
  },
  "packs": {
   "files": 3,
-  "raw": 435287,
-  "gzip": 88637,
-  "brotli": 61844
+  "raw": 492246,
+  "gzip": 103096,
+  "brotli": 70604
  },
  "firstScreen": {
   "requests": 18,
-  "raw": 507650,
-  "gzip": 132522,
-  "brotli": 113932,
+  "raw": 508019,
+  "gzip": 132611,
+  "brotli": 114256,
   "files": [
    "index.html",
-   "assets/index-CN_B2rm3.js",
-   "assets/rolldown-runtime-CbXtAM7H.js",
-   "assets/vendor~index~WorkbenchPages~GlobalSearch~InformationPage~PortalPages~InfoPages~ExtinctionLe~ihwfzm86-B-JIx9_M.js",
-   "assets/vendor~index~WorkbenchPages~0evo-hosted-data_text_manifest.json~GlobalSearch~InformationPag~444uqpp2-DlUGJuST.js",
-   "assets/vendor~index~web~web~web~WorkbenchPages~GlobalSearch~PortalPages~InfoPages~ExplorerWorkspac~ehm7fr6t-DUyY5Ish.js",
-   "assets/vendor~index~SpeciesDetail~EvoTree-qwCT-YMp.js",
-   "assets/_evo-hosted-data_loader-CBJIPAzv.js",
-   "assets/geology-DKgszDAY.js",
-   "assets/staticDataClient-DNza__as.js",
-   "assets/store-98_yAqm_.js",
-   "assets/ErrorBoundary-DF9wi62U.js",
-   "assets/i18n~index~WorkbenchPages~GlobalSearch~InformationPage~PortalPages~InfoPages~ExtinctionLedg~n16tn6gj-CPmvHVT1.js",
-   "assets/pagesPreview-BVn1L3iu.js",
+   "assets/index-BwY4vCCl.js",
+   "assets/rolldown-runtime-Dl_DZoUm.js",
+   "assets/vendor~index~WorkbenchPages~0evo-hosted-data_text_manifest.json~GlobalSearch~InformationPag~444uqpp2-DN2cMlqh.js",
+   "assets/vendor~index~web~web~web~WorkbenchPages~GlobalSearch~PortalPages~InfoPages~ExplorerWorkspac~ehm7fr6t-BwMlHGFY.js",
+   "assets/vendor~index~SpeciesDetail~EvoTree-Bf8-NYwl.js",
+   "assets/vendor~index~WorkbenchPages~GlobalSearch~PortalPages~ExplorerWorkspace~PaleoMap~DiversityVi~o0p2l51l-DNP6Q031.js",
+   "assets/_evo-hosted-data_loader-Bgn9JfS4.js",
+   "assets/geology-cjIDGJLL.js",
+   "assets/staticDataClient-DrcyMjUk.js",
+   "assets/store-szCPLO4v.js",
+   "assets/ErrorBoundary-DM4agrpr.js",
+   "assets/i18n~index~WorkbenchPages~GlobalSearch~InformationPage~PortalPages~InfoPages~ExtinctionLedg~n16tn6gj-DJEUROJy.js",
+   "assets/pagesPreview-BN9elqKu.js",
    "assets/routing-HlGgi12a.js",
-   "assets/wikipediaReading-BxC5S6Oi.js",
-   "assets/backendClient-Cc4s_bjE.js",
+   "assets/wikipediaReading-N4iNAm2H.js",
+   "assets/backendClient-DILlBjS0.js",
    "assets/index-uVXh4D2k.css"
   ]
  },
@@ -54,8 +54,8 @@
   {
    "path": "application-data-snapshot/manifest.json",
    "raw": 7118912,
-   "gzip": 2051452,
-   "brotli": 1789908
+   "gzip": 2051454,
+   "brotli": 1789958
   },
   {
    "path": "application-data-snapshot/registry/taxon-profiles~details.json",
@@ -94,10 +94,10 @@
    "brotli": 172782
   },
   {
-   "path": "assets/sql.worker-DG90T0R5.js",
-   "raw": 1398032,
-   "gzip": 322722,
-   "brotli": 163667
+   "path": "assets/sql.worker-CZAtLllR.js",
+   "raw": 1405838,
+   "gzip": 324079,
+   "brotli": 164730
   },
   {
    "path": "wikipedia-reading/atlas/mammalia/zh/index.html",
@@ -119,9 +119,9 @@
   },
   {
    "path": "application-data-snapshot/events.json",
-   "raw": 632280,
-   "gzip": 180562,
-   "brotli": 138374
+   "raw": 637809,
+   "gzip": 181981,
+   "brotli": 139463
   },
   {
    "path": "wikipedia-reading/atlas/dinosauria/en/index.html",
@@ -174,10 +174,10 @@
  ],
  "entries": [
   {
-   "path": "assets/vendor~index~SpeciesDetail~EvoTree-qwCT-YMp.js",
-   "raw": 183117,
-   "gzip": 56978,
-   "brotli": 49352
+   "path": "assets/vendor~index~SpeciesDetail~EvoTree-Bf8-NYwl.js",
+   "raw": 182451,
+   "gzip": 56835,
+   "brotli": 49247
   },
   {
    "path": "assets/index-uVXh4D2k.css",
@@ -186,10 +186,10 @@
    "brotli": 6895
   },
   {
-   "path": "assets/vendor~index~WorkbenchPages~GlobalSearch~InformationPage~PortalPages~InfoPages~ExtinctionLe~ihwfzm86-B-JIx9_M.js",
-   "raw": 34401,
-   "gzip": 13128,
-   "brotli": 11676
+   "path": "assets/vendor~index~WorkbenchPages~GlobalSearch~PortalPages~ExplorerWorkspace~PaleoMap~DiversityVi~o0p2l51l-DNP6Q031.js",
+   "raw": 28861,
+   "gzip": 11106,
+   "brotli": 10059
   },
   {
    "path": "assets/CatalogPages-DUn9K883.css",
@@ -198,16 +198,22 @@
    "brotli": 4293
   },
   {
-   "path": "assets/vendor~index~web~web~web~WorkbenchPages~GlobalSearch~PortalPages~InfoPages~ExplorerWorkspac~ehm7fr6t-DUyY5Ish.js",
-   "raw": 25962,
-   "gzip": 9324,
-   "brotli": 8423
+   "path": "assets/vendor~index~WorkbenchPages~0evo-hosted-data_text_manifest.json~GlobalSearch~InformationPag~444uqpp2-DN2cMlqh.js",
+   "raw": 25314,
+   "gzip": 8912,
+   "brotli": 8018
   },
   {
-   "path": "assets/index-CN_B2rm3.js",
-   "raw": 24395,
-   "gzip": 8649,
-   "brotli": 7417
+   "path": "assets/index-BwY4vCCl.js",
+   "raw": 24314,
+   "gzip": 8679,
+   "brotli": 7458
+  },
+  {
+   "path": "assets/vendor~index~web~web~web~WorkbenchPages~GlobalSearch~PortalPages~InfoPages~ExplorerWorkspac~ehm7fr6t-BwMlHGFY.js",
+   "raw": 23119,
+   "gzip": 8087,
+   "brotli": 7319
   },
   {
    "path": "assets/WorkbenchPages-DbglYM-T.css",
@@ -220,12 +226,6 @@
    "raw": 17870,
    "gzip": 3655,
    "brotli": 3153
-  },
-  {
-   "path": "assets/vendor~index~WorkbenchPages~0evo-hosted-data_text_manifest.json~GlobalSearch~InformationPag~444uqpp2-DlUGJuST.js",
-   "raw": 15700,
-   "gzip": 5448,
-   "brotli": 4911
   },
   {
    "path": "assets/EvoTree-BF-r8-zj.css",
@@ -292,15 +292,21 @@
    "raw": 1701,
    "gzip": 535,
    "brotli": 419
+  },
+  {
+   "path": "assets/DeploymentDownloads-6BPUA0lA.css",
+   "raw": 487,
+   "gzip": 261,
+   "brotli": 181
   }
  ],
- "allFiles": 1587,
+ "allFiles": 1586,
  "scripts": [
   {
-   "path": "assets/sql.worker-DG90T0R5.js",
-   "raw": 1398032,
-   "gzip": 322722,
-   "brotli": 163667
+   "path": "assets/sql.worker-CZAtLllR.js",
+   "raw": 1405838,
+   "gzip": 324079,
+   "brotli": 164730
   },
   {
    "path": "assets/baseChinese-Bq1Y-qP9.js",
@@ -309,34 +315,34 @@
    "brotli": 83303
   },
   {
-   "path": "assets/vendor~index~SpeciesDetail~EvoTree-qwCT-YMp.js",
-   "raw": 183117,
-   "gzip": 56978,
-   "brotli": 49352
+   "path": "assets/extinctions-DJ_v_ijG.js",
+   "raw": 212423,
+   "gzip": 58567,
+   "brotli": 45507
   },
   {
-   "path": "assets/extinction-content-CSFwR7Bm.js",
-   "raw": 167768,
-   "gzip": 48317,
-   "brotli": 37739
+   "path": "assets/vendor~index~SpeciesDetail~EvoTree-Bf8-NYwl.js",
+   "raw": 182451,
+   "gzip": 56835,
+   "brotli": 49247
   },
   {
-   "path": "assets/geology-DKgszDAY.js",
+   "path": "assets/geology-cjIDGJLL.js",
    "raw": 145153,
-   "gzip": 15052,
+   "gzip": 15050,
    "brotli": 11190
   },
   {
-   "path": "assets/vendor~GlobalSearch~EvoTree-CW-VFeGV.js",
-   "raw": 69079,
-   "gzip": 23825,
-   "brotli": 21065
+   "path": "assets/vendor~GlobalSearch~EvoTree-DqaXHova.js",
+   "raw": 85412,
+   "gzip": 27392,
+   "brotli": 24178
   },
   {
-   "path": "assets/PaleoMap-CScfvHxh.js",
-   "raw": 65704,
-   "gzip": 21380,
-   "brotli": 18790
+   "path": "assets/PaleoMap-EKTFK016.js",
+   "raw": 65664,
+   "gzip": 21372,
+   "brotli": 18746
   },
   {
    "path": "assets/mammalProfilesZh-FdOxcdG3.js",
@@ -351,16 +357,16 @@
    "brotli": 17007
   },
   {
-   "path": "assets/WorkbenchPages-C6PlEv_N.js",
-   "raw": 50803,
-   "gzip": 15834,
-   "brotli": 14021
+   "path": "assets/WorkbenchPages-WVnSpNJj.js",
+   "raw": 50662,
+   "gzip": 15824,
+   "brotli": 14011
   },
   {
-   "path": "assets/InfoPages-DUpX6zD-.js",
-   "raw": 44942,
-   "gzip": 13384,
-   "brotli": 11325
+   "path": "assets/InfoPages-BONPBrx5.js",
+   "raw": 45118,
+   "gzip": 13439,
+   "brotli": 11374
   },
   {
    "path": "assets/spongesCnidariansZh-BW-V4G7A.js",
@@ -375,10 +381,16 @@
    "brotli": 12738
   },
   {
-   "path": "assets/EvoTree-CywE8swH.js",
-   "raw": 36882,
-   "gzip": 12455,
-   "brotli": 11043
+   "path": "assets/EvoTree-CB2aTH45.js",
+   "raw": 36629,
+   "gzip": 12436,
+   "brotli": 10992
+  },
+  {
+   "path": "assets/paleotopography.worker-CJYk8uyc.js",
+   "raw": 35821,
+   "gzip": 13831,
+   "brotli": 12481
   },
   {
    "path": "assets/plantInvertebrateProfilesZh-DXYEFBkQ.js",
@@ -393,18 +405,6 @@
    "brotli": 11359
   },
   {
-   "path": "assets/paleotopography.worker-BFnVGiNH.js",
-   "raw": 34929,
-   "gzip": 13532,
-   "brotli": 12218
-  },
-  {
-   "path": "assets/vendor~index~WorkbenchPages~GlobalSearch~InformationPage~PortalPages~InfoPages~ExtinctionLe~ihwfzm86-B-JIx9_M.js",
-   "raw": 34401,
-   "gzip": 13128,
-   "brotli": 11676
-  },
-  {
    "path": "assets/vertebrateDeepeningZh-iCGl61vS.js",
    "raw": 32968,
    "gzip": 13713,
@@ -417,10 +417,16 @@
    "brotli": 10480
   },
   {
-   "path": "assets/ExplorerWorkspace-CkrrCZSm.js",
-   "raw": 32236,
-   "gzip": 11099,
-   "brotli": 9716
+   "path": "assets/mapVectors.worker-WO4jR-aK.js",
+   "raw": 32441,
+   "gzip": 12441,
+   "brotli": 11271
+  },
+  {
+   "path": "assets/ExplorerWorkspace-YTpmacvl.js",
+   "raw": 32101,
+   "gzip": 11101,
+   "brotli": 9718
   },
   {
    "path": "assets/turtleLepidosaurZh-Cvdr0q-p.js",
@@ -429,22 +435,16 @@
    "brotli": 10155
   },
   {
-   "path": "assets/mapVectors.worker-DZlFbc6f.js",
-   "raw": 31555,
-   "gzip": 12154,
-   "brotli": 11064
+   "path": "assets/vendor~index~WorkbenchPages~GlobalSearch~PortalPages~ExplorerWorkspace~PaleoMap~DiversityVi~o0p2l51l-DNP6Q031.js",
+   "raw": 28861,
+   "gzip": 11106,
+   "brotli": 10059
   },
   {
-   "path": "assets/vendor~WorkbenchPages~PortalPages~ExtinctionLedgerPage~ExplorerWorkspace~CatalogPages~catalog-Di4izVkZ.js",
-   "raw": 26673,
-   "gzip": 10102,
-   "brotli": 8675
-  },
-  {
-   "path": "assets/vendor~index~web~web~web~WorkbenchPages~GlobalSearch~PortalPages~InfoPages~ExplorerWorkspac~ehm7fr6t-DUyY5Ish.js",
-   "raw": 25962,
-   "gzip": 9324,
-   "brotli": 8423
+   "path": "assets/vendor~WorkbenchPages~PortalPages~ExtinctionLedgerPage~ExplorerWorkspace~CatalogPages~catalog-BEP6UtPz.js",
+   "raw": 26656,
+   "gzip": 10101,
+   "brotli": 8648
   },
   {
    "path": "assets/carnivoraZh-CWNut-CP.js",
@@ -453,10 +453,16 @@
    "brotli": 9085
   },
   {
-   "path": "assets/index-CN_B2rm3.js",
-   "raw": 24395,
-   "gzip": 8649,
-   "brotli": 7417
+   "path": "assets/vendor~index~WorkbenchPages~0evo-hosted-data_text_manifest.json~GlobalSearch~InformationPag~444uqpp2-DN2cMlqh.js",
+   "raw": 25314,
+   "gzip": 8912,
+   "brotli": 8018
+  },
+  {
+   "path": "assets/index-BwY4vCCl.js",
+   "raw": 24314,
+   "gzip": 8679,
+   "brotli": 7458
   },
   {
    "path": "assets/molluscsBrachiopodsZh-D18blpgJ.js",
@@ -471,6 +477,12 @@
    "brotli": 8125
   },
   {
+   "path": "assets/vendor~index~web~web~web~WorkbenchPages~GlobalSearch~PortalPages~InfoPages~ExplorerWorkspac~ehm7fr6t-BwMlHGFY.js",
+   "raw": 23119,
+   "gzip": 8087,
+   "brotli": 7319
+  },
+  {
    "path": "assets/issue84Rc45Zh-C_j0vQbq.js",
    "raw": 23108,
    "gzip": 10560,
@@ -483,16 +495,16 @@
    "brotli": 6974
   },
   {
-   "path": "assets/ExtinctionLedgerPage-CLr4B6qu.js",
-   "raw": 22324,
-   "gzip": 8802,
-   "brotli": 7406
-  },
-  {
    "path": "assets/atlasArchosaurDeepeningZh-BolmpMX6.js",
    "raw": 21792,
    "gzip": 10305,
    "brotli": 8213
+  },
+  {
+   "path": "assets/ExtinctionLedgerPage-t7dfsTLQ.js",
+   "raw": 21284,
+   "gzip": 8512,
+   "brotli": 7119
   },
   {
    "path": "assets/cetartiodactylaZh-CjTcSAvQ.js",
@@ -501,10 +513,10 @@
    "brotli": 7453
   },
   {
-   "path": "assets/vendor~web~web~web~workbox-window.prod.es5~PaleoMap-BJMeHAsH.js",
-   "raw": 20682,
-   "gzip": 8169,
-   "brotli": 7357
+   "path": "assets/vendor~web~web~web~workbox-window.prod.es5~PaleoMap-BwukxXz6.js",
+   "raw": 20810,
+   "gzip": 8224,
+   "brotli": 7394
   },
   {
    "path": "assets/otherMammalsZh-E9bVOHFn.js",
@@ -519,22 +531,16 @@
    "brotli": 6748
   },
   {
-   "path": "assets/SpeciesDetail-X2-pORqV.js",
-   "raw": 16102,
-   "gzip": 4634,
-   "brotli": 3932
+   "path": "assets/SpeciesDetail-xtAKErNE.js",
+   "raw": 15974,
+   "gzip": 4613,
+   "brotli": 3934
   },
   {
-   "path": "assets/vendor~index~WorkbenchPages~0evo-hosted-data_text_manifest.json~GlobalSearch~InformationPag~444uqpp2-DlUGJuST.js",
-   "raw": 15700,
-   "gzip": 5448,
-   "brotli": 4911
-  },
-  {
-   "path": "assets/runtimeData.worker-CR3IAeRA.js",
-   "raw": 15253,
-   "gzip": 5683,
-   "brotli": 5178
+   "path": "assets/runtimeData.worker-Cl77hath.js",
+   "raw": 15474,
+   "gzip": 5710,
+   "brotli": 5219
   },
   {
    "path": "assets/rc77EchinodermsZh-bD6hKH_j.js",
@@ -543,22 +549,22 @@
    "brotli": 3711
   },
   {
-   "path": "assets/staticDataClient-DNza__as.js",
+   "path": "assets/staticDataClient-DrcyMjUk.js",
    "raw": 12971,
-   "gzip": 4799,
-   "brotli": 4307
+   "gzip": 4797,
+   "brotli": 4300
   },
   {
-   "path": "assets/WikipediaWindow-DOQhQhsd.js",
-   "raw": 12798,
-   "gzip": 5155,
-   "brotli": 4356
+   "path": "assets/WikipediaWindow-CHSl3FI8.js",
+   "raw": 12665,
+   "gzip": 5137,
+   "brotli": 4338
   },
   {
-   "path": "assets/GlobalSearch-CpNZiuNX.js",
-   "raw": 11446,
-   "gzip": 4293,
-   "brotli": 3651
+   "path": "assets/GlobalSearch-C-8LRw37.js",
+   "raw": 11313,
+   "gzip": 4267,
+   "brotli": 3614
   },
   {
    "path": "assets/rc77PlantsZh-h-Snsz2j.js",
@@ -573,100 +579,100 @@
    "brotli": 3426
   },
   {
-   "path": "assets/queryPackage.worker-Cc5wZ32k.js",
-   "raw": 9683,
-   "gzip": 4876,
-   "brotli": 4448
+   "path": "assets/queryPackage.worker-CgSWveMR.js",
+   "raw": 10323,
+   "gzip": 5116,
+   "brotli": 4661
   },
   {
-   "path": "assets/vendor~WorkbenchPages-DyE36O4g.js",
-   "raw": 8770,
-   "gzip": 4426,
-   "brotli": 4042
+   "path": "assets/vendor~WorkbenchPages-D4LCHtnt.js",
+   "raw": 9278,
+   "gzip": 4635,
+   "brotli": 4229
   },
   {
-   "path": "assets/store-98_yAqm_.js",
-   "raw": 7597,
-   "gzip": 2797,
-   "brotli": 2524
+   "path": "assets/store-szCPLO4v.js",
+   "raw": 7624,
+   "gzip": 2831,
+   "brotli": 2558
   },
   {
-   "path": "assets/PortalPages-aITQ4_-Z.js",
-   "raw": 6945,
-   "gzip": 2796,
-   "brotli": 2103
+   "path": "assets/PortalPages-DlmFZHB_.js",
+   "raw": 6955,
+   "gzip": 2812,
+   "brotli": 2123
   },
   {
-   "path": "assets/DiversityView-R7wqF6gl.js",
-   "raw": 6627,
-   "gzip": 2257,
-   "brotli": 1993
+   "path": "assets/DiversityView-DYOImdne.js",
+   "raw": 6622,
+   "gzip": 2281,
+   "brotli": 2009
   },
   {
-   "path": "assets/CatalogPages-CH7B46Du.js",
-   "raw": 6520,
-   "gzip": 2481,
-   "brotli": 2060
+   "path": "assets/CatalogPages-BZoCqHfi.js",
+   "raw": 6392,
+   "gzip": 2461,
+   "brotli": 2048
   },
   {
-   "path": "assets/catalog-Bnhv7Bui.js",
-   "raw": 5860,
-   "gzip": 2316,
-   "brotli": 2015
+   "path": "assets/catalog-DqWBFzJj.js",
+   "raw": 6299,
+   "gzip": 2462,
+   "brotli": 2142
   },
   {
-   "path": "assets/backendClient-Cc4s_bjE.js",
+   "path": "assets/backendClient-DILlBjS0.js",
    "raw": 5553,
    "gzip": 2099,
-   "brotli": 1854
+   "brotli": 1853
   },
   {
    "path": "sw.js",
-   "raw": 4918,
-   "gzip": 1975,
-   "brotli": 1707
+   "raw": 4922,
+   "gzip": 1987,
+   "brotli": 1677
   },
   {
-   "path": "assets/NodeReadingSections-CtC-wv0k.js",
-   "raw": 4865,
-   "gzip": 1885,
-   "brotli": 1474
+   "path": "assets/NodeReadingSections-ad0MJrLb.js",
+   "raw": 4860,
+   "gzip": 1895,
+   "brotli": 1483
   },
   {
-   "path": "assets/Arrow.dom-DZozWNq2.js",
-   "raw": 4639,
-   "gzip": 1411,
-   "brotli": 1289
-  },
-  {
-   "path": "assets/LocalTreePanel-gppqeHcj.js",
+   "path": "assets/LocalTreePanel-iU8O20bi.js",
    "raw": 4164,
-   "gzip": 1953,
-   "brotli": 1671
+   "gzip": 1971,
+   "brotli": 1690
   },
   {
-   "path": "assets/ReaderInlineText-4nCwtSsH.js",
-   "raw": 4008,
-   "gzip": 2209,
-   "brotli": 1759
+   "path": "assets/ReaderInlineText-MvL8wTjt.js",
+   "raw": 3994,
+   "gzip": 2217,
+   "brotli": 1763
   },
   {
-   "path": "assets/i18n~index~WorkbenchPages~GlobalSearch~InformationPage~PortalPages~InfoPages~ExtinctionLedg~n16tn6gj-CPmvHVT1.js",
-   "raw": 3462,
-   "gzip": 1635,
-   "brotli": 1427
+   "path": "assets/InformationPage-eO64chFz.js",
+   "raw": 3411,
+   "gzip": 1534,
+   "brotli": 1306
   },
   {
-   "path": "assets/InformationPage-BnSb_lcO.js",
-   "raw": 3328,
-   "gzip": 1480,
-   "brotli": 1257
+   "path": "assets/i18n~index~WorkbenchPages~GlobalSearch~InformationPage~PortalPages~InfoPages~ExtinctionLedg~n16tn6gj-DJEUROJy.js",
+   "raw": 3329,
+   "gzip": 1595,
+   "brotli": 1391
   },
   {
-   "path": "assets/pagesPreview-BVn1L3iu.js",
-   "raw": 2876,
-   "gzip": 1571,
-   "brotli": 1270
+   "path": "assets/pagesPreview-BN9elqKu.js",
+   "raw": 2871,
+   "gzip": 1565,
+   "brotli": 1268
+  },
+  {
+   "path": "assets/DeploymentDownloads-h1r2PGbi.js",
+   "raw": 2867,
+   "gzip": 1364,
+   "brotli": 1120
   },
   {
    "path": "cache-lifecycle.js",
@@ -675,10 +681,10 @@
    "brotli": 977
   },
   {
-   "path": "assets/publication-DdoBnClL.js",
-   "raw": 1470,
-   "gzip": 821,
-   "brotli": 676
+   "path": "assets/publication-BpGw1gvd.js",
+   "raw": 1465,
+   "gzip": 823,
+   "brotli": 687
   },
   {
    "path": "assets/spatial-D4LyGU4J.js",
@@ -687,16 +693,16 @@
    "brotli": 362
   },
   {
-   "path": "assets/extinctions-Camj5WxS.js",
-   "raw": 883,
-   "gzip": 535,
-   "brotli": 486
+   "path": "assets/ErrorBoundary-DM4agrpr.js",
+   "raw": 826,
+   "gzip": 551,
+   "brotli": 435
   },
   {
-   "path": "assets/ErrorBoundary-DF9wi62U.js",
-   "raw": 831,
-   "gzip": 546,
-   "brotli": 421
+   "path": "assets/release-SPzGfKpR.js",
+   "raw": 814,
+   "gzip": 478,
+   "brotli": 400
   },
   {
    "path": "assets/routing-HlGgi12a.js",
@@ -705,34 +711,22 @@
    "brotli": 404
   },
   {
-   "path": "assets/release-BR_nd9x4.js",
-   "raw": 795,
-   "gzip": 472,
-   "brotli": 393
-  },
-  {
-   "path": "assets/wikipediaReading-BxC5S6Oi.js",
+   "path": "assets/wikipediaReading-N4iNAm2H.js",
    "raw": 790,
-   "gzip": 528,
-   "brotli": 439
+   "gzip": 527,
+   "brotli": 438
   },
   {
-   "path": "assets/atlas-ontology.json-_SVHQbJ5.js",
-   "raw": 713,
-   "gzip": 454,
-   "brotli": 381
+   "path": "assets/atlas-ontology.json-DZYIy1xP.js",
+   "raw": 708,
+   "gzip": 453,
+   "brotli": 385
   },
   {
-   "path": "assets/ReadingPages-Cq3Fjifq.js",
-   "raw": 665,
-   "gzip": 381,
-   "brotli": 343
-  },
-  {
-   "path": "assets/EvidenceIssueLink-C5TMa6Q0.js",
+   "path": "assets/EvidenceIssueLink-C-E_iQVE.js",
    "raw": 609,
-   "gzip": 380,
-   "brotli": 309
+   "gzip": 407,
+   "brotli": 334
   },
   {
    "path": "assets/profileText-BfS_RgVl.js",
@@ -741,10 +735,10 @@
    "brotli": 278
   },
   {
-   "path": "assets/rolldown-runtime-CbXtAM7H.js",
-   "raw": 589,
-   "gzip": 368,
-   "brotli": 326
+   "path": "assets/rolldown-runtime-Dl_DZoUm.js",
+   "raw": 590,
+   "gzip": 356,
+   "brotli": 318
   },
   {
    "path": "assets/searchMapNavigation-Dch4dKxa.js",
@@ -753,100 +747,100 @@
    "brotli": 290
   },
   {
-   "path": "assets/rolldown-runtime-CEoa-xHZ.js",
-   "raw": 543,
-   "gzip": 364,
-   "brotli": 287
+   "path": "assets/ReadingPages-DvESedEX.js",
+   "raw": 537,
+   "gzip": 360,
+   "brotli": 306
   },
   {
-   "path": "assets/catalog-CaSLhY59.js",
+   "path": "assets/catalog-6daDxfBM.js",
    "raw": 512,
-   "gzip": 294,
+   "gzip": 295,
+   "brotli": 249
+  },
+  {
+   "path": "assets/application-catalogue-BSKOqWKk.js",
+   "raw": 488,
+   "gzip": 324,
+   "brotli": 281
+  },
+  {
+   "path": "assets/nodeMapStore-DlsNesvN.js",
+   "raw": 482,
+   "gzip": 306,
+   "brotli": 259
+  },
+  {
+   "path": "assets/_evo-hosted-data_loader-Bgn9JfS4.js",
+   "raw": 440,
+   "gzip": 329,
+   "brotli": 266
+  },
+  {
+   "path": "assets/evidence-DOEN_UI6.js",
+   "raw": 420,
+   "gzip": 308,
    "brotli": 248
   },
   {
-   "path": "assets/application-catalogue-B9MnsY8b.js",
-   "raw": 495,
-   "gzip": 333,
-   "brotli": 308
-  },
-  {
-   "path": "assets/nodeMapStore-Dzvm7cyu.js",
-   "raw": 482,
-   "gzip": 302,
-   "brotli": 252
-  },
-  {
-   "path": "assets/_evo-hosted-data_loader-CBJIPAzv.js",
-   "raw": 440,
-   "gzip": 329,
-   "brotli": 268
-  },
-  {
-   "path": "assets/navigationTree-qhW6X7zC.js",
+   "path": "assets/navigationTree-Cd2kDOin.js",
    "raw": 419,
-   "gzip": 271,
-   "brotli": 231
+   "gzip": 268,
+   "brotli": 230
   },
   {
-   "path": "assets/evidence-D8DQbz6B.js",
-   "raw": 415,
-   "gzip": 309,
-   "brotli": 253
-  },
-  {
-   "path": "assets/hypothesis.json-B7BtsV5r.js",
+   "path": "assets/hypothesis.json-D0IkcI7i.js",
    "raw": 374,
    "gzip": 260,
-   "brotli": 223
+   "brotli": 215
   },
   {
-   "path": "assets/claims.json-BWB9Z6jY.js",
+   "path": "assets/claims.json-BNJmR2qo.js",
    "raw": 291,
-   "gzip": 232,
-   "brotli": 190
+   "gzip": 231,
+   "brotli": 182
   },
   {
-   "path": "assets/entity-occurrence-index.json-CkT0atpW.js",
+   "path": "assets/entity-occurrence-index.json-lStGs3Y3.js",
    "raw": 270,
    "gzip": 224,
-   "brotli": 202
+   "brotli": 175
   },
   {
-   "path": "assets/_evo-hosted-data_json_manifest-summary.json--VaUJnuG.js",
+   "path": "assets/_evo-hosted-data_json_manifest-summary.json-BUMyrd0-.js",
    "raw": 249,
    "gzip": 211,
    "brotli": 165
   },
   {
-   "path": "assets/_evo-hosted-data_text_manifest.json-x8aB3D5d.js",
+   "path": "assets/_evo-hosted-data_text_manifest.json-CpcXQCeN.js",
    "raw": 140,
-   "gzip": 143,
-   "brotli": 115
+   "gzip": 142,
+   "brotli": 144
   },
   {
-   "path": "assets/web-yfd-q9Q_.js",
-   "raw": 115,
-   "gzip": 121,
+   "path": "assets/web-CijGWsF2.js",
+   "raw": 100,
+   "gzip": 110,
+   "brotli": 104
+  },
+  {
+   "path": "assets/web-Bs14d_np.js",
+   "raw": 95,
+   "gzip": 105,
    "brotli": 99
   },
   {
-   "path": "assets/web-CaI1G7q-.js",
-   "raw": 110,
-   "gzip": 116,
-   "brotli": 97
+   "path": "assets/workbox-window.prod.es5-DygzCv5v.js",
+   "raw": 92,
+   "gzip": 99,
+   "brotli": 82
   },
   {
-   "path": "assets/workbox-window.prod.es5-C4NyDp3j.js",
-   "raw": 107,
-   "gzip": 109,
-   "brotli": 92
-  },
-  {
-   "path": "assets/web-Dc4F_NPU.js",
-   "raw": 106,
-   "gzip": 112,
-   "brotli": 96
+   "path": "assets/web-B76mbfjV.js",
+   "raw": 91,
+   "gzip": 102,
+   "brotli": 87
   }
  ]
 }
