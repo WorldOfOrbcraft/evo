@@ -1,0 +1,225 @@
+{
+ "base": "https://evo-lovat.vercel.app",
+ "measuredAt": "2026-12-08T12:02:04.852Z",
+ "runs": 3,
+ "results": {
+  "info/desktop": {
+   "fcp": 356,
+   "lcp": 588,
+   "cls": 0,
+   "tbt": 0,
+   "longTasks": 0,
+   "tti": 356,
+   "settledMs": 45060,
+   "requests": 56,
+   "transferBytes": 645405,
+   "jsHeapMB": 16.7,
+   "byKind": {
+    "other": {
+     "requests": 2,
+     "bytes": 2072,
+     "failed": 0,
+     "slowestMs": 51
+    },
+    "assets": {
+     "requests": 45,
+     "bytes": 331492,
+     "failed": 0,
+     "slowestMs": 37
+    },
+    "applicationData": {
+     "requests": 8,
+     "bytes": 307759,
+     "failed": 0,
+     "slowestMs": 53
+    },
+    "releaseData": {
+     "requests": 1,
+     "bytes": 4059,
+     "failed": 0,
+     "slowestMs": 28
+    }
+   },
+   "applicationData": [
+    {
+     "path": "period-map-metadata.json",
+     "bytes": 1546,
+     "ms": 14,
+     "status": 200
+    },
+    {
+     "path": "pages-preview.json",
+     "bytes": 2457,
+     "ms": 14,
+     "status": 200
+    },
+    {
+     "path": "time-scale.json",
+     "bytes": 15043,
+     "ms": 32,
+     "status": 200
+    },
+    {
+     "path": "manifest-summary.json",
+     "bytes": 2821,
+     "ms": 32,
+     "status": 200
+    },
+    {
+     "path": "registry/taxon-profiles~core.json",
+     "bytes": 205250,
+     "ms": 53,
+     "status": 200
+    },
+    {
+     "path": "registry/package-registry.json",
+     "bytes": 7878,
+     "ms": 21,
+     "status": 200
+    },
+    {
+     "path": "navigation/atlas-ontology.json",
+     "bytes": 56160,
+     "ms": 24,
+     "status": 200
+    },
+    {
+     "path": "events~timeline.json",
+     "bytes": 16604,
+     "ms": 37,
+     "status": 200
+    }
+   ],
+   "interaction": {
+    "timelineDrag": {
+     "frames": 34,
+     "p50": 16.7,
+     "p95": 16.9,
+     "p99": 33.4
+    },
+    "timelineZoom": {
+     "frames": 39,
+     "p50": 16.7,
+     "p95": 16.8,
+     "p99": 16.8
+    }
+   },
+   "samples": 3
+  },
+  "home/desktop": {
+   "fcp": 168,
+   "lcp": 504,
+   "cls": 0,
+   "tbt": 0,
+   "longTasks": 0,
+   "tti": 168,
+   "settledMs": 45034,
+   "requests": 59,
+   "transferBytes": 628745,
+   "jsHeapMB": 16.6,
+   "byKind": {
+    "other": {
+     "requests": 3,
+     "bytes": 2779,
+     "failed": 0,
+     "slowestMs": 48
+    },
+    "assets": {
+     "requests": 39,
+     "bytes": 309413,
+     "failed": 0,
+     "slowestMs": 35
+    },
+    "applicationData": {
+     "requests": 8,
+     "bytes": 307711,
+     "failed": 0,
+     "slowestMs": 40
+    },
+    "releaseData": {
+     "requests": 1,
+     "bytes": 4063,
+     "failed": 0,
+     "slowestMs": 37
+    }
+   },
+   "applicationData": [
+    {
+     "path": "period-map-metadata.json",
+     "bytes": 1546,
+     "ms": 15,
+     "status": 200
+    },
+    {
+     "path": "pages-preview.json",
+     "bytes": 2458,
+     "ms": 13,
+     "status": 200
+    },
+    {
+     "path": "time-scale.json",
+     "bytes": 15044,
+     "ms": 19,
+     "status": 200
+    },
+    {
+     "path": "manifest-summary.json",
+     "bytes": 2720,
+     "ms": 39,
+     "status": 200
+    },
+    {
+     "path": "registry/taxon-profiles~core.json",
+     "bytes": 205347,
+     "ms": 28,
+     "status": 200
+    },
+    {
+     "path": "navigation/atlas-ontology.json",
+     "bytes": 56160,
+     "ms": 33,
+     "status": 200
+    },
+    {
+     "path": "registry/package-registry.json",
+     "bytes": 7830,
+     "ms": 40,
+     "status": 200
+    },
+    {
+     "path": "events~timeline.json",
+     "bytes": 16606,
+     "ms": 17,
+     "status": 200
+    }
+   ],
+   "interaction": {
+    "timelineDrag": {
+     "frames": 37,
+     "p50": 16.7,
+     "p95": 16.8,
+     "p99": 33.5
+    },
+    "timelineZoom": {
+     "frames": 39,
+     "p50": 16.7,
+     "p95": 16.8,
+     "p99": 16.8
+    },
+    "mapDrag": {
+     "frames": 40,
+     "p50": 16.7,
+     "p95": 16.8,
+     "p99": 16.8
+    },
+    "mapZoom": {
+     "frames": 42,
+     "p50": 16.7,
+     "p95": 16.8,
+     "p99": 16.8
+    }
+   },
+   "samples": 3
+  }
+ }
+}
