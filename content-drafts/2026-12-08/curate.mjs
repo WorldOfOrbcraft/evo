@@ -44,6 +44,26 @@ function applyReview(entry, review) {
 
 // Editor decisions per entry, applied after the mechanical corrections.
 const decisions = {
+  // P8
+  'dinosaur-radiation': entry => {
+    entry.time.basis = 'editorial-window' // 234–232 Ma dates the Carnian Pluvial Episode, not the diversification itself
+    for (const measure of entry.measures) if (measure.factId === 'shift-3-4-myr') delete measure.value
+  },
+  'mid-eocene-climatic-optimum': entry => {
+    Object.assign(entry.facts.find(fact => fact.id === 'site-172kyr'), {
+      en: 'At IODP Site U1511 (Tasman abyssal plain, Southern Ocean), a sedimentation rate of 10 m/Myr gives 172 kyr for the MECO interval, against about 500 kyr in most records; the authors attribute the shorter value to a poorly constrained sedimentation rate.',
+      zh: '在 IODP U1511 站（塔斯曼深海平原，南大洋），按 10 m/Myr 的沉积速率估算 MECO 层段约 172 千年，多数记录约为 500 千年；作者认为较短的数值源于沉积速率约束不佳。' })
+    drop(entry, 'measures', measure => measure.factId === 'site-172kyr', 'the authors call the 172 kyr value an artefact of the sedimentation rate')
+    Object.assign(entry.causes[0], { status: 'contributing',
+      en: 'A minimum in both the 400 kyr and 2.4 Myr eccentricity cycles shortly before the MECO is read by the authors as a possible cause of its carbon-cycle instability.',
+      zh: 'MECO 前不久 400 千年与 240 万年偏心率周期同时处于极小值，作者认为这可能是其碳循环不稳定的原因之一。' })
+  },
+  'mid-pleistocene-transition': entry => {
+    entry.time.basis = 'editorial-window' // the conventional 1200–650 ka window, not an age-model output
+    Object.assign(entry.facts.find(fact => fact.id === 'dominant-100kyr-after-700ka'), {
+      en: 'The authors attribute the establishment of dominant 100,000-year glacial cycles after about 700 ka to insolation-driven increases in precipitation at ice-sheet margins together with hysteresis-induced stability, which amplified ice-sheet growth.',
+      zh: '作者将约 700 ka 之后 10 万年冰期旋回占主导，归因于日照驱动的冰盖边缘降水增加，以及滞后效应带来的稳定性，二者共同放大了冰盖增长。' })
+  },
   // P1
   'sturtian-glaciation': entry => {
     const set = (id, en, zh) => Object.assign(entry.facts.find(fact => fact.id === id), { en, zh })
