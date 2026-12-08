@@ -5,6 +5,7 @@ import { evoWorld } from '../../../config/evo-world.mjs'
 import { extinctionTimeUnit, ledgerCatalogue } from '../../services/extinctions'
 import { buildRouteHash } from '../../utils/routing'
 import { comparisonsFor, formatMeasure, ledgerCsv, MAX_COMPARE, measuresByMetric, type LedgerView } from './ledgerView'
+import { DeploymentDownloads } from '../pages/DeploymentDownloads'
 
 type Language = 'en' | 'zh'
 type Change = Record<string, string | null>
@@ -162,23 +163,10 @@ export function LedgerCompare({ ids, language, onChange }: { ids: readonly strin
   </section>
 }
 
-interface PackEntry { id: string; version: string; url: string; sha256: string }
-
 /** Download links for the content packs with their SHA-256, plus the visible rows as CSV. */
 export function LedgerData({ events, language }: { events: readonly ContentEvent[]; language: Language }) {
   const zh = language === 'zh'
-  const [packs, setPacks] = useState<PackEntry[] | null>(null)
-  const [failed, setFailed] = useState(false)
   const [open, setOpen] = useState(false)
-  useEffect(() => {
-    if (!open || packs) return
-    const controller = new AbortController()
-    fetch('/evo/deployment.json', { signal: controller.signal })
-      .then(response => response.ok ? response.json() : Promise.reject(new Error(String(response.status))))
-      .then(deployment => setPacks(deployment.contentPacks ?? []))
-      .catch(error => { if (error.name !== 'AbortError') setFailed(true) })
-    return () => controller.abort()
-  }, [open, packs])
   const csv = useMemo(() => open ? URL.createObjectURL(new Blob([ledgerCsv(events)], { type: 'text/csv;charset=utf-8' })) : null, [events, open])
   useEffect(() => () => { if (csv) URL.revokeObjectURL(csv) }, [csv])
   return <details className="ledger-data" onToggle={event => setOpen(event.currentTarget.open)}>
@@ -186,16 +174,8 @@ export function LedgerData({ events, language }: { events: readonly ContentEvent
     <p className="extinction-method-note">{zh
       ? '内容包遵循 Orbcraft 内容包格式（CC BY 4.0），声明 Evo 的地球世界实例。下载后可用 SHA-256 校验文件完整性。'
       : 'Content packs use the Orbcraft content-pack format (CC BY 4.0) and declare Evo’s Earth world instance. Verify a download with its SHA-256.'}</p>
-    {failed && <p role="alert">{zh ? '部署清单暂时无法读取。' : 'The deployment manifest could not be read.'}</p>}
-    {packs && <table className="ledger-data-table">
-      <thead><tr><th scope="col">{zh ? '内容包' : 'Pack'}</th><th scope="col">{zh ? '版本' : 'Version'}</th><th scope="col">SHA-256</th></tr></thead>
-      <tbody>{packs.map(pack => <tr key={pack.id}>
-        <td><a href={pack.url} download>{pack.id}.json</a></td>
-        <td>{pack.version}</td>
-        <td><code>{pack.sha256}</code></td>
-      </tr>)}</tbody>
-    </table>}
+    {open && <DeploymentDownloads language={language} compact />}
     {csv && <p><a href={csv} download="evo-ledger.csv">{zh ? `下载当前筛选的 ${events.length} 个事件（CSV，每个量度一行）` : `Download the ${events.length} listed events (CSV, one row per measure)`}</a></p>}
-    <p><a href="/evo/deployment.json">deployment.json</a>{' · '}<a href="/evo/application-data-snapshot/index.json">{zh ? '应用数据快照索引' : 'Application-data snapshot index'}</a></p>
+    <p><a href={buildRouteHash('info', { tab: 'sources' })}>{zh ? '全部下载（含完整数据发布）' : 'All downloads, including the full data release'}</a></p>
   </details>
 }

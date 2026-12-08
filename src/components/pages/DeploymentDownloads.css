@@ -1,0 +1,6 @@
+.deployment-downloads { overflow-x: auto; }
+.deployment-downloads table { border-collapse: collapse; width: 100%; font-size: 0.9rem; }
+.deployment-downloads caption { caption-side: top; text-align: start; padding-block: 4px 8px; color: var(--color-text-muted); }
+.deployment-downloads :is(th, td) { padding: 8px; text-align: start; vertical-align: top; border-bottom: 1px solid var(--color-border); }
+.deployment-downloads code { overflow-wrap: anywhere; font-size: 0.8rem; }
+.deployment-downloads a { display: inline-block; min-height: 24px; }
