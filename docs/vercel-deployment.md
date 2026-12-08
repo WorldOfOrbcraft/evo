@@ -7,47 +7,38 @@ is paused. GitHub Pages is a separate introduction only.
 
 ```sh
 rtk proxy vercel link --project evo --scope dajiaohuangdjh
-rtk proxy vercel deploy --prod --scope dajiaohuangdjh
+rtk npm run check
+rtk proxy vercel deploy --prod --scope dajiaohuangdjh --build-env DEPLOYMENT_COMMIT_SHA=$(git rev-parse HEAD) --build-env BUILD_TIMESTAMP=$(git show -s --format=%cI HEAD)
 ```
 
-Vercel receives only the deployment configuration, `package.json`, the artifact
-descriptor and `scripts/deploy-static-artifact.mjs`. It downloads the public
-site archive recorded in `deployment-artifact.json`, checks its exact byte
-count and SHA-256, then extracts it. It checks the Web edition, dataset version
-and source commit before publishing. Runtime payloads retain their original
-bytes and integrity descriptors. Static document metadata uses the Vercel host.
+Git-triggered deployments are disabled in `vercel.json`; deploy explicitly
+after `npm run check` passes on the commit you push. Vercel installs with
+`npm ci` and runs `node scripts/build-hosted-app.mjs`, which writes `site/evo`:
 
-Git-triggered Vercel deployments are disabled in `vercel.json`. Source and
-documentation pushes must not accidentally republish an old artifact. Publish
-the verified descriptor explicitly with the scoped CLI; the scope helper is
-also included in the Vercel source allowlist.
+- the application build (`vite build --mode hosted`);
+- the content packs under `/evo/packs/` with their SHA-256 in `/evo/deployment.json`;
+- `/evo/application-data-snapshot/`: the application documents of the pinned data
+  release (`hosted-data.json`), checked against the release manifest checksums,
+  with the start-up projections applied. `/api/evo` serves the same documents from
+  Neon and falls back to this snapshot when the database is unavailable
+  (`X-Evo-Source: snapshot`); `npm run data:snapshot:verify` compares the two.
 
-This avoids uploading the authoring corpus, private research directories,
-credentials or the full runtime as Vercel source files. It also avoids running
-the scientific generators a second time on Vercel. No server functions or
-paid build machine are required by this configuration.
+`DEPLOYMENT_COMMIT_SHA` names the source commit (the upload has no `.git`) and
+`BUILD_TIMESTAMP` keeps `release.json` identical to a local build of that commit.
+`.vercelignore` keeps data, drafts, caches, documentation and native projects out
+of the upload. The remaining paths (`/evo/data/*`, `/evo/node-map/*` and similar)
+are rewrites to the release data origin.
 
-When application code or canonical content changes, create one fresh
-production output with `npm run build`. Package its public `dist/` contents
-under an `evo/` archive prefix, publish the archive as a GitHub release asset,
-and update the descriptor with the actual URL, bytes, SHA-256, source commit
-and dataset version. Preserve the previous artifact; do not replace an
-existing release asset with different bytes. Deploy again after those fields
-match the new output.
+After deploying, check `/evo/deployment.json` (source commit, content-pack
+SHA-256, snapshot index), `/evo/release.json`, `/api/v1/health` and the main
+routes; a successful upload alone is not acceptance. Performance is re-measured
+with `npm run perf:pages` and `npm run perf:data` (see [performance](performance.md)).
 
 The former [full reading publication](../archive/docs/full-reading-publication.md)
 procedure is archived and does not authorize republishing the local corpus.
 Current Turso drafts remain local. See [project scope](project-scope.md).
 
-The current hosted `deployment.json` records the single verified release archive.
-Compare the descriptor you intend to publish with that production record before
-running the CLI. The older two-archive descriptor in Git remains a historical
-input. When GitHub rejects an unauthenticated asset download, give only this build
-a short-lived asset URL through `EVO_RELEASE_ASSET_URL` and keep the GitHub release
-digest and byte count pinned. Previous GitHub Releases and Vercel deployments
-serve as historical records.
-
-The archive must contain generated public site files only. Local previews,
-candidate/review folders and credentials are not deployment inputs. Verify the
-production entry point, `/evo/release.json`, `/evo/data/current.json`, and actual
-map/data requests after deploying; a successful upload alone is not acceptance.
+`deployment.json` also records the pinned data release (`hosted-data.json`: archive
+URL, bytes and SHA-256). Change that descriptor only together with a new release
+asset; never replace an existing asset with different bytes. `deployment-artifact.json`
+is the descriptor of the former prebuilt-archive deployment and is kept as history.

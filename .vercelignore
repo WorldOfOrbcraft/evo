@@ -17,3 +17,5 @@
 /public/wikipedia/
 /.github/
 .env*
+/content-drafts/
+/.cache/
