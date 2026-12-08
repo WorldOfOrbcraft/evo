@@ -128,12 +128,18 @@ async function measure(browser, route, profileName) {
   cdp.on('Network.loadingFinished', ({ requestId, encodedDataLength, timestamp }) => { const entry = requests.get(requestId); if (entry) { entry.bytes = encodedDataLength; entry.end = timestamp } })
   cdp.on('Network.loadingFailed', ({ requestId }) => { const entry = requests.get(requestId); if (entry) entry.failed = true })
 
+  // In flight, counted from Playwright's events, which also cover dedicated workers: the
+  // page's CDP session sees a worker's script request start but not finish, and does
+  // not see the worker's own requests, so settling on it alone waited for the 45 s cap.
+  let inFlight = 0
+  page.on('request', () => inFlight++)
+  for (const event of ['requestfinished', 'requestfailed']) page.on(event, () => inFlight--)
   const started = Date.now()
   await page.goto(base + ROUTES[route], { waitUntil: 'load', timeout: 120000 })
   // Settle: wait until no request has been in flight for 2 s (cap 45 s).
   let quietSince = Date.now()
   while (Date.now() - started < 45000) {
-    const pending = [...requests.values()].some(entry => !entry.end && !entry.failed)
+    const pending = inFlight > 0
     if (pending) quietSince = Date.now()
     else if (Date.now() - quietSince > 2000) break
     await page.waitForTimeout(200)
