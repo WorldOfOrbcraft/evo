@@ -20,9 +20,13 @@ const SEARCH_COUNT_CAP = 10000
 // its copy for a week while the database is unavailable.
 const RELEASE_CACHE = cacheControl({ public: true, maxAge: 300, sMaxAge: 86400, staleWhileRevalidate: 604800, staleIfError: 604800 })
 const DOCUMENT_CACHE = RELEASE_CACHE
-// A snapshot answer stands in for a failed database read: cache it briefly so
-// the next request tries the database again.
-const FALLBACK_CACHE = cacheControl({ public: true, maxAge: 60, sMaxAge: 60 })
+// A snapshot answer stands in for a failed database read. The snapshot is the same release, so the CDN may keep serving it while it
+// revalidates; a short shared max-age lets a recovered database take over soon.
+const FALLBACK_CACHE = cacheControl({ public: true, maxAge: 60, sMaxAge: 300, staleWhileRevalidate: 86400, staleIfError: 604800 })
+// After a failed read this instance answers from the snapshot for a minute
+// instead of waiting on the database for every document.
+const DATABASE_RETRY_MS = 60 * 1000
+let databaseDownUntil = 0
 // A warm instance reuses document rows for ten minutes.
 const ROW_TTL_MS = 10 * 60 * 1000
 const rowCache = new Map()
@@ -121,6 +125,7 @@ async function sendDocument(request, response, path) {
   try {
     rows = await documentRows([...new Set([stored, eventPath])])
   } catch (error) {
+    if (Date.now() >= databaseDownUntil) databaseDownUntil = Date.now() + DATABASE_RETRY_MS
     console.error(`application document ${path}: database read failed (${error?.message ?? error}); serving the snapshot`)
     if (!await sendSnapshot(request, response, path)) throw error
     return
@@ -153,6 +158,7 @@ async function documentRows(paths) {
     if (cached && now - cached.at < ROW_TTL_MS) rows.set(path, cached.row)
     else missing.push(path)
   }
+  if (missing.length && Date.now() < databaseDownUntil) throw new Error('database marked unavailable after a recent failure')
   if (missing.length) {
     // At most two paths (a document and the event catalogue); the IN form is the
     // shape the Neon HTTP driver has served in production.
