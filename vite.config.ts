@@ -161,6 +161,9 @@ export default defineConfig(({ mode, command }) => {
             groups: [
               { name: 'vendor', test: /node_modules[\\/]/, entriesAware: true, entriesAwareMergeThreshold: 24 * 1024 },
               { name: 'i18n', test: /src[\\/]i18n[\\/]index\.tsx$/, entriesAware: true },
+              // The first screen's geology module and lazily loaded content both read the
+              // time scale; keep them in one first-screen chunk instead of two requests.
+              { name: 'geology', test: /(src[\\/]services[\\/]geology\.ts|config[\\/]ics-time-scale\.json)$/ },
             ],
           },
         },

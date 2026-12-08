@@ -39,6 +39,27 @@ const first = [...firstScreen].map(path => byPath.get(path)).filter(Boolean)
 const total = (list, key) => list.reduce((sum, file) => sum + file[key], 0)
 const group = predicate => { const list = files.filter(predicate); return { files: list.length, raw: total(list, 'raw'), gzip: total(list, 'gzip'), brotli: total(list, 'brotli') } }
 
+// Per lazily loaded entry (routes, map, tree, search): the chunks it adds to the
+// first screen through its static imports, their gzip size and the
+// application-data documents those chunks read (from the Vite manifest).
+const manifest = JSON.parse(await readFile(join(dir, '.vite/manifest.json'), 'utf8'))
+const closure = (key, seen = new Set()) => {
+  if (seen.has(key)) return seen
+  seen.add(key)
+  for (const dependency of manifest[key].imports ?? []) closure(dependency, seen)
+  return seen
+}
+const startup = closure('index.html')
+const documentsOf = async file => [...(await readFile(join(dir, file), 'utf8')).matchAll(/\w\(`([\w~./-]+\.json)`\)|\w\("([\w~./-]+\.json)"\)/g)].map(match => match[1] ?? match[2])
+const entryChunks = []
+for (const [key, value] of Object.entries(manifest)) {
+  if (!value.isDynamicEntry || /^src[\\/]i18n[\\/]|^node_modules[\\/]|^evo-hosted-data:/.test(key)) continue
+  const chunks = [...closure(key)].filter(chunk => !startup.has(chunk)).map(chunk => manifest[chunk].file)
+  const documents = [...new Set((await Promise.all(chunks.map(documentsOf))).flat())].sort()
+  entryChunks.push({ entry: key, chunks: chunks.length, gzip: total(chunks.map(path => byPath.get(path)).filter(Boolean), 'gzip'), files: chunks, documents })
+}
+entryChunks.sort((a, b) => b.gzip - a.gzip)
+
 const report = {
   directory: dir,
   totals: group(() => true),
@@ -49,6 +70,7 @@ const report = {
   largest: files.slice(0, 20),
   entries: files.filter(file => /^assets\/(index|vendor~index)[-~]/.test(file.path) || file.path.endsWith('.css')),
   allFiles: files.length,
+  entryChunks,
 }
 if (out) {
   await mkdir(dirname(out), { recursive: true })
@@ -61,4 +83,6 @@ console.log(`javascript ${report.javascript.files} files  raw ${kb(report.javasc
 console.log(`first screen ${report.firstScreen.requests} requests  raw ${kb(report.firstScreen.raw)}  gzip ${kb(report.firstScreen.gzip)}  brotli ${kb(report.firstScreen.brotli)}`)
 console.log('largest 20:')
 for (const file of report.largest) console.log(`${kb(file.raw)} ${kb(file.gzip)} ${kb(file.brotli)}  ${file.path}`)
+console.log('lazy entries: chunks and gzip added to the first screen, documents read:')
+for (const entry of entryChunks) console.log(`${kb(entry.gzip)} ${String(entry.chunks).padStart(3)}  ${entry.entry}${entry.documents.length ? '  ' + entry.documents.join(' ') : ''}`)
 export default report

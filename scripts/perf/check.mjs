@@ -3,8 +3,9 @@
 //
 //   node scripts/perf/check.mjs [--dir site/evo]
 //
-// Budgets record the 2026-12-08 results with about 10% headroom; raise one only
-// with a measured reason written into docs/performance.md.
+// Budgets record the results of the second 2026-12-08 round (Orbcraft 0.14.0)
+// with about 5–10% headroom; raise one only with a measured reason written into
+// docs/performance.md.
 import { readFile, readdir, stat } from 'node:fs/promises'
 import { gzipSync } from 'node:zlib'
 import { join } from 'node:path'
@@ -14,14 +15,19 @@ const dir = option('--dir', 'site/evo')
 const KiB = 1024
 
 export const BUDGETS = {
-  firstScreenRequests: 20,
-  firstScreenGzip: 150 * KiB,
-  largestScriptGzip: 350 * KiB, // the DuckDB SQL worker, loaded only by the data lab
-  largestPageChunkGzip: 120 * KiB, // any chunk other than the SQL worker
-  scriptsGzip: 1150 * KiB,
+  firstScreenRequests: 18,
+  firstScreenGzip: 140 * KiB,
+  largestScriptGzip: 330 * KiB, // the DuckDB SQL worker, loaded only by the data lab
+  largestPageChunkGzip: 110 * KiB, // any chunk other than the SQL worker
+  scriptsGzip: 1100 * KiB,
   contentPacksGzip: 120 * KiB,
-  homeApplicationDataGzip: 330 * KiB, // documents the map and tree read at start
-  snapshotDocuments: 26, // 22 hosted documents plus the derived taxon-profile and timeline projections
+  homeApplicationDataGzip: 320 * KiB, // documents the map and tree read at start
+  // Scripts a route adds to the first screen plus the documents they read.
+  mapRouteGzip: 345 * KiB, // ExplorerWorkspace: map, timeline and tree behind every page
+  eventsRouteGzip: 120 * KiB, // events directory and headings (outline, no evidence)
+  researchRouteGzip: 20 * KiB, // research hub
+  eventEvidenceGzip: 255 * KiB, // an opened event's evidence, claims and sources
+  snapshotDocuments: 26, // 22 hosted documents plus the derived taxon-profile, timeline and event projections
 }
 // Application documents the home route reads at start (measured by scripts/perf/pages.mjs).
 const HOME_DOCUMENTS = ['manifest-summary.json', 'events~timeline.json', 'time-scale.json', 'navigation/atlas-ontology.json',
@@ -44,6 +50,33 @@ for (const path of HOME_DOCUMENTS) {
   if ((await stat(file).catch(() => null))?.isFile()) home += await gzip(file)
 }
 
+// A lazily loaded entry's chunks beyond the first screen and the application
+// documents those chunks read (from the Vite manifest).
+const manifest = JSON.parse(await readFile(join(dir, '.vite/manifest.json'), 'utf8'))
+const closure = (key, seen = new Set()) => {
+  if (seen.has(key)) return seen
+  seen.add(key)
+  for (const dependency of manifest[key]?.imports ?? []) closure(dependency, seen)
+  return seen
+}
+const startup = closure('index.html')
+async function routeGzip(entry) {
+  if (!manifest[entry]) throw new Error(`${entry} is not an entry of the build`)
+  let bytes = 0
+  const documents = new Set()
+  for (const chunk of closure(entry)) {
+    if (startup.has(chunk)) continue
+    const file = join(dir, manifest[chunk].file)
+    bytes += await gzip(file)
+    for (const match of (await readFile(file, 'utf8')).matchAll(/\w\(`([\w~./-]+\.json)`\)|\w\("([\w~./-]+\.json)"\)/g)) documents.add(match[1] ?? match[2])
+  }
+  for (const path of documents) {
+    const file = join(dir, 'application-data-snapshot', path)
+    if ((await stat(file).catch(() => null))?.isFile()) bytes += await gzip(file)
+  }
+  return bytes
+}
+
 const measured = {
   firstScreenRequests: first.length,
   firstScreenGzip: firstGzip,
@@ -52,6 +85,10 @@ const measured = {
   scriptsGzip: scripts.reduce((sum, script) => sum + script.gzip, 0),
   contentPacksGzip: packs,
   homeApplicationDataGzip: home,
+  mapRouteGzip: await routeGzip('src/components/explorer/ExplorerWorkspace.tsx'),
+  eventsRouteGzip: await routeGzip('src/components/catalog/EventPages.tsx'),
+  researchRouteGzip: await routeGzip('src/components/pages/PortalPages.tsx'),
+  eventEvidenceGzip: await gzip(join(dir, 'application-data-snapshot/events~evidence.json')),
   snapshotDocuments: Object.keys(snapshot.documents).length,
 }
 let failed = 0
