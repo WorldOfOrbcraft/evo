@@ -1,4 +1,7 @@
 import { useMemo, useState } from 'react'
+import { createTimeIndex } from '@dajiaohuang/orbcraft/content'
+import { memoLast } from '@dajiaohuang/orbcraft/data/cache'
+import type { TaxonProfile } from '../../types/catalog'
 import { useI18n } from '../../i18n'
 import { frontendContract } from '../../platform/frontendContract'
 import './TemporalPackageCards.css'
@@ -7,6 +10,25 @@ import { localizedIntroductionText, localizedProfileText } from '../../i18n/prof
 import { ReaderInlineText } from '../reading/ReaderInlineText'
 
 const INITIAL_CARD_LIMIT = 3
+
+// Every published range and regional range of the profiles with references, in
+// one interval index (Ma, closed bounds). A profile shows its published range
+// when that contains the age, otherwise its first regional range that does.
+type ProfileSpan = { order: number; profile: TaxonProfile; older: number; younger: number; scope: NonNullable<TaxonProfile['regionalRanges']>[number] | null }
+const profileSpans = memoLast(() => createTimeIndex<ProfileSpan>(taxonProfiles.flatMap((profile, order) => !profile.referenceIds.length ? [] : [
+  ...(hasPublishedRange(profile) ? [{ order, profile, older: profile.firstAppearance, younger: profile.lastAppearance, scope: null }] : []),
+  ...(profile.regionalRanges ?? []).map(range => ({ order, profile, older: range.olderMa, younger: range.youngerMa, scope: range })),
+]), span => span))
+
+function profilesAt(ageMa: number) {
+  const chosen = new Map<number, ProfileSpan>()
+  for (const span of profileSpans().at(ageMa)) {
+    const current = chosen.get(span.order)
+    if (!current || (current.scope && !span.scope)) chosen.set(span.order, span)
+  }
+  return [...chosen.values()].sort((left, right) => left.order - right.order)
+    .map(({ profile, older, younger, scope }) => ({ profile, olderMa: older, youngerMa: younger, scope }))
+}
 
 interface TemporalPackageCardsProps {
   ageMa: number
@@ -17,13 +39,7 @@ export function TemporalPackageCards({ ageMa }: TemporalPackageCardsProps) {
   const zh = language === 'zh'
   const [expanded, setExpanded] = useState(false)
 
-  const cards = useMemo(() => taxonProfiles.flatMap(profile => {
-    if (!profile.referenceIds.length) return []
-    const primary = hasPublishedRange(profile) && profile.lastAppearance <= ageMa && profile.firstAppearance >= ageMa
-    const regional = profile.regionalRanges?.find(range => range.youngerMa <= ageMa && range.olderMa >= ageMa)
-    if (!primary && !regional) return []
-    return [{profile, olderMa: primary ? profile.firstAppearance : regional!.olderMa, youngerMa: primary ? profile.lastAppearance : regional!.youngerMa, scope: primary ? null : regional!}]
-  }).sort((left, right) => Number(Boolean(right.profile.readerSections?.some(section => section.id === 'reading-introduction'))) - Number(Boolean(left.profile.readerSections?.some(section => section.id === 'reading-introduction')))), [ageMa])
+  const cards = useMemo(() => profilesAt(ageMa).sort((left, right) => Number(Boolean(right.profile.readerSections?.some(section => section.id === 'reading-introduction'))) - Number(Boolean(left.profile.readerSections?.some(section => section.id === 'reading-introduction')))), [ageMa])
   const visibleCards = expanded ? cards : cards.slice(0, INITIAL_CARD_LIMIT)
   if (!cards.length) return null
 

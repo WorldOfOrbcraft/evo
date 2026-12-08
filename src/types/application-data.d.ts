@@ -773,3 +773,9 @@ declare module 'virtual:evo-extinction-outline' {
   }
   export default value
 }
+
+// The application-data loader (scripts/hosted-application-data.mjs); a no-op
+// when documents are bundled from a local data/ directory.
+declare module 'virtual:evo-application-data' {
+  export function prefetchApplicationDocuments(paths: readonly string[]): void
+}
