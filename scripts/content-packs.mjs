@@ -3,7 +3,7 @@ import { join } from 'node:path'
 import { CONTENT_PACK_FORMAT, contentPackDigest, parseRef, serializeContentPack, validateContentPack, worldPackFields } from '@dajiaohuang/orbcraft/content'
 import timeScale from '../config/ics-time-scale.json' with { type: 'json' }
 import { icsScale, icsSource, scaleId } from '../config/chrono-scale.mjs'
-import { extinctionClaims, extinctionContextUnits, extinctionEvents, extinctionSources } from '../config/extinction-content.mjs'
+import { earthClaims, earthContextUnits, earthEvents, earthRelations, earthSources, extinctionClaims, extinctionContextUnits, extinctionEvents, extinctionRelations, extinctionSources } from '../config/extinction-content.mjs'
 import { evoWorld } from '../config/evo-world.mjs'
 
 const metadata = {
@@ -16,16 +16,24 @@ const metadata = {
 }
 export const evoContentPacks = [
   { ...metadata, id: scaleId, version: '2026-06.2', title: icsScale.title, sources: [icsSource], claims: [] },
-  { ...metadata, id: 'extinctions', version: '2026-12-07.2',
+  { ...metadata, id: 'extinctions', version: '2026-12-08.1',
     title: { en: 'Extinction ledger', zh: '灭绝结算' },
-    sources: extinctionSources, claims: extinctionClaims, events: extinctionEvents },
+    sources: extinctionSources, claims: extinctionClaims, events: extinctionEvents, relations: extinctionRelations },
+  { ...metadata, id: 'earth-events', version: '2026-12-08.1',
+    title: { en: 'Earth-system events', zh: '地球系统事件' },
+    sources: earthSources, claims: earthClaims, events: earthEvents, relations: earthRelations },
 ]
 
 export function validateEvoContent() {
   const failures = evoContentPacks.flatMap(pack => validateContentPack(pack, { world: evoWorld }).map(({ path, message }) => `${pack.id}/${path}: ${message}`))
   const units = new Map(timeScale.units.map(unit => [unit.oid, unit]))
-  const claims = new Map(extinctionClaims.map(claim => [claim.id, claim]))
-  const sources = new Map(extinctionSources.map(source => [source.id, source]))
+  const claims = new Map([...extinctionClaims, ...earthClaims].map(claim => [claim.id, claim]))
+  const sources = new Map([...extinctionSources, ...earthSources].map(source => [source.id, source]))
+  const contextUnits = { ...extinctionContextUnits, ...earthContextUnits }
+  const eventIds = new Set([...extinctionEvents, ...earthEvents].map(event => event.id))
+  for (const relation of [...extinctionRelations, ...earthRelations]) {
+    if (![relation.from, relation.to].every(ref => eventIds.has(parseRef(ref)?.id)) || !relation.claims.every(id => claims.has(id))) failures.push(`${relation.id}: unresolved event or claim`)
+  }
   for (const unit of units.values()) {
     const boundary = unit.baseBoundary
     if (!unit.namZh || !boundary?.sourceLocator || !boundary.sourceUrl || boundary.valueMa !== unit.eag) {
@@ -42,9 +50,9 @@ export function validateEvoContent() {
     }
   }
   for (const claim of claims.values()) verifyLinks(claim.links, claim.id)
-  for (const event of extinctionEvents) {
+  for (const event of [...extinctionEvents, ...earthEvents]) {
     const { id, ref, title, boundary, phases = [], measures = [], recovery = [], participants = [], causes = [] } = event
-    if (!title.zh || parseRef(ref)?.id !== id || !units.has(extinctionContextUnits[id])) failures.push(`${id}: invalid event identity, title or time context`)
+    if (!title.zh || parseRef(ref)?.id !== id || !units.has(contextUnits[id])) failures.push(`${id}: invalid event identity, title or time context`)
     if (boundary && (boundary.scale !== scaleId || !units.has(boundary.unitId))) failures.push(`${id}: unresolved boundary`)
     if (new Set(phases.map(phase => phase.id)).size !== phases.length || phases.some(phase => !phase.label.zh)) failures.push(`${id}: invalid phase identity or label`)
     if (!event.claims.length || event.claims.some(claimId => claims.get(claimId)?.subject !== event.ref || !claims.get(claimId)?.statement.zh)) {

@@ -1,0 +1,185 @@
+era:eoarchean Eoarchean 4031-3600
+era:paleoarchean Paleoarchean 3600-3200
+era:mesoarchean Mesoarchean 3200-2800
+era:neoarchean Neoarchean 2800-2500
+era:paleoproterozoic Paleoproterozoic 2500-1600
+era:mesoproterozoic Mesoproterozoic 1600-1000
+era:neoproterozoic Neoproterozoic 1000-538.8
+era:paleozoic Paleozoic 538.8-251.902
+era:mesozoic Mesozoic 251.902-66
+era:cenozoic Cenozoic 66-0
+period:siderian Siderian 2500-2300
+period:rhyacian Rhyacian 2300-2050
+period:orosirian Orosirian 2050-1800
+period:statherian Statherian 1800-1600
+period:calymmian Calymmian 1600-1400
+period:ectasian Ectasian 1400-1200
+period:stenian Stenian 1200-1000
+period:tonian Tonian 1000-720
+period:cryogenian Cryogenian 720-635
+period:ediacaran Ediacaran 635-538.8
+period:cambrian Cambrian 538.8-486.85
+period:ordovician Ordovician 486.85-443.1
+period:silurian Silurian 443.1-419.62
+period:devonian Devonian 419.62-358.86
+period:carboniferous Carboniferous 358.86-298.9
+period:permian Permian 298.9-251.902
+period:triassic Triassic 251.902-201.4
+period:jurassic Jurassic 201.4-143.1
+period:cretaceous Cretaceous 143.1-66
+period:paleogene Paleogene 66-23.04
+period:neogene Neogene 23.04-2.58
+period:quaternary Quaternary 2.58-0
+subperiod:mississippian Mississippian 358.86-323.4
+subperiod:pennsylvanian Pennsylvanian 323.4-298.9
+epoch:terreneuvian Terreneuvian 538.8-521
+epoch:cambrian-series-2 Series 2 521-506.5
+epoch:miaolingian Miaolingian 506.5-497
+epoch:furongian Furongian 497-486.85
+epoch:lower-ordovician Lower Ordovician 486.85-471.3
+epoch:middle-ordovician Middle Ordovician 471.3-458.2
+epoch:upper-ordovician Upper Ordovician 458.2-443.1
+epoch:llandovery Llandovery 443.1-432.9
+epoch:wenlock Wenlock 432.9-426.7
+epoch:ludlow Ludlow 426.7-422.7
+epoch:pridoli Pridoli 422.7-419.62
+epoch:lower-devonian Lower Devonian 419.62-393.47
+epoch:middle-devonian Middle Devonian 393.47-382.31
+epoch:upper-devonian Upper Devonian 382.31-358.86
+epoch:lower-mississippian Lower Mississippian 358.86-346.7
+epoch:middle-mississippian Middle Mississippian 346.7-330.3
+epoch:upper-mississippian Upper Mississippian 330.3-323.4
+epoch:lower-pennsylvanian Lower Pennsylvanian 323.4-315.2
+epoch:middle-pennsylvanian Middle Pennsylvanian 315.2-307
+epoch:upper-pennsylvanian Upper Pennsylvanian 307-298.9
+epoch:cisuralian Cisuralian 298.9-274.4
+epoch:guadalupian Guadalupian 274.4-259.857
+epoch:lopingian Lopingian 259.857-251.902
+epoch:lower-triassic Lower Triassic 251.902-247
+epoch:middle-triassic Middle Triassic 247-237
+epoch:upper-triassic Upper Triassic 237-201.4
+epoch:lower-jurassic Lower Jurassic 201.4-174.7
+epoch:middle-jurassic Middle Jurassic 174.7-161.5
+epoch:upper-jurassic Upper Jurassic 161.5-143.1
+epoch:lower-cretaceous Lower Cretaceous 143.1-100.5
+epoch:upper-cretaceous Upper Cretaceous 100.5-66
+epoch:paleocene Paleocene 66-56
+epoch:eocene Eocene 56-33.9
+epoch:oligocene Oligocene 33.9-23.04
+epoch:miocene Miocene 23.04-5.333
+epoch:pliocene Pliocene 5.333-2.58
+epoch:pleistocene Pleistocene 2.58-0.0117
+epoch:holocene Holocene 0.0117-0
+age:fortunian Fortunian 538.8-529
+age:cambrian-stage-2 Stage 2 529-521
+age:cambrian-stage-3 Stage 3 521-514.5
+age:cambrian-stage-4 Stage 4 514.5-506.5
+age:wuliuan Wuliuan 506.5-504.5
+age:drumian Drumian 504.5-500.5
+age:guzhangian Guzhangian 500.5-497
+age:paibian Paibian 497-494.2
+age:jiangshanian Jiangshanian 494.2-491
+age:cambrian-stage-10 Stage 10 491-486.85
+age:tremadocian Tremadocian 486.85-477.1
+age:floian Floian 477.1-471.3
+age:dapingian Dapingian 471.3-469.4
+age:darriwilian Darriwilian 469.4-458.2
+age:sandbian Sandbian 458.2-452.8
+age:katian Katian 452.8-445.2
+age:hirnantian Hirnantian 445.2-443.1
+age:rhuddanian Rhuddanian 443.1-440.5
+age:aeronian Aeronian 440.5-438.6
+age:telychian Telychian 438.6-432.9
+age:sheinwoodian Sheinwoodian 432.9-430.6
+age:homerian Homerian 430.6-426.7
+age:gorstian Gorstian 426.7-425
+age:ludfordian Ludfordian 425-422.7
+age:pridoli Pridoli 422.7-419.62
+age:lochkovian Lochkovian 419.62-413.02
+age:pragian Pragian 413.02-410.62
+age:emsian Emsian 410.62-393.47
+age:eifelian Eifelian 393.47-387.95
+age:givetian Givetian 387.95-382.31
+age:frasnian Frasnian 382.31-372.15
+age:famennian Famennian 372.15-358.86
+age:tournaisian Tournaisian 358.86-346.7
+age:visean Visean 346.7-330.3
+age:serpukhovian Serpukhovian 330.3-323.4
+age:bashkirian Bashkirian 323.4-315.2
+age:moscovian Moscovian 315.2-307
+age:kasimovian Kasimovian 307-303.7
+age:gzhelian Gzhelian 303.7-298.9
+age:asselian Asselian 298.9-293.52
+age:sakmarian Sakmarian 293.52-290.1
+age:artinskian Artinskian 290.1-283.3
+age:kungurian Kungurian 283.3-274.4
+age:roadian Roadian 274.4-266.9
+age:wordian Wordian 266.9-264.28
+age:capitanian Capitanian 264.28-259.857
+age:wuchiapingian Wuchiapingian 259.857-254.14
+age:changhsingian Changhsingian 254.14-251.902
+age:induan Induan 251.902-250.8
+age:olenekian Olenekian 250.8-247
+age:anisian Anisian 247-241.464
+age:ladinian Ladinian 241.464-237
+age:carnian Carnian 237-227.3
+age:norian Norian 227.3-205.7
+age:rhaetian Rhaetian 205.7-201.4
+age:hettangian Hettangian 201.4-199.5
+age:sinemurian Sinemurian 199.5-192.9
+age:pliensbachian Pliensbachian 192.9-184.2
+age:toarcian Toarcian 184.2-174.7
+age:aalenian Aalenian 174.7-170.9
+age:bajocian Bajocian 170.9-168.2
+age:bathonian Bathonian 168.2-165.3
+age:callovian Callovian 165.3-161.5
+age:oxfordian Oxfordian 161.5-154.8
+age:kimmeridgian Kimmeridgian 154.8-149.2
+age:tithonian Tithonian 149.2-143.1
+age:berriasian Berriasian 143.1-137.05
+age:valanginian Valanginian 137.05-132.6
+age:hauterivian Hauterivian 132.6-125.77
+age:barremian Barremian 125.77-121.4
+age:aptian Aptian 121.4-113.2
+age:albian Albian 113.2-100.5
+age:cenomanian Cenomanian 100.5-93.9
+age:turonian Turonian 93.9-89.8
+age:coniacian Coniacian 89.8-85.7
+age:santonian Santonian 85.7-83.6
+age:campanian Campanian 83.6-72.2
+age:maastrichtian Maastrichtian 72.2-66
+age:danian Danian 66-61.66
+age:selandian Selandian 61.66-59.24
+age:thanetian Thanetian 59.24-56
+age:ypresian Ypresian 56-48.07
+age:lutetian Lutetian 48.07-41.03
+age:bartonian Bartonian 41.03-37.71
+age:priabonian Priabonian 37.71-33.9
+age:rupelian Rupelian 33.9-27.3
+age:chattian Chattian 27.3-23.04
+age:aquitanian Aquitanian 23.04-20.45
+age:burdigalian Burdigalian 20.45-15.98
+age:langhian Langhian 15.98-13.82
+age:serravallian Serravallian 13.82-11.63
+age:tortonian Tortonian 11.63-7.246
+age:messinian Messinian 7.246-5.333
+age:zanclean Zanclean 5.333-3.6
+age:piacenzian Piacenzian 3.6-2.58
+age:gelasian Gelasian 2.58-1.8
+age:calabrian Calabrian 1.8-0.774
+age:chibanian Chibanian 0.774-0.129
+age:upper-pleistocene Upper Pleistocene 0.129-0.0117
+age:greenlandian Greenlandian 0.0117-0.0082
+age:northgrippian Northgrippian 0.0082-0.0042
+age:meghalayan Meghalayan 0.0042-0
+subepoch:early-holocene Early Holocene 0.0117-0.0082
+subepoch:middle-holocene Middle Holocene 0.0082-0.0042
+subepoch:late-holocene Late Holocene 0.0042-0
+subepoch:early-pleistocene Early Pleistocene 2.58-0.774
+subepoch:middle-pleistocene Middle Pleistocene 0.774-0.129
+subepoch:late-pleistocene Late Pleistocene 0.129-0.0117
+subepoch:early-miocene Early Miocene 23.04-15.98
+subepoch:middle-miocene Middle Miocene 15.98-11.63
+subepoch:late-miocene Late Miocene 11.63-5.333
+subepoch:early-pliocene Early Pliocene 5.333-3.6
+subepoch:late-pliocene Late Pliocene 3.6-2.58

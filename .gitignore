@@ -45,3 +45,8 @@ ui-deploy-staging-*/
 # Build caches and perf scratch output
 .cache/
 docs/perf/*.tmp.json
+
+# Content drafting intermediates (writer drafts and checker reviews); the
+# curated result is config/content/deep-time-events.json
+content-drafts/*/drafts/
+content-drafts/*/reviews/
