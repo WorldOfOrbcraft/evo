@@ -186,7 +186,7 @@ export default function App() {
           <div className="atlas-reading-workspace">
             <div className="atlas-reading-map" hidden={extinctionBoard}><Suspense fallback={<RouteLoading />}>{!previewLocked && <ExplorerWorkspace params={explorerRoute.params} syncRoute={exploring} />}</Suspense></div>
             {extinctionBoard && <Suspense fallback={<RouteLoading />}>
-              <ExtinctionLedgerPage id={routeState.params.get('id')} claimId={routeState.params.get('claim')} />
+              <ExtinctionLedgerPage params={routeState.params} />
             </Suspense>}
             <ReadingWindow routeKey={buildRouteHash(route, Object.fromEntries(routeState.params))} page={page}
               closeLabel={route === 'compare' && comparisonOrigin ? language === 'zh' ? '关闭比较，回到原文' : 'Close comparison and return to the article' : undefined}

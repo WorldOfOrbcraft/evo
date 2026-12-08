@@ -1,10 +1,12 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useMemo, useRef } from 'react'
 import { formatTime, localized, measureKey, parseRef } from '@dajiaohuang/orbcraft/content'
 import type { ContentEvent, Measure } from '@dajiaohuang/orbcraft/content'
 import { evoWorld } from '../../../config/evo-world.mjs'
 import { EventLedger, EvidenceList } from '@dajiaohuang/orbcraft/react/content'
 import { useI18n } from '../../i18n'
-import { extinctionCatalogue, extinctionEvidence, extinctionScene, extinctionTimeUnit } from '../../services/extinctions'
+import { extinctionCatalogue, extinctionEvidence, extinctionScene, extinctionTimeUnit, ledgerCatalogue, ledgerRelations } from '../../services/extinctions'
+import { LedgerCompare, LedgerData, LedgerToolbar, CompareToggle } from './LedgerControls'
+import { filterLedger, ledgerViewParams, readLedgerView } from './ledgerView'
 import { buildRouteHash } from '../../utils/routing'
 import './ExtinctionLedgerPage.css'
 
@@ -32,12 +34,12 @@ function localizeMeasure(item: Measure): Measure {
   return { ...item, metric: evoWorld.registry.metrics.get(item.metric)?.label.zh ?? item.metric, method: item.method && (methodZh[item.method] ?? item.method) }
 }
 
-const chineseCatalogue = extinctionCatalogue.map(event => ({
+const localizeEvent = (event: ContentEvent): ContentEvent => ({
   ...event,
   measures: event.measures?.map(localizeMeasure),
   recovery: event.recovery?.map(localizeMeasure),
   phases: event.phases?.map(phase => ({ ...phase, measures: phase.measures?.map(localizeMeasure) })),
-}))
+})
 
 function EventLinks({ event, zh }: { event: ContentEvent; zh: boolean }) {
   const unit = extinctionTimeUnit(event)
@@ -80,13 +82,23 @@ function EventLimits({ event, zh }: { event: ContentEvent; zh: boolean }) {
   </div>
 }
 
-export function ExtinctionLedgerPage({ id, claimId }: { id: string | null; claimId: string | null }) {
+export function ExtinctionLedgerPage({ params }: { params: URLSearchParams }) {
   const { language } = useI18n()
   const zh = language === 'zh'
-  const selected = extinctionCatalogue.find(event => event.id === id)
+  const id = params.get('id'), claimId = params.get('claim')
+  const view = useMemo(() => readLedgerView(params), [params])
+  const visible = useMemo(() => filterLedger(ledgerCatalogue, view), [view])
+  const selected = ledgerCatalogue.find(event => event.id === id)
   const detail = useRef<HTMLElement>(null)
   const heading = useRef<HTMLHeadingElement>(null)
-  const localeComparison = comparison && measureKey(zh ? localizeMeasure(comparison) : comparison)
+  // The URL keeps the English measure key; the Chinese board compares the localized one.
+  const english = view.measure ? visible.flatMap(event => event.measures ?? []).find(item => measureKey(item) === view.measure) : comparison
+  const localeComparison = english && measureKey(zh ? localizeMeasure(english) : english)
+  const route = (changes: Record<string, string | null>, push = false) => {
+    const hash = buildRouteHash('extinctions', { ...ledgerViewParams(view, { id, claim: claimId }), ...changes })
+    if (push) window.location.hash = hash
+    else window.location.replace(hash)
+  }
   // A selection from a timeline marker, card or measure citation opens the same evidence panel.
   useEffect(() => {
     if (selected) {
@@ -98,13 +110,14 @@ export function ExtinctionLedgerPage({ id, claimId }: { id: string | null; claim
   const claimLink = (measureClaimId: string) => {
     const subject = extinctionEvidence.claims.get(measureClaimId)?.subject
     const eventId = subject && parseRef(subject)?.id
-    return eventId ? <a className="extinction-citation" href={buildRouteHash('extinctions', { id: eventId, claim: measureClaimId })}>
+    return eventId ? <a className="extinction-citation" href={buildRouteHash('extinctions', { ...ledgerViewParams(view), id: eventId, claim: measureClaimId })}>
       {zh ? '引文' : 'Citation'}
     </a> : null
   }
   const claimOrder = claimId && selected?.claims.includes(claimId)
     ? [claimId, ...selected.claims.filter(id => id !== claimId)]
     : selected?.claims ?? []
+  const events = zh ? visible.map(localizeEvent) : visible
 
   return <main className="extinction-workspace">
     <div className="extinction-layout">
@@ -113,16 +126,20 @@ export function ExtinctionLedgerPage({ id, claimId }: { id: string | null; claim
         <a href={buildRouteHash('home')}>{zh ? '返回古地图' : 'Back to the paleomap'}</a>
       </header>
       <p className="extinction-method-note">{zh
-        ? '按年代浏览，或在相同类群、统计口径与单位内比较严重程度。地区记录和全局估计各有适用范围。'
-        : 'Browse by age, or compare severity within a shared taxonomic group, sampling scope and unit.'}</p>
+        ? '按年代浏览灭绝及相关的地球系统事件（辐射、气候、火山、撞击、缺氧），或在相同类群、统计口径与单位内比较严重程度。地区记录和全局估计各有适用范围。'
+        : 'Browse extinctions and related Earth-system events (radiations, climate, volcanism, impacts, anoxia) by age, or compare severity within a shared taxonomic group, sampling scope and unit.'}</p>
+
+      <LedgerToolbar view={view} events={ledgerCatalogue} shown={visible.length} language={language} onChange={changes => route(changes)} />
+      {view.compare.length > 0 && <LedgerCompare ids={view.compare} language={language} onChange={changes => route(changes)} />}
 
       {selected && <section className="extinction-detail" ref={detail} tabIndex={-1} aria-label={zh ? '事件证据' : 'Event evidence'}>
         <header className="extinction-header">
           <h2>{localized(selected.title, language)}</h2>
-          <a href={buildRouteHash('extinctions')}>{zh ? '关闭证据' : 'Close evidence'}</a>
+          <a href={buildRouteHash('extinctions', ledgerViewParams(view))}>{zh ? '关闭证据' : 'Close evidence'}</a>
         </header>
         <p>{formatTime(selected.time, evoWorld.time, { language })}{selected.time.uncertaintyLevel === '2sigma' ? ' · 2σ' : ''}</p>
         <EventLinks event={selected} zh={zh} />
+        <CompareToggle event={selected} view={view} language={language} onChange={changes => route(changes)} />
         {selected.phases && <ul className="extinction-phase-links">
           {selected.phases.map(phase => <li key={phase.id}>
             <a href={extinctionScene(selected, 'map', (phase.time.older + phase.time.younger) / 2)}>{localized(phase.label, language)}</a>
@@ -140,17 +157,47 @@ export function ExtinctionLedgerPage({ id, claimId }: { id: string | null; claim
           })}
         </ul> : null}
         <EventLimits event={selected} zh={zh} />
+        <RelatedEvents event={selected} view={view} zh={zh} />
         <h3>{zh ? '证据与出处' : 'Evidence and sources'}</h3>
         <EvidenceList claimIds={claimOrder} index={extinctionEvidence} language={language} />
       </section>}
 
-      <EventLedger key={language} events={zh ? chineseCatalogue : extinctionCatalogue} language={language}
-        initialComparison={localeComparison} selected={selected?.id}
+      {events.length ? <EventLedger key={`${language}|${view.sort}|${view.view}|${localeComparison ?? ''}`}
+        events={events} language={language}
+        initialComparison={localeComparison} initialSort={view.sort} initialView={view.view} selected={selected?.id}
         labels={{ sortDuration: zh ? '时间窗跨度' : 'Time window span' }}
-        onSelect={event => { window.location.hash = buildRouteHash('extinctions', { id: event.id }) }}
+        onSelect={event => route({ id: event.id, claim: null }, true)}
         renderClaim={claimLink}
-        renderActions={event => <><EventLinks event={event} zh={zh} /><EventLimits event={event} zh={zh} /></>}
-      />
+        renderActions={event => <>
+          <EventLinks event={event} zh={zh} />
+          <CompareToggle event={event} view={view} language={language} onChange={changes => route(changes)} />
+          <EventLimits event={event} zh={zh} />
+        </>}
+      /> : <p className="extinction-empty" role="status">{zh ? '没有符合筛选条件的事件。' : 'No events match these filters.'}</p>}
+      <LedgerData events={visible} language={language} />
     </div>
   </main>
+}
+
+/** Reviewed relations of one event, both directions, each with its evidence claim. */
+function RelatedEvents({ event, view, zh }: { event: ContentEvent, view: ReturnType<typeof readLedgerView>, zh: boolean }) {
+  const items = ledgerRelations.flatMap(relation => {
+    const outward = relation.from === event.ref, inward = relation.to === event.ref
+    if (!outward && !inward) return []
+    const type = evoWorld.registry.relationTypes.get(relation.type)
+    const label = outward ? type?.label : type?.inverse?.label ?? type?.label
+    const other = ledgerCatalogue.find(item => item.ref === (outward ? relation.to : relation.from))
+    return other ? [{ id: relation.id, label: label ? localized(label, zh ? 'zh' : 'en') : relation.type, other, claim: relation.claims[0], holder: outward ? event.id : other.id }] : []
+  })
+  if (!items.length) return null
+  return <>
+    <h3>{zh ? '相关事件' : 'Related events'}</h3>
+    <ul className="extinction-related">
+      {items.map(item => <li key={item.id}>
+        {item.label}{' · '}
+        <a href={buildRouteHash('extinctions', { ...ledgerViewParams(view), id: item.other.id, claim: null })}>{localized(item.other.title, zh ? 'zh' : 'en')}</a>
+        {item.claim && <>{' · '}<a href={buildRouteHash('extinctions', { ...ledgerViewParams(view), id: item.holder, claim: item.claim })}>{zh ? '依据' : 'Evidence'}</a></>}
+      </li>)}
+    </ul>
+  </>
 }
