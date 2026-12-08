@@ -24,8 +24,8 @@ function isReleaseMetadata(value: unknown): value is ReleaseMetadata {
     && candidate.datasetVersion === manifest.datasetVersion
     && typeof candidate.deploymentCommitSha === 'string'
     && /^[0-9a-f]{40}$/i.test(candidate.deploymentCommitSha)
-    && typeof candidate.builtAt === 'string'
-    && (candidate.workflowRunId === null || typeof candidate.workflowRunId === 'string')
+    && (candidate.builtAt === null || typeof candidate.builtAt === 'string')
+    && (candidate.workflowRunId == null || typeof candidate.workflowRunId === 'string')
 }
 
 export async function loadReleaseMetadata(): Promise<ReleaseMetadata> {
