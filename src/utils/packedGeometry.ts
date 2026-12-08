@@ -15,6 +15,26 @@ export interface PackedValue {
 
 const PACKED = '__packedCoordinates'
 
+/** A worker reply holding a GeoJSON FeatureCollection with its coordinates packed. */
+export interface PackedReply { packedGeometry: PackedValue }
+
+/** A FeatureCollection packed for a reply whose buffers are transferred; other values as they are. */
+export function packReply(value: unknown): unknown {
+  if (value === null || typeof value !== 'object' || (value as { type?: unknown }).type !== 'FeatureCollection') return value
+  const packedGeometry = packGeometry(value)
+  return packedGeometry ? { packedGeometry } satisfies PackedReply : value
+}
+
+export function replyTransfer(value: unknown): Transferable[] {
+  const packed = (value as Partial<PackedReply> | null)?.packedGeometry
+  return packed ? [packed.coordinates.buffer, packed.lengths.buffer] : []
+}
+
+export function unpackReply(value: unknown): unknown {
+  const packed = (value as Partial<PackedReply> | null)?.packedGeometry
+  return packed && packed.coordinates instanceof Float64Array ? unpackGeometry(packed) : value
+}
+
 /** Packs a GeoJSON value whose positions all have two numbers; undefined when one does not. */
 export function packGeometry(value: unknown): PackedValue | undefined {
   const numbers: number[] = [], lengths: number[] = []
