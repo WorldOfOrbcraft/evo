@@ -161,6 +161,12 @@ export default defineConfig(({ mode, command }) => {
           chunkFileNames: ({ name }) => `assets/${name.replace(/[^\w.~-]+/g, '_')}-[hash].js`,
           codeSplitting: {
             groups: [
+              // Orbcraft 0.14.2 ships one file per source module. The modules the first
+              // screen reads (data loading, worker RPC, projection) stay in one chunk; the
+              // rest is grouped by the entries that use it without merging small groups,
+              // which otherwise put map and Capacitor modules into the ledger's chunks.
+              { name: 'vendor~index~orbcraft', test: /node_modules[\\/]@dajiaohuang[\\/]orbcraft[\\/]dist[\\/](data-[\w-]+\.js|data[\\/]sha256\.js|render[\\/]workerRpc\.js|adapters\.js|core[\\/](types|projection)\.js)$/, priority: 3 },
+              { name: 'orbcraft', test: /node_modules[\\/]@dajiaohuang[\\/]orbcraft[\\/]/, entriesAware: true, entriesAwareMergeThreshold: 1, priority: 2 },
               { name: 'vendor', test: /node_modules[\\/]/, entriesAware: true, entriesAwareMergeThreshold: 24 * 1024 },
               { name: 'i18n', test: /src[\\/]i18n[\\/]index\.tsx$/, entriesAware: true },
               // The first screen's geology module and lazily loaded content both read the
