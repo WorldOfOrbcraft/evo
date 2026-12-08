@@ -14,6 +14,7 @@ import { periods, timeScaleUnits } from '../../services/geology'
 import { buildRouteHash, explorationShareUrl, getFiniteRouteNumber } from '../../utils/routing'
 import { searchReturnHash } from '../../utils/searchMapNavigation'
 import { MAX_MAP_ZOOM, MIN_MAP_ZOOM } from '../../constants'
+import { normalizeMapView } from '../../utils/mapProjection'
 import { Generation } from '@dajiaohuang/orbcraft/render/worker'
 import { loadPackageForEntity } from '../../data-client/staticDataClient'
 import { useI18n } from '../../i18n'
@@ -225,7 +226,7 @@ export function ExplorerWorkspace({ params, syncRoute = true }: ExplorerWorkspac
     const lng = getFiniteRouteNumber(params, 'lng')
     const zoom = getFiniteRouteNumber(params, 'zoom')
     const projection = params.get('projection')
-    if (projection === 'mercator' || projection === 'equal-earth') setMapProjection(projection)
+    if (projection === 'mercator' || projection === 'equal-earth') setMapProjection(projection, normalizeMapView(useAppStore.getState().viewState, projection))
     if (lat !== null && lng !== null && lat >= -90 && lat <= 90 && lng >= -180 && lng <= 180) {
       setViewState({ center: [lat, lng] })
     }
