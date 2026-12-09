@@ -2,7 +2,7 @@ import { createHash } from 'node:crypto'
 import { brotliDecompressSync, gunzipSync, gzipSync } from 'node:zlib'
 import { neon } from '@neondatabase/serverless'
 import { lazyOnce } from '@dajiaohuang/orbcraft/data/concurrency'
-import { HttpError, NO_STORE, cacheControl, parseOffsetPage, readOnlyHandler, sendCached, sendJson } from '@dajiaohuang/orbcraft/server'
+import { HttpError, NO_STORE, acceptsEncoding, cacheControl, parseOffsetPage, readOnlyHandler, sendCached, sendJson } from '@dajiaohuang/orbcraft/server'
 import { catalogueDocumentPaths, isCatalogueManifest, projectCatalogueDocument } from '../scripts/catalogue-documents.mjs'
 import { derivedDocuments } from '../scripts/document-projections.mjs'
 
@@ -114,10 +114,8 @@ async function searchNames(sql, query) {
 async function sendDocument(request, response, path) {
   if (path.length > 200 || !/^[A-Za-z0-9._~-]+(\/[A-Za-z0-9._~-]+)*\.json$/.test(path) || path.includes('..')) throw failure(400, 'Invalid document path')
   if (path === 'time-scale.json') {
-    // The deployment's own chronology; the snapshot holds the same JSON and its Brotli copy.
-    response.setHeader('Vary', 'Accept-Encoding')
-    const host = request.headers['x-forwarded-host'] ?? request.headers.host
-    if (host && acceptsBrotli(request) && await sendBrotliSnapshot(request, response, host, path, DOCUMENT_CACHE, 'deployment')) return
+    // The deployment's own chronology. No page reads it (the first screen reads the
+    // ICS chart itself), so the snapshot holds no copy of it to pass through.
     const { sha256, body } = projectCatalogueDocument(path)
     sendCached(request, response, { etag: sha256, body, gzip: true, cacheControl: DOCUMENT_CACHE })
     return
@@ -183,49 +181,36 @@ async function documentRows(paths) {
 }
 
 // The build writes the same projected documents to /evo/application-data-snapshot/,
-// each beside its Brotli copy (<path>.br, quality 11).
+// each beside its Brotli copy (<path>.br, quality 11). The CDN compresses an answer
+// itself, and much less than the build does (navigation/atlas-ontology.json 56.0 kB
+// instead of 34.6), so a client that accepts Brotli gets the build's bytes as they
+// are and the rest get them decoded, from the same smaller fetch. A copy that is
+// missing or does not decode leaves the answer to the JSON file.
 async function sendSnapshot(request, response, path) {
   const host = request.headers['x-forwarded-host'] ?? request.headers.host
   if (!host) return false
+  const url = `https://${host}/evo/application-data-snapshot/${path}`
   // Both encodings of a snapshot answer share the URL.
   response.setHeader('Vary', 'Accept-Encoding')
-  if (acceptsBrotli(request) && await sendBrotliSnapshot(request, response, host, path, FALLBACK_CACHE, 'snapshot')) return true
   try {
-    const snapshot = await fetch(`https://${host}/evo/application-data-snapshot/${path}`, { signal: AbortSignal.timeout(8000) })
+    const snapshot = await fetch(`${url}.br`, { signal: AbortSignal.timeout(8000) })
+    if (snapshot.ok) {
+      const encoded = Buffer.from(await snapshot.arrayBuffer())
+      const body = brotliDecompressSync(encoded)
+      const etag = createHash('sha256').update(body).digest('hex')
+      response.setHeader('X-Evo-Source', 'snapshot')
+      sendCached(request, response, acceptsEncoding(request, 'br')
+        ? { etag, body: encoded, encoding: 'br', cacheControl: FALLBACK_CACHE }
+        : { etag, body, cacheControl: FALLBACK_CACHE })
+      return true
+    }
+  } catch {}
+  try {
+    const snapshot = await fetch(url, { signal: AbortSignal.timeout(8000) })
     if (!snapshot.ok) return false
     const body = Buffer.from(await snapshot.arrayBuffer())
     response.setHeader('X-Evo-Source', 'snapshot')
     sendCached(request, response, { etag: createHash('sha256').update(body).digest('hex'), body, cacheControl: FALLBACK_CACHE })
-    return true
-  } catch {
-    return false
-  }
-}
-
-// The CDN compresses an answer itself, and much less than the build does
-// (navigation/atlas-ontology.json 56.0 kB instead of 34.6), so a client that
-// accepts Brotli gets the build's bytes as they are. A copy that does not decode
-// (missing, or decoded on the way) leaves the answer to sendSnapshot's JSON path.
-const acceptsBrotli = request => /\bbr\b/.test(request.headers['accept-encoding'] ?? '')
-async function sendBrotliSnapshot(request, response, host, path, cacheControl, source) {
-  try {
-    const snapshot = await fetch(`https://${host}/evo/application-data-snapshot/${path}.br`, { signal: AbortSignal.timeout(8000) })
-    if (!snapshot.ok) return false
-    const body = Buffer.from(await snapshot.arrayBuffer())
-    const etag = `"${createHash('sha256').update(brotliDecompressSync(body)).digest('hex')}-br"`
-    response.setHeader('X-Evo-Source', source)
-    response.setHeader('ETag', etag)
-    response.setHeader('Cache-Control', cacheControl)
-    if ((request.headers['if-none-match'] ?? '').split(/\s*,\s*/).some(tag => tag.replace(/^W\//, '') === etag)) {
-      response.statusCode = 304
-      response.end()
-      return true
-    }
-    response.statusCode = 200
-    response.setHeader('Content-Type', 'application/json; charset=utf-8')
-    response.setHeader('Content-Encoding', 'br')
-    response.setHeader('Content-Length', String(body.byteLength))
-    response.end(request.method === 'HEAD' ? undefined : body)
     return true
   } catch {
     return false
