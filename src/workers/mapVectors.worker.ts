@@ -1,5 +1,5 @@
 import { MapGeometryPathCache } from '@dajiaohuang/orbcraft/canvas'
-import { pickMapPath } from '@dajiaohuang/orbcraft/overlays'
+import { pickMapPath, viewGeometry } from '@dajiaohuang/orbcraft/overlays'
 import { serveWorkerRpc, WorkerSceneDecoder, type WorkerSceneUpdate } from '@dajiaohuang/orbcraft/render/worker'
 import { createMapProjection, type MapProjectionId, type MapViewport } from '../utils/mapProjection'
 import { paintMapGeometry, type VectorHit } from '../utils/mapVectorRendering'
@@ -62,7 +62,7 @@ function render(request: Extract<VectorRequest, { type: 'render' }>) {
       viewport = { camera, projectionId, size }
     }
     const result = paintMapGeometry(context, shapes, projection, request.size, request.ratio,
-      request.preview ? Math.ceil(request.camera.zoom) : null, false, pathCache)
+      request.preview ? Math.ceil(request.camera.zoom) : null, false, pathCache, viewGeometry)
     rendered = { id: request.id, hits: result.hits.map(hit => ({
       ...hit, line: true, fill: Boolean(shapes[hit.index].fill), width: shapes[hit.index].width,
     })) }
