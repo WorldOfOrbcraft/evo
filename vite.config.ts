@@ -3,7 +3,7 @@ import { fileURLToPath } from 'node:url'
 import { defineConfig, type ProxyOptions } from 'vite'
 import react from '@vitejs/plugin-react'
 import { VitePWA } from 'vite-plugin-pwa'
-import { splitModules } from '@dajiaohuang/orbcraft/bundler'
+import { splitModules, splitSource } from '@dajiaohuang/orbcraft/bundler'
 import { applicationDataPlugin } from './scripts/application-data.mjs'
 import { extinctionOutline } from './scripts/extinction-outline.mjs'
 import { earlyStart } from './scripts/early-start.mjs'
@@ -12,6 +12,11 @@ import { hostedApplicationData } from './scripts/hosted-application-data.mjs'
 import { APPLICATION_DATA_CACHE_PREFIX, BOOTSTRAP_CACHE, LAZY_ASSETS_CACHE, RUNTIME_CACHE_PREFIX, SHELL_UPDATE_CACHE, VERSIONED_CACHE_PREFIXES } from './src/config/cacheNames.ts'
 
 type HostedRelease = { origin: string; datasetVersion: string; offlineCore: { url: string; revision: string }[] }
+
+// The map route's chunk group (see codeSplitting below): Orbcraft's view modules and d3-geo,
+// whole or as the parts splitModules() makes of it (splitSource() gives a part's file).
+const MAP_ROUTE_ORBCRAFT = /@dajiaohuang[\\/]orbcraft[\\/]dist[\\/](adapters|core[\\/](angles|projectionIds|types|projection))\.js$/
+const D3_GEO = /[\\/]d3-geo[\\/]dist[\\/]d3-geo\.mjs$/
 
 // The development server has no deployment rewrites, so the requests that
 // production forwards to the hosted data origin are proxied there instead.
@@ -174,13 +179,13 @@ export default defineConfig(({ mode, command }) => {
               // The map's guides and its two lazily loaded projections load only after the map route
               // but share these modules with it; grouped by entries, the map route would take two
               // more requests before a phone's map paints (measured again with Orbcraft 0.15.3 and
-              // splitModules(): 17 instead of 15). d3-geo's parts (splitModules() names them
-              // `d3-geo.mjs?orbcraft-split=N`) join the second group: otherwise its path code, which
+              // splitModules(): 17 instead of 15). d3-geo's parts (matched by splitSource(), the
+              // plugin's interface for its part ids) join the second group: otherwise its path code, which
               // the map and the lazy guides share, becomes a 16th request. The lazy chunks still keep
               // the d3 only they use outside d3-geo (d3-array, d3-geo-projection); the first-screen
               // budgets catch a module here that the first screen comes to need.
               { name: 'orbcraft~ExplorerWorkspace~PaleoMap~EvoTree', test: /@dajiaohuang[\\/]orbcraft[\\/]dist[\\/]render-worker\.js$/, priority: 2.5 },
-              { name: 'orbcraft~ExplorerWorkspace~PaleoMap', test: /(@dajiaohuang[\\/]orbcraft[\\/]dist[\\/](adapters|core[\\/](angles|projectionIds|types|projection))\.js|[\\/]d3-geo[\\/]dist[\\/]d3-geo\.mjs(\?orbcraft-split=\d+)?)$/, priority: 2.5 },
+              { name: 'orbcraft~ExplorerWorkspace~PaleoMap', test: id => MAP_ROUTE_ORBCRAFT.test(id) || D3_GEO.test(splitSource(id) ?? id), priority: 2.5 },
               { name: 'orbcraft', test: /node_modules[\\/]@dajiaohuang[\\/]orbcraft[\\/]/, entriesAware: true, entriesAwareMergeThreshold: 1, priority: 2 },
               { name: 'vendor', test: /node_modules[\\/]/, entriesAware: true, entriesAwareMergeThreshold: 24 * 1024 },
               { name: 'i18n', test: /src[\\/]i18n[\\/]index\.tsx$/, entriesAware: true },
