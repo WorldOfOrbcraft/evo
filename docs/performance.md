@@ -1033,3 +1033,102 @@ no console errors.
   called `vendor~WorkbenchPages~data-points~fossilCsv` although only the data lab imports it; contents
   and hash are unchanged.
 * The database stays as it is (Neon quota); the API answers from the snapshot.
+
+## Twelfth round, 2026-12-11 (Orbcraft 0.15.5)
+
+Measured locally with `perf:serve` (application data from each build's snapshot; the database was
+not touched): 0.15.4 (`e93fc28`, A), the upgrade alone (`60a4a93`, B), B with the idle scheduler in the map
+vector worker (C, not kept) and this round (`434b081`, D), runs alternating. Other agents may have been
+measuring on the machine at the same time. Raw runs, worker frames, still frames and the chunk check:
+`docs/perf/round12-pages.json`; bundles: `docs/perf/round12-before-bundle.json` (A),
+`docs/perf/round12-after-bundle.json` (D).
+
+### What changed
+
+* **Orbcraft 0.15.5** (own commit, `60a4a93`): the map vector worker grows 26,311 → 27,119 bytes with the
+  library alone (`viewGeometry` +810, of which 549 are its culling fix); the terrain worker 14,570 → 14,604;
+  the content packs keep their SHA-256; the first screen stays 17 requests (122,021 → 122,022 bytes), the map
+  route 15. Still frames of five routes on desktop and mobile differ from 0.15.4 by 0–46 pixels where two loads
+  of one build differ by 0–75 (two outliers between two loads of one build, colour difference at most 6).
+* **Seam labels** (`6a43f5c`): `graticuleLabels(…, {projection, seamLabels: 'both'})` in `MapGuides.tsx`.
+  Where both edges of the map show (zoom 1–1.5 on a phone, up to 2 on a desktop), the seam meridian, 180° on the
+  default view, is labelled on both edges; the second label's text runs inwards from its edge. Over 5,040 views
+  (six projections, three canvas sizes, zoom 1–6, 35 centres) every other label is 0.15.4's byte for byte and
+  252 views gain one. The guides' chunk (loaded when a reader turns the scale bar on) is 2,817 → 2,926 bytes.
+* **The first-screen chunk group names its entries** (`434b081`): `vendor~index~orbcraft` matched
+  `data-(?!points)…`, so any Orbcraft data entry imported with `import()` would join the first screen, as
+  `data-points.js` did in the eleventh round (Orbcraft's `docs/bundling.md`, "Chunk groups that match a file
+  name"). It now names cache, concurrency, persistent, shards, stream and verified. The build is the same file
+  for file. A build-time check of the chunks (`moduleIds` against the modules the entry reaches by static imports)
+  finds no module reached only through `import()` in a first-screen chunk; `data-points.js` and the new
+  `data/pointWriters.js` stay in the CSV downloads' chunk. The other groups test anchored paths (`src/i18n/`,
+  `src/services/geology.ts`, Orbcraft's `dist/`), not bare file names.
+* **Not kept: `setViewIdle(sliceIdle())` in the map vector worker.** It lets `viewGeometry` prepare lines in idle
+  time and give lines first seen on views showing 40–55 % of the sphere to d3 whole (the phone view at zoom 2
+  shows 45.7 %). Six alternating rounds, phone (412×823, DPR 2), Equal Earth at 66 Ma centred on 0°, 0°,
+  medians in ms (worker `renderMs`; "load" is the first frame with geometry after the page loads, "first" the
+  first frame of a 40-step drag):
+
+  | Zoom | | load | first | second | steady | rest after the drag |
+  | --- | --- | --- | --- | --- | --- | --- |
+  | 2 | B | 98.5 | 57.2 | 29.8 | 25.1 | 82.8 |
+  | 2 | C | 104.0 | 58.4 | 29.5 | 25.4 | 79.0 |
+  | 4 | B | 20.9 | 39.7 | 5.3 | 3.9 | 3.9 |
+  | 4 | C | 21.3 | 40.4 | 5.0 | 4.1 | 4.1 |
+  | 6 | B | | 40.5 | 3.7 | 2.8 | 1.7 |
+  | 6 | C | | 42.4 | 5.1 | 3.0 | 1.6 |
+
+  No frame is measurably faster (zoom 2 load frames 95–100 ms in B, 99–108 in C), so the worker stays as it was
+  (+78 bytes saved).
+
+### What 0.15.5 offers, item by item
+
+| Item | Here |
+| --- | --- |
+| `VectorEditor.pointerDown` result, still click | Not applicable: the site has no vector editor. |
+| `graticuleLabels` `measure` | Not adopted: the library keeps the roundest values first, the site keeps parallels first; with the site's boxes (6 px a character) as `measure`, 967 of 5,040 views keep other labels. The site's dedupe stays (10 lines). |
+| `graticuleLabels` `minSpacingPx: [x, y]` | Not adopted, for the same reason (the site spaces by text boxes). |
+| `graticuleLabels` `seamLabels: 'both'` | Adopted (above). |
+| `matchZoom` / `fitZoom` with definitions, closed-form azimuthal bounds | Not applicable: the site calls neither; changing projection keeps the camera through `normalizeCamera`. |
+| `/projections/<id>` `register()` 0.5 kB smaller | Automatic: Mollweide and the azimuthal equal-area map load through `register()` of their entries (page and both workers). |
+| `xxxLabel` constants | Not adopted: the toolbar shows each map with what it preserves ("Mollweide (equal-area)", "摩尔威德（等面积）") and nothing reads a bare name; the library's names differ in Chinese ("等积地球" for "Equal Earth（等面积）"). |
+| Conic and transverse Mercator frames, transverse Mercator fix | Not applicable: none of the six maps is conic or transverse. |
+| Azimuthal long lines judged as runs | Automatic for the azimuthal equal-area map (its clip circle is not a hemisphere); the default map's frames are above. |
+| `setViewIdle(sliceIdle())` | Measured, not kept (above). |
+| `viewGeometry` +810 B | In the map vector worker (budget reset below). |
+| `writeKmlPoints`, `writeGpxWaypoints`, `quoteEntities`, −0 as 0 in KML/GPX | Not applicable: the site writes CSV only (`writeDelimited`, whose cells keep −0 as before). |
+| `groundFrame`, `triaxialDistortion`, triaxial geodesics | Not applicable: Earth distances are WGS84 ellipsoid geodesics; the scale bar maps a sphere. |
+
+### Sizes
+
+| | 0.15.4 | 0.15.5 | this round |
+| --- | --- | --- | --- |
+| First screen | 17 requests, 122,021 B | 17, 122,022 B | 17, 122,021 B |
+| Map route (budget measure) | 117,903 B | 117,935 B | 117,936 B |
+| Map vector worker | 26,311 B | 27,119 B | 27,119 B |
+| Terrain worker | 14,570 B | 14,604 B | 14,604 B |
+| Map guides chunk | 2,817 B | 2,817 B | 2,926 B |
+| All scripts (budget measure) | 1,076,487 B | 1,077,615 B | 1,077,731 B |
+
+Budgets: the map vector worker 26.2 → 27.0 KiB (27,119 bytes plus 2 %); all scripts stay at 1072 KiB (1.9 %
+above the measure), the terrain worker at 14.5 KiB (1.7 %).
+
+### Pages (medians of alternating rounds)
+
+| Route | Profile | Rounds | LCP | TBT | FCP | TTI | Requests |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| home | mobile | 6 (A, D) | 2322 → 2304 ms | 109 → 110 ms | 1356 → 1348 ms | 6520 → 6567 ms | 52 → 52 |
+
+A ranged 2232–2668 ms, D 2260–2364. Still frames of five routes on desktop and mobile, two loads each: B against D
+differ by 0–43 pixels where two loads of one build differ by 0–4,468 (one outlier of colour difference 6); no
+console errors. Home with the scale bar on, phone and desktop at four views: the same labels as B plus 180° on the
+right edge at zoom 1 (and the desktop's zoom 2).
+
+### Remaining
+
+* Library: `graticuleLabels` has no way to give the site's order (parallels before meridians); with a priority
+  option (`order: label => …`) the site's dedupe could be the library's `measure` with no label changed.
+* Library: the 0.4–0.55 first-sight rule gives no measurable gain in this worker (above); the frames of a drag
+  are d3 projecting and stroking.
+* Library: `registerProjection` still shares its module with `createProjection` (0.1–0.2 kB per worker).
+* The database stays as it is (Neon quota); the API answers from the snapshot.
