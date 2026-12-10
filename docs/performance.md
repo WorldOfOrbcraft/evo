@@ -51,9 +51,9 @@ alone: Winkel tripel's frame and the idle preparation of lines in `viewGeometry`
 (1,076,487 bytes) and gives the terrain worker a limit of 14.5 KiB (14,570 bytes), each its measured size
 plus 2 %.
 The fourteenth (Orbcraft 0.15.6) keeps every limit but the map route's, 120 → 72 KiB: the map no longer
-waits for the navigation tree (`navigation/atlas-ontology.json`, most of the 46.6 KiB the measure lost), which the
-workspace now reads after its first render, so the route's measure fell 115.1 → 68.5 KiB; 72 KiB is that
-plus 5 %. The tree's document is still read on every map page, right after.
+waits for the navigation tree (`navigation/atlas-ontology.json`, most of the 46.2 KiB the measure lost), which the
+workspace now reads after its first render, so the route's measure fell 115.1 → 68.9 KiB; 72 KiB is that
+plus 4.5 %. The tree's document is still read on every map page, right after.
 A route budget is the gzip size of the scripts a lazily loaded entry adds to the
 first screen plus the application documents those scripts read.
 
@@ -68,7 +68,7 @@ first screen plus the application documents those scripts read.
 | Terrain worker (PALEOMAP grid) | 14.5 KiB | 14.2 KiB |
 | Content packs | 120 KiB | 112.8 KiB |
 | Application data read at start (map and tree) | 88 KiB | 82.9 KiB |
-| Map route (map and timeline behind every page; the navigation tree loads after) | 72 KiB | 68.5 KiB |
+| Map route (map and timeline behind every page; the navigation tree loads after) | 72 KiB | 68.9 KiB |
 | Events route (directory and headings) | 115 KiB | 109.1 KiB |
 | Research route | 14 KiB | 12.9 KiB |
 | Event evidence document (loaded when an event opens) | 255 KiB | 234.0 KiB |
@@ -1258,14 +1258,20 @@ may have been using the machine. Raw runs and still frames: `docs/perf/round14-p
   edge on the default view) runs inwards from its edge instead of hanging half off the map, and in 26 of them
   (desktop and phone at zoom 1–1.5) its inward box now meets its neighbour, so that edge's 180° is left out and
   the seam keeps its label on the other edge. Home with the scale bar on, phone and desktop at four views: the
-  same labels as B but the phone's 180° at the left edge, now `start`. Guides chunk 2,914 → 2,825 bytes gzip.
-* **`copySharedChunks()`** on the page: four small chunks shared by lazily loaded pages (`spatial`,
-  `profileText`, `navigationTree`, `searchMapNavigation`, 267–419 bytes gzip each) are copied into their
-  importers. Requests each lazily loaded entry adds: map (PaleoMap) 7 → 6, workspace 12 → 9 (one of them the
-  tree, below), tree 14 → 12, workbench 11 → 7, species detail 13 → 11, search 4 → 3, diversity 2 → 1, local
-  tree 6 → 5; their bytes fall 0.1–0.7 KiB each, all scripts rise 1052.9 → 1054.9 KiB (the copies). The first
-  screen's chunks are not touched (the entry's preload list loses the removed files, 86 bytes). In the two map
-  workers it copies nothing, so it is not added there.
+  same labels as B but the phone's 180° at the left edge, now `start`. Guides chunk 2,914 → 2,839 bytes gzip.
+* **`copySharedChunks()`: tried, deployed for a few minutes (`308f79f`) and taken back out (`2f84989`).** On the
+  page it copied four small chunks shared by lazily loaded pages (`spatial`, `profileText`, `navigationTree`,
+  `searchMapNavigation`, 267–419 bytes gzip each) into their importers, so each such page asked for 1–4 fewer
+  files (workbench 11 → 7, tree 14 → 12, map 7 → 6; all scripts +2 KiB; the workers had nothing to copy). But it
+  changes a chunk's content without changing its file name, and `/evo/assets/` is cached a year as immutable:
+  `DiversityView-BQ3oL7lO.js`, `fossilCsv-CyNWYIWr.js`, `GlobalSearch-vaGOfI-M.js` and
+  `WorkbenchPages-DoFjhUKQ.js` kept the names they had in the deployment before (`a4429eb`) with other content,
+  so a reader holding the old file would ask for chunks the new deployment no longer has. Found after the first
+  deployment, when the coordinator relayed the issue from Arda; the second deployment followed at once. Without
+  the plugin no file shares a name with `a4429eb`'s and differs; the eleven files of `308f79f` that share a name
+  with the final build and differ are the copies, and every file they import exists in the final build, so a
+  reader who cached them in those minutes is not broken. Live, every one of the final build's 186 hashed assets
+  is byte for byte the local build's (the entry differs by name only: its hash carries the commit).
 * **`firstScreenGuard()`** on the page (`entries: /index\.html$/`) and in the workers: the build fails when a
   first-screen chunk holds a module only `import()` reaches. It replaces the twelfth round's one-off check
   (`.local/r12/chunks.mjs`): with the eleventh round's group pattern (`data-[a-z]+\.js`) put back, the build fails
@@ -1278,7 +1284,7 @@ may have been using the machine. Raw runs and still frames: `docs/perf/round14-p
   arrives, and the route waits for it only when it names a taxon (four routes with and without `?taxon=`, in
   English and Chinese, give the same hash, selection and heading as B). The early start in `index.html` no longer
   requests the tree; `App.tsx` still asks for it when the workspace's chunk is requested. The map's early
-  requests go from 15 scripts and 5 documents to 11 and 4.
+  requests go from 15 scripts and 5 documents to 14 and 4.
 
 Still frames of five routes on desktop and mobile, B against D: 0–42 pixels (colour difference at most 12)
 where two loads of one build differ by 0–36, but for home on a phone, where two loads of either build differ by
@@ -1302,7 +1308,7 @@ about 14,580 pixels (difference at most 7) and B against D by 15–31; no consol
 | Development warning when culling is off | Automatic in `vite dev`; the production build has no text of it (checked). The site does not wrap `projection.stream`. |
 | No clip-circle probes for framed maps (#49) | Automatic in the map vector worker (all six maps have frames). |
 | Sphere for `planeFrameProjection` | Not applicable. |
-| `copySharedChunks()` | Adopted on the page (above); it finds nothing to copy in the two map workers, which do not get it. |
+| `copySharedChunks()` | Not adopted: it keeps file names whose content it changes, which the year-long immutable cache here cannot take (above). |
 | `firstScreenGuard({entries})` | Adopted on the page (index.html) and the workers; replaces the twelfth round's one-off chunk check (`.local/r12/chunks.mjs`). |
 | Site recipe from Evo's thirteenth round (Brotli q11, early start) | Already here (thirteenth round). |
 
@@ -1311,28 +1317,39 @@ about 14,580 pixels (difference at most 7) and B against D by 15–31; no consol
 | | 0.15.5 (A) | 0.15.6 (B) | this round (D) |
 | --- | --- | --- | --- |
 | First screen | 17 requests, 119.4 KiB | 17, 119.3 KiB | 17, 119.1 KiB |
-| Map route (budget measure) | 115.1 KiB | 115.1 KiB | 68.5 KiB (the tree loads after) |
+| Map route (budget measure) | 115.1 KiB | 115.1 KiB | 68.9 KiB (the tree loads after) |
 | Map vector worker | 27,119 B | 27,220 B | 27,220 B |
 | Terrain worker | 14,604 B | 14,558 B | 14,558 B |
-| Map guides chunk | 2,914 B | 2,910 B | 2,825 B |
-| All scripts (budget measure) | 1052.9 KiB¹ | 1052.9 KiB | 1054.9 KiB |
+| Map guides chunk | 2,914 B | 2,910 B | 2,839 B |
+| All scripts (budget measure) | 1052.9 KiB¹ | 1052.9 KiB | 1053.0 KiB |
 
 ¹ As `perf:check` measures it on A's build. Budgets: the map route 120 → 72 KiB (see Budgets); the rest stay
 (the map vector worker's 27.0 KiB is 1.6 % above its size).
 
-### Pages (home, mobile, local HTTP/2 front, eight alternating rounds, medians)
+### Pages (home, mobile, medians)
 
-| Variant | LCP (range) | FCP | TBT | TTI | Requests |
-| --- | --- | --- | --- | --- | --- |
-| B | 2,256 ms (2,188–2,304) | 1,118 ms | 113 ms | 6,449 ms | 52 |
-| D | **2,036 ms** (2,008–2,092) | 1,152 ms | 196 ms | 6,425 ms | 50 |
+| Where, when (UTC) | Variant | Runs | LCP (range) | FCP | TBT | TTI | Requests |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Local HTTP/2 front, 2026-12-10 22:40 | B (upgrade alone) | 8 | 2,256 (2,188–2,304) | 1,118 | 113 | 6,449 | 52 |
+| Local HTTP/2 front, 22:40 | D (with `copySharedChunks`) | 8 | 2,036 (2,008–2,092) | 1,152 | 196 | 6,425 | 50 |
+| Live 23:15, before deploying | production `a4429eb` | 6 | 2,254 (2,176–3,804) | 1,202 | 157 | 6,536 | 52 |
+| Local, 23:15, in turn with it | D | 6 | 1,996 (1,968–2,108) | 1,112 | 126 | 6,331 | 50 |
+| Live 23:40, after deploying | production `2f84989` | 6 | **2,042** (2,024–2,472) | 1,184 | 103 | 6,381 | 53 |
+| Local, 23:40, in turn with it | F (final, `2f84989`) | 6 | 2,020 (2,000–2,060) | 1,108 | 135 | 6,367 | 53 |
+| Local, 23:40, in turn with it | B | 6 | 2,196 (2,160–2,284) | 1,092 | 61 | 6,450 | 52 |
 
-LCP falls by 220 ms and the ranges do not overlap. TBT rises by about 80 ms: the tree's parse and flattening,
-which ran before the map's first paint, now run after FCP as a task of their own (four runs of D at 120–176 ms,
-one at 430). FCP is within the noise of the two builds.
+Reading the navigation tree after the first render takes 176–220 ms off LCP locally (B against D and F) and
+212 ms live (2,254 → 2,042 ms; the first live run before the deployment, 3,804 ms, was a cold CDN). The ranges do
+not overlap. TBT rises by 20–80 ms locally: the tree's parse and flattening, which ran before the map's first
+paint, now run after FCP as a task of their own. FCP is within the noise. The final build makes one request more
+than B (53): the tree's document module is now reached through `import()`, which adds a 60-byte facade chunk.
+Raw runs: `docs/perf/round14-pages.json`.
 
 ### Remaining
 
+* Library: `copySharedChunks()` changes a chunk's content and keeps its file name, so a site that caches its
+  hashed assets as immutable (this one, a year) breaks returning readers; it should give each changed chunk a new
+  name (a hash of the rendered code). Until then the site does not use it (above).
 * Library: `firstScreenGuard()` reports Rolldown's runtime (`\0rolldown/runtime.js`, which the bundler adds and no
   module imports) as a module only `import()` reaches, in a worker's entry chunk; the site allows it by name.
   The guard could skip modules that are not in the graph (`getModuleInfo` gives no importers).
