@@ -22,18 +22,19 @@ connection set-up, which once inflated home's desktop FCP to 2.3 s.
 ## Budgets (`scripts/perf/check.mjs`)
 
 Tightened in the fifth round (Orbcraft 0.14.3) to its results with 3–10 % headroom
-(15 % on the 2.6 KiB evidence chunk).
+(15 % on the 2.6 KiB evidence chunk); the sixth round (Orbcraft 0.14.4) keeps
+the limits, which its results meet with the same headroom.
 A route budget is the gzip size of the scripts a lazily loaded entry adds to the
 first screen plus the application documents those scripts read.
 
 | Budget | Limit | Now |
 | --- | --- | --- |
 | First-screen requests | 18 | 17 |
-| First-screen gzip | 125 KiB | 118.9 KiB |
+| First-screen gzip | 125 KiB | 119.0 KiB |
 | Largest script (DuckDB SQL worker, data lab only) | 330 KiB | 316.5 KiB |
 | Largest other chunk | 110 KiB | 101.9 KiB |
-| All scripts (without the ledger's evidence chunks) | 1060 KiB | 1026.4 KiB |
-| Map vector worker | 22 KiB | 19.6 KiB |
+| All scripts (without the ledger's evidence chunks) | 1060 KiB | 1027.3 KiB |
+| Map vector worker | 22 KiB | 20.4 KiB |
 | Content packs | 120 KiB | 112.8 KiB |
 | Application data read at start (map and tree) | 88 KiB | 82.9 KiB |
 | Map route (map, timeline and tree behind every page) | 120 KiB | 114.1 KiB |
@@ -444,3 +445,69 @@ before and 37–192 after. Nothing this round changes the first screen beyond th
   `sendCached` sends HEAD without `Content-Length`; `paintMapGeometry`
   (`/canvas`) does not apply `viewGeometry` itself, so the site repeats its
   preview-detail rule to keep `mapDisplayDetail`'s cache.
+
+## Sixth round, 2026-12-10 (Orbcraft 0.14.4)
+
+Measured locally with `perf:serve` (application data from the build's snapshot;
+the production database was not touched) on one machine shared with other
+builds, alternating the build of `5042f17` (before, Orbcraft 0.14.3) and of this
+round (after). Raw runs, the API answer tables, the number-formatter counts and
+the map worker's frames and points: `docs/perf/round6-pages.json`; bundles:
+`docs/perf/round6-before-bundle.json`, `docs/perf/round6-after-bundle.json`.
+Local preview as before: `node scripts/check.mjs`, then
+`node scripts/perf/serve.mjs --port 52954 --dir site`.
+
+### What changed
+
+* **Orbcraft 0.14.4**: the three content packs keep their SHA-256, the first
+  screen stays 17 requests (121,776 → 121,816 bytes gzip), all scripts
+  1,153,614 → 1,154,510 (the map vector worker 20,068 → 20,904). Still frames of
+  five routes on desktop and mobile differ from 0.14.3 by 0–49 pixels where two
+  loads of the same build differ by 0–52.
+* **`sendCached` answers**: `time-scale.json` is the one document still answered
+  with `gzip: true` without the database (the database path is the other); a
+  client that accepts gzip now gets the ETag `"<sha>-gzip"`. Of 320 local answers
+  (GET/HEAD × five `Accept-Encoding` × eight `If-None-Match` × four documents)
+  198 are identical to 0.14.3; the rest are the new ETag (and the 304 it now
+  earns only from the gzip representation: `"<sha>"` answers 304 only to clients
+  that do not accept gzip, `"<sha>-gzip"` only to those that do) and HEAD answers
+  that now carry `Content-Length`. GET and HEAD headers are equal in all 160
+  pairs.
+* **Negative numbers without a formatter**: dragging the home map on the mobile
+  profile created one `Intl.NumberFormat` (15.9, 25.7, 27.7 ms at 4× CPU) and
+  sent 43–44 negative view centres through it before; after, no formatter is
+  created and none is called (three alternating runs each).
+* **Map worker**: Evo's maps are Equal Earth (the default) and Mercator at
+  precision 0.7, with no globe. 0.14.4's rule applies to Mercator only. Over the
+  224 views a drag sequence sent to the worker (z2–z6, both projections, preview
+  and rest), the 194 shapes' path strings are the same in every view (836 shapes
+  that 0.14.3 handed over as geometry drawing nothing are now `null`). Points
+  given to d3, median per preview frame: Mercator z2 22,065 → 15,959 (of
+  26,268), z4 7,254 → 5,114 (of 57,784), z6 2,353 → 2,155 (of 68,923); Equal
+  Earth unchanged (26,268 at z2, 5,991 at z4, 1,522 at z6). The worker's median
+  frame while dragging (mobile profile, five alternating runs): Mercator z2
+  36.6 → 32.5 ms, z4 9.8 → 7.3, z6 4.4 → 4.2; Equal Earth z2 35.7 → 34.4,
+  z4 10.7 → 10.7, z6 5.4 → 5.7 (noise: the same work).
+
+### Pages, before → after (median of 3)
+
+| Route | Profile | LCP | TBT | TTI | FCP | Transferred |
+| --- | --- | --- | --- | --- | --- | --- |
+| home | mobile | 2440 → 2400 ms | 191 → 228 ms | 7.98 → 8.07 s | 1464 → 1500 ms | 285 → 285 KB |
+| home | desktop | 440 → 460 ms | 0 → 0 | 116 → 112 ms | 116 → 112 ms | 290 → 290 KB |
+
+Home's mobile TBT ranged 84–376 ms before and 172–242 after; nothing this round
+changes the first screen beyond 40 bytes, so these differences are noise.
+
+### Remaining
+
+* Equal Earth, the default projection, is not one of the maps 0.14.4 reads by
+  formula, so its whole-world z2 view still gives d3 every preview point
+  (about 34 ms a frame at 4× CPU).
+* The map's first coastline frame and mobile TTI still wait for release data
+  outside this repository; splitting the manifest is a decision about the data
+  release. The search fold is also left to the user.
+* Orbcraft gap met: `paintMapGeometry` (`/canvas`) does not apply
+  `viewGeometry` itself, so `src/utils/mapVectorRendering.ts` keeps about 20
+  lines that repeat its preview-detail rule, keep the viewed geometry per
+  projection and map hit indices back.
