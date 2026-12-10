@@ -44,7 +44,10 @@ async function sendFile(request, response, pathname) {
   let body = compressed.get(key)
   if (!body) {
     const bytes = await readFile(path)
-    body = encoding === 'br' ? brotliCompressSync(bytes, { params: { [constants.BROTLI_PARAM_QUALITY]: 5 } }) : encoding === 'gzip' ? gzipSync(bytes) : bytes
+    // Scripts and stylesheets at quality 11, as the hosted build precompresses them
+    // (scripts/precompress-assets.mjs); the rest at the CDN's level.
+    const quality = pathname.startsWith('/evo/assets/') ? 11 : 5
+    body = encoding === 'br' ? brotliCompressSync(bytes, { params: { [constants.BROTLI_PARAM_QUALITY]: quality } }) : encoding === 'gzip' ? gzipSync(bytes) : bytes
     compressed.set(key, body)
   }
   response.writeHead(200, { 'content-type': type, 'content-length': body.byteLength, ...(encoding ? { 'content-encoding': encoding } : {}),
