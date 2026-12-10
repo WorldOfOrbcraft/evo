@@ -28,7 +28,7 @@ export const BUDGETS = {
   contentPacksGzip: 120 * KiB,
   homeApplicationDataGzip: 88 * KiB, // documents the map and tree read at start
   // Scripts a route adds to the first screen plus the documents they read.
-  mapRouteGzip: 120 * KiB, // ExplorerWorkspace: map, timeline and tree behind every page
+  mapRouteGzip: 72 * KiB, // ExplorerWorkspace: map and timeline behind every page (the navigation tree loads after, since round 14)
   eventsRouteGzip: 115 * KiB, // events directory and headings (outline, no evidence)
   researchRouteGzip: 14 * KiB, // research hub
   eventEvidenceGzip: 255 * KiB, // an opened event's evidence, claims and sources
