@@ -50,6 +50,10 @@ The eleventh (Orbcraft 0.15.4) sets the worker's limit to 26.2 KiB (25,822 → 2
 alone: Winkel tripel's frame and the idle preparation of lines in `viewGeometry`), all scripts to 1072 KiB
 (1,076,487 bytes) and gives the terrain worker a limit of 14.5 KiB (14,570 bytes), each its measured size
 plus 2 %.
+The fourteenth (Orbcraft 0.15.6) keeps every limit but the map route's, 120 → 72 KiB: the map no longer
+waits for the navigation tree (`navigation/atlas-ontology.json`, most of the 46.6 KiB the measure lost), which the
+workspace now reads after its first render, so the route's measure fell 115.1 → 68.5 KiB; 72 KiB is that
+plus 5 %. The tree's document is still read on every map page, right after.
 A route budget is the gzip size of the scripts a lazily loaded entry adds to the
 first screen plus the application documents those scripts read.
 
@@ -64,7 +68,7 @@ first screen plus the application documents those scripts read.
 | Terrain worker (PALEOMAP grid) | 14.5 KiB | 14.2 KiB |
 | Content packs | 120 KiB | 112.8 KiB |
 | Application data read at start (map and tree) | 88 KiB | 82.9 KiB |
-| Map route (map, timeline and tree behind every page) | 120 KiB | 115.1 KiB |
+| Map route (map and timeline behind every page; the navigation tree loads after) | 72 KiB | 68.5 KiB |
 | Events route (directory and headings) | 115 KiB | 109.1 KiB |
 | Research route | 14 KiB | 12.9 KiB |
 | Event evidence document (loaded when an event opens) | 255 KiB | 234.0 KiB |
@@ -1227,4 +1231,114 @@ fall after it and count), TTI 6,856 ms, 52 requests, assets 179,940 bytes (217,5
 * Previews must be measured with the automation bypass header; the service worker's registration additionally
   needs the bypass cookie (`x-vercel-set-bypass-cookie`).
 * `br;q=0` clients get Brotli from the CDN's own compression, as before this round.
+* The database stays as it is (Neon quota); the API answers from the snapshot.
+
+## Fourteenth round, 2026-12-11 (Orbcraft 0.15.6, the map before the navigation tree)
+
+Measured locally with `perf:serve` behind a local HTTP/2 front (`.local/r14/h2.mjs`, as the CDN speaks), mobile
+profile of `perf:pages`, home, one run per variant in turn: 0.15.5 (`75e7c1a`, A), the upgrade alone (`7cfc070`,
+B) and this round (D). Application data from each build's snapshot; the database was not touched. Other agents
+may have been using the machine. Raw runs and still frames: `docs/perf/round14-pages.json`; bundles:
+`docs/perf/round14-before-bundle.json` (A), `docs/perf/round14-after-bundle.json` (D).
+
+### What changed
+
+* **Orbcraft 0.15.6** (own commit, `7cfc070`): the map vector worker 27,119 → 27,220 bytes gzip with the library
+  alone, the terrain worker 14,604 → 14,558; the first screen stays 17 requests; the three content packs keep
+  their SHA-256; the production build holds no text of the development culling warning. Still frames of five
+  routes on desktop and mobile differ from A by 0–25 pixels (colour difference at most 12) where two loads of
+  one build differ by 0–47 (two outliers between two loads of B, 1,310 and 4,464 pixels of difference at most 8).
+* **Graticule labels from the library** (`MapGuides.tsx`): the site's `seam` set, its `pixel[0] < width / 2`
+  guess of the edge and its own parallels-first loop with a box test give way to
+  `graticuleLabels(…, {projection, seamLabels: 'both', order: 'parallels-first', measure})`, the canvas test in
+  the projection the library sees and the edge from `label.side`. Over the 5,040 views of the twelfth round
+  (six maps, three canvas sizes, zoom 1–6, 35 centres; `.local/r14/labels.mjs`), with the edge given to the
+  second label of a seam pair only, as before, the labels kept, their positions and their edges are the old
+  code's in every view. Given to both labels of the pair, as now, 170 views change: the first 180° (at the left
+  edge on the default view) runs inwards from its edge instead of hanging half off the map, and in 26 of them
+  (desktop and phone at zoom 1–1.5) its inward box now meets its neighbour, so that edge's 180° is left out and
+  the seam keeps its label on the other edge. Home with the scale bar on, phone and desktop at four views: the
+  same labels as B but the phone's 180° at the left edge, now `start`. Guides chunk 2,914 → 2,825 bytes gzip.
+* **`copySharedChunks()`** on the page: four small chunks shared by lazily loaded pages (`spatial`,
+  `profileText`, `navigationTree`, `searchMapNavigation`, 267–419 bytes gzip each) are copied into their
+  importers. Requests each lazily loaded entry adds: map (PaleoMap) 7 → 6, workspace 12 → 9 (one of them the
+  tree, below), tree 14 → 12, workbench 11 → 7, species detail 13 → 11, search 4 → 3, diversity 2 → 1, local
+  tree 6 → 5; their bytes fall 0.1–0.7 KiB each, all scripts rise 1052.9 → 1054.9 KiB (the copies). The first
+  screen's chunks are not touched (the entry's preload list loses the removed files, 86 bytes). In the two map
+  workers it copies nothing, so it is not added there.
+* **`firstScreenGuard()`** on the page (`entries: /index\.html$/`) and in the workers: the build fails when a
+  first-screen chunk holds a module only `import()` reaches. It replaces the twelfth round's one-off check
+  (`.local/r12/chunks.mjs`): with the eleventh round's group pattern (`data-[a-z]+\.js`) put back, the build fails
+  and names `data-points.js` and `data/pointWriters.js` in `vendor~index~orbcraft`. Rolldown's runtime, which
+  no module imports, is allowed by name: the guard reports it in the SQL worker's entry chunk (a library gap).
+* **The map no longer waits for the navigation tree.** `ExplorerWorkspace` read `navigation/atlas-ontology.json`
+  (1.0 MB, 47.5 kB gzip) with a static import, whose top-level await held the whole workspace, map included,
+  until the document had arrived and been parsed: the thirteenth round's LCP followed it by about 0.5 s. The
+  workspace now reads it after its first render; the search, quick access and a route's `?taxon=` use it when it
+  arrives, and the route waits for it only when it names a taxon (four routes with and without `?taxon=`, in
+  English and Chinese, give the same hash, selection and heading as B). The early start in `index.html` no longer
+  requests the tree; `App.tsx` still asks for it when the workspace's chunk is requested. The map's early
+  requests go from 15 scripts and 5 documents to 11 and 4.
+
+Still frames of five routes on desktop and mobile, B against D: 0–42 pixels (colour difference at most 12)
+where two loads of one build differ by 0–36, but for home on a phone, where two loads of either build differ by
+about 14,580 pixels (difference at most 7) and B against D by 15–31; no console errors.
+
+### What 0.15.6 offers, item by item
+
+| Item | Here |
+| --- | --- |
+| Graticule labels: no 180° outside a clipped azimuthal disc (#54) | Automatic; no label of the site changes with it over the 5,040 views above (the site's azimuthal map clips at 180°, and its canvas test already drops labels off the disc). |
+| Touching boxes crowd under `measure` (#55) | Adopted with `measure` (above); over the 5,040 views no label touches another to the pixel. |
+| `side` on both labels of a seam pair | Adopted: replaces the site's `seam` set and its `pixel[0] < width / 2` guess. |
+| 180° at both ends of a plane frame (#56) | Not applicable: no plane frame. |
+| `order: 'parallels-first'` | Adopted: replaces the site's hand loop and box test in `MapGuides.tsx`. |
+| `step: [lon, lat]` | Not applicable: the site uses two fixed graticules (30° and 10°), each already a multiple of its own step. |
+| `keepSelection` | Not applicable: the site has no vector editor. |
+| Refined bounds (loximuthal, Bonne, polyconic) | Not applicable: none of the six maps. |
+| `centreScale` / smaller `matchZoom` / `measureCentreScale` | Not applicable: the site calls neither `matchZoom` nor `fitZoom` and has no definition of its own. |
+| `register()` apart from `registerProjection` | Automatic: Mollweide and the azimuthal equal-area map load through `register()`; the map vector worker grows 27,119 → 27,220 bytes gzip with the whole release. |
+| `cullingState` | Checked, not shipped: the six maps as the worker creates them (zoom 1, 2, 4) are all `{mode: 'frame', reason: null}` (`.local/r14/culling.mjs`); the site has no test runner (removed on purpose) to hold it in. |
+| Development warning when culling is off | Automatic in `vite dev`; the production build has no text of it (checked). The site does not wrap `projection.stream`. |
+| No clip-circle probes for framed maps (#49) | Automatic in the map vector worker (all six maps have frames). |
+| Sphere for `planeFrameProjection` | Not applicable. |
+| `copySharedChunks()` | Adopted on the page (above); it finds nothing to copy in the two map workers, which do not get it. |
+| `firstScreenGuard({entries})` | Adopted on the page (index.html) and the workers; replaces the twelfth round's one-off chunk check (`.local/r12/chunks.mjs`). |
+| Site recipe from Evo's thirteenth round (Brotli q11, early start) | Already here (thirteenth round). |
+
+### Sizes
+
+| | 0.15.5 (A) | 0.15.6 (B) | this round (D) |
+| --- | --- | --- | --- |
+| First screen | 17 requests, 119.4 KiB | 17, 119.3 KiB | 17, 119.1 KiB |
+| Map route (budget measure) | 115.1 KiB | 115.1 KiB | 68.5 KiB (the tree loads after) |
+| Map vector worker | 27,119 B | 27,220 B | 27,220 B |
+| Terrain worker | 14,604 B | 14,558 B | 14,558 B |
+| Map guides chunk | 2,914 B | 2,910 B | 2,825 B |
+| All scripts (budget measure) | 1052.9 KiB¹ | 1052.9 KiB | 1054.9 KiB |
+
+¹ As `perf:check` measures it on A's build. Budgets: the map route 120 → 72 KiB (see Budgets); the rest stay
+(the map vector worker's 27.0 KiB is 1.6 % above its size).
+
+### Pages (home, mobile, local HTTP/2 front, eight alternating rounds, medians)
+
+| Variant | LCP (range) | FCP | TBT | TTI | Requests |
+| --- | --- | --- | --- | --- | --- |
+| B | 2,256 ms (2,188–2,304) | 1,118 ms | 113 ms | 6,449 ms | 52 |
+| D | **2,036 ms** (2,008–2,092) | 1,152 ms | 196 ms | 6,425 ms | 50 |
+
+LCP falls by 220 ms and the ranges do not overlap. TBT rises by about 80 ms: the tree's parse and flattening,
+which ran before the map's first paint, now run after FCP as a task of their own (four runs of D at 120–176 ms,
+one at 430). FCP is within the noise of the two builds.
+
+### Remaining
+
+* Library: `firstScreenGuard()` reports Rolldown's runtime (`\0rolldown/runtime.js`, which the bundler adds and no
+  module imports) as a module only `import()` reaches, in a worker's entry chunk; the site allows it by name.
+  The guard could skip modules that are not in the graph (`getModuleInfo` gives no importers).
+* Library: `graticuleLabels` has no extent of its own; the canvas test lives in the projection the site passes,
+  so a seam whose partner label is off the canvas gets no `side` (the old code ran it inwards when it was the
+  second of the pair; over the 5,040 views no label changes for it).
+* The tree's parse now runs after FCP (TBT +80 ms on the phone); moving `flattenTree` and the parse into idle
+  time or a worker is the next step if TBT matters more than the map's LCP.
 * The database stays as it is (Neon quota); the API answers from the snapshot.
