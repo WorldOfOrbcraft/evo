@@ -41,6 +41,11 @@ registry's write path, about 1 kB, although the definitions themselves load lazi
 all scripts to 1090 KiB (1,057,321 → 1,093,366 bytes: the lazily loaded projection
 catalogue, about 7 kB for the page and for each of the two map workers, and the guides),
 each its measured size plus 2 %.
+The tenth (Orbcraft 0.15.3) first set the worker's limit to 26.6 KiB for the library alone (25,690 →
+26,731 bytes: `viewGeometry`'s grid tables, runs and groups built on the second view and the 55 % rule,
++1,032 B in Orbcraft's `docs/entry-sizes.md`), then, with each projection loaded from its own entry and
+d3 split into modules, to 25.8 KiB (25,822 bytes), and all scripts to 1073 KiB (1,076,362 bytes), each
+its measured size plus 2 %.
 A route budget is the gzip size of the scripts a lazily loaded entry adds to the
 first screen plus the application documents those scripts read.
 
@@ -50,11 +55,11 @@ first screen plus the application documents those scripts read.
 | First-screen gzip | 125 KiB | 119.1 KiB |
 | Largest script (DuckDB SQL worker, data lab only) | 330 KiB | 316.5 KiB |
 | Largest other chunk (Chinese interface text) | 110 KiB | 103.1 KiB |
-| All scripts (without the ledger's evidence chunks) | 1090 KiB | 1067.7 KiB |
-| Map vector worker | 25.6 KiB | 25.1 KiB |
+| All scripts (without the ledger's evidence chunks) | 1073 KiB | 1051.1 KiB |
+| Map vector worker | 25.8 KiB | 25.2 KiB |
 | Content packs | 120 KiB | 112.8 KiB |
 | Application data read at start (map and tree) | 88 KiB | 82.9 KiB |
-| Map route (map, timeline and tree behind every page) | 120 KiB | 116.5 KiB |
+| Map route (map, timeline and tree behind every page) | 120 KiB | 115.2 KiB |
 | Events route (directory and headings) | 115 KiB | 109.1 KiB |
 | Research route | 14 KiB | 12.9 KiB |
 | Event evidence document (loaded when an event opens) | 255 KiB | 234.0 KiB |
@@ -795,4 +800,132 @@ clearing, the source lines, the CSV of 800 records; no console errors.
   insolation (the orbital parameters of deep time are not established); the editor;
   `mvt`, `topojson` and terrain tiles (the site's data are packed geometry and its own
   grids); label keep-out (the site places no map labels); `drawPlaneRegions`.
+* The database stays as it is (Neon quota); the API answers from the snapshot.
+
+## Tenth round, 2026-12-10 (Orbcraft 0.15.3)
+
+Measured locally with `perf:serve` (application data from each build's snapshot; the database was
+not touched): 0.15.2 (`9776eda`, A), the upgrade alone (`936f03b`, B) and this round (D), runs
+alternating. Other agents may have been measuring on the machine at the same time. Raw runs, worker
+frames, still frames, the projection checks and the chunk variants: `docs/perf/round10-pages.json`;
+bundles: `docs/perf/round10-before-bundle.json` (B), `docs/perf/round10-after-bundle.json` (D).
+
+### What changed
+
+* **Orbcraft 0.15.3** (own commit, `936f03b`): the map vector worker grows 25,690 → 26,731 bytes with
+  the library alone (see Budgets); the content packs keep their SHA-256; the first screen stays 17
+  requests (121,934 → 121,941 bytes); still frames of five routes on desktop and mobile differ from
+  0.15.2 by 0–28 pixels where two loads of one build differ by 0–42, at the same scattered positions.
+* **Each extended projection from its own entry**: Mollweide and the azimuthal equal-area map load from
+  `@dajiaohuang/orbcraft/projections/mollweide` and `.../azimuthal-equal-area` (`register()`) instead
+  of the whole catalogue, in the page and in both map workers, each only when that map is chosen.
+  What the page and each worker fetch for them, gzip:
+
+  | | 0.15.2 | 0.15.3, catalogue | 0.15.3, own entries |
+  | --- | --- | --- | --- |
+  | Page, first extended map | 7,078 B | 8,335 B | 1,349 B (Mollweide), 1,267 B (azimuthal) |
+  | Page, both | 7,078 B | 8,335 B | 1,882 B |
+  | Map vector worker, first / both | 6,962 B | 8,150 B | 1,231 / 1,778 B |
+  | Terrain worker, first / both | 6,967 B | 8,151 B | 1,238 / 1,790 B |
+
+  Code that only *may* register a projection no longer rides in the workers: built without the two
+  maps at all, the vector worker is 25,625 bytes and the terrain worker 14,473; with them it is
+  25,822 and 14,601 (+197 and +128 bytes, the dynamic imports and `registerProjection`, which shares
+  Orbcraft's `core/projection` module with `createProjection`), where the catalogue cost each worker
+  about 1 kB (+610 bytes of it go with the entries alone: 26,731 → 26,121 and 15,605 → 14,995).
+* **`splitModules()`** (`@dajiaohuang/orbcraft/bundler`) in `plugins` and `worker.plugins`. The
+  site had no d3 copy plugin to remove. The two Orbcraft groups that `vite.config.ts` names for the
+  map route stay, measured with the plugin:
+
+  | Variant | First screen | Map route (explorer and map, after the first screen) | Vector worker |
+  | --- | --- | --- | --- |
+  | 0.15.3 | 17 / 121,941 B | 15 requests / 67,058 B | 26,731 B |
+  | own entries | 17 / 121,990 B | 15 / 66,467 B | 26,121 B |
+  | + `splitModules()`, groups without d3 | 17 / 122,002 B | 16 / 66,046 B | 25,822 B |
+  | + `splitModules()`, groups removed | 17 / 122,058 B | 17 / 66,238 B | 25,822 B |
+  | + `splitModules()`, d3-geo's parts in the group (this round) | 17 / 121,982 B | 15 / 65,655 B | 25,822 B |
+
+  Without the groups the map route takes two more requests, so they stay. Without d3-geo in the
+  second group, the plugin leaves d3-geo's path code, which the map and the lazy guides share and the
+  explorer does not use, in a 1.5 kB chunk of its own: one more request on the map route. With the
+  parts (`d3-geo.mjs?orbcraft-split=N`) in the group the route keeps its 15 requests and is 1.4 kB
+  smaller than 0.15.3 without the plugin. d3-array and d3-geo-projection are not grouped.
+* **No d3 projection of the site's own**: every projection on the page and in both workers is made by
+  `createProjection` (`src/utils/mapProjection.ts`), which registers its frame, so nothing calls
+  `registerProjectionFrame`. The toolbar's projection names stay the site's own (they add "equal-area",
+  "poles, hemispheres" and so on to `projectionNames`).
+
+### Sizes
+
+| | 0.15.2 | 0.15.3 | this round |
+| --- | --- | --- | --- |
+| First screen | 17 requests, 121,934 B | 17, 121,941 B | 17, 121,982 B |
+| Map route (budget measure) | 119,272 B | 119,301 B | 117,914 B |
+| Map vector worker | 25,690 B | 26,731 B | 25,822 B |
+| Terrain worker | 15,593 B | 15,605 B | 14,601 B |
+| All scripts (budget measure) | 1,093,366 B | 1,098,090 B | 1,076,362 B |
+
+The first screen's +41 bytes are names: a Capacitor chunk it imports lazily is now called
+`vendor~web~…~azimuthal-equal-area~mollweide` (2,676 bytes, unchanged content), and the import map
+holds the longer name.
+
+### Map vector worker frames
+
+Home on a phone viewport (412×823, DPR 2), Equal Earth at 66 Ma centred on 0°, 0°, a 40-step drag;
+six alternating rounds of A, B and D, CPU not throttled. The first drag frame is the first view of the
+preview geometry, the second its second view, steady the median from the fourth on. Medians, ms:
+
+| Zoom | | first | second | steady (geometry) | rest frame after the drag |
+| --- | --- | --- | --- | --- | --- |
+| 2 | 0.15.2 | 59.3 | 32.1 | 29.1 (27.5) | 77.1 |
+| 2 | 0.15.3 | 60.2 | 31.2 | 27.7 (25.9) | 78.8 |
+| 2 | this round | 56.9 | 31.6 | 27.6 (26.1) | 75.3 |
+| 4 | 0.15.2 | 40.4 | 5.2 | 4.1 (2.6) | 4.1 |
+| 4 | 0.15.3 | 38.0 | 5.5 | 4.2 (2.5) | 3.9 |
+| 4 | this round | 39.0 | 5.3 | 4.0 (2.6) | 3.6 |
+| 6 | 0.15.2 | 39.7 | 3.3 | 3.0 (1.2) | 1.2 |
+| 6 | 0.15.3 | 41.4 | 3.8 | 3.2 (1.3) | 1.9 |
+| 6 | this round | 41.2 | 4.2 | 3.1 (1.2) | 1.3 |
+
+On the phone the view shows 45.7 % of the sphere at zoom 2 (`shownShare` of the worker's projection
+on the 412×823 canvas; 4.8 % at zoom 4), so 0.15.3's 55 % rule does not apply there; the steady frame at
+zoom 2 is 5 % faster (29.1 → 27.6 ms, 0.15.3 alone gives the same), zoom 4 and 6 and the first and
+second frames are within the noise, and the second frame's extra grouping is not visible.
+
+The rule applies on a desktop canvas (1440×900): zoom 2 shows all of the sphere, zoom 3 73 %. Same
+drag, six alternating rounds, DPR 1, medians in ms:
+
+| Zoom | | first | second | steady (geometry) | rest frame after the drag |
+| --- | --- | --- | --- | --- | --- |
+| 2 | 0.15.2 | 74.5 | 46.6 | 44.8 (43.0) | 195.4 |
+| 2 | 0.15.3 | 71.8 | 44.5 | 44.1 (42.4) | 195.4 |
+| 2 | this round | 72.6 | 44.8 | 44.1 (42.4) | 194.1 |
+| 3 | 0.15.2 | 84.3 | 53.0 | 49.0 (47.4) | 104.2 |
+| 3 | 0.15.3 | 83.9 | 50.6 | 48.5 (47.0) | 102.9 |
+| 3 | this round | 83.8 | 50.6 | 48.6 (46.8) | 104.7 |
+
+Lines given whole change nothing measurable here (−1 to −4 %, within the noise): at these views 0.15.2
+already left almost nothing out, and the frame is d3 projecting and stroking the lines.
+
+### Pages, before → after (B → D, six alternating rounds, medians)
+
+| Route | Profile | LCP | TBT | FCP | TTI | Requests | Transferred |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| home | mobile | 2288 → 2308 ms | 52 → 48 ms | 1340 → 1332 ms | 6424 → 6394 ms | 52 → 52 | 291.2 → 290.0 KB |
+| home | desktop | 424 → 428 ms | 0 → 0 | 92 → 92 ms | 92 → 92 ms | 60 → 59 | 296.3 → 294.4 KB |
+
+Home's mobile LCP ranged 2272–2352 ms before and 2264–2824 after (one slow run), so the difference
+is noise. Still frames of five routes on desktop and mobile, two loads each: B against D differ by
+0–54 pixels where two loads of one build differ by 0–57. Choosing each of the six projections on home
+(desktop) fetches the two maps' own entries only when chosen (page and vector worker; the terrain worker
+only with terrain on), the URL follows, no console errors, and the map's canvas differs from 0.15.3 by
+4–27 pixels.
+
+### Remaining
+
+* Library: `registerProjection` shares its module with `createProjection`, so 0.1–0.2 kB of it stays in
+  each worker that may register; Orbcraft's `docs/bundling.md` names the same cost.
+* `splitModules()` and a site's own chunk groups: the plugin's part ids are not documented as an
+  interface. This site matches `d3-geo.mjs?orbcraft-split=N` to keep the map route at 15 requests; if
+  the id form changes the route returns to 16 (the budgets would not catch one more request there).
 * The database stays as it is (Neon quota); the API answers from the snapshot.

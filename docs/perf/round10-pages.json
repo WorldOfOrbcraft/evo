@@ -1,0 +1,4133 @@
+{
+ "note": "Tenth round (Orbcraft 0.15.3). A = 9776eda (0.15.2), B = the upgrade alone (936f03b), D = this round (per-projection entries, splitModules()). Served locally by perf:serve from each build (application data from the build snapshot). Pages: home mobile and desktop, B and D alternating, 6 rounds. Worker frames: home on a 412x823 viewport at DPR 2, Equal Earth, 66 Ma, centre 0,0, zoom 2/4/6, 40-step drag, A, B and D alternating, 6 rounds, CPU not throttled; renderMs as the map vector worker reports it.",
+ "pages": {
+  "B": [
+   {
+    "base": "http://127.0.0.1:4182",
+    "measuredAt": "2026-12-10T12:11:52.632Z",
+    "runs": 1,
+    "results": {
+     "home/mobile": {
+      "fcp": 1388,
+      "lcp": 2352,
+      "cls": 0,
+      "tbt": 37,
+      "longTasks": 3,
+      "tti": 6592,
+      "settledMs": 9836,
+      "requests": 52,
+      "transferBytes": 291231,
+      "jsHeapMB": 18.4,
+      "byKind": {
+       "other": {
+        "requests": 4,
+        "bytes": 5685,
+        "failed": 0,
+        "slowestMs": 913
+       },
+       "assets": {
+        "requests": 40,
+        "bytes": 199893,
+        "failed": 0,
+        "slowestMs": 1831
+       },
+       "applicationData": {
+        "requests": 7,
+        "bytes": 81743,
+        "failed": 0,
+        "slowestMs": 1444
+       },
+       "releaseData": {
+        "requests": 1,
+        "bytes": 3910,
+        "failed": 0,
+        "slowestMs": 193
+       }
+      },
+      "applicationData": [
+       {
+        "path": "pages-preview.json",
+        "bytes": 2347,
+        "ms": 866,
+        "status": 200
+       },
+       {
+        "path": "period-map-metadata.json",
+        "bytes": 1507,
+        "ms": 989,
+        "status": 200
+       },
+       {
+        "path": "events~timeline.json",
+        "bytes": 14537,
+        "ms": 1208,
+        "status": 200
+       },
+       {
+        "path": "manifest-summary.json",
+        "bytes": 2563,
+        "ms": 1004,
+        "status": 200
+       },
+       {
+        "path": "navigation/atlas-ontology.json",
+        "bytes": 44819,
+        "ms": 1444,
+        "status": 200
+       },
+       {
+        "path": "registry/package-registry.json",
+        "bytes": 7247,
+        "ms": 1113,
+        "status": 200
+       },
+       {
+        "path": "registry/taxon-profiles~names.json",
+        "bytes": 8723,
+        "ms": 1173,
+        "status": 200
+       }
+      ],
+      "interaction": {},
+      "samples": 1
+     },
+     "home/desktop": {
+      "fcp": 80,
+      "lcp": 412,
+      "cls": 0,
+      "tbt": 0,
+      "longTasks": 0,
+      "tti": 80,
+      "settledMs": 2500,
+      "requests": 60,
+      "transferBytes": 296303,
+      "jsHeapMB": 31.2,
+      "byKind": {
+       "other": {
+        "requests": 4,
+        "bytes": 5685,
+        "failed": 0,
+        "slowestMs": 1
+       },
+       "assets": {
+        "requests": 40,
+        "bytes": 199893,
+        "failed": 0,
+        "slowestMs": 9
+       },
+       "applicationData": {
+        "requests": 7,
+        "bytes": 81743,
+        "failed": 0,
+        "slowestMs": 6
+       },
+       "releaseData": {
+        "requests": 1,
+        "bytes": 3910,
+        "failed": 0,
+        "slowestMs": 53
+       }
+      },
+      "applicationData": [
+       {
+        "path": "pages-preview.json",
+        "bytes": 2347,
+        "ms": 4,
+        "status": 200
+       },
+       {
+        "path": "period-map-metadata.json",
+        "bytes": 1507,
+        "ms": 4,
+        "status": 200
+       },
+       {
+        "path": "events~timeline.json",
+        "bytes": 14537,
+        "ms": 4,
+        "status": 200
+       },
+       {
+        "path": "manifest-summary.json",
+        "bytes": 2563,
+        "ms": 4,
+        "status": 200
+       },
+       {
+        "path": "navigation/atlas-ontology.json",
+        "bytes": 44819,
+        "ms": 6,
+        "status": 200
+       },
+       {
+        "path": "registry/package-registry.json",
+        "bytes": 7247,
+        "ms": 5,
+        "status": 200
+       },
+       {
+        "path": "registry/taxon-profiles~names.json",
+        "bytes": 8723,
+        "ms": 6,
+        "status": 200
+       }
+      ],
+      "interaction": {
+       "timelineDrag": {
+        "frames": 33,
+        "p50": 16.7,
+        "p95": 16.9,
+        "p99": 16.9
+       },
+       "timelineZoom": {
+        "frames": 41,
+        "p50": 16.7,
+        "p95": 16.8,
+        "p99": 16.9
+       },
+       "mapDrag": {
+        "frames": 40,
+        "p50": 16.7,
+        "p95": 16.8,
+        "p99": 16.8
+       },
+       "mapZoom": {
+        "frames": 46,
+        "p50": 16.7,
+        "p95": 16.8,
+        "p99": 16.9
+       }
+      },
+      "samples": 1
+     }
+    }
+   },
+   {
+    "base": "http://127.0.0.1:4182",
+    "measuredAt": "2026-12-10T12:12:39.724Z",
+    "runs": 1,
+    "results": {
+     "home/mobile": {
+      "fcp": 1340,
+      "lcp": 2276,
+      "cls": 0,
+      "tbt": 52,
+      "longTasks": 3,
+      "tti": 6418,
+      "settledMs": 9624,
+      "requests": 52,
+      "transferBytes": 291231,
+      "jsHeapMB": 30.4,
+      "byKind": {
+       "other": {
+        "requests": 4,
+        "bytes": 5685,
+        "failed": 0,
+        "slowestMs": 915
+       },
+       "assets": {
+        "requests": 40,
+        "bytes": 199893,
+        "failed": 0,
+        "slowestMs": 1799
+       },
+       "applicationData": {
+        "requests": 7,
+        "bytes": 81743,
+        "failed": 0,
+        "slowestMs": 1428
+       },
+       "releaseData": {
+        "requests": 1,
+        "bytes": 3910,
+        "failed": 0,
+        "slowestMs": 186
+       }
+      },
+      "applicationData": [
+       {
+        "path": "pages-preview.json",
+        "bytes": 2347,
+        "ms": 850,
+        "status": 200
+       },
+       {
+        "path": "period-map-metadata.json",
+        "bytes": 1507,
+        "ms": 946,
+        "status": 200
+       },
+       {
+        "path": "events~timeline.json",
+        "bytes": 14537,
+        "ms": 1210,
+        "status": 200
+       },
+       {
+        "path": "manifest-summary.json",
+        "bytes": 2563,
+        "ms": 991,
+        "status": 200
+       },
+       {
+        "path": "navigation/atlas-ontology.json",
+        "bytes": 44819,
+        "ms": 1428,
+        "status": 200
+       },
+       {
+        "path": "registry/package-registry.json",
+        "bytes": 7247,
+        "ms": 1147,
+        "status": 200
+       },
+       {
+        "path": "registry/taxon-profiles~names.json",
+        "bytes": 8723,
+        "ms": 1194,
+        "status": 200
+       }
+      ],
+      "interaction": {},
+      "samples": 1
+     },
+     "home/desktop": {
+      "fcp": 112,
+      "lcp": 428,
+      "cls": 0,
+      "tbt": 0,
+      "longTasks": 0,
+      "tti": 112,
+      "settledMs": 2523,
+      "requests": 60,
+      "transferBytes": 296303,
+      "jsHeapMB": 14.4,
+      "byKind": {
+       "other": {
+        "requests": 4,
+        "bytes": 5685,
+        "failed": 0,
+        "slowestMs": 2
+       },
+       "assets": {
+        "requests": 40,
+        "bytes": 199893,
+        "failed": 0,
+        "slowestMs": 17
+       },
+       "applicationData": {
+        "requests": 7,
+        "bytes": 81743,
+        "failed": 0,
+        "slowestMs": 11
+       },
+       "releaseData": {
+        "requests": 1,
+        "bytes": 3910,
+        "failed": 0,
+        "slowestMs": 21
+       }
+      },
+      "applicationData": [
+       {
+        "path": "pages-preview.json",
+        "bytes": 2347,
+        "ms": 7,
+        "status": 200
+       },
+       {
+        "path": "period-map-metadata.json",
+        "bytes": 1507,
+        "ms": 8,
+        "status": 200
+       },
+       {
+        "path": "events~timeline.json",
+        "bytes": 14537,
+        "ms": 8,
+        "status": 200
+       },
+       {
+        "path": "manifest-summary.json",
+        "bytes": 2563,
+        "ms": 8,
+        "status": 200
+       },
+       {
+        "path": "navigation/atlas-ontology.json",
+        "bytes": 44819,
+        "ms": 11,
+        "status": 200
+       },
+       {
+        "path": "registry/package-registry.json",
+        "bytes": 7247,
+        "ms": 10,
+        "status": 200
+       },
+       {
+        "path": "registry/taxon-profiles~names.json",
+        "bytes": 8723,
+        "ms": 10,
+        "status": 200
+       }
+      ],
+      "interaction": {
+       "timelineDrag": {
+        "frames": 35,
+        "p50": 16.7,
+        "p95": 16.8,
+        "p99": 16.9
+       },
+       "timelineZoom": {
+        "frames": 42,
+        "p50": 16.7,
+        "p95": 16.8,
+        "p99": 16.9
+       },
+       "mapDrag": {
+        "frames": 40,
+        "p50": 16.7,
+        "p95": 16.8,
+        "p99": 16.8
+       },
+       "mapZoom": {
+        "frames": 46,
+        "p50": 16.7,
+        "p95": 16.9,
+        "p99": 17.3
+       }
+      },
+      "samples": 1
+     }
+    }
+   },
+   {
+    "base": "http://127.0.0.1:4182",
+    "measuredAt": "2026-12-10T12:12:55.627Z",
+    "runs": 1,
+    "results": {
+     "home/mobile": {
+      "fcp": 1292,
+      "lcp": 2324,
+      "cls": 0,
+      "tbt": 180,
+      "longTasks": 3,
+      "tti": 6424,
+      "settledMs": 9627,
+      "requests": 52,
+      "transferBytes": 291231,
+      "jsHeapMB": 30.2,
+      "byKind": {
+       "other": {
+        "requests": 4,
+        "bytes": 5685,
+        "failed": 0,
+        "slowestMs": 917
+       },
+       "assets": {
+        "requests": 40,
+        "bytes": 199893,
+        "failed": 0,
+        "slowestMs": 1801
+       },
+       "applicationData": {
+        "requests": 7,
+        "bytes": 81743,
+        "failed": 0,
+        "slowestMs": 1435
+       },
+       "releaseData": {
+        "requests": 1,
+        "bytes": 3910,
+        "failed": 0,
+        "slowestMs": 183
+       }
+      },
+      "applicationData": [
+       {
+        "path": "pages-preview.json",
+        "bytes": 2347,
+        "ms": 847,
+        "status": 200
+       },
+       {
+        "path": "period-map-metadata.json",
+        "bytes": 1507,
+        "ms": 946,
+        "status": 200
+       },
+       {
+        "path": "events~timeline.json",
+        "bytes": 14537,
+        "ms": 1215,
+        "status": 200
+       },
+       {
+        "path": "manifest-summary.json",
+        "bytes": 2563,
+        "ms": 981,
+        "status": 200
+       },
+       {
+        "path": "navigation/atlas-ontology.json",
+        "bytes": 44819,
+        "ms": 1435,
+        "status": 200
+       },
+       {
+        "path": "registry/package-registry.json",
+        "bytes": 7247,
+        "ms": 1118,
+        "status": 200
+       },
+       {
+        "path": "registry/taxon-profiles~names.json",
+        "bytes": 8723,
+        "ms": 1167,
+        "status": 200
+       }
+      ],
+      "interaction": {},
+      "samples": 1
+     },
+     "home/desktop": {
+      "fcp": 88,
+      "lcp": 424,
+      "cls": 0,
+      "tbt": 0,
+      "longTasks": 0,
+      "tti": 88,
+      "settledMs": 2495,
+      "requests": 60,
+      "transferBytes": 296303,
+      "jsHeapMB": 21.3,
+      "byKind": {
+       "other": {
+        "requests": 4,
+        "bytes": 5685,
+        "failed": 0,
+        "slowestMs": 1
+       },
+       "assets": {
+        "requests": 40,
+        "bytes": 199893,
+        "failed": 0,
+        "slowestMs": 16
+       },
+       "applicationData": {
+        "requests": 7,
+        "bytes": 81743,
+        "failed": 0,
+        "slowestMs": 10
+       },
+       "releaseData": {
+        "requests": 1,
+        "bytes": 3910,
+        "failed": 0,
+        "slowestMs": 14
+       }
+      },
+      "applicationData": [
+       {
+        "path": "pages-preview.json",
+        "bytes": 2347,
+        "ms": 8,
+        "status": 200
+       },
+       {
+        "path": "period-map-metadata.json",
+        "bytes": 1507,
+        "ms": 8,
+        "status": 200
+       },
+       {
+        "path": "events~timeline.json",
+        "bytes": 14537,
+        "ms": 8,
+        "status": 200
+       },
+       {
+        "path": "manifest-summary.json",
+        "bytes": 2563,
+        "ms": 8,
+        "status": 200
+       },
+       {
+        "path": "navigation/atlas-ontology.json",
+        "bytes": 44819,
+        "ms": 10,
+        "status": 200
+       },
+       {
+        "path": "registry/package-registry.json",
+        "bytes": 7247,
+        "ms": 10,
+        "status": 200
+       },
+       {
+        "path": "registry/taxon-profiles~names.json",
+        "bytes": 8723,
+        "ms": 10,
+        "status": 200
+       }
+      ],
+      "interaction": {
+       "timelineDrag": {
+        "frames": 37,
+        "p50": 16.7,
+        "p95": 16.9,
+        "p99": 17.7
+       },
+       "timelineZoom": {
+        "frames": 43,
+        "p50": 16.6,
+        "p95": 16.9,
+        "p99": 18.1
+       },
+       "mapDrag": {
+        "frames": 42,
+        "p50": 16.7,
+        "p95": 16.9,
+        "p99": 17.6
+       },
+       "mapZoom": {
+        "frames": 48,
+        "p50": 16.7,
+        "p95": 16.8,
+        "p99": 17.3
+       }
+      },
+      "samples": 1
+     }
+    }
+   },
+   {
+    "base": "http://127.0.0.1:4182",
+    "measuredAt": "2026-12-10T12:13:42.355Z",
+    "runs": 1,
+    "results": {
+     "home/mobile": {
+      "fcp": 1356,
+      "lcp": 2272,
+      "cls": 0,
+      "tbt": 184,
+      "longTasks": 4,
+      "tti": 6430,
+      "settledMs": 9690,
+      "requests": 52,
+      "transferBytes": 291231,
+      "jsHeapMB": 30,
+      "byKind": {
+       "other": {
+        "requests": 4,
+        "bytes": 5685,
+        "failed": 0,
+        "slowestMs": 883
+       },
+       "assets": {
+        "requests": 40,
+        "bytes": 199893,
+        "failed": 0,
+        "slowestMs": 1771
+       },
+       "applicationData": {
+        "requests": 7,
+        "bytes": 81743,
+        "failed": 0,
+        "slowestMs": 1408
+       },
+       "releaseData": {
+        "requests": 1,
+        "bytes": 3910,
+        "failed": 0,
+        "slowestMs": 216
+       }
+      },
+      "applicationData": [
+       {
+        "path": "pages-preview.json",
+        "bytes": 2347,
+        "ms": 838,
+        "status": 200
+       },
+       {
+        "path": "period-map-metadata.json",
+        "bytes": 1507,
+        "ms": 917,
+        "status": 200
+       },
+       {
+        "path": "events~timeline.json",
+        "bytes": 14537,
+        "ms": 1195,
+        "status": 200
+       },
+       {
+        "path": "manifest-summary.json",
+        "bytes": 2563,
+        "ms": 961,
+        "status": 200
+       },
+       {
+        "path": "navigation/atlas-ontology.json",
+        "bytes": 44819,
+        "ms": 1408,
+        "status": 200
+       },
+       {
+        "path": "registry/package-registry.json",
+        "bytes": 7247,
+        "ms": 1117,
+        "status": 200
+       },
+       {
+        "path": "registry/taxon-profiles~names.json",
+        "bytes": 8723,
+        "ms": 1178,
+        "status": 200
+       }
+      ],
+      "interaction": {},
+      "samples": 1
+     },
+     "home/desktop": {
+      "fcp": 92,
+      "lcp": 440,
+      "cls": 0,
+      "tbt": 0,
+      "longTasks": 0,
+      "tti": 92,
+      "settledMs": 2531,
+      "requests": 60,
+      "transferBytes": 296303,
+      "jsHeapMB": 31.2,
+      "byKind": {
+       "other": {
+        "requests": 4,
+        "bytes": 5685,
+        "failed": 0,
+        "slowestMs": 2
+       },
+       "assets": {
+        "requests": 40,
+        "bytes": 199893,
+        "failed": 0,
+        "slowestMs": 19
+       },
+       "applicationData": {
+        "requests": 7,
+        "bytes": 81743,
+        "failed": 0,
+        "slowestMs": 12
+       },
+       "releaseData": {
+        "requests": 1,
+        "bytes": 3910,
+        "failed": 0,
+        "slowestMs": 15
+       }
+      },
+      "applicationData": [
+       {
+        "path": "pages-preview.json",
+        "bytes": 2347,
+        "ms": 9,
+        "status": 200
+       },
+       {
+        "path": "period-map-metadata.json",
+        "bytes": 1507,
+        "ms": 9,
+        "status": 200
+       },
+       {
+        "path": "events~timeline.json",
+        "bytes": 14537,
+        "ms": 9,
+        "status": 200
+       },
+       {
+        "path": "manifest-summary.json",
+        "bytes": 2563,
+        "ms": 9,
+        "status": 200
+       },
+       {
+        "path": "navigation/atlas-ontology.json",
+        "bytes": 44819,
+        "ms": 12,
+        "status": 200
+       },
+       {
+        "path": "registry/package-registry.json",
+        "bytes": 7247,
+        "ms": 11,
+        "status": 200
+       },
+       {
+        "path": "registry/taxon-profiles~names.json",
+        "bytes": 8723,
+        "ms": 11,
+        "status": 200
+       }
+      ],
+      "interaction": {
+       "timelineDrag": {
+        "frames": 34,
+        "p50": 16.7,
+        "p95": 16.8,
+        "p99": 16.8
+       },
+       "timelineZoom": {
+        "frames": 41,
+        "p50": 16.7,
+        "p95": 16.8,
+        "p99": 16.9
+       },
+       "mapDrag": {
+        "frames": 40,
+        "p50": 16.7,
+        "p95": 16.8,
+        "p99": 16.8
+       },
+       "mapZoom": {
+        "frames": 46,
+        "p50": 16.7,
+        "p95": 16.7,
+        "p99": 16.7
+       }
+      },
+      "samples": 1
+     }
+    }
+   },
+   {
+    "base": "http://127.0.0.1:4182",
+    "measuredAt": "2026-12-10T12:13:58.080Z",
+    "runs": 1,
+    "results": {
+     "home/mobile": {
+      "fcp": 1432,
+      "lcp": 2296,
+      "cls": 0,
+      "tbt": 240,
+      "longTasks": 5,
+      "tti": 6489,
+      "settledMs": 9761,
+      "requests": 52,
+      "transferBytes": 291231,
+      "jsHeapMB": 29.6,
+      "byKind": {
+       "other": {
+        "requests": 4,
+        "bytes": 5685,
+        "failed": 0,
+        "slowestMs": 883
+       },
+       "assets": {
+        "requests": 40,
+        "bytes": 199893,
+        "failed": 0,
+        "slowestMs": 1782
+       },
+       "applicationData": {
+        "requests": 7,
+        "bytes": 81743,
+        "failed": 0,
+        "slowestMs": 1419
+       },
+       "releaseData": {
+        "requests": 1,
+        "bytes": 3910,
+        "failed": 0,
+        "slowestMs": 190
+       }
+      },
+      "applicationData": [
+       {
+        "path": "pages-preview.json",
+        "bytes": 2347,
+        "ms": 834,
+        "status": 200
+       },
+       {
+        "path": "period-map-metadata.json",
+        "bytes": 1507,
+        "ms": 973,
+        "status": 200
+       },
+       {
+        "path": "events~timeline.json",
+        "bytes": 14537,
+        "ms": 1204,
+        "status": 200
+       },
+       {
+        "path": "manifest-summary.json",
+        "bytes": 2563,
+        "ms": 988,
+        "status": 200
+       },
+       {
+        "path": "navigation/atlas-ontology.json",
+        "bytes": 44819,
+        "ms": 1419,
+        "status": 200
+       },
+       {
+        "path": "registry/package-registry.json",
+        "bytes": 7247,
+        "ms": 1110,
+        "status": 200
+       },
+       {
+        "path": "registry/taxon-profiles~names.json",
+        "bytes": 8723,
+        "ms": 1156,
+        "status": 200
+       }
+      ],
+      "interaction": {},
+      "samples": 1
+     },
+     "home/desktop": {
+      "fcp": 92,
+      "lcp": 424,
+      "cls": 0,
+      "tbt": 0,
+      "longTasks": 0,
+      "tti": 92,
+      "settledMs": 2539,
+      "requests": 60,
+      "transferBytes": 296303,
+      "jsHeapMB": 18.5,
+      "byKind": {
+       "other": {
+        "requests": 4,
+        "bytes": 5685,
+        "failed": 0,
+        "slowestMs": 1
+       },
+       "assets": {
+        "requests": 40,
+        "bytes": 199893,
+        "failed": 0,
+        "slowestMs": 17
+       },
+       "applicationData": {
+        "requests": 7,
+        "bytes": 81743,
+        "failed": 0,
+        "slowestMs": 12
+       },
+       "releaseData": {
+        "requests": 1,
+        "bytes": 3910,
+        "failed": 0,
+        "slowestMs": 17
+       }
+      },
+      "applicationData": [
+       {
+        "path": "pages-preview.json",
+        "bytes": 2347,
+        "ms": 8,
+        "status": 200
+       },
+       {
+        "path": "period-map-metadata.json",
+        "bytes": 1507,
+        "ms": 9,
+        "status": 200
+       },
+       {
+        "path": "events~timeline.json",
+        "bytes": 14537,
+        "ms": 9,
+        "status": 200
+       },
+       {
+        "path": "manifest-summary.json",
+        "bytes": 2563,
+        "ms": 9,
+        "status": 200
+       },
+       {
+        "path": "navigation/atlas-ontology.json",
+        "bytes": 44819,
+        "ms": 10,
+        "status": 200
+       },
+       {
+        "path": "registry/package-registry.json",
+        "bytes": 7247,
+        "ms": 12,
+        "status": 200
+       },
+       {
+        "path": "registry/taxon-profiles~names.json",
+        "bytes": 8723,
+        "ms": 12,
+        "status": 200
+       }
+      ],
+      "interaction": {
+       "timelineDrag": {
+        "frames": 33,
+        "p50": 16.7,
+        "p95": 16.9,
+        "p99": 17.3
+       },
+       "timelineZoom": {
+        "frames": 39,
+        "p50": 16.7,
+        "p95": 16.8,
+        "p99": 16.8
+       },
+       "mapDrag": {
+        "frames": 40,
+        "p50": 16.7,
+        "p95": 16.7,
+        "p99": 16.7
+       },
+       "mapZoom": {
+        "frames": 46,
+        "p50": 16.7,
+        "p95": 16.8,
+        "p99": 16.9
+       }
+      },
+      "samples": 1
+     }
+    }
+   },
+   {
+    "base": "http://127.0.0.1:4182",
+    "measuredAt": "2026-12-10T12:14:44.061Z",
+    "runs": 1,
+    "results": {
+     "home/mobile": {
+      "fcp": 1304,
+      "lcp": 2288,
+      "cls": 0,
+      "tbt": 40,
+      "longTasks": 2,
+      "tti": 6389,
+      "settledMs": 9438,
+      "requests": 52,
+      "transferBytes": 291231,
+      "jsHeapMB": 30.4,
+      "byKind": {
+       "other": {
+        "requests": 4,
+        "bytes": 5685,
+        "failed": 0,
+        "slowestMs": 919
+       },
+       "assets": {
+        "requests": 40,
+        "bytes": 199893,
+        "failed": 0,
+        "slowestMs": 1808
+       },
+       "applicationData": {
+        "requests": 7,
+        "bytes": 81743,
+        "failed": 0,
+        "slowestMs": 1434
+       },
+       "releaseData": {
+        "requests": 1,
+        "bytes": 3910,
+        "failed": 0,
+        "slowestMs": 173
+       }
+      },
+      "applicationData": [
+       {
+        "path": "pages-preview.json",
+        "bytes": 2347,
+        "ms": 852,
+        "status": 200
+       },
+       {
+        "path": "period-map-metadata.json",
+        "bytes": 1507,
+        "ms": 944,
+        "status": 200
+       },
+       {
+        "path": "events~timeline.json",
+        "bytes": 14537,
+        "ms": 1197,
+        "status": 200
+       },
+       {
+        "path": "manifest-summary.json",
+        "bytes": 2563,
+        "ms": 991,
+        "status": 200
+       },
+       {
+        "path": "navigation/atlas-ontology.json",
+        "bytes": 44819,
+        "ms": 1434,
+        "status": 200
+       },
+       {
+        "path": "registry/package-registry.json",
+        "bytes": 7247,
+        "ms": 1134,
+        "status": 200
+       },
+       {
+        "path": "registry/taxon-profiles~names.json",
+        "bytes": 8723,
+        "ms": 1180,
+        "status": 200
+       }
+      ],
+      "interaction": {},
+      "samples": 1
+     },
+     "home/desktop": {
+      "fcp": 92,
+      "lcp": 428,
+      "cls": 0,
+      "tbt": 0,
+      "longTasks": 0,
+      "tti": 92,
+      "settledMs": 2507,
+      "requests": 60,
+      "transferBytes": 296303,
+      "jsHeapMB": 31.2,
+      "byKind": {
+       "other": {
+        "requests": 4,
+        "bytes": 5685,
+        "failed": 0,
+        "slowestMs": 1
+       },
+       "assets": {
+        "requests": 40,
+        "bytes": 199893,
+        "failed": 0,
+        "slowestMs": 16
+       },
+       "applicationData": {
+        "requests": 7,
+        "bytes": 81743,
+        "failed": 0,
+        "slowestMs": 10
+       },
+       "releaseData": {
+        "requests": 1,
+        "bytes": 3910,
+        "failed": 0,
+        "slowestMs": 21
+       }
+      },
+      "applicationData": [
+       {
+        "path": "pages-preview.json",
+        "bytes": 2347,
+        "ms": 7,
+        "status": 200
+       },
+       {
+        "path": "period-map-metadata.json",
+        "bytes": 1507,
+        "ms": 7,
+        "status": 200
+       },
+       {
+        "path": "events~timeline.json",
+        "bytes": 14537,
+        "ms": 7,
+        "status": 200
+       },
+       {
+        "path": "manifest-summary.json",
+        "bytes": 2563,
+        "ms": 7,
+        "status": 200
+       },
+       {
+        "path": "navigation/atlas-ontology.json",
+        "bytes": 44819,
+        "ms": 10,
+        "status": 200
+       },
+       {
+        "path": "registry/package-registry.json",
+        "bytes": 7247,
+        "ms": 9,
+        "status": 200
+       },
+       {
+        "path": "registry/taxon-profiles~names.json",
+        "bytes": 8723,
+        "ms": 9,
+        "status": 200
+       }
+      ],
+      "interaction": {
+       "timelineDrag": {
+        "frames": 32,
+        "p50": 16.7,
+        "p95": 16.8,
+        "p99": 16.9
+       },
+       "timelineZoom": {
+        "frames": 41,
+        "p50": 16.7,
+        "p95": 16.8,
+        "p99": 16.9
+       },
+       "mapDrag": {
+        "frames": 40,
+        "p50": 16.7,
+        "p95": 16.8,
+        "p99": 16.9
+       },
+       "mapZoom": {
+        "frames": 46,
+        "p50": 16.7,
+        "p95": 16.8,
+        "p99": 16.8
+       }
+      },
+      "samples": 1
+     }
+    }
+   }
+  ],
+  "D": [
+   {
+    "base": "http://127.0.0.1:4184",
+    "measuredAt": "2026-12-10T12:12:08.352Z",
+    "runs": 1,
+    "results": {
+     "home/mobile": {
+      "fcp": 1332,
+      "lcp": 2300,
+      "cls": 0,
+      "tbt": 36,
+      "longTasks": 2,
+      "tti": 6394,
+      "settledMs": 9629,
+      "requests": 52,
+      "transferBytes": 289968,
+      "jsHeapMB": 18.5,
+      "byKind": {
+       "other": {
+        "requests": 4,
+        "bytes": 5682,
+        "failed": 0,
+        "slowestMs": 909
+       },
+       "assets": {
+        "requests": 40,
+        "bytes": 198633,
+        "failed": 0,
+        "slowestMs": 1782
+       },
+       "applicationData": {
+        "requests": 7,
+        "bytes": 81743,
+        "failed": 0,
+        "slowestMs": 1414
+       },
+       "releaseData": {
+        "requests": 1,
+        "bytes": 3910,
+        "failed": 0,
+        "slowestMs": 176
+       }
+      },
+      "applicationData": [
+       {
+        "path": "pages-preview.json",
+        "bytes": 2347,
+        "ms": 842,
+        "status": 200
+       },
+       {
+        "path": "period-map-metadata.json",
+        "bytes": 1507,
+        "ms": 934,
+        "status": 200
+       },
+       {
+        "path": "events~timeline.json",
+        "bytes": 14537,
+        "ms": 1166,
+        "status": 200
+       },
+       {
+        "path": "manifest-summary.json",
+        "bytes": 2563,
+        "ms": 979,
+        "status": 200
+       },
+       {
+        "path": "navigation/atlas-ontology.json",
+        "bytes": 44819,
+        "ms": 1414,
+        "status": 200
+       },
+       {
+        "path": "registry/package-registry.json",
+        "bytes": 7247,
+        "ms": 1119,
+        "status": 200
+       },
+       {
+        "path": "registry/taxon-profiles~names.json",
+        "bytes": 8723,
+        "ms": 1180,
+        "status": 200
+       }
+      ],
+      "interaction": {},
+      "samples": 1
+     },
+     "home/desktop": {
+      "fcp": 96,
+      "lcp": 432,
+      "cls": 0,
+      "tbt": 0,
+      "longTasks": 0,
+      "tti": 96,
+      "settledMs": 2710,
+      "requests": 60,
+      "transferBytes": 295040,
+      "jsHeapMB": 31.3,
+      "byKind": {
+       "other": {
+        "requests": 4,
+        "bytes": 5682,
+        "failed": 0,
+        "slowestMs": 1
+       },
+       "assets": {
+        "requests": 40,
+        "bytes": 198633,
+        "failed": 0,
+        "slowestMs": 18
+       },
+       "applicationData": {
+        "requests": 7,
+        "bytes": 81743,
+        "failed": 0,
+        "slowestMs": 11
+       },
+       "releaseData": {
+        "requests": 1,
+        "bytes": 3910,
+        "failed": 0,
+        "slowestMs": 15
+       }
+      },
+      "applicationData": [
+       {
+        "path": "pages-preview.json",
+        "bytes": 2347,
+        "ms": 8,
+        "status": 200
+       },
+       {
+        "path": "period-map-metadata.json",
+        "bytes": 1507,
+        "ms": 9,
+        "status": 200
+       },
+       {
+        "path": "events~timeline.json",
+        "bytes": 14537,
+        "ms": 9,
+        "status": 200
+       },
+       {
+        "path": "manifest-summary.json",
+        "bytes": 2563,
+        "ms": 9,
+        "status": 200
+       },
+       {
+        "path": "navigation/atlas-ontology.json",
+        "bytes": 44819,
+        "ms": 11,
+        "status": 200
+       },
+       {
+        "path": "registry/package-registry.json",
+        "bytes": 7247,
+        "ms": 11,
+        "status": 200
+       },
+       {
+        "path": "registry/taxon-profiles~names.json",
+        "bytes": 8723,
+        "ms": 11,
+        "status": 200
+       }
+      ],
+      "interaction": {
+       "timelineDrag": {
+        "frames": 32,
+        "p50": 16.7,
+        "p95": 16.7,
+        "p99": 16.8
+       },
+       "timelineZoom": {
+        "frames": 42,
+        "p50": 16.7,
+        "p95": 16.8,
+        "p99": 16.9
+       },
+       "mapDrag": {
+        "frames": 40,
+        "p50": 16.7,
+        "p95": 16.8,
+        "p99": 16.8
+       },
+       "mapZoom": {
+        "frames": 45,
+        "p50": 16.7,
+        "p95": 16.8,
+        "p99": 17.1
+       }
+      },
+      "samples": 1
+     }
+    }
+   },
+   {
+    "base": "http://127.0.0.1:4184",
+    "measuredAt": "2026-12-10T12:12:24.078Z",
+    "runs": 1,
+    "results": {
+     "home/mobile": {
+      "fcp": 1376,
+      "lcp": 2824,
+      "cls": 0,
+      "tbt": 114,
+      "longTasks": 3,
+      "tti": 6783,
+      "settledMs": 9867,
+      "requests": 52,
+      "transferBytes": 289968,
+      "jsHeapMB": 18.5,
+      "byKind": {
+       "other": {
+        "requests": 4,
+        "bytes": 5682,
+        "failed": 0,
+        "slowestMs": 897
+       },
+       "assets": {
+        "requests": 40,
+        "bytes": 198633,
+        "failed": 0,
+        "slowestMs": 1803
+       },
+       "applicationData": {
+        "requests": 7,
+        "bytes": 81743,
+        "failed": 0,
+        "slowestMs": 1443
+       },
+       "releaseData": {
+        "requests": 1,
+        "bytes": 3910,
+        "failed": 0,
+        "slowestMs": 178
+       }
+      },
+      "applicationData": [
+       {
+        "path": "pages-preview.json",
+        "bytes": 2347,
+        "ms": 844,
+        "status": 200
+       },
+       {
+        "path": "period-map-metadata.json",
+        "bytes": 1507,
+        "ms": 982,
+        "status": 200
+       },
+       {
+        "path": "events~timeline.json",
+        "bytes": 14537,
+        "ms": 1210,
+        "status": 200
+       },
+       {
+        "path": "manifest-summary.json",
+        "bytes": 2563,
+        "ms": 983,
+        "status": 200
+       },
+       {
+        "path": "navigation/atlas-ontology.json",
+        "bytes": 44819,
+        "ms": 1443,
+        "status": 200
+       },
+       {
+        "path": "registry/package-registry.json",
+        "bytes": 7247,
+        "ms": 1118,
+        "status": 200
+       },
+       {
+        "path": "registry/taxon-profiles~names.json",
+        "bytes": 8723,
+        "ms": 1144,
+        "status": 200
+       }
+      ],
+      "interaction": {},
+      "samples": 1
+     },
+     "home/desktop": {
+      "fcp": 88,
+      "lcp": 424,
+      "cls": 0,
+      "tbt": 0,
+      "longTasks": 0,
+      "tti": 88,
+      "settledMs": 2511,
+      "requests": 59,
+      "transferBytes": 294406,
+      "jsHeapMB": 18.3,
+      "byKind": {
+       "other": {
+        "requests": 4,
+        "bytes": 5682,
+        "failed": 0,
+        "slowestMs": 1
+       },
+       "assets": {
+        "requests": 40,
+        "bytes": 198633,
+        "failed": 0,
+        "slowestMs": 9
+       },
+       "applicationData": {
+        "requests": 7,
+        "bytes": 81743,
+        "failed": 0,
+        "slowestMs": 6
+       },
+       "releaseData": {
+        "requests": 1,
+        "bytes": 3910,
+        "failed": 0,
+        "slowestMs": 15
+       }
+      },
+      "applicationData": [
+       {
+        "path": "pages-preview.json",
+        "bytes": 2347,
+        "ms": 3,
+        "status": 200
+       },
+       {
+        "path": "period-map-metadata.json",
+        "bytes": 1507,
+        "ms": 3,
+        "status": 200
+       },
+       {
+        "path": "events~timeline.json",
+        "bytes": 14537,
+        "ms": 3,
+        "status": 200
+       },
+       {
+        "path": "manifest-summary.json",
+        "bytes": 2563,
+        "ms": 3,
+        "status": 200
+       },
+       {
+        "path": "navigation/atlas-ontology.json",
+        "bytes": 44819,
+        "ms": 6,
+        "status": 200
+       },
+       {
+        "path": "registry/package-registry.json",
+        "bytes": 7247,
+        "ms": 5,
+        "status": 200
+       },
+       {
+        "path": "registry/taxon-profiles~names.json",
+        "bytes": 8723,
+        "ms": 5,
+        "status": 200
+       }
+      ],
+      "interaction": {
+       "timelineDrag": {
+        "frames": 31,
+        "p50": 16.7,
+        "p95": 16.8,
+        "p99": 16.8
+       },
+       "timelineZoom": {
+        "frames": 40,
+        "p50": 16.7,
+        "p95": 16.9,
+        "p99": 17
+       },
+       "mapDrag": {
+        "frames": 40,
+        "p50": 16.7,
+        "p95": 16.8,
+        "p99": 16.9
+       },
+       "mapZoom": {
+        "frames": 46,
+        "p50": 16.7,
+        "p95": 16.8,
+        "p99": 16.8
+       }
+      },
+      "samples": 1
+     }
+    }
+   },
+   {
+    "base": "http://127.0.0.1:4184",
+    "measuredAt": "2026-12-10T12:13:11.128Z",
+    "runs": 1,
+    "results": {
+     "home/mobile": {
+      "fcp": 1364,
+      "lcp": 2328,
+      "cls": 0,
+      "tbt": 134,
+      "longTasks": 3,
+      "tti": 6426,
+      "settledMs": 9655,
+      "requests": 52,
+      "transferBytes": 289968,
+      "jsHeapMB": 30.2,
+      "byKind": {
+       "other": {
+        "requests": 4,
+        "bytes": 5682,
+        "failed": 0,
+        "slowestMs": 888
+       },
+       "assets": {
+        "requests": 40,
+        "bytes": 198633,
+        "failed": 0,
+        "slowestMs": 1809
+       },
+       "applicationData": {
+        "requests": 7,
+        "bytes": 81743,
+        "failed": 0,
+        "slowestMs": 1444
+       },
+       "releaseData": {
+        "requests": 1,
+        "bytes": 3910,
+        "failed": 0,
+        "slowestMs": 185
+       }
+      },
+      "applicationData": [
+       {
+        "path": "pages-preview.json",
+        "bytes": 2347,
+        "ms": 863,
+        "status": 200
+       },
+       {
+        "path": "period-map-metadata.json",
+        "bytes": 1507,
+        "ms": 974,
+        "status": 200
+       },
+       {
+        "path": "events~timeline.json",
+        "bytes": 14537,
+        "ms": 1206,
+        "status": 200
+       },
+       {
+        "path": "manifest-summary.json",
+        "bytes": 2563,
+        "ms": 989,
+        "status": 200
+       },
+       {
+        "path": "navigation/atlas-ontology.json",
+        "bytes": 44819,
+        "ms": 1444,
+        "status": 200
+       },
+       {
+        "path": "registry/package-registry.json",
+        "bytes": 7247,
+        "ms": 1112,
+        "status": 200
+       },
+       {
+        "path": "registry/taxon-profiles~names.json",
+        "bytes": 8723,
+        "ms": 1189,
+        "status": 200
+       }
+      ],
+      "interaction": {},
+      "samples": 1
+     },
+     "home/desktop": {
+      "fcp": 80,
+      "lcp": 428,
+      "cls": 0,
+      "tbt": 0,
+      "longTasks": 0,
+      "tti": 80,
+      "settledMs": 2511,
+      "requests": 59,
+      "transferBytes": 294406,
+      "jsHeapMB": 14.4,
+      "byKind": {
+       "other": {
+        "requests": 4,
+        "bytes": 5682,
+        "failed": 0,
+        "slowestMs": 1
+       },
+       "assets": {
+        "requests": 40,
+        "bytes": 198633,
+        "failed": 0,
+        "slowestMs": 10
+       },
+       "applicationData": {
+        "requests": 7,
+        "bytes": 81743,
+        "failed": 0,
+        "slowestMs": 7
+       },
+       "releaseData": {
+        "requests": 1,
+        "bytes": 3910,
+        "failed": 0,
+        "slowestMs": 14
+       }
+      },
+      "applicationData": [
+       {
+        "path": "pages-preview.json",
+        "bytes": 2347,
+        "ms": 4,
+        "status": 200
+       },
+       {
+        "path": "period-map-metadata.json",
+        "bytes": 1507,
+        "ms": 4,
+        "status": 200
+       },
+       {
+        "path": "events~timeline.json",
+        "bytes": 14537,
+        "ms": 5,
+        "status": 200
+       },
+       {
+        "path": "manifest-summary.json",
+        "bytes": 2563,
+        "ms": 5,
+        "status": 200
+       },
+       {
+        "path": "navigation/atlas-ontology.json",
+        "bytes": 44819,
+        "ms": 6,
+        "status": 200
+       },
+       {
+        "path": "registry/package-registry.json",
+        "bytes": 7247,
+        "ms": 7,
+        "status": 200
+       },
+       {
+        "path": "registry/taxon-profiles~names.json",
+        "bytes": 8723,
+        "ms": 7,
+        "status": 200
+       }
+      ],
+      "interaction": {
+       "timelineDrag": {
+        "frames": 31,
+        "p50": 16.7,
+        "p95": 16.8,
+        "p99": 16.8
+       },
+       "timelineZoom": {
+        "frames": 39,
+        "p50": 16.7,
+        "p95": 16.9,
+        "p99": 17.2
+       },
+       "mapDrag": {
+        "frames": 41,
+        "p50": 16.7,
+        "p95": 16.8,
+        "p99": 16.9
+       },
+       "mapZoom": {
+        "frames": 44,
+        "p50": 16.7,
+        "p95": 16.8,
+        "p99": 16.9
+       }
+      },
+      "samples": 1
+     }
+    }
+   },
+   {
+    "base": "http://127.0.0.1:4184",
+    "measuredAt": "2026-12-10T12:13:26.651Z",
+    "runs": 1,
+    "results": {
+     "home/mobile": {
+      "fcp": 1328,
+      "lcp": 2312,
+      "cls": 0,
+      "tbt": 84,
+      "longTasks": 2,
+      "tti": 6467,
+      "settledMs": 9560,
+      "requests": 52,
+      "transferBytes": 289968,
+      "jsHeapMB": 30.3,
+      "byKind": {
+       "other": {
+        "requests": 4,
+        "bytes": 5682,
+        "failed": 0,
+        "slowestMs": 924
+       },
+       "assets": {
+        "requests": 40,
+        "bytes": 198633,
+        "failed": 0,
+        "slowestMs": 1824
+       },
+       "applicationData": {
+        "requests": 7,
+        "bytes": 81743,
+        "failed": 0,
+        "slowestMs": 1450
+       },
+       "releaseData": {
+        "requests": 1,
+        "bytes": 3910,
+        "failed": 0,
+        "slowestMs": 170
+       }
+      },
+      "applicationData": [
+       {
+        "path": "pages-preview.json",
+        "bytes": 2347,
+        "ms": 868,
+        "status": 200
+       },
+       {
+        "path": "period-map-metadata.json",
+        "bytes": 1507,
+        "ms": 977,
+        "status": 200
+       },
+       {
+        "path": "events~timeline.json",
+        "bytes": 14537,
+        "ms": 1216,
+        "status": 200
+       },
+       {
+        "path": "manifest-summary.json",
+        "bytes": 2563,
+        "ms": 1008,
+        "status": 200
+       },
+       {
+        "path": "navigation/atlas-ontology.json",
+        "bytes": 44819,
+        "ms": 1450,
+        "status": 200
+       },
+       {
+        "path": "registry/package-registry.json",
+        "bytes": 7247,
+        "ms": 1110,
+        "status": 200
+       },
+       {
+        "path": "registry/taxon-profiles~names.json",
+        "bytes": 8723,
+        "ms": 1198,
+        "status": 200
+       }
+      ],
+      "interaction": {},
+      "samples": 1
+     },
+     "home/desktop": {
+      "fcp": 92,
+      "lcp": 440,
+      "cls": 0,
+      "tbt": 0,
+      "longTasks": 0,
+      "tti": 92,
+      "settledMs": 2571,
+      "requests": 60,
+      "transferBytes": 295040,
+      "jsHeapMB": 31.2,
+      "byKind": {
+       "other": {
+        "requests": 4,
+        "bytes": 5682,
+        "failed": 0,
+        "slowestMs": 1
+       },
+       "assets": {
+        "requests": 40,
+        "bytes": 198633,
+        "failed": 0,
+        "slowestMs": 21
+       },
+       "applicationData": {
+        "requests": 7,
+        "bytes": 81743,
+        "failed": 0,
+        "slowestMs": 14
+       },
+       "releaseData": {
+        "requests": 1,
+        "bytes": 3910,
+        "failed": 0,
+        "slowestMs": 17
+       }
+      },
+      "applicationData": [
+       {
+        "path": "pages-preview.json",
+        "bytes": 2347,
+        "ms": 10,
+        "status": 200
+       },
+       {
+        "path": "period-map-metadata.json",
+        "bytes": 1507,
+        "ms": 11,
+        "status": 200
+       },
+       {
+        "path": "events~timeline.json",
+        "bytes": 14537,
+        "ms": 11,
+        "status": 200
+       },
+       {
+        "path": "manifest-summary.json",
+        "bytes": 2563,
+        "ms": 11,
+        "status": 200
+       },
+       {
+        "path": "navigation/atlas-ontology.json",
+        "bytes": 44819,
+        "ms": 14,
+        "status": 200
+       },
+       {
+        "path": "registry/package-registry.json",
+        "bytes": 7247,
+        "ms": 13,
+        "status": 200
+       },
+       {
+        "path": "registry/taxon-profiles~names.json",
+        "bytes": 8723,
+        "ms": 13,
+        "status": 200
+       }
+      ],
+      "interaction": {
+       "timelineDrag": {
+        "frames": 34,
+        "p50": 16.6,
+        "p95": 16.8,
+        "p99": 16.8
+       },
+       "timelineZoom": {
+        "frames": 42,
+        "p50": 16.7,
+        "p95": 16.8,
+        "p99": 17.3
+       },
+       "mapDrag": {
+        "frames": 40,
+        "p50": 16.7,
+        "p95": 16.8,
+        "p99": 16.9
+       },
+       "mapZoom": {
+        "frames": 44,
+        "p50": 16.7,
+        "p95": 16.8,
+        "p99": 16.8
+       }
+      },
+      "samples": 1
+     }
+    }
+   },
+   {
+    "base": "http://127.0.0.1:4184",
+    "measuredAt": "2026-12-10T12:14:13.392Z",
+    "runs": 1,
+    "results": {
+     "home/mobile": {
+      "fcp": 1340,
+      "lcp": 2308,
+      "cls": 0,
+      "tbt": 36,
+      "longTasks": 2,
+      "tti": 6387,
+      "settledMs": 9456,
+      "requests": 52,
+      "transferBytes": 289968,
+      "jsHeapMB": 30.4,
+      "byKind": {
+       "other": {
+        "requests": 4,
+        "bytes": 5682,
+        "failed": 0,
+        "slowestMs": 903
+       },
+       "assets": {
+        "requests": 40,
+        "bytes": 198633,
+        "failed": 0,
+        "slowestMs": 1819
+       },
+       "applicationData": {
+        "requests": 7,
+        "bytes": 81743,
+        "failed": 0,
+        "slowestMs": 1446
+       },
+       "releaseData": {
+        "requests": 1,
+        "bytes": 3910,
+        "failed": 0,
+        "slowestMs": 179
+       }
+      },
+      "applicationData": [
+       {
+        "path": "pages-preview.json",
+        "bytes": 2347,
+        "ms": 852,
+        "status": 200
+       },
+       {
+        "path": "period-map-metadata.json",
+        "bytes": 1507,
+        "ms": 977,
+        "status": 200
+       },
+       {
+        "path": "events~timeline.json",
+        "bytes": 14537,
+        "ms": 1213,
+        "status": 200
+       },
+       {
+        "path": "manifest-summary.json",
+        "bytes": 2563,
+        "ms": 993,
+        "status": 200
+       },
+       {
+        "path": "navigation/atlas-ontology.json",
+        "bytes": 44819,
+        "ms": 1446,
+        "status": 200
+       },
+       {
+        "path": "registry/package-registry.json",
+        "bytes": 7247,
+        "ms": 1133,
+        "status": 200
+       },
+       {
+        "path": "registry/taxon-profiles~names.json",
+        "bytes": 8723,
+        "ms": 1180,
+        "status": 200
+       }
+      ],
+      "interaction": {},
+      "samples": 1
+     },
+     "home/desktop": {
+      "fcp": 92,
+      "lcp": 424,
+      "cls": 0,
+      "tbt": 0,
+      "longTasks": 0,
+      "tti": 92,
+      "settledMs": 2511,
+      "requests": 59,
+      "transferBytes": 294406,
+      "jsHeapMB": 31.2,
+      "byKind": {
+       "other": {
+        "requests": 4,
+        "bytes": 5682,
+        "failed": 0,
+        "slowestMs": 1
+       },
+       "assets": {
+        "requests": 40,
+        "bytes": 198633,
+        "failed": 0,
+        "slowestMs": 16
+       },
+       "applicationData": {
+        "requests": 7,
+        "bytes": 81743,
+        "failed": 0,
+        "slowestMs": 10
+       },
+       "releaseData": {
+        "requests": 1,
+        "bytes": 3910,
+        "failed": 0,
+        "slowestMs": 15
+       }
+      },
+      "applicationData": [
+       {
+        "path": "pages-preview.json",
+        "bytes": 2347,
+        "ms": 7,
+        "status": 200
+       },
+       {
+        "path": "period-map-metadata.json",
+        "bytes": 1507,
+        "ms": 7,
+        "status": 200
+       },
+       {
+        "path": "events~timeline.json",
+        "bytes": 14537,
+        "ms": 8,
+        "status": 200
+       },
+       {
+        "path": "manifest-summary.json",
+        "bytes": 2563,
+        "ms": 8,
+        "status": 200
+       },
+       {
+        "path": "navigation/atlas-ontology.json",
+        "bytes": 44819,
+        "ms": 10,
+        "status": 200
+       },
+       {
+        "path": "registry/package-registry.json",
+        "bytes": 7247,
+        "ms": 9,
+        "status": 200
+       },
+       {
+        "path": "registry/taxon-profiles~names.json",
+        "bytes": 8723,
+        "ms": 9,
+        "status": 200
+       }
+      ],
+      "interaction": {
+       "timelineDrag": {
+        "frames": 32,
+        "p50": 16.7,
+        "p95": 16.8,
+        "p99": 17
+       },
+       "timelineZoom": {
+        "frames": 39,
+        "p50": 16.7,
+        "p95": 16.8,
+        "p99": 17
+       },
+       "mapDrag": {
+        "frames": 40,
+        "p50": 16.7,
+        "p95": 16.8,
+        "p99": 16.8
+       },
+       "mapZoom": {
+        "frames": 45,
+        "p50": 16.7,
+        "p95": 16.8,
+        "p99": 16.9
+       }
+      },
+      "samples": 1
+     }
+    }
+   },
+   {
+    "base": "http://127.0.0.1:4184",
+    "measuredAt": "2026-12-10T12:14:28.748Z",
+    "runs": 1,
+    "results": {
+     "home/mobile": {
+      "fcp": 1280,
+      "lcp": 2264,
+      "cls": 0,
+      "tbt": 48,
+      "longTasks": 2,
+      "tti": 6381,
+      "settledMs": 9462,
+      "requests": 52,
+      "transferBytes": 289968,
+      "jsHeapMB": 30.2,
+      "byKind": {
+       "other": {
+        "requests": 4,
+        "bytes": 5682,
+        "failed": 0,
+        "slowestMs": 902
+       },
+       "assets": {
+        "requests": 40,
+        "bytes": 198633,
+        "failed": 0,
+        "slowestMs": 1796
+       },
+       "applicationData": {
+        "requests": 7,
+        "bytes": 81743,
+        "failed": 0,
+        "slowestMs": 1428
+       },
+       "releaseData": {
+        "requests": 1,
+        "bytes": 3910,
+        "failed": 0,
+        "slowestMs": 180
+       }
+      },
+      "applicationData": [
+       {
+        "path": "pages-preview.json",
+        "bytes": 2347,
+        "ms": 848,
+        "status": 200
+       },
+       {
+        "path": "period-map-metadata.json",
+        "bytes": 1507,
+        "ms": 943,
+        "status": 200
+       },
+       {
+        "path": "events~timeline.json",
+        "bytes": 14537,
+        "ms": 1162,
+        "status": 200
+       },
+       {
+        "path": "manifest-summary.json",
+        "bytes": 2563,
+        "ms": 1020,
+        "status": 200
+       },
+       {
+        "path": "navigation/atlas-ontology.json",
+        "bytes": 44819,
+        "ms": 1428,
+        "status": 200
+       },
+       {
+        "path": "registry/package-registry.json",
+        "bytes": 7247,
+        "ms": 1130,
+        "status": 200
+       },
+       {
+        "path": "registry/taxon-profiles~names.json",
+        "bytes": 8723,
+        "ms": 1177,
+        "status": 200
+       }
+      ],
+      "interaction": {},
+      "samples": 1
+     },
+     "home/desktop": {
+      "fcp": 92,
+      "lcp": 428,
+      "cls": 0,
+      "tbt": 0,
+      "longTasks": 0,
+      "tti": 92,
+      "settledMs": 2517,
+      "requests": 60,
+      "transferBytes": 295040,
+      "jsHeapMB": 31.1,
+      "byKind": {
+       "other": {
+        "requests": 4,
+        "bytes": 5682,
+        "failed": 0,
+        "slowestMs": 1
+       },
+       "assets": {
+        "requests": 40,
+        "bytes": 198633,
+        "failed": 0,
+        "slowestMs": 16
+       },
+       "applicationData": {
+        "requests": 7,
+        "bytes": 81743,
+        "failed": 0,
+        "slowestMs": 11
+       },
+       "releaseData": {
+        "requests": 1,
+        "bytes": 3910,
+        "failed": 0,
+        "slowestMs": 18
+       }
+      },
+      "applicationData": [
+       {
+        "path": "pages-preview.json",
+        "bytes": 2347,
+        "ms": 8,
+        "status": 200
+       },
+       {
+        "path": "period-map-metadata.json",
+        "bytes": 1507,
+        "ms": 8,
+        "status": 200
+       },
+       {
+        "path": "events~timeline.json",
+        "bytes": 14537,
+        "ms": 8,
+        "status": 200
+       },
+       {
+        "path": "manifest-summary.json",
+        "bytes": 2563,
+        "ms": 8,
+        "status": 200
+       },
+       {
+        "path": "navigation/atlas-ontology.json",
+        "bytes": 44819,
+        "ms": 11,
+        "status": 200
+       },
+       {
+        "path": "registry/package-registry.json",
+        "bytes": 7247,
+        "ms": 9,
+        "status": 200
+       },
+       {
+        "path": "registry/taxon-profiles~names.json",
+        "bytes": 8723,
+        "ms": 10,
+        "status": 200
+       }
+      ],
+      "interaction": {
+       "timelineDrag": {
+        "frames": 33,
+        "p50": 16.7,
+        "p95": 16.9,
+        "p99": 16.9
+       },
+       "timelineZoom": {
+        "frames": 41,
+        "p50": 16.7,
+        "p95": 16.8,
+        "p99": 17.2
+       },
+       "mapDrag": {
+        "frames": 40,
+        "p50": 16.7,
+        "p95": 16.8,
+        "p99": 17
+       },
+       "mapZoom": {
+        "frames": 46,
+        "p50": 16.7,
+        "p95": 16.8,
+        "p99": 17.1
+       }
+      },
+      "samples": 1
+     }
+    }
+   }
+  ]
+ },
+ "workerFrames": {
+  "results": {
+   "z2": {
+    "A": [
+     {
+      "first": 65.30000001192093,
+      "second": 0.09999999403953552,
+      "loadFrames": 3,
+      "dragFirst": 55.70000001788139,
+      "dragSecond": 33.29999998211861,
+      "steady": 29.100000023841858,
+      "steadyGeometry": 27.500000029802322,
+      "dragFrames": 40,
+      "restAfter": 77.09999999403954
+     },
+     {
+      "first": 4.199999988079071,
+      "second": 0.09999999403953552,
+      "loadFrames": 3,
+      "dragFirst": 55.20000001788139,
+      "dragSecond": 31.099999994039536,
+      "steady": 29.099999994039536,
+      "steadyGeometry": 27.600000023841858,
+      "dragFrames": 41,
+      "restAfter": 82.89999997615814
+     },
+     {
+      "first": 4.199999988079071,
+      "second": 0,
+      "loadFrames": 3,
+      "dragFirst": 59.30000001192093,
+      "dragSecond": 33.599999994039536,
+      "steady": 29.19999998807907,
+      "steadyGeometry": 27.5,
+      "dragFrames": 40,
+      "restAfter": 80.09999999403954
+     },
+     {
+      "first": 4,
+      "second": 0.09999999403953552,
+      "loadFrames": 3,
+      "dragFirst": 63.60000002384186,
+      "dragSecond": 32.099999994039536,
+      "steady": 28.599999994039536,
+      "steadyGeometry": 27.000000029802322,
+      "dragFrames": 40,
+      "restAfter": 74.30000001192093
+     },
+     {
+      "first": 3.9000000059604645,
+      "second": 0.09999999403953552,
+      "loadFrames": 3,
+      "dragFirst": 74.59999999403954,
+      "dragSecond": 32.60000002384186,
+      "steady": 29.099999994039536,
+      "steadyGeometry": 27.399999976158142,
+      "dragFrames": 40,
+      "restAfter": 75.90000000596046
+     },
+     {
+      "first": 4.0999999940395355,
+      "second": 0.09999999403953552,
+      "loadFrames": 3,
+      "dragFirst": 60.599999994039536,
+      "dragSecond": 30,
+      "steady": 29.5,
+      "steadyGeometry": 28,
+      "dragFrames": 40,
+      "restAfter": 79.69999998807907
+     }
+    ],
+    "B": [
+     {
+      "first": 6.800000011920929,
+      "second": 0.09999999403953552,
+      "loadFrames": 3,
+      "dragFirst": 60.89999997615814,
+      "dragSecond": 30.5,
+      "steady": 27.30000001192093,
+      "steadyGeometry": 25.80000001192093,
+      "dragFrames": 40,
+      "restAfter": 78.7999999821186
+     },
+     {
+      "first": 4.700000017881393,
+      "second": 0.09999999403953552,
+      "loadFrames": 3,
+      "dragFirst": 57.400000005960464,
+      "dragSecond": 32,
+      "steady": 28.400000005960464,
+      "steadyGeometry": 27,
+      "dragFrames": 41,
+      "restAfter": 79.40000000596046
+     },
+     {
+      "first": 4.299999982118607,
+      "second": 0,
+      "loadFrames": 3,
+      "dragFirst": 65.59999999403954,
+      "dragSecond": 33.599999994039536,
+      "steady": 28.80000001192093,
+      "steadyGeometry": 27.200000017881393,
+      "dragFrames": 40,
+      "restAfter": 76.40000000596046
+     },
+     {
+      "first": 4.5999999940395355,
+      "second": 0,
+      "loadFrames": 3,
+      "dragFirst": 65.59999999403954,
+      "dragSecond": 30.69999998807907,
+      "steady": 27.30000001192093,
+      "steadyGeometry": 25.80000001192093,
+      "dragFrames": 40,
+      "restAfter": 79.80000001192093
+     },
+     {
+      "first": 3.699999988079071,
+      "second": 0,
+      "loadFrames": 3,
+      "dragFirst": 55.70000001788139,
+      "dragSecond": 31.200000017881393,
+      "steady": 27.69999998807907,
+      "steadyGeometry": 25.900000005960464,
+      "dragFrames": 41,
+      "restAfter": 77.40000000596046
+     },
+     {
+      "first": 6.5999999940395355,
+      "second": 0,
+      "loadFrames": 3,
+      "dragFirst": 60.20000001788139,
+      "dragSecond": 31.600000023841858,
+      "steady": 27.80000001192093,
+      "steadyGeometry": 26.19999998807907,
+      "dragFrames": 40,
+      "restAfter": 80.40000000596046
+     }
+    ],
+    "D": [
+     {
+      "first": 4.199999988079071,
+      "second": 0.09999999403953552,
+      "loadFrames": 3,
+      "dragFirst": 58.400000005960464,
+      "dragSecond": 29,
+      "steady": 27.5,
+      "steadyGeometry": 26.099999994039536,
+      "dragFrames": 40,
+      "restAfter": 75.2999999821186
+     },
+     {
+      "first": 3.7999999821186066,
+      "second": 0.09999999403953552,
+      "loadFrames": 3,
+      "dragFirst": 66,
+      "dragSecond": 31.600000023841858,
+      "steady": 28,
+      "steadyGeometry": 26.30000001192093,
+      "dragFrames": 40,
+      "restAfter": 75
+     },
+     {
+      "first": 4.5999999940395355,
+      "second": 0,
+      "loadFrames": 3,
+      "dragFirst": 56.900000005960464,
+      "dragSecond": 31.900000005960464,
+      "steady": 29.19999998807907,
+      "steadyGeometry": 27.200000017881393,
+      "dragFrames": 40,
+      "restAfter": 72.90000000596046
+     },
+     {
+      "first": 7.0999999940395355,
+      "second": 0,
+      "loadFrames": 3,
+      "dragFirst": 52.5,
+      "dragSecond": 32.19999998807907,
+      "steady": 27.900000005960464,
+      "steadyGeometry": 26.299999982118607,
+      "dragFrames": 41,
+      "restAfter": 81.7000000178814
+     },
+     {
+      "first": 3.699999988079071,
+      "second": 0.09999999403953552,
+      "loadFrames": 3,
+      "dragFirst": 54.900000005960464,
+      "dragSecond": 31,
+      "steady": 27.19999998807907,
+      "steadyGeometry": 25.700000017881393,
+      "dragFrames": 41,
+      "restAfter": 78.09999999403954
+     },
+     {
+      "first": 5.5,
+      "second": 0.09999999403953552,
+      "loadFrames": 3,
+      "dragFirst": 58.5,
+      "dragSecond": 33,
+      "steady": 27.600000023841858,
+      "steadyGeometry": 25.900000005960464,
+      "dragFrames": 41,
+      "restAfter": 76.59999999403954
+     }
+    ]
+   },
+   "z4": {
+    "A": [
+     {
+      "first": 3.9000000059604645,
+      "second": 1.9000000059604645,
+      "loadFrames": 3,
+      "dragFirst": 49.10000002384186,
+      "dragSecond": 8,
+      "steady": 4.799999982118607,
+      "steadyGeometry": 2.600000023841858,
+      "dragFrames": 40,
+      "restAfter": 3.4000000059604645
+     },
+     {
+      "first": 4.0999999940395355,
+      "second": 2.4000000059604645,
+      "loadFrames": 3,
+      "dragFirst": 37.70000001788139,
+      "dragSecond": 5,
+      "steady": 4.0999999940395355,
+      "steadyGeometry": 2.5999999940395355,
+      "dragFrames": 40,
+      "restAfter": 3.5999999940395355
+     },
+     {
+      "first": 4.5999999940395355,
+      "second": 1.9000000059604645,
+      "loadFrames": 3,
+      "dragFirst": 40.39999997615814,
+      "dragSecond": 6.4000000059604645,
+      "steady": 4.199999988079071,
+      "steadyGeometry": 2.5999999940395355,
+      "dragFrames": 40,
+      "restAfter": 4.299999982118607
+     },
+     {
+      "first": 4.5,
+      "second": 1.800000011920929,
+      "loadFrames": 3,
+      "dragFirst": 41,
+      "dragSecond": 5.100000023841858,
+      "steady": 4.0999999940395355,
+      "steadyGeometry": 2.5,
+      "dragFrames": 40,
+      "restAfter": 4.0999999940395355
+     },
+     {
+      "first": 4.5999999940395355,
+      "second": 1.899999976158142,
+      "loadFrames": 3,
+      "dragFirst": 55.69999998807907,
+      "dragSecond": 9,
+      "steady": 4.9000000059604645,
+      "steadyGeometry": 3,
+      "dragFrames": 41,
+      "restAfter": 4.600000023841858
+     },
+     {
+      "first": 4.299999982118607,
+      "second": 1.7999999821186066,
+      "loadFrames": 3,
+      "dragFirst": 38.79999998211861,
+      "dragSecond": 5.199999988079071,
+      "steady": 4,
+      "steadyGeometry": 2.5,
+      "dragFrames": 41,
+      "restAfter": 4.4000000059604645
+     }
+    ],
+    "B": [
+     {
+      "first": 4.300000011920929,
+      "second": 3.199999988079071,
+      "loadFrames": 3,
+      "dragFirst": 37.20000001788139,
+      "dragSecond": 5.700000017881393,
+      "steady": 4.299999982118607,
+      "steadyGeometry": 2.699999988079071,
+      "dragFrames": 41,
+      "restAfter": 3.800000011920929
+     },
+     {
+      "first": 4,
+      "second": 1.800000011920929,
+      "loadFrames": 3,
+      "dragFirst": 37.30000001192093,
+      "dragSecond": 5.4000000059604645,
+      "steady": 4,
+      "steadyGeometry": 2.5,
+      "dragFrames": 41,
+      "restAfter": 4.5999999940395355
+     },
+     {
+      "first": 4.0999999940395355,
+      "second": 1.7999999821186066,
+      "loadFrames": 3,
+      "dragFirst": 38.29999998211861,
+      "dragSecond": 5.5,
+      "steady": 4.199999988079071,
+      "steadyGeometry": 2.5,
+      "dragFrames": 40,
+      "restAfter": 3.9000000059604645
+     },
+     {
+      "first": 4.5,
+      "second": 2,
+      "loadFrames": 3,
+      "dragFirst": 39,
+      "dragSecond": 5.5,
+      "steady": 4.0999999940395355,
+      "steadyGeometry": 2.5,
+      "dragFrames": 41,
+      "restAfter": 3.9000000059604645
+     },
+     {
+      "first": 4,
+      "second": 1.7999999821186066,
+      "loadFrames": 3,
+      "dragFirst": 41.69999998807907,
+      "dragSecond": 5.300000011920929,
+      "steady": 4.299999982118607,
+      "steadyGeometry": 2.600000023841858,
+      "dragFrames": 40,
+      "restAfter": 5.299999982118607
+     },
+     {
+      "first": 4.0999999940395355,
+      "second": 1.7999999821186066,
+      "loadFrames": 3,
+      "dragFirst": 38,
+      "dragSecond": 5.5,
+      "steady": 4.199999988079071,
+      "steadyGeometry": 2.5999999940395355,
+      "dragFrames": 41,
+      "restAfter": 4.299999982118607
+     }
+    ],
+    "D": [
+     {
+      "first": 5.9000000059604645,
+      "second": 2,
+      "loadFrames": 3,
+      "dragFirst": 39,
+      "dragSecond": 5.300000011920929,
+      "steady": 4,
+      "steadyGeometry": 2.5,
+      "dragFrames": 40,
+      "restAfter": 3.699999988079071
+     },
+     {
+      "first": 4,
+      "second": 1.699999988079071,
+      "loadFrames": 3,
+      "dragFirst": 40.099999994039536,
+      "dragSecond": 5.300000011920929,
+      "steady": 4.0999999940395355,
+      "steadyGeometry": 2.5999999940395355,
+      "dragFrames": 40,
+      "restAfter": 3.600000023841858
+     },
+     {
+      "first": 5.5,
+      "second": 1.9000000059604645,
+      "loadFrames": 3,
+      "dragFirst": 38.900000005960464,
+      "dragSecond": 5.300000011920929,
+      "steady": 4.199999988079071,
+      "steadyGeometry": 2.5999999940395355,
+      "dragFrames": 40,
+      "restAfter": 4.9000000059604645
+     },
+     {
+      "first": 4.0999999940395355,
+      "second": 2,
+      "loadFrames": 3,
+      "dragFirst": 42.5,
+      "dragSecond": 6,
+      "steady": 4,
+      "steadyGeometry": 2.5,
+      "dragFrames": 40,
+      "restAfter": 3.5
+     },
+     {
+      "first": 3.9000000059604645,
+      "second": 2,
+      "loadFrames": 3,
+      "dragFirst": 42.19999998807907,
+      "dragSecond": 6.199999988079071,
+      "steady": 4.199999988079071,
+      "steadyGeometry": 2.5999999940395355,
+      "dragFrames": 40,
+      "restAfter": 3.5999999940395355
+     },
+     {
+      "first": 3.800000011920929,
+      "second": 1.7000000178813934,
+      "loadFrames": 3,
+      "dragFirst": 37.599999994039536,
+      "dragSecond": 5.199999988079071,
+      "steady": 4,
+      "steadyGeometry": 2.599999964237213,
+      "dragFrames": 40,
+      "restAfter": 3.800000011920929
+     }
+    ]
+   },
+   "z6": {
+    "A": [
+     {
+      "first": 3.699999988079071,
+      "second": 2.199999988079071,
+      "loadFrames": 3,
+      "dragFirst": 41,
+      "dragSecond": 3.300000011920929,
+      "steady": 3.0999999940395355,
+      "steadyGeometry": 1.2999999821186066,
+      "dragFrames": 40,
+      "restAfter": 2.5
+     },
+     {
+      "first": 6.700000017881393,
+      "second": 4,
+      "loadFrames": 3,
+      "dragFirst": 41.69999998807907,
+      "dragSecond": 3.5,
+      "steady": 2.9000000059604645,
+      "steadyGeometry": 1.199999988079071,
+      "dragFrames": 40,
+      "restAfter": 1.100000023841858
+     },
+     {
+      "first": 4,
+      "second": 2.4000000059604645,
+      "loadFrames": 3,
+      "dragFirst": 39.20000001788139,
+      "dragSecond": 3.800000011920929,
+      "steady": 3,
+      "steadyGeometry": 1.2000000178813934,
+      "dragFrames": 41,
+      "restAfter": 1.300000011920929
+     },
+     {
+      "first": 4.5,
+      "second": 3,
+      "loadFrames": 3,
+      "dragFirst": 39.70000001788139,
+      "dragSecond": 4.5999999940395355,
+      "steady": 3.0999999940395355,
+      "steadyGeometry": 1.2999999821186066,
+      "dragFrames": 41,
+      "restAfter": 1.300000011920929
+     },
+     {
+      "first": 4.5,
+      "second": 2.0999999940395355,
+      "loadFrames": 3,
+      "dragFirst": 40.599999994039536,
+      "dragSecond": 3.300000011920929,
+      "steady": 3,
+      "steadyGeometry": 1.199999988079071,
+      "dragFrames": 40,
+      "restAfter": 1.199999988079071
+     },
+     {
+      "first": 4,
+      "second": 2.2999999821186066,
+      "loadFrames": 3,
+      "dragFirst": 39.099999994039536,
+      "dragSecond": 3.2999999821186066,
+      "steady": 3.0999999940395355,
+      "steadyGeometry": 1.2000000178813934,
+      "dragFrames": 40,
+      "restAfter": 1.0999999940395355
+     }
+    ],
+    "B": [
+     {
+      "first": 3.699999988079071,
+      "second": 2.0999999940395355,
+      "loadFrames": 3,
+      "dragFirst": 41.60000002384186,
+      "dragSecond": 3.800000011920929,
+      "steady": 3,
+      "steadyGeometry": 1.2000000178813934,
+      "dragFrames": 40,
+      "restAfter": 2.300000011920929
+     },
+     {
+      "first": 3.800000011920929,
+      "second": 2,
+      "loadFrames": 3,
+      "dragFirst": 47,
+      "dragSecond": 6.0999999940395355,
+      "steady": 4.299999982118607,
+      "steadyGeometry": 1.5,
+      "dragFrames": 40,
+      "restAfter": 2.7999999821186066
+     },
+     {
+      "first": 5.5999999940395355,
+      "second": 2.2999999821186066,
+      "loadFrames": 3,
+      "dragFirst": 41.79999998211861,
+      "dragSecond": 3.9000000059604645,
+      "steady": 3.2999999821186066,
+      "steadyGeometry": 1.2999999821186066,
+      "dragFrames": 40,
+      "restAfter": 1.9000000059604645
+     },
+     {
+      "first": 3.699999988079071,
+      "second": 2.4000000059604645,
+      "loadFrames": 3,
+      "dragFirst": 41.099999994039536,
+      "dragSecond": 4.4000000059604645,
+      "steady": 3.199999988079071,
+      "steadyGeometry": 1.300000011920929,
+      "dragFrames": 40,
+      "restAfter": 1.4000000059604645
+     },
+     {
+      "first": 5.300000011920929,
+      "second": 2.5999999940395355,
+      "loadFrames": 3,
+      "dragFirst": 41.400000005960464,
+      "dragSecond": 3.699999988079071,
+      "steady": 3.2000000178813934,
+      "steadyGeometry": 1.300000011920929,
+      "dragFrames": 40,
+      "restAfter": 2.699999988079071
+     },
+     {
+      "first": 3.699999988079071,
+      "second": 2.0999999940395355,
+      "loadFrames": 3,
+      "dragFirst": 39.900000005960464,
+      "dragSecond": 3.699999988079071,
+      "steady": 3.199999988079071,
+      "steadyGeometry": 1.300000011920929,
+      "dragFrames": 40,
+      "restAfter": 1.300000011920929
+     }
+    ],
+    "D": [
+     {
+      "first": 3.699999988079071,
+      "second": 2.0999999940395355,
+      "loadFrames": 3,
+      "dragFirst": 41.19999998807907,
+      "dragSecond": 3.7000000178813934,
+      "steady": 3,
+      "steadyGeometry": 1.2000000178813934,
+      "dragFrames": 40,
+      "restAfter": 1.5
+     },
+     {
+      "first": 3.699999988079071,
+      "second": 2.0999999940395355,
+      "loadFrames": 3,
+      "dragFirst": 39.79999998211861,
+      "dragSecond": 3.5999999940395355,
+      "steady": 3.100000023841858,
+      "steadyGeometry": 1.2000000178813934,
+      "dragFrames": 40,
+      "restAfter": 1.2999999821186066
+     },
+     {
+      "first": 7.9000000059604645,
+      "second": 4.299999982118607,
+      "loadFrames": 3,
+      "dragFirst": 46.79999998211861,
+      "dragSecond": 4.800000011920929,
+      "steady": 3.5,
+      "steadyGeometry": 1.4000000059604645,
+      "dragFrames": 40,
+      "restAfter": 1.4000000059604645
+     },
+     {
+      "first": 4,
+      "second": 2.9000000059604645,
+      "loadFrames": 3,
+      "dragFirst": 44.099999994039536,
+      "dragSecond": 4.5999999940395355,
+      "steady": 3,
+      "steadyGeometry": 1.199999988079071,
+      "dragFrames": 41,
+      "restAfter": 1.2000000178813934
+     },
+     {
+      "first": 5.300000011920929,
+      "second": 2.199999988079071,
+      "loadFrames": 3,
+      "dragFirst": 38.599999994039536,
+      "dragSecond": 4.200000017881393,
+      "steady": 3.2000000178813934,
+      "steadyGeometry": 1.2000000178813934,
+      "dragFrames": 41,
+      "restAfter": 1.399999976158142
+     },
+     {
+      "first": 9.100000023841858,
+      "second": 5,
+      "loadFrames": 3,
+      "dragFirst": 50,
+      "dragSecond": 8,
+      "steady": 3.9000000059604645,
+      "steadyGeometry": 1.7000000178813934,
+      "dragFrames": 41,
+      "restAfter": 1.300000011920929
+     }
+    ]
+   }
+  },
+  "summary": {
+   "z2": {
+    "A": {
+     "first": 4.1,
+     "second": 0.1,
+     "dragFirst": 59.3,
+     "dragSecond": 32.1,
+     "steady": 29.1,
+     "steadyGeometry": 27.5,
+     "restAfter": 77.1
+    },
+    "B": {
+     "first": 4.6,
+     "second": 0,
+     "dragFirst": 60.2,
+     "dragSecond": 31.2,
+     "steady": 27.7,
+     "steadyGeometry": 25.9,
+     "restAfter": 78.8
+    },
+    "D": {
+     "first": 4.2,
+     "second": 0.1,
+     "dragFirst": 56.9,
+     "dragSecond": 31.6,
+     "steady": 27.6,
+     "steadyGeometry": 26.1,
+     "restAfter": 75.3
+    }
+   },
+   "z4": {
+    "A": {
+     "first": 4.3,
+     "second": 1.9,
+     "dragFirst": 40.4,
+     "dragSecond": 5.2,
+     "steady": 4.1,
+     "steadyGeometry": 2.6,
+     "restAfter": 4.1
+    },
+    "B": {
+     "first": 4.1,
+     "second": 1.8,
+     "dragFirst": 38,
+     "dragSecond": 5.5,
+     "steady": 4.2,
+     "steadyGeometry": 2.5,
+     "restAfter": 3.9
+    },
+    "D": {
+     "first": 4,
+     "second": 1.9,
+     "dragFirst": 39,
+     "dragSecond": 5.3,
+     "steady": 4,
+     "steadyGeometry": 2.6,
+     "restAfter": 3.6
+    }
+   },
+   "z6": {
+    "A": {
+     "first": 4,
+     "second": 2.3,
+     "dragFirst": 39.7,
+     "dragSecond": 3.3,
+     "steady": 3,
+     "steadyGeometry": 1.2,
+     "restAfter": 1.2
+    },
+    "B": {
+     "first": 3.7,
+     "second": 2.1,
+     "dragFirst": 41.4,
+     "dragSecond": 3.8,
+     "steady": 3.2,
+     "steadyGeometry": 1.3,
+     "restAfter": 1.9
+    },
+    "D": {
+     "first": 4,
+     "second": 2.2,
+     "dragFirst": 41.2,
+     "dragSecond": 4.2,
+     "steady": 3.1,
+     "steadyGeometry": 1.2,
+     "restAfter": 1.3
+    }
+   }
+  }
+ },
+ "stillFrames": {
+  "0.15.2 vs upgrade (A vs B)": {
+   "home-desktop": {
+    "A self": {
+     "pixels": 24,
+     "max": 11
+    },
+    "B self": {
+     "pixels": 18,
+     "max": 11
+    },
+    "A0 vs B0": {
+     "pixels": 23,
+     "max": 11
+    },
+    "A1 vs B1": {
+     "pixels": 9,
+     "max": 11
+    },
+    "errors": 0
+   },
+   "home-mobile": {
+    "A self": {
+     "pixels": 9,
+     "max": 10
+    },
+    "B self": {
+     "pixels": 15,
+     "max": 10
+    },
+    "A0 vs B0": {
+     "pixels": 7,
+     "max": 10
+    },
+    "A1 vs B1": {
+     "pixels": 9,
+     "max": 10
+    },
+    "errors": 0
+   },
+   "extinctions-desktop": {
+    "A self": {
+     "pixels": 0,
+     "max": 0
+    },
+    "B self": {
+     "pixels": 25,
+     "max": 4
+    },
+    "A0 vs B0": {
+     "pixels": 0,
+     "max": 0
+    },
+    "A1 vs B1": {
+     "pixels": 25,
+     "max": 4
+    },
+    "errors": 0
+   },
+   "extinctions-mobile": {
+    "A self": {
+     "pixels": 0,
+     "max": 0
+    },
+    "B self": {
+     "pixels": 0,
+     "max": 0
+    },
+    "A0 vs B0": {
+     "pixels": 0,
+     "max": 0
+    },
+    "A1 vs B1": {
+     "pixels": 0,
+     "max": 0
+    },
+    "errors": 0
+   },
+   "events-desktop": {
+    "A self": {
+     "pixels": 42,
+     "max": 8
+    },
+    "B self": {
+     "pixels": 7,
+     "max": 7
+    },
+    "A0 vs B0": {
+     "pixels": 28,
+     "max": 8
+    },
+    "A1 vs B1": {
+     "pixels": 13,
+     "max": 8
+    },
+    "errors": 0
+   },
+   "events-mobile": {
+    "A self": {
+     "pixels": 2,
+     "max": 6
+    },
+    "B self": {
+     "pixels": 4,
+     "max": 6
+    },
+    "A0 vs B0": {
+     "pixels": 2,
+     "max": 6
+    },
+    "A1 vs B1": {
+     "pixels": 4,
+     "max": 6
+    },
+    "errors": 0
+   },
+   "research-desktop": {
+    "A self": {
+     "pixels": 21,
+     "max": 11
+    },
+    "B self": {
+     "pixels": 30,
+     "max": 11
+    },
+    "A0 vs B0": {
+     "pixels": 27,
+     "max": 11
+    },
+    "A1 vs B1": {
+     "pixels": 28,
+     "max": 8
+    },
+    "errors": 0
+   },
+   "research-mobile": {
+    "A self": {
+     "pixels": 2,
+     "max": 6
+    },
+    "B self": {
+     "pixels": 2,
+     "max": 2
+    },
+    "A0 vs B0": {
+     "pixels": 0,
+     "max": 0
+    },
+    "A1 vs B1": {
+     "pixels": 4,
+     "max": 6
+    },
+    "errors": 0
+   },
+   "info-desktop": {
+    "A self": {
+     "pixels": 24,
+     "max": 11
+    },
+    "B self": {
+     "pixels": 3,
+     "max": 11
+    },
+    "A0 vs B0": {
+     "pixels": 27,
+     "max": 11
+    },
+    "A1 vs B1": {
+     "pixels": 10,
+     "max": 11
+    },
+    "errors": 0
+   },
+   "info-mobile": {
+    "A self": {
+     "pixels": 0,
+     "max": 0
+    },
+    "B self": {
+     "pixels": 0,
+     "max": 0
+    },
+    "A0 vs B0": {
+     "pixels": 0,
+     "max": 0
+    },
+    "A1 vs B1": {
+     "pixels": 0,
+     "max": 0
+    },
+    "errors": 0
+   }
+  },
+  "upgrade vs this round (B vs D)": {
+   "home-desktop": {
+    "A self": {
+     "pixels": 57,
+     "max": 12
+    },
+    "B self": {
+     "pixels": 16,
+     "max": 11
+    },
+    "A0 vs B0": {
+     "pixels": 54,
+     "max": 12
+    },
+    "A1 vs B1": {
+     "pixels": 11,
+     "max": 11
+    },
+    "errors": 0
+   },
+   "home-mobile": {
+    "A self": {
+     "pixels": 2,
+     "max": 1
+    },
+    "B self": {
+     "pixels": 5,
+     "max": 11
+    },
+    "A0 vs B0": {
+     "pixels": 21,
+     "max": 10
+    },
+    "A1 vs B1": {
+     "pixels": 16,
+     "max": 11
+    },
+    "errors": 0
+   },
+   "extinctions-desktop": {
+    "A self": {
+     "pixels": 25,
+     "max": 4
+    },
+    "B self": {
+     "pixels": 25,
+     "max": 4
+    },
+    "A0 vs B0": {
+     "pixels": 0,
+     "max": 0
+    },
+    "A1 vs B1": {
+     "pixels": 0,
+     "max": 0
+    },
+    "errors": 0
+   },
+   "extinctions-mobile": {
+    "A self": {
+     "pixels": 0,
+     "max": 0
+    },
+    "B self": {
+     "pixels": 0,
+     "max": 0
+    },
+    "A0 vs B0": {
+     "pixels": 0,
+     "max": 0
+    },
+    "A1 vs B1": {
+     "pixels": 0,
+     "max": 0
+    },
+    "errors": 0
+   },
+   "events-desktop": {
+    "A self": {
+     "pixels": 2,
+     "max": 7
+    },
+    "B self": {
+     "pixels": 16,
+     "max": 11
+    },
+    "A0 vs B0": {
+     "pixels": 1,
+     "max": 6
+    },
+    "A1 vs B1": {
+     "pixels": 13,
+     "max": 11
+    },
+    "errors": 0
+   },
+   "events-mobile": {
+    "A self": {
+     "pixels": 4,
+     "max": 2
+    },
+    "B self": {
+     "pixels": 4,
+     "max": 2
+    },
+    "A0 vs B0": {
+     "pixels": 0,
+     "max": 0
+    },
+    "A1 vs B1": {
+     "pixels": 0,
+     "max": 0
+    },
+    "errors": 0
+   },
+   "research-desktop": {
+    "A self": {
+     "pixels": 38,
+     "max": 8
+    },
+    "B self": {
+     "pixels": 35,
+     "max": 11
+    },
+    "A0 vs B0": {
+     "pixels": 28,
+     "max": 11
+    },
+    "A1 vs B1": {
+     "pixels": 23,
+     "max": 8
+    },
+    "errors": 0
+   },
+   "research-mobile": {
+    "A self": {
+     "pixels": 4,
+     "max": 6
+    },
+    "B self": {
+     "pixels": 0,
+     "max": 0
+    },
+    "A0 vs B0": {
+     "pixels": 2,
+     "max": 2
+    },
+    "A1 vs B1": {
+     "pixels": 2,
+     "max": 6
+    },
+    "errors": 0
+   },
+   "info-desktop": {
+    "A self": {
+     "pixels": 15,
+     "max": 8
+    },
+    "B self": {
+     "pixels": 15,
+     "max": 11
+    },
+    "A0 vs B0": {
+     "pixels": 10,
+     "max": 11
+    },
+    "A1 vs B1": {
+     "pixels": 14,
+     "max": 8
+    },
+    "errors": 0
+   },
+   "info-mobile": {
+    "A self": {
+     "pixels": 4,
+     "max": 2
+    },
+    "B self": {
+     "pixels": 0,
+     "max": 0
+    },
+    "A0 vs B0": {
+     "pixels": 0,
+     "max": 0
+    },
+    "A1 vs B1": {
+     "pixels": 4,
+     "max": 2
+    },
+    "errors": 0
+   }
+  }
+ },
+ "interactions": {
+  "B": {
+   "steps": [
+    {
+     "name": "initial",
+     "fetched": []
+    },
+    {
+     "name": "mollweide",
+     "value": "mollweide",
+     "hash": "projection=mollweide",
+     "fetched": [
+      "projections-D2R4FTlh.js",
+      "orbcraft~projections-Bf5YCwvV.js",
+      "projections-BfDAbDDX.js"
+     ],
+     "status": []
+    },
+    {
+     "name": "azimuthal-equal-area",
+     "value": "azimuthal-equal-area",
+     "hash": "projection=azimuthal-equal-area",
+     "fetched": [],
+     "status": []
+    },
+    {
+     "name": "orthographic",
+     "value": "orthographic",
+     "hash": "projection=orthographic",
+     "fetched": [],
+     "status": []
+    },
+    {
+     "name": "mercator",
+     "value": "mercator",
+     "hash": "projection=mercator",
+     "fetched": [],
+     "status": []
+    },
+    {
+     "name": "equal-earth",
+     "value": "equal-earth",
+     "hash": "projection=equal-earth",
+     "fetched": [],
+     "status": []
+    },
+    {
+     "name": "mollweide",
+     "value": "mollweide",
+     "hash": "projection=mollweide",
+     "fetched": [],
+     "status": []
+    }
+   ],
+   "errors": []
+  },
+  "D": {
+   "steps": [
+    {
+     "name": "initial",
+     "fetched": [
+      "vendor~web~web~web~workbox-window.prod.es5~ExtinctionLedgerPage~azimuthal-equal-area~mollweide-Dk6-E_Uo.js"
+     ]
+    },
+    {
+     "name": "mollweide",
+     "value": "mollweide",
+     "hash": "projection=mollweide",
+     "fetched": [
+      "mollweide-BYNlBf95.js",
+      "orbcraft~mollweide-Qf3eqY59.js",
+      "orbcraft~azimuthal-equal-area~mollweide-BeBMWwNh.js",
+      "mollweide-Bs8jnWw-.js",
+      "define-Boi6-qFD.js"
+     ],
+     "status": []
+    },
+    {
+     "name": "azimuthal-equal-area",
+     "value": "azimuthal-equal-area",
+     "hash": "projection=azimuthal-equal-area",
+     "fetched": [
+      "azimuthal-equal-area-2AvOCmgn.js",
+      "orbcraft~azimuthal-equal-area-DfRw37GP.js",
+      "azimuthal-equal-area-DSG3REVS.js"
+     ],
+     "status": []
+    },
+    {
+     "name": "orthographic",
+     "value": "orthographic",
+     "hash": "projection=orthographic",
+     "fetched": [],
+     "status": []
+    },
+    {
+     "name": "mercator",
+     "value": "mercator",
+     "hash": "projection=mercator",
+     "fetched": [],
+     "status": []
+    },
+    {
+     "name": "equal-earth",
+     "value": "equal-earth",
+     "hash": "projection=equal-earth",
+     "fetched": [],
+     "status": []
+    },
+    {
+     "name": "mollweide",
+     "value": "mollweide",
+     "hash": "projection=mollweide",
+     "fetched": [],
+     "status": []
+    }
+   ],
+   "errors": []
+  }
+ },
+ "variants": {
+  "note": "gzip bytes; map route = ExplorerWorkspace and PaleoMap chunks after the first screen; guides+ = what MapGuides adds to it",
+  "lines": [
+   "A (0.15.2) first 17/121934 map(explorer+paleomap) 15/67025 guides+ 2/8962 vec 25690 terrain 15593 all 1195803",
+   "B (0.15.3) first 17/121941 map(explorer+paleomap) 15/67058 guides+ 2/8968 vec 26731 terrain 15605 all 1200527",
+   "C1 (per-id entries) first 17/121990 map(explorer+paleomap) 15/66467 guides+ 2/8967 vec 26121 terrain 14995 all 1179810",
+   "C2 (+splitModules, groups without d3) first 17/122002 map(explorer+paleomap) 16/66046 guides+ 2/8986 vec 25822 terrain 14601 all 1179210",
+   "C3 (+splitModules, groups removed) first 17/122058 map(explorer+paleomap) 17/66238 guides+ 2/9010 vec 25822 terrain 14601 all 1179501",
+   "C4 (+splitModules, d3-geo parts in the group) first 17/121982 map(explorer+paleomap) 15/65655 guides+ 2/8964 vec 25822 terrain 14601 all 1178799",
+   "C5 (no extended projections, attribution only) first 17/121935 map(explorer+paleomap) 15/65334 guides+ 2/8965 vec 25625 terrain 14473 all 1172404",
+   "D (this round = C4) first 17/121982 map(explorer+paleomap) 15/65655 guides+ 2/8964 vec 25822 terrain 14601 all 1178799"
+  ]
+ },
+ "workerFramesDesktop": {
+  "note": "1440x900, DPR 1, zoom 2 and 3, otherwise as workerFrames",
+  "results": {
+   "z2": {
+    "A": [
+     {
+      "first": 30.100000023841858,
+      "second": 0.09999999403953552,
+      "loadFrames": 3,
+      "dragFirst": 73.09999999403954,
+      "dragSecond": 48.29999998211861,
+      "steady": 44.80000001192093,
+      "steadyGeometry": 43.00000002980232,
+      "dragFrames": 40,
+      "restAfter": 194.39999997615814
+     },
+     {
+      "first": 3.5,
+      "second": 0,
+      "loadFrames": 3,
+      "dragFirst": 72.80000001192093,
+      "dragSecond": 44.70000001788139,
+      "steady": 44.099999994039536,
+      "steadyGeometry": 42.5,
+      "dragFrames": 40,
+      "restAfter": 195.39999997615814
+     },
+     {
+      "first": 4.0999999940395355,
+      "second": 0.09999999403953552,
+      "loadFrames": 3,
+      "dragFirst": 74.5,
+      "dragSecond": 46.599999994039536,
+      "steady": 46.099999994039536,
+      "steadyGeometry": 44.30000001192093,
+      "dragFrames": 39,
+      "restAfter": 196.19999998807907
+     },
+     {
+      "first": 6.600000023841858,
+      "second": 0,
+      "loadFrames": 3,
+      "dragFirst": 80.89999997615814,
+      "dragSecond": 49.599999994039536,
+      "steady": 48.599999994039536,
+      "steadyGeometry": 46.60000002384186,
+      "dragFrames": 39,
+      "restAfter": 214.89999997615814
+     },
+     {
+      "first": 3.5999999940395355,
+      "second": 0.09999999403953552,
+      "loadFrames": 3,
+      "dragFirst": 77.80000001192093,
+      "dragSecond": 45.70000001788139,
+      "steady": 44.19999998807907,
+      "steadyGeometry": 42.599999994039536,
+      "dragFrames": 40,
+      "restAfter": 197.7000000178814
+     },
+     {
+      "first": 4.799999982118607,
+      "second": 0,
+      "loadFrames": 3,
+      "dragFirst": 79.7999999821186,
+      "dragSecond": 48.400000005960464,
+      "steady": 44.900000005960464,
+      "steadyGeometry": 43.50000002980232,
+      "dragFrames": 39,
+      "restAfter": 195.39999997615814
+     }
+    ],
+    "B": [
+     {
+      "first": 4.0999999940395355,
+      "second": 0.09999999403953552,
+      "loadFrames": 3,
+      "dragFirst": 77.30000001192093,
+      "dragSecond": 47.900000005960464,
+      "steady": 48.80000001192093,
+      "steadyGeometry": 46.400000005960464,
+      "dragFrames": 39,
+      "restAfter": 216.30000001192093
+     },
+     {
+      "first": 3.5999999940395355,
+      "second": 0,
+      "loadFrames": 3,
+      "dragFirst": 73.7999999821186,
+      "dragSecond": 43.5,
+      "steady": 44.099999994039536,
+      "steadyGeometry": 42.40000003576279,
+      "dragFrames": 40,
+      "restAfter": 194.40000000596046
+     },
+     {
+      "first": 4.0999999940395355,
+      "second": 0,
+      "loadFrames": 3,
+      "dragFirst": 71.7999999821186,
+      "dragSecond": 44.5,
+      "steady": 46.400000005960464,
+      "steadyGeometry": 44.79999998211861,
+      "dragFrames": 40,
+      "restAfter": 205.19999998807907
+     },
+     {
+      "first": 3.899999976158142,
+      "second": 0.09999999403953552,
+      "loadFrames": 3,
+      "dragFirst": 67,
+      "dragSecond": 44.80000001192093,
+      "steady": 43.80000001192093,
+      "steadyGeometry": 42.19999998807907,
+      "dragFrames": 40,
+      "restAfter": 194.19999998807907
+     },
+     {
+      "first": 3.9000000059604645,
+      "second": 0,
+      "loadFrames": 3,
+      "dragFirst": 72.59999999403954,
+      "dragSecond": 44.30000001192093,
+      "steady": 44.099999994039536,
+      "steadyGeometry": 42.400000005960464,
+      "dragFrames": 40,
+      "restAfter": 195.39999997615814
+     },
+     {
+      "first": 3.9000000059604645,
+      "second": 0,
+      "loadFrames": 3,
+      "dragFirst": 67.30000001192093,
+      "dragSecond": 44.599999994039536,
+      "steady": 44,
+      "steadyGeometry": 42.39999997615814,
+      "dragFrames": 40,
+      "restAfter": 198.7999999821186
+     }
+    ],
+    "D": [
+     {
+      "first": 4.600000023841858,
+      "second": 0,
+      "loadFrames": 3,
+      "dragFirst": 72.59999999403954,
+      "dragSecond": 44.79999998211861,
+      "steady": 44.099999994039536,
+      "steadyGeometry": 42.400000005960464,
+      "dragFrames": 40,
+      "restAfter": 213.60000002384186
+     },
+     {
+      "first": 4.800000011920929,
+      "second": 0,
+      "loadFrames": 3,
+      "dragFirst": 76.10000002384186,
+      "dragSecond": 43.900000005960464,
+      "steady": 44.900000005960464,
+      "steadyGeometry": 43.00000002980232,
+      "dragFrames": 40,
+      "restAfter": 196.59999999403954
+     },
+     {
+      "first": 4.299999982118607,
+      "second": 0,
+      "loadFrames": 3,
+      "dragFirst": 71.90000000596046,
+      "dragSecond": 47.5,
+      "steady": 46.5,
+      "steadyGeometry": 44.599999994039536,
+      "dragFrames": 40,
+      "restAfter": 208.09999999403954
+     },
+     {
+      "first": 5.699999988079071,
+      "second": 0,
+      "loadFrames": 3,
+      "dragFirst": 77.40000000596046,
+      "dragSecond": 48.5,
+      "steady": 43.70000001788139,
+      "steadyGeometry": 42.00000002980232,
+      "dragFrames": 40,
+      "restAfter": 194.09999999403954
+     },
+     {
+      "first": 3.5,
+      "second": 0,
+      "loadFrames": 3,
+      "dragFirst": 69.2999999821186,
+      "dragSecond": 45.19999998807907,
+      "steady": 44,
+      "steadyGeometry": 42.30000004172325,
+      "dragFrames": 40,
+      "restAfter": 194
+     },
+     {
+      "first": 4.9000000059604645,
+      "second": 0.09999999403953552,
+      "loadFrames": 3,
+      "dragFirst": 73.40000000596046,
+      "dragSecond": 43.900000005960464,
+      "steady": 44.099999994039536,
+      "steadyGeometry": 42.39999997615814,
+      "dragFrames": 40,
+      "restAfter": 193.59999999403954
+     }
+    ]
+   },
+   "z3": {
+    "A": [
+     {
+      "first": 3.5,
+      "second": 2.0999999940395355,
+      "loadFrames": 3,
+      "dragFirst": 77.80000001192093,
+      "dragSecond": 52.599999994039536,
+      "steady": 49,
+      "steadyGeometry": 47.30000001192093,
+      "dragFrames": 39,
+      "restAfter": 109.5
+     },
+     {
+      "first": 6.100000023841858,
+      "second": 2.100000023841858,
+      "loadFrames": 3,
+      "dragFirst": 123.7000000178814,
+      "dragSecond": 84.90000000596046,
+      "steady": 51,
+      "steadyGeometry": 49.00000002980232,
+      "dragFrames": 38,
+      "restAfter": 104.19999998807907
+     },
+     {
+      "first": 3.5999999940395355,
+      "second": 1.800000011920929,
+      "loadFrames": 3,
+      "dragFirst": 96.5,
+      "dragSecond": 56.400000005960464,
+      "steady": 50,
+      "steadyGeometry": 48.30000001192093,
+      "dragFrames": 38,
+      "restAfter": 110.59999999403954
+     },
+     {
+      "first": 3.7000000178813934,
+      "second": 1.800000011920929,
+      "loadFrames": 3,
+      "dragFirst": 83,
+      "dragSecond": 53.70000001788139,
+      "steady": 49,
+      "steadyGeometry": 47.400000005960464,
+      "dragFrames": 40,
+      "restAfter": 102.90000000596046
+     },
+     {
+      "first": 3.5,
+      "second": 1.5999999940395355,
+      "loadFrames": 3,
+      "dragFirst": 84.30000001192093,
+      "dragSecond": 51.10000002384186,
+      "steady": 48.80000001192093,
+      "steadyGeometry": 47.099999994039536,
+      "dragFrames": 40,
+      "restAfter": 103.30000001192093
+     },
+     {
+      "first": 4.4000000059604645,
+      "second": 1.9000000059604645,
+      "loadFrames": 3,
+      "dragFirst": 86.2000000178814,
+      "dragSecond": 53,
+      "steady": 50,
+      "steadyGeometry": 48.400000005960464,
+      "dragFrames": 39,
+      "restAfter": 106.2000000178814
+     }
+    ],
+    "B": [
+     {
+      "first": 3.800000011920929,
+      "second": 1.800000011920929,
+      "loadFrames": 3,
+      "dragFirst": 83.90000000596046,
+      "dragSecond": 50.19999998807907,
+      "steady": 48.599999994039536,
+      "steadyGeometry": 46.900000005960464,
+      "dragFrames": 40,
+      "restAfter": 102.90000000596046
+     },
+     {
+      "first": 3.699999988079071,
+      "second": 1.7999999821186066,
+      "loadFrames": 3,
+      "dragFirst": 86.69999998807907,
+      "dragSecond": 51.400000005960464,
+      "steady": 48.400000005960464,
+      "steadyGeometry": 46.70000001788139,
+      "dragFrames": 40,
+      "restAfter": 102.19999998807907
+     },
+     {
+      "first": 5.300000011920929,
+      "second": 1.800000011920929,
+      "loadFrames": 3,
+      "dragFirst": 78.40000000596046,
+      "dragSecond": 50.599999994039536,
+      "steady": 48.5,
+      "steadyGeometry": 46.99999997019768,
+      "dragFrames": 40,
+      "restAfter": 106.40000000596046
+     },
+     {
+      "first": 4.699999988079071,
+      "second": 2.2000000178813934,
+      "loadFrames": 3,
+      "dragFirst": 83.7000000178814,
+      "dragSecond": 50.39999997615814,
+      "steady": 48.5,
+      "steadyGeometry": 46.999999940395355,
+      "dragFrames": 40,
+      "restAfter": 104.59999999403954
+     },
+     {
+      "first": 3.5999999940395355,
+      "second": 1.9000000059604645,
+      "loadFrames": 3,
+      "dragFirst": 84.60000002384186,
+      "dragSecond": 50.900000005960464,
+      "steady": 48.79999998211861,
+      "steadyGeometry": 47.09999996423721,
+      "dragFrames": 40,
+      "restAfter": 101.7999999821186
+     },
+     {
+      "first": 3.600000023841858,
+      "second": 1.800000011920929,
+      "loadFrames": 3,
+      "dragFirst": 86.5,
+      "dragSecond": 50.70000001788139,
+      "steady": 49.19999998807907,
+      "steadyGeometry": 47.5,
+      "dragFrames": 40,
+      "restAfter": 104.09999999403954
+     }
+    ],
+    "D": [
+     {
+      "first": 3.7999999821186066,
+      "second": 1.699999988079071,
+      "loadFrames": 3,
+      "dragFirst": 95.69999998807907,
+      "dragSecond": 50.599999994039536,
+      "steady": 48.20000001788139,
+      "steadyGeometry": 46.50000002980232,
+      "dragFrames": 40,
+      "restAfter": 103.59999999403954
+     },
+     {
+      "first": 3.7000000178813934,
+      "second": 1.800000011920929,
+      "loadFrames": 3,
+      "dragFirst": 84.89999997615814,
+      "dragSecond": 50.29999998211861,
+      "steady": 50.19999998807907,
+      "steadyGeometry": 48.29999998211861,
+      "dragFrames": 39,
+      "restAfter": 125
+     },
+     {
+      "first": 3.7000000178813934,
+      "second": 2.0999999940395355,
+      "loadFrames": 3,
+      "dragFirst": 80.2999999821186,
+      "dragSecond": 51.69999998807907,
+      "steady": 48.900000005960464,
+      "steadyGeometry": 47.30000001192093,
+      "dragFrames": 39,
+      "restAfter": 113.5
+     },
+     {
+      "first": 4.5,
+      "second": 1.800000011920929,
+      "loadFrames": 3,
+      "dragFirst": 81.80000001192093,
+      "dragSecond": 50.599999994039536,
+      "steady": 48.599999994039536,
+      "steadyGeometry": 46.80000001192093,
+      "dragFrames": 40,
+      "restAfter": 103.59999999403954
+     },
+     {
+      "first": 3.5,
+      "second": 1.699999988079071,
+      "loadFrames": 3,
+      "dragFirst": 83.7999999821186,
+      "dragSecond": 51.900000005960464,
+      "steady": 48.400000005960464,
+      "steadyGeometry": 46.79999998211861,
+      "dragFrames": 40,
+      "restAfter": 105.09999999403954
+     },
+     {
+      "first": 5,
+      "second": 2.699999988079071,
+      "loadFrames": 3,
+      "dragFirst": 84.09999999403954,
+      "dragSecond": 50.69999998807907,
+      "steady": 48.900000005960464,
+      "steadyGeometry": 47.10000002384186,
+      "dragFrames": 40,
+      "restAfter": 104.69999998807907
+     }
+    ]
+   }
+  },
+  "summary": {
+   "z2": {
+    "A": {
+     "first": 4.1,
+     "second": 0,
+     "dragFirst": 74.5,
+     "dragSecond": 46.6,
+     "steady": 44.8,
+     "steadyGeometry": 43,
+     "restAfter": 195.4
+    },
+    "B": {
+     "first": 3.9,
+     "second": 0,
+     "dragFirst": 71.8,
+     "dragSecond": 44.5,
+     "steady": 44.1,
+     "steadyGeometry": 42.4,
+     "restAfter": 195.4
+    },
+    "D": {
+     "first": 4.6,
+     "second": 0,
+     "dragFirst": 72.6,
+     "dragSecond": 44.8,
+     "steady": 44.1,
+     "steadyGeometry": 42.4,
+     "restAfter": 194.1
+    }
+   },
+   "z3": {
+    "A": {
+     "first": 3.6,
+     "second": 1.8,
+     "dragFirst": 84.3,
+     "dragSecond": 53,
+     "steady": 49,
+     "steadyGeometry": 47.4,
+     "restAfter": 104.2
+    },
+    "B": {
+     "first": 3.7,
+     "second": 1.8,
+     "dragFirst": 83.9,
+     "dragSecond": 50.6,
+     "steady": 48.5,
+     "steadyGeometry": 47,
+     "restAfter": 102.9
+    },
+    "D": {
+     "first": 3.7,
+     "second": 1.8,
+     "dragFirst": 83.8,
+     "dragSecond": 50.6,
+     "steady": 48.6,
+     "steadyGeometry": 46.8,
+     "restAfter": 104.7
+    }
+   }
+  }
+ },
+ "shownShare": {
+  "note": "shownShare(sphereView(createProjection(equal-earth, centre 0,0))) on the map canvas; 0.55 or more gives lines to d3 whole",
+  "mobile_412x823": {
+   "1": 0.886,
+   "2": 0.457,
+   "3": 0.191,
+   "4": 0.048,
+   "6": 0.003
+  },
+  "desktop_1440x900": {
+   "1": 1,
+   "2": 1,
+   "3": 0.729,
+   "4": 0.18,
+   "6": 0.011
+  }
+ }
+}
