@@ -3,7 +3,7 @@ import { fileURLToPath } from 'node:url'
 import { defineConfig, type ProxyOptions } from 'vite'
 import react from '@vitejs/plugin-react'
 import { VitePWA } from 'vite-plugin-pwa'
-import { splitModules, splitSource } from '@dajiaohuang/orbcraft/bundler'
+import { copySharedChunks, firstScreenGuard, splitModules, splitSource } from '@dajiaohuang/orbcraft/bundler'
 import { applicationDataPlugin } from './scripts/application-data.mjs'
 import { extinctionOutline } from './scripts/extinction-outline.mjs'
 import { earlyStart } from './scripts/early-start.mjs'
@@ -12,6 +12,10 @@ import { hostedApplicationData } from './scripts/hosted-application-data.mjs'
 import { APPLICATION_DATA_CACHE_PREFIX, BOOTSTRAP_CACHE, LAZY_ASSETS_CACHE, RUNTIME_CACHE_PREFIX, SHELL_UPDATE_CACHE, VERSIONED_CACHE_PREFIXES } from './src/config/cacheNames.ts'
 
 type HostedRelease = { origin: string; datasetVersion: string; offlineCore: { url: string; revision: string }[] }
+
+// Rolldown's runtime, which the bundler adds to a chunk and no module imports; firstScreenGuard() 0.15.6 takes it for a
+// module only import() reaches (in the SQL worker's entry chunk).
+const ROLLDOWN_RUNTIME = /^\0?rolldown[\\/]runtime\.js$/
 
 // The map route's chunk group (see codeSplitting below): Orbcraft's view modules and d3-geo,
 // whole or as the parts splitModules() makes of it (splitSource() gives a part's file).
@@ -73,6 +77,10 @@ export default defineConfig(({ mode, command }) => {
       // d3-geo and d3-array split into modules, so the map's lazily loaded projections and guides carry the d3 only
       // they use instead of moving it into the chunks every map page loads (Orbcraft's docs/bundling.md).
       splitModules(),
+      copySharedChunks(),
+      // Fails the build when a chunk index.html loads statically holds a module only import() reaches (a chunk group
+      // that matches too much; Orbcraft's docs/bundling.md, "The first-screen guard").
+      firstScreenGuard({ entries: /index\.html$/, allow: ROLLDOWN_RUNTIME }),
       hostedData ? hostedApplicationData(process.cwd()) : applicationDataPlugin(process.cwd()),
       extinctionOutline(),
       ...(hostedData ? [earlyStart()] : []),
@@ -152,7 +160,7 @@ export default defineConfig(({ mode, command }) => {
     // Every worker is created with `type: 'module'`; DuckDB's in-thread build
     // splits into chunks, which only module workers can load.
     // The map workers load projections lazily too, so they split d3 the same way.
-    worker: { format: 'es', plugins: () => [splitModules()] },
+    worker: { format: 'es', plugins: () => [splitModules(), firstScreenGuard({ allow: ROLLDOWN_RUNTIME })] },
     server: {
       ...(release && command === 'serve' ? { proxy: hostedDataProxy(release.origin) } : {}),
       watch: {
