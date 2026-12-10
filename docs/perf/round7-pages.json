@@ -1,0 +1,3452 @@
+{
+ "note": "Seventh round, 2026-12-10. Local perf:serve, before = build of 17b575c, after = this round; alternating. mapTimeline: slow 4G and 4x CPU applied to the page and its dedicated workers (scratch probe), five runs each; pages: scripts/perf/pages.mjs, three runs each; stillFrames: pixel differences of full-page screenshots (b = before, a = after); fold: lower-case against default fold over 10,252 queries; ledgerBrowser: #/extinctions?q= counts in Chrome.",
+ "mapTimeline": {
+  "before": [
+   {
+    "vitals": {
+     "fcp": 1564,
+     "lcp": 2512,
+     "tti": 8232.300000011921,
+     "tbt": 248
+    },
+    "map": [
+     {
+      "path": "/evo/data/current.json",
+      "worker": false,
+      "start": 2330,
+      "end": 2527,
+      "bytes": 3910
+     },
+     {
+      "path": "maps/manifest.json",
+      "worker": true,
+      "start": 2770,
+      "end": 4177,
+      "bytes": 214278
+     },
+     {
+      "path": "maps/coastlines/ma-0065.000.json.gz",
+      "worker": true,
+      "start": 4226,
+      "end": 7778,
+      "bytes": 648848
+     },
+     {
+      "path": "maps/plateBoundaries/ma-0066.000.json.gz",
+      "worker": true,
+      "start": 4226,
+      "end": 4634,
+      "bytes": 17285
+     },
+     {
+      "path": "maps/platePolygons/ma-0066.000.json.gz",
+      "worker": true,
+      "start": 4226,
+      "end": 4880,
+      "bytes": 43329
+     }
+    ],
+    "all": 61,
+    "lastEnd": 7778
+   },
+   {
+    "vitals": {
+     "fcp": 1516,
+     "lcp": 2580,
+     "tti": 8327.800000011921,
+     "tbt": 265
+    },
+    "map": [
+     {
+      "path": "/evo/data/current.json",
+      "worker": false,
+      "start": 2396,
+      "end": 2589,
+      "bytes": 3910
+     },
+     {
+      "path": "maps/manifest.json",
+      "worker": true,
+      "start": 2829,
+      "end": 4246,
+      "bytes": 214278
+     },
+     {
+      "path": "maps/coastlines/ma-0065.000.json.gz",
+      "worker": true,
+      "start": 4293,
+      "end": 7891,
+      "bytes": 648848
+     },
+     {
+      "path": "maps/plateBoundaries/ma-0066.000.json.gz",
+      "worker": true,
+      "start": 4293,
+      "end": 4701,
+      "bytes": 17285
+     },
+     {
+      "path": "maps/platePolygons/ma-0066.000.json.gz",
+      "worker": true,
+      "start": 4293,
+      "end": 4952,
+      "bytes": 43329
+     }
+    ],
+    "all": 61,
+    "lastEnd": 7891
+   },
+   {
+    "vitals": {
+     "fcp": 1548,
+     "lcp": 2480,
+     "tti": 8213,
+     "tbt": 246
+    },
+    "map": [
+     {
+      "path": "/evo/data/current.json",
+      "worker": false,
+      "start": 2314,
+      "end": 2498,
+      "bytes": 3910
+     },
+     {
+      "path": "maps/manifest.json",
+      "worker": true,
+      "start": 2757,
+      "end": 4160,
+      "bytes": 214278
+     },
+     {
+      "path": "maps/coastlines/ma-0065.000.json.gz",
+      "worker": true,
+      "start": 4206,
+      "end": 7756,
+      "bytes": 648848
+     },
+     {
+      "path": "maps/plateBoundaries/ma-0066.000.json.gz",
+      "worker": true,
+      "start": 4207,
+      "end": 4621,
+      "bytes": 17285
+     },
+     {
+      "path": "maps/platePolygons/ma-0066.000.json.gz",
+      "worker": true,
+      "start": 4207,
+      "end": 4851,
+      "bytes": 43329
+     }
+    ],
+    "all": 61,
+    "lastEnd": 7756
+   },
+   {
+    "vitals": {
+     "fcp": 1532,
+     "lcp": 2596,
+     "tti": 8314.40000000596,
+     "tbt": 282
+    },
+    "map": [
+     {
+      "path": "/evo/data/current.json",
+      "worker": false,
+      "start": 2422,
+      "end": 2599,
+      "bytes": 3910
+     },
+     {
+      "path": "maps/manifest.json",
+      "worker": true,
+      "start": 2855,
+      "end": 4257,
+      "bytes": 214278
+     },
+     {
+      "path": "maps/coastlines/ma-0065.000.json.gz",
+      "worker": true,
+      "start": 4304,
+      "end": 7851,
+      "bytes": 648848
+     },
+     {
+      "path": "maps/plateBoundaries/ma-0066.000.json.gz",
+      "worker": true,
+      "start": 4304,
+      "end": 4710,
+      "bytes": 17285
+     },
+     {
+      "path": "maps/platePolygons/ma-0066.000.json.gz",
+      "worker": true,
+      "start": 4305,
+      "end": 4960,
+      "bytes": 43329
+     }
+    ],
+    "all": 61,
+    "lastEnd": 7851
+   },
+   {
+    "vitals": {
+     "fcp": 1560,
+     "lcp": 2512,
+     "tti": 8247,
+     "tbt": 207
+    },
+    "map": [
+     {
+      "path": "/evo/data/current.json",
+      "worker": false,
+      "start": 2363,
+      "end": 2557,
+      "bytes": 3910
+     },
+     {
+      "path": "maps/manifest.json",
+      "worker": true,
+      "start": 2798,
+      "end": 4233,
+      "bytes": 214278
+     },
+     {
+      "path": "maps/coastlines/ma-0065.000.json.gz",
+      "worker": true,
+      "start": 4281,
+      "end": 7838,
+      "bytes": 648848
+     },
+     {
+      "path": "maps/plateBoundaries/ma-0066.000.json.gz",
+      "worker": true,
+      "start": 4281,
+      "end": 4686,
+      "bytes": 17285
+     },
+     {
+      "path": "maps/platePolygons/ma-0066.000.json.gz",
+      "worker": true,
+      "start": 4281,
+      "end": 4936,
+      "bytes": 43329
+     }
+    ],
+    "all": 61,
+    "lastEnd": 7838
+   }
+  ],
+  "after": [
+   {
+    "vitals": {
+     "fcp": 1536,
+     "lcp": 2572,
+     "tti": 6981.800000011921,
+     "tbt": 186
+    },
+    "map": [
+     {
+      "path": "/evo/data/current.json",
+      "worker": false,
+      "start": 2348,
+      "end": 2546,
+      "bytes": 3910
+     },
+     {
+      "path": "/evo/map-start.json",
+      "worker": false,
+      "start": 2524,
+      "end": 2698,
+      "bytes": 2643
+     },
+     {
+      "path": "maps/coastlines/ma-0065.000.json.gz",
+      "worker": true,
+      "start": 2803,
+      "end": 6582,
+      "bytes": 648848
+     },
+     {
+      "path": "maps/plateBoundaries/ma-0066.000.json.gz",
+      "worker": true,
+      "start": 2803,
+      "end": 3267,
+      "bytes": 17285
+     },
+     {
+      "path": "maps/platePolygons/ma-0066.000.json.gz",
+      "worker": true,
+      "start": 2804,
+      "end": 3613,
+      "bytes": 43329
+     },
+     {
+      "path": "maps/manifest.json",
+      "worker": true,
+      "start": 6984,
+      "end": 8191,
+      "bytes": 214278
+     }
+    ],
+    "all": 62,
+    "lastEnd": 8191
+   },
+   {
+    "vitals": {
+     "fcp": 1516,
+     "lcp": 2516,
+     "tti": 7034.800000011921,
+     "tbt": 245
+    },
+    "map": [
+     {
+      "path": "/evo/data/current.json",
+      "worker": false,
+      "start": 2368,
+      "end": 2552,
+      "bytes": 3910
+     },
+     {
+      "path": "/evo/map-start.json",
+      "worker": false,
+      "start": 2467,
+      "end": 2647,
+      "bytes": 2643
+     },
+     {
+      "path": "maps/coastlines/ma-0065.000.json.gz",
+      "worker": true,
+      "start": 2803,
+      "end": 6584,
+      "bytes": 648848
+     },
+     {
+      "path": "maps/plateBoundaries/ma-0066.000.json.gz",
+      "worker": true,
+      "start": 2804,
+      "end": 3258,
+      "bytes": 17285
+     },
+     {
+      "path": "maps/platePolygons/ma-0066.000.json.gz",
+      "worker": true,
+      "start": 2804,
+      "end": 3602,
+      "bytes": 43329
+     },
+     {
+      "path": "maps/manifest.json",
+      "worker": true,
+      "start": 7038,
+      "end": 8226,
+      "bytes": 214278
+     }
+    ],
+    "all": 62,
+    "lastEnd": 8226
+   },
+   {
+    "vitals": {
+     "fcp": 1544,
+     "lcp": 2596,
+     "tti": 7107.799999982119,
+     "tbt": 224
+    },
+    "map": [
+     {
+      "path": "/evo/data/current.json",
+      "worker": false,
+      "start": 2417,
+      "end": 2598,
+      "bytes": 3910
+     },
+     {
+      "path": "/evo/map-start.json",
+      "worker": false,
+      "start": 2492,
+      "end": 2676,
+      "bytes": 2643
+     },
+     {
+      "path": "maps/coastlines/ma-0065.000.json.gz",
+      "worker": true,
+      "start": 2851,
+      "end": 6666,
+      "bytes": 648848
+     },
+     {
+      "path": "maps/plateBoundaries/ma-0066.000.json.gz",
+      "worker": true,
+      "start": 2851,
+      "end": 3315,
+      "bytes": 17285
+     },
+     {
+      "path": "maps/platePolygons/ma-0066.000.json.gz",
+      "worker": true,
+      "start": 2851,
+      "end": 3661,
+      "bytes": 43329
+     },
+     {
+      "path": "maps/manifest.json",
+      "worker": true,
+      "start": 7110,
+      "end": 8326,
+      "bytes": 214278
+     }
+    ],
+    "all": 62,
+    "lastEnd": 8326
+   },
+   {
+    "vitals": {
+     "fcp": 1600,
+     "lcp": 2668,
+     "tti": 7166.299999982119,
+     "tbt": 259
+    },
+    "map": [
+     {
+      "path": "/evo/data/current.json",
+      "worker": false,
+      "start": 2477,
+      "end": 2663,
+      "bytes": 3910
+     },
+     {
+      "path": "/evo/map-start.json",
+      "worker": false,
+      "start": 2572,
+      "end": 2742,
+      "bytes": 2643
+     },
+     {
+      "path": "maps/coastlines/ma-0065.000.json.gz",
+      "worker": true,
+      "start": 2922,
+      "end": 6715,
+      "bytes": 648848
+     },
+     {
+      "path": "maps/plateBoundaries/ma-0066.000.json.gz",
+      "worker": true,
+      "start": 2922,
+      "end": 3387,
+      "bytes": 17285
+     },
+     {
+      "path": "maps/platePolygons/ma-0066.000.json.gz",
+      "worker": true,
+      "start": 2922,
+      "end": 3732,
+      "bytes": 43329
+     },
+     {
+      "path": "maps/manifest.json",
+      "worker": true,
+      "start": 7170,
+      "end": 8353,
+      "bytes": 214278
+     }
+    ],
+    "all": 62,
+    "lastEnd": 8353
+   },
+   {
+    "vitals": {
+     "fcp": 1516,
+     "lcp": 2500,
+     "tti": 6990.4000000059605,
+     "tbt": 215
+    },
+    "map": [
+     {
+      "path": "/evo/data/current.json",
+      "worker": false,
+      "start": 2314,
+      "end": 2502,
+      "bytes": 3910
+     },
+     {
+      "path": "/evo/map-start.json",
+      "worker": false,
+      "start": 2500,
+      "end": 2685,
+      "bytes": 2643
+     },
+     {
+      "path": "maps/coastlines/ma-0065.000.json.gz",
+      "worker": true,
+      "start": 2753,
+      "end": 6567,
+      "bytes": 648848
+     },
+     {
+      "path": "maps/plateBoundaries/ma-0066.000.json.gz",
+      "worker": true,
+      "start": 2753,
+      "end": 3392,
+      "bytes": 17285
+     },
+     {
+      "path": "maps/platePolygons/ma-0066.000.json.gz",
+      "worker": true,
+      "start": 2753,
+      "end": 3173,
+      "bytes": 43329
+     },
+     {
+      "path": "maps/manifest.json",
+      "worker": true,
+      "start": 6994,
+      "end": 8185,
+      "bytes": 214278
+     }
+    ],
+    "all": 62,
+    "lastEnd": 8185
+   }
+  ]
+ },
+ "pages": {
+  "before": [
+   {
+    "home/mobile": {
+     "fcp": 1508,
+     "lcp": 2508,
+     "cls": 0,
+     "tbt": 245,
+     "longTasks": 5,
+     "tti": 8270,
+     "settledMs": 9953,
+     "requests": 51,
+     "transferBytes": 285221,
+     "jsHeapMB": 18,
+     "byKind": {
+      "other": {
+       "requests": 3,
+       "bytes": 3038,
+       "failed": 0,
+       "slowestMs": 849
+      },
+      "assets": {
+       "requests": 40,
+       "bytes": 196530,
+       "failed": 0,
+       "slowestMs": 1791
+      },
+      "applicationData": {
+       "requests": 7,
+       "bytes": 81743,
+       "failed": 0,
+       "slowestMs": 1402
+      },
+      "releaseData": {
+       "requests": 1,
+       "bytes": 3910,
+       "failed": 0,
+       "slowestMs": 186
+      }
+     },
+     "applicationData": [
+      {
+       "path": "pages-preview.json",
+       "bytes": 2347,
+       "ms": 845,
+       "status": 200
+      },
+      {
+       "path": "period-map-metadata.json",
+       "bytes": 1507,
+       "ms": 921,
+       "status": 200
+      },
+      {
+       "path": "events~timeline.json",
+       "bytes": 14537,
+       "ms": 1121,
+       "status": 200
+      },
+      {
+       "path": "manifest-summary.json",
+       "bytes": 2563,
+       "ms": 966,
+       "status": 200
+      },
+      {
+       "path": "navigation/atlas-ontology.json",
+       "bytes": 44819,
+       "ms": 1402,
+       "status": 200
+      },
+      {
+       "path": "registry/package-registry.json",
+       "bytes": 7247,
+       "ms": 1134,
+       "status": 200
+      },
+      {
+       "path": "registry/taxon-profiles~names.json",
+       "bytes": 8723,
+       "ms": 1164,
+       "status": 200
+      }
+     ],
+     "interaction": {},
+     "samples": 1
+    },
+    "home/desktop": {
+     "fcp": 140,
+     "lcp": 488,
+     "cls": 0,
+     "tbt": 0,
+     "longTasks": 0,
+     "tti": 140,
+     "settledMs": 2742,
+     "requests": 59,
+     "transferBytes": 290293,
+     "jsHeapMB": 25.1,
+     "byKind": {
+      "other": {
+       "requests": 3,
+       "bytes": 3038,
+       "failed": 0,
+       "slowestMs": 4
+      },
+      "assets": {
+       "requests": 40,
+       "bytes": 196530,
+       "failed": 0,
+       "slowestMs": 25
+      },
+      "applicationData": {
+       "requests": 7,
+       "bytes": 81743,
+       "failed": 0,
+       "slowestMs": 18
+      },
+      "releaseData": {
+       "requests": 1,
+       "bytes": 3910,
+       "failed": 0,
+       "slowestMs": 49
+      }
+     },
+     "applicationData": [
+      {
+       "path": "pages-preview.json",
+       "bytes": 2347,
+       "ms": 12,
+       "status": 200
+      },
+      {
+       "path": "period-map-metadata.json",
+       "bytes": 1507,
+       "ms": 12,
+       "status": 200
+      },
+      {
+       "path": "events~timeline.json",
+       "bytes": 14537,
+       "ms": 12,
+       "status": 200
+      },
+      {
+       "path": "manifest-summary.json",
+       "bytes": 2563,
+       "ms": 12,
+       "status": 200
+      },
+      {
+       "path": "navigation/atlas-ontology.json",
+       "bytes": 44819,
+       "ms": 18,
+       "status": 200
+      },
+      {
+       "path": "registry/package-registry.json",
+       "bytes": 7247,
+       "ms": 16,
+       "status": 200
+      },
+      {
+       "path": "registry/taxon-profiles~names.json",
+       "bytes": 8723,
+       "ms": 16,
+       "status": 200
+      }
+     ],
+     "interaction": {
+      "timelineDrag": {
+       "frames": 37,
+       "p50": 16.7,
+       "p95": 16.9,
+       "p99": 33.4
+      },
+      "timelineZoom": {
+       "frames": 42,
+       "p50": 16.7,
+       "p95": 16.8,
+       "p99": 16.8
+      },
+      "mapDrag": {
+       "frames": 40,
+       "p50": 16.7,
+       "p95": 16.8,
+       "p99": 16.8
+      },
+      "mapZoom": {
+       "frames": 47,
+       "p50": 16.7,
+       "p95": 16.8,
+       "p99": 16.8
+      }
+     },
+     "samples": 1
+    },
+    "extinctions/mobile": {
+     "fcp": 1492,
+     "lcp": 2576,
+     "cls": 0,
+     "tbt": 160,
+     "longTasks": 6,
+     "tti": 9352,
+     "settledMs": 11061,
+     "requests": 55,
+     "transferBytes": 337035,
+     "jsHeapMB": 21.4,
+     "byKind": {
+      "other": {
+       "requests": 2,
+       "bytes": 2404,
+       "failed": 0,
+       "slowestMs": 181
+      },
+      "assets": {
+       "requests": 45,
+       "bytes": 248978,
+       "failed": 0,
+       "slowestMs": 801
+      },
+      "applicationData": {
+       "requests": 7,
+       "bytes": 81743,
+       "failed": 0,
+       "slowestMs": 859
+      },
+      "releaseData": {
+       "requests": 1,
+       "bytes": 3910,
+       "failed": 0,
+       "slowestMs": 203
+      }
+     },
+     "applicationData": [
+      {
+       "path": "pages-preview.json",
+       "bytes": 2347,
+       "ms": 799,
+       "status": 200
+      },
+      {
+       "path": "period-map-metadata.json",
+       "bytes": 1507,
+       "ms": 859,
+       "status": 200
+      },
+      {
+       "path": "manifest-summary.json",
+       "bytes": 2563,
+       "ms": 265,
+       "status": 200
+      },
+      {
+       "path": "registry/taxon-profiles~names.json",
+       "bytes": 8723,
+       "ms": 351,
+       "status": 200
+      },
+      {
+       "path": "navigation/atlas-ontology.json",
+       "bytes": 44819,
+       "ms": 696,
+       "status": 200
+      },
+      {
+       "path": "events~timeline.json",
+       "bytes": 14537,
+       "ms": 473,
+       "status": 200
+      },
+      {
+       "path": "registry/package-registry.json",
+       "bytes": 7247,
+       "ms": 329,
+       "status": 200
+      }
+     ],
+     "interaction": {},
+     "samples": 1
+    },
+    "extinctions/desktop": {
+     "fcp": 104,
+     "lcp": 436,
+     "cls": 0,
+     "tbt": 0,
+     "longTasks": 0,
+     "tti": 104,
+     "settledMs": 2924,
+     "requests": 55,
+     "transferBytes": 337035,
+     "jsHeapMB": 22.5,
+     "byKind": {
+      "other": {
+       "requests": 2,
+       "bytes": 2404,
+       "failed": 0,
+       "slowestMs": 2
+      },
+      "assets": {
+       "requests": 45,
+       "bytes": 248978,
+       "failed": 0,
+       "slowestMs": 13
+      },
+      "applicationData": {
+       "requests": 7,
+       "bytes": 81743,
+       "failed": 0,
+       "slowestMs": 10
+      },
+      "releaseData": {
+       "requests": 1,
+       "bytes": 3910,
+       "failed": 0,
+       "slowestMs": 46
+      }
+     },
+     "applicationData": [
+      {
+       "path": "pages-preview.json",
+       "bytes": 2347,
+       "ms": 10,
+       "status": 200
+      },
+      {
+       "path": "period-map-metadata.json",
+       "bytes": 1507,
+       "ms": 10,
+       "status": 200
+      },
+      {
+       "path": "manifest-summary.json",
+       "bytes": 2563,
+       "ms": 2,
+       "status": 200
+      },
+      {
+       "path": "registry/taxon-profiles~names.json",
+       "bytes": 8723,
+       "ms": 5,
+       "status": 200
+      },
+      {
+       "path": "navigation/atlas-ontology.json",
+       "bytes": 44819,
+       "ms": 7,
+       "status": 200
+      },
+      {
+       "path": "events~timeline.json",
+       "bytes": 14537,
+       "ms": 5,
+       "status": 200
+      },
+      {
+       "path": "registry/package-registry.json",
+       "bytes": 7247,
+       "ms": 5,
+       "status": 200
+      }
+     ],
+     "interaction": {},
+     "samples": 1
+    }
+   },
+   {
+    "home/mobile": {
+     "fcp": 1552,
+     "lcp": 2652,
+     "cls": 0,
+     "tbt": 238,
+     "longTasks": 7,
+     "tti": 8296,
+     "settledMs": 9883,
+     "requests": 51,
+     "transferBytes": 285221,
+     "jsHeapMB": 18,
+     "byKind": {
+      "other": {
+       "requests": 3,
+       "bytes": 3038,
+       "failed": 0,
+       "slowestMs": 882
+      },
+      "assets": {
+       "requests": 40,
+       "bytes": 196530,
+       "failed": 0,
+       "slowestMs": 1789
+      },
+      "applicationData": {
+       "requests": 7,
+       "bytes": 81743,
+       "failed": 0,
+       "slowestMs": 1433
+      },
+      "releaseData": {
+       "requests": 1,
+       "bytes": 3910,
+       "failed": 0,
+       "slowestMs": 178
+      }
+     },
+     "applicationData": [
+      {
+       "path": "pages-preview.json",
+       "bytes": 2347,
+       "ms": 838,
+       "status": 200
+      },
+      {
+       "path": "period-map-metadata.json",
+       "bytes": 1507,
+       "ms": 931,
+       "status": 200
+      },
+      {
+       "path": "events~timeline.json",
+       "bytes": 14537,
+       "ms": 1182,
+       "status": 200
+      },
+      {
+       "path": "manifest-summary.json",
+       "bytes": 2563,
+       "ms": 960,
+       "status": 200
+      },
+      {
+       "path": "navigation/atlas-ontology.json",
+       "bytes": 44819,
+       "ms": 1433,
+       "status": 200
+      },
+      {
+       "path": "registry/package-registry.json",
+       "bytes": 7247,
+       "ms": 1084,
+       "status": 200
+      },
+      {
+       "path": "registry/taxon-profiles~names.json",
+       "bytes": 8723,
+       "ms": 1163,
+       "status": 200
+      }
+     ],
+     "interaction": {},
+     "samples": 1
+    },
+    "home/desktop": {
+     "fcp": 152,
+     "lcp": 500,
+     "cls": 0,
+     "tbt": 0,
+     "longTasks": 0,
+     "tti": 152,
+     "settledMs": 2772,
+     "requests": 59,
+     "transferBytes": 290293,
+     "jsHeapMB": 23.3,
+     "byKind": {
+      "other": {
+       "requests": 3,
+       "bytes": 3038,
+       "failed": 0,
+       "slowestMs": 3
+      },
+      "assets": {
+       "requests": 40,
+       "bytes": 196530,
+       "failed": 0,
+       "slowestMs": 36
+      },
+      "applicationData": {
+       "requests": 7,
+       "bytes": 81743,
+       "failed": 0,
+       "slowestMs": 32
+      },
+      "releaseData": {
+       "requests": 1,
+       "bytes": 3910,
+       "failed": 0,
+       "slowestMs": 46
+      }
+     },
+     "applicationData": [
+      {
+       "path": "pages-preview.json",
+       "bytes": 2347,
+       "ms": 19,
+       "status": 200
+      },
+      {
+       "path": "period-map-metadata.json",
+       "bytes": 1507,
+       "ms": 19,
+       "status": 200
+      },
+      {
+       "path": "events~timeline.json",
+       "bytes": 14537,
+       "ms": 19,
+       "status": 200
+      },
+      {
+       "path": "manifest-summary.json",
+       "bytes": 2563,
+       "ms": 19,
+       "status": 200
+      },
+      {
+       "path": "navigation/atlas-ontology.json",
+       "bytes": 44819,
+       "ms": 32,
+       "status": 200
+      },
+      {
+       "path": "registry/package-registry.json",
+       "bytes": 7247,
+       "ms": 22,
+       "status": 200
+      },
+      {
+       "path": "registry/taxon-profiles~names.json",
+       "bytes": 8723,
+       "ms": 22,
+       "status": 200
+      }
+     ],
+     "interaction": {
+      "timelineDrag": {
+       "frames": 37,
+       "p50": 16.7,
+       "p95": 16.8,
+       "p99": 33.3
+      },
+      "timelineZoom": {
+       "frames": 47,
+       "p50": 16.7,
+       "p95": 17.2,
+       "p99": 33.4
+      },
+      "mapDrag": {
+       "frames": 41,
+       "p50": 16.7,
+       "p95": 16.8,
+       "p99": 16.8
+      },
+      "mapZoom": {
+       "frames": 46,
+       "p50": 16.7,
+       "p95": 16.7,
+       "p99": 16.9
+      }
+     },
+     "samples": 1
+    },
+    "extinctions/mobile": {
+     "fcp": 1476,
+     "lcp": 2508,
+     "cls": 0,
+     "tbt": 325,
+     "longTasks": 7,
+     "tti": 9559,
+     "settledMs": 11067,
+     "requests": 55,
+     "transferBytes": 337035,
+     "jsHeapMB": 21.3,
+     "byKind": {
+      "other": {
+       "requests": 2,
+       "bytes": 2404,
+       "failed": 0,
+       "slowestMs": 165
+      },
+      "assets": {
+       "requests": 45,
+       "bytes": 248978,
+       "failed": 0,
+       "slowestMs": 776
+      },
+      "applicationData": {
+       "requests": 7,
+       "bytes": 81743,
+       "failed": 0,
+       "slowestMs": 835
+      },
+      "releaseData": {
+       "requests": 1,
+       "bytes": 3910,
+       "failed": 0,
+       "slowestMs": 212
+      }
+     },
+     "applicationData": [
+      {
+       "path": "pages-preview.json",
+       "bytes": 2347,
+       "ms": 774,
+       "status": 200
+      },
+      {
+       "path": "period-map-metadata.json",
+       "bytes": 1507,
+       "ms": 835,
+       "status": 200
+      },
+      {
+       "path": "manifest-summary.json",
+       "bytes": 2563,
+       "ms": 275,
+       "status": 200
+      },
+      {
+       "path": "registry/taxon-profiles~names.json",
+       "bytes": 8723,
+       "ms": 347,
+       "status": 200
+      },
+      {
+       "path": "navigation/atlas-ontology.json",
+       "bytes": 44819,
+       "ms": 683,
+       "status": 200
+      },
+      {
+       "path": "events~timeline.json",
+       "bytes": 14537,
+       "ms": 466,
+       "status": 200
+      },
+      {
+       "path": "registry/package-registry.json",
+       "bytes": 7247,
+       "ms": 339,
+       "status": 200
+      }
+     ],
+     "interaction": {},
+     "samples": 1
+    },
+    "extinctions/desktop": {
+     "fcp": 104,
+     "lcp": 436,
+     "cls": 0,
+     "tbt": 0,
+     "longTasks": 0,
+     "tti": 104,
+     "settledMs": 2910,
+     "requests": 55,
+     "transferBytes": 337035,
+     "jsHeapMB": 22.5,
+     "byKind": {
+      "other": {
+       "requests": 2,
+       "bytes": 2404,
+       "failed": 0,
+       "slowestMs": 3
+      },
+      "assets": {
+       "requests": 45,
+       "bytes": 248978,
+       "failed": 0,
+       "slowestMs": 13
+      },
+      "applicationData": {
+       "requests": 7,
+       "bytes": 81743,
+       "failed": 0,
+       "slowestMs": 9
+      },
+      "releaseData": {
+       "requests": 1,
+       "bytes": 3910,
+       "failed": 0,
+       "slowestMs": 42
+      }
+     },
+     "applicationData": [
+      {
+       "path": "pages-preview.json",
+       "bytes": 2347,
+       "ms": 9,
+       "status": 200
+      },
+      {
+       "path": "period-map-metadata.json",
+       "bytes": 1507,
+       "ms": 9,
+       "status": 200
+      },
+      {
+       "path": "manifest-summary.json",
+       "bytes": 2563,
+       "ms": 3,
+       "status": 200
+      },
+      {
+       "path": "registry/taxon-profiles~names.json",
+       "bytes": 8723,
+       "ms": 4,
+       "status": 200
+      },
+      {
+       "path": "navigation/atlas-ontology.json",
+       "bytes": 44819,
+       "ms": 5,
+       "status": 200
+      },
+      {
+       "path": "events~timeline.json",
+       "bytes": 14537,
+       "ms": 4,
+       "status": 200
+      },
+      {
+       "path": "registry/package-registry.json",
+       "bytes": 7247,
+       "ms": 4,
+       "status": 200
+      }
+     ],
+     "interaction": {},
+     "samples": 1
+    }
+   },
+   {
+    "home/mobile": {
+     "fcp": 1596,
+     "lcp": 2612,
+     "cls": 0,
+     "tbt": 261,
+     "longTasks": 8,
+     "tti": 8388,
+     "settledMs": 9846,
+     "requests": 51,
+     "transferBytes": 285221,
+     "jsHeapMB": 17.9,
+     "byKind": {
+      "other": {
+       "requests": 3,
+       "bytes": 3038,
+       "failed": 0,
+       "slowestMs": 894
+      },
+      "assets": {
+       "requests": 40,
+       "bytes": 196530,
+       "failed": 0,
+       "slowestMs": 1805
+      },
+      "applicationData": {
+       "requests": 7,
+       "bytes": 81743,
+       "failed": 0,
+       "slowestMs": 1427
+      },
+      "releaseData": {
+       "requests": 1,
+       "bytes": 3910,
+       "failed": 0,
+       "slowestMs": 196
+      }
+     },
+     "applicationData": [
+      {
+       "path": "pages-preview.json",
+       "bytes": 2347,
+       "ms": 838,
+       "status": 200
+      },
+      {
+       "path": "period-map-metadata.json",
+       "bytes": 1507,
+       "ms": 978,
+       "status": 200
+      },
+      {
+       "path": "events~timeline.json",
+       "bytes": 14537,
+       "ms": 1178,
+       "status": 200
+      },
+      {
+       "path": "manifest-summary.json",
+       "bytes": 2563,
+       "ms": 977,
+       "status": 200
+      },
+      {
+       "path": "navigation/atlas-ontology.json",
+       "bytes": 44819,
+       "ms": 1427,
+       "status": 200
+      },
+      {
+       "path": "registry/package-registry.json",
+       "bytes": 7247,
+       "ms": 1115,
+       "status": 200
+      },
+      {
+       "path": "registry/taxon-profiles~names.json",
+       "bytes": 8723,
+       "ms": 1161,
+       "status": 200
+      }
+     ],
+     "interaction": {},
+     "samples": 1
+    },
+    "home/desktop": {
+     "fcp": 140,
+     "lcp": 488,
+     "cls": 0,
+     "tbt": 0,
+     "longTasks": 0,
+     "tti": 140,
+     "settledMs": 2728,
+     "requests": 59,
+     "transferBytes": 290293,
+     "jsHeapMB": 23.2,
+     "byKind": {
+      "other": {
+       "requests": 3,
+       "bytes": 3038,
+       "failed": 0,
+       "slowestMs": 2
+      },
+      "assets": {
+       "requests": 40,
+       "bytes": 196530,
+       "failed": 0,
+       "slowestMs": 23
+      },
+      "applicationData": {
+       "requests": 7,
+       "bytes": 81743,
+       "failed": 0,
+       "slowestMs": 17
+      },
+      "releaseData": {
+       "requests": 1,
+       "bytes": 3910,
+       "failed": 0,
+       "slowestMs": 72
+      }
+     },
+     "applicationData": [
+      {
+       "path": "pages-preview.json",
+       "bytes": 2347,
+       "ms": 12,
+       "status": 200
+      },
+      {
+       "path": "period-map-metadata.json",
+       "bytes": 1507,
+       "ms": 12,
+       "status": 200
+      },
+      {
+       "path": "events~timeline.json",
+       "bytes": 14537,
+       "ms": 13,
+       "status": 200
+      },
+      {
+       "path": "manifest-summary.json",
+       "bytes": 2563,
+       "ms": 12,
+       "status": 200
+      },
+      {
+       "path": "navigation/atlas-ontology.json",
+       "bytes": 44819,
+       "ms": 14,
+       "status": 200
+      },
+      {
+       "path": "registry/package-registry.json",
+       "bytes": 7247,
+       "ms": 17,
+       "status": 200
+      },
+      {
+       "path": "registry/taxon-profiles~names.json",
+       "bytes": 8723,
+       "ms": 17,
+       "status": 200
+      }
+     ],
+     "interaction": {
+      "timelineDrag": {
+       "frames": 38,
+       "p50": 16.7,
+       "p95": 16.8,
+       "p99": 16.9
+      },
+      "timelineZoom": {
+       "frames": 45,
+       "p50": 16.7,
+       "p95": 16.8,
+       "p99": 16.8
+      },
+      "mapDrag": {
+       "frames": 40,
+       "p50": 16.6,
+       "p95": 16.8,
+       "p99": 16.9
+      },
+      "mapZoom": {
+       "frames": 46,
+       "p50": 16.7,
+       "p95": 16.8,
+       "p99": 18.7
+      }
+     },
+     "samples": 1
+    },
+    "extinctions/mobile": {
+     "fcp": 1444,
+     "lcp": 2460,
+     "cls": 0,
+     "tbt": 154,
+     "longTasks": 6,
+     "tti": 9276,
+     "settledMs": 10980,
+     "requests": 55,
+     "transferBytes": 337035,
+     "jsHeapMB": 21.3,
+     "byKind": {
+      "other": {
+       "requests": 2,
+       "bytes": 2404,
+       "failed": 0,
+       "slowestMs": 171
+      },
+      "assets": {
+       "requests": 45,
+       "bytes": 248978,
+       "failed": 0,
+       "slowestMs": 772
+      },
+      "applicationData": {
+       "requests": 7,
+       "bytes": 81743,
+       "failed": 0,
+       "slowestMs": 827
+      },
+      "releaseData": {
+       "requests": 1,
+       "bytes": 3910,
+       "failed": 0,
+       "slowestMs": 209
+      }
+     },
+     "applicationData": [
+      {
+       "path": "pages-preview.json",
+       "bytes": 2347,
+       "ms": 782,
+       "status": 200
+      },
+      {
+       "path": "period-map-metadata.json",
+       "bytes": 1507,
+       "ms": 827,
+       "status": 200
+      },
+      {
+       "path": "manifest-summary.json",
+       "bytes": 2563,
+       "ms": 231,
+       "status": 200
+      },
+      {
+       "path": "registry/taxon-profiles~names.json",
+       "bytes": 8723,
+       "ms": 354,
+       "status": 200
+      },
+      {
+       "path": "navigation/atlas-ontology.json",
+       "bytes": 44819,
+       "ms": 713,
+       "status": 200
+      },
+      {
+       "path": "events~timeline.json",
+       "bytes": 14537,
+       "ms": 474,
+       "status": 200
+      },
+      {
+       "path": "registry/package-registry.json",
+       "bytes": 7247,
+       "ms": 337,
+       "status": 200
+      }
+     ],
+     "interaction": {},
+     "samples": 1
+    },
+    "extinctions/desktop": {
+     "fcp": 68,
+     "lcp": 400,
+     "cls": 0,
+     "tbt": 0,
+     "longTasks": 0,
+     "tti": 68,
+     "settledMs": 3108,
+     "requests": 55,
+     "transferBytes": 337035,
+     "jsHeapMB": 22.2,
+     "byKind": {
+      "other": {
+       "requests": 2,
+       "bytes": 2404,
+       "failed": 0,
+       "slowestMs": 2
+      },
+      "assets": {
+       "requests": 45,
+       "bytes": 248978,
+       "failed": 0,
+       "slowestMs": 9
+      },
+      "applicationData": {
+       "requests": 7,
+       "bytes": 81743,
+       "failed": 0,
+       "slowestMs": 7
+      },
+      "releaseData": {
+       "requests": 1,
+       "bytes": 3910,
+       "failed": 0,
+       "slowestMs": 42
+      }
+     },
+     "applicationData": [
+      {
+       "path": "pages-preview.json",
+       "bytes": 2347,
+       "ms": 7,
+       "status": 200
+      },
+      {
+       "path": "period-map-metadata.json",
+       "bytes": 1507,
+       "ms": 7,
+       "status": 200
+      },
+      {
+       "path": "manifest-summary.json",
+       "bytes": 2563,
+       "ms": 1,
+       "status": 200
+      },
+      {
+       "path": "registry/taxon-profiles~names.json",
+       "bytes": 8723,
+       "ms": 4,
+       "status": 200
+      },
+      {
+       "path": "navigation/atlas-ontology.json",
+       "bytes": 44819,
+       "ms": 4,
+       "status": 200
+      },
+      {
+       "path": "events~timeline.json",
+       "bytes": 14537,
+       "ms": 3,
+       "status": 200
+      },
+      {
+       "path": "registry/package-registry.json",
+       "bytes": 7247,
+       "ms": 3,
+       "status": 200
+      }
+     ],
+     "interaction": {},
+     "samples": 1
+    }
+   }
+  ],
+  "after": [
+   {
+    "home/mobile": {
+     "fcp": 1532,
+     "lcp": 2568,
+     "cls": 0,
+     "tbt": 246,
+     "longTasks": 5,
+     "tti": 7080,
+     "settledMs": 10286,
+     "requests": 52,
+     "transferBytes": 288137,
+     "jsHeapMB": 29.7,
+     "byKind": {
+      "other": {
+       "requests": 4,
+       "bytes": 5683,
+       "failed": 0,
+       "slowestMs": 898
+      },
+      "assets": {
+       "requests": 40,
+       "bytes": 196801,
+       "failed": 0,
+       "slowestMs": 1823
+      },
+      "applicationData": {
+       "requests": 7,
+       "bytes": 81743,
+       "failed": 0,
+       "slowestMs": 1412
+      },
+      "releaseData": {
+       "requests": 1,
+       "bytes": 3910,
+       "failed": 0,
+       "slowestMs": 187
+      }
+     },
+     "applicationData": [
+      {
+       "path": "pages-preview.json",
+       "bytes": 2347,
+       "ms": 834,
+       "status": 200
+      },
+      {
+       "path": "period-map-metadata.json",
+       "bytes": 1507,
+       "ms": 912,
+       "status": 200
+      },
+      {
+       "path": "events~timeline.json",
+       "bytes": 14537,
+       "ms": 1182,
+       "status": 200
+      },
+      {
+       "path": "manifest-summary.json",
+       "bytes": 2563,
+       "ms": 973,
+       "status": 200
+      },
+      {
+       "path": "navigation/atlas-ontology.json",
+       "bytes": 44819,
+       "ms": 1412,
+       "status": 200
+      },
+      {
+       "path": "registry/package-registry.json",
+       "bytes": 7247,
+       "ms": 1130,
+       "status": 200
+      },
+      {
+       "path": "registry/taxon-profiles~names.json",
+       "bytes": 8723,
+       "ms": 1176,
+       "status": 200
+      }
+     ],
+     "interaction": {},
+     "samples": 1
+    },
+    "home/desktop": {
+     "fcp": 156,
+     "lcp": 508,
+     "cls": 0,
+     "tbt": 0,
+     "longTasks": 0,
+     "tti": 156,
+     "settledMs": 2746,
+     "requests": 60,
+     "transferBytes": 293209,
+     "jsHeapMB": 31.1,
+     "byKind": {
+      "other": {
+       "requests": 4,
+       "bytes": 5683,
+       "failed": 0,
+       "slowestMs": 6
+      },
+      "assets": {
+       "requests": 40,
+       "bytes": 196801,
+       "failed": 0,
+       "slowestMs": 22
+      },
+      "applicationData": {
+       "requests": 7,
+       "bytes": 81743,
+       "failed": 0,
+       "slowestMs": 16
+      },
+      "releaseData": {
+       "requests": 1,
+       "bytes": 3910,
+       "failed": 0,
+       "slowestMs": 16
+      }
+     },
+     "applicationData": [
+      {
+       "path": "pages-preview.json",
+       "bytes": 2347,
+       "ms": 10,
+       "status": 200
+      },
+      {
+       "path": "period-map-metadata.json",
+       "bytes": 1507,
+       "ms": 10,
+       "status": 200
+      },
+      {
+       "path": "events~timeline.json",
+       "bytes": 14537,
+       "ms": 10,
+       "status": 200
+      },
+      {
+       "path": "manifest-summary.json",
+       "bytes": 2563,
+       "ms": 10,
+       "status": 200
+      },
+      {
+       "path": "navigation/atlas-ontology.json",
+       "bytes": 44819,
+       "ms": 16,
+       "status": 200
+      },
+      {
+       "path": "registry/package-registry.json",
+       "bytes": 7247,
+       "ms": 14,
+       "status": 200
+      },
+      {
+       "path": "registry/taxon-profiles~names.json",
+       "bytes": 8723,
+       "ms": 15,
+       "status": 200
+      }
+     ],
+     "interaction": {
+      "timelineDrag": {
+       "frames": 37,
+       "p50": 16.7,
+       "p95": 16.9,
+       "p99": 17
+      },
+      "timelineZoom": {
+       "frames": 46,
+       "p50": 16.7,
+       "p95": 16.9,
+       "p99": 17.7
+      },
+      "mapDrag": {
+       "frames": 41,
+       "p50": 16.7,
+       "p95": 16.8,
+       "p99": 16.9
+      },
+      "mapZoom": {
+       "frames": 45,
+       "p50": 16.7,
+       "p95": 16.9,
+       "p99": 17.9
+      }
+     },
+     "samples": 1
+    },
+    "extinctions/mobile": {
+     "fcp": 1480,
+     "lcp": 2448,
+     "cls": 0,
+     "tbt": 143,
+     "longTasks": 5,
+     "tti": 8009,
+     "settledMs": 11248,
+     "requests": 56,
+     "transferBytes": 339932,
+     "jsHeapMB": 20.7,
+     "byKind": {
+      "other": {
+       "requests": 3,
+       "bytes": 5049,
+       "failed": 0,
+       "slowestMs": 193
+      },
+      "assets": {
+       "requests": 45,
+       "bytes": 249230,
+       "failed": 0,
+       "slowestMs": 802
+      },
+      "applicationData": {
+       "requests": 7,
+       "bytes": 81743,
+       "failed": 0,
+       "slowestMs": 845
+      },
+      "releaseData": {
+       "requests": 1,
+       "bytes": 3910,
+       "failed": 0,
+       "slowestMs": 204
+      }
+     },
+     "applicationData": [
+      {
+       "path": "pages-preview.json",
+       "bytes": 2347,
+       "ms": 784,
+       "status": 200
+      },
+      {
+       "path": "period-map-metadata.json",
+       "bytes": 1507,
+       "ms": 845,
+       "status": 200
+      },
+      {
+       "path": "manifest-summary.json",
+       "bytes": 2563,
+       "ms": 239,
+       "status": 200
+      },
+      {
+       "path": "registry/taxon-profiles~names.json",
+       "bytes": 8723,
+       "ms": 352,
+       "status": 200
+      },
+      {
+       "path": "navigation/atlas-ontology.json",
+       "bytes": 44819,
+       "ms": 672,
+       "status": 200
+      },
+      {
+       "path": "events~timeline.json",
+       "bytes": 14537,
+       "ms": 466,
+       "status": 200
+      },
+      {
+       "path": "registry/package-registry.json",
+       "bytes": 7247,
+       "ms": 337,
+       "status": 200
+      }
+     ],
+     "interaction": {},
+     "samples": 1
+    },
+    "extinctions/desktop": {
+     "fcp": 108,
+     "lcp": 440,
+     "cls": 0,
+     "tbt": 0,
+     "longTasks": 0,
+     "tti": 108,
+     "settledMs": 3122,
+     "requests": 56,
+     "transferBytes": 339932,
+     "jsHeapMB": 22.3,
+     "byKind": {
+      "other": {
+       "requests": 3,
+       "bytes": 5049,
+       "failed": 0,
+       "slowestMs": 3
+      },
+      "assets": {
+       "requests": 45,
+       "bytes": 249230,
+       "failed": 0,
+       "slowestMs": 12
+      },
+      "applicationData": {
+       "requests": 7,
+       "bytes": 81743,
+       "failed": 0,
+       "slowestMs": 8
+      },
+      "releaseData": {
+       "requests": 1,
+       "bytes": 3910,
+       "failed": 0,
+       "slowestMs": 74
+      }
+     },
+     "applicationData": [
+      {
+       "path": "pages-preview.json",
+       "bytes": 2347,
+       "ms": 8,
+       "status": 200
+      },
+      {
+       "path": "period-map-metadata.json",
+       "bytes": 1507,
+       "ms": 8,
+       "status": 200
+      },
+      {
+       "path": "manifest-summary.json",
+       "bytes": 2563,
+       "ms": 2,
+       "status": 200
+      },
+      {
+       "path": "registry/taxon-profiles~names.json",
+       "bytes": 8723,
+       "ms": 5,
+       "status": 200
+      },
+      {
+       "path": "navigation/atlas-ontology.json",
+       "bytes": 44819,
+       "ms": 6,
+       "status": 200
+      },
+      {
+       "path": "events~timeline.json",
+       "bytes": 14537,
+       "ms": 5,
+       "status": 200
+      },
+      {
+       "path": "registry/package-registry.json",
+       "bytes": 7247,
+       "ms": 5,
+       "status": 200
+      }
+     ],
+     "interaction": {},
+     "samples": 1
+    }
+   },
+   {
+    "home/mobile": {
+     "fcp": 1540,
+     "lcp": 2592,
+     "cls": 0,
+     "tbt": 276,
+     "longTasks": 6,
+     "tti": 7231,
+     "settledMs": 10451,
+     "requests": 52,
+     "transferBytes": 288137,
+     "jsHeapMB": 29.7,
+     "byKind": {
+      "other": {
+       "requests": 4,
+       "bytes": 5683,
+       "failed": 0,
+       "slowestMs": 879
+      },
+      "assets": {
+       "requests": 40,
+       "bytes": 196801,
+       "failed": 0,
+       "slowestMs": 1770
+      },
+      "applicationData": {
+       "requests": 7,
+       "bytes": 81743,
+       "failed": 0,
+       "slowestMs": 1409
+      },
+      "releaseData": {
+       "requests": 1,
+       "bytes": 3910,
+       "failed": 0,
+       "slowestMs": 182
+      }
+     },
+     "applicationData": [
+      {
+       "path": "pages-preview.json",
+       "bytes": 2347,
+       "ms": 835,
+       "status": 200
+      },
+      {
+       "path": "period-map-metadata.json",
+       "bytes": 1507,
+       "ms": 926,
+       "status": 200
+      },
+      {
+       "path": "events~timeline.json",
+       "bytes": 14537,
+       "ms": 1191,
+       "status": 200
+      },
+      {
+       "path": "manifest-summary.json",
+       "bytes": 2563,
+       "ms": 956,
+       "status": 200
+      },
+      {
+       "path": "navigation/atlas-ontology.json",
+       "bytes": 44819,
+       "ms": 1409,
+       "status": 200
+      },
+      {
+       "path": "registry/package-registry.json",
+       "bytes": 7247,
+       "ms": 1088,
+       "status": 200
+      },
+      {
+       "path": "registry/taxon-profiles~names.json",
+       "bytes": 8723,
+       "ms": 1159,
+       "status": 200
+      }
+     ],
+     "interaction": {},
+     "samples": 1
+    },
+    "home/desktop": {
+     "fcp": 156,
+     "lcp": 520,
+     "cls": 0,
+     "tbt": 0,
+     "longTasks": 0,
+     "tti": 156,
+     "settledMs": 2540,
+     "requests": 60,
+     "transferBytes": 293209,
+     "jsHeapMB": 30,
+     "byKind": {
+      "other": {
+       "requests": 4,
+       "bytes": 5683,
+       "failed": 0,
+       "slowestMs": 2
+      },
+      "assets": {
+       "requests": 40,
+       "bytes": 196801,
+       "failed": 0,
+       "slowestMs": 32
+      },
+      "applicationData": {
+       "requests": 7,
+       "bytes": 81743,
+       "failed": 0,
+       "slowestMs": 19
+      },
+      "releaseData": {
+       "requests": 1,
+       "bytes": 3910,
+       "failed": 0,
+       "slowestMs": 26
+      }
+     },
+     "applicationData": [
+      {
+       "path": "pages-preview.json",
+       "bytes": 2347,
+       "ms": 15,
+       "status": 200
+      },
+      {
+       "path": "period-map-metadata.json",
+       "bytes": 1507,
+       "ms": 16,
+       "status": 200
+      },
+      {
+       "path": "events~timeline.json",
+       "bytes": 14537,
+       "ms": 17,
+       "status": 200
+      },
+      {
+       "path": "manifest-summary.json",
+       "bytes": 2563,
+       "ms": 16,
+       "status": 200
+      },
+      {
+       "path": "navigation/atlas-ontology.json",
+       "bytes": 44819,
+       "ms": 19,
+       "status": 200
+      },
+      {
+       "path": "registry/package-registry.json",
+       "bytes": 7247,
+       "ms": 17,
+       "status": 200
+      },
+      {
+       "path": "registry/taxon-profiles~names.json",
+       "bytes": 8723,
+       "ms": 18,
+       "status": 200
+      }
+     ],
+     "interaction": {
+      "timelineDrag": {
+       "frames": 38,
+       "p50": 16.7,
+       "p95": 16.9,
+       "p99": 33.3
+      },
+      "timelineZoom": {
+       "frames": 43,
+       "p50": 16.7,
+       "p95": 16.8,
+       "p99": 16.9
+      },
+      "mapDrag": {
+       "frames": 41,
+       "p50": 16.7,
+       "p95": 16.8,
+       "p99": 16.8
+      },
+      "mapZoom": {
+       "frames": 47,
+       "p50": 16.7,
+       "p95": 16.8,
+       "p99": 17
+      }
+     },
+     "samples": 1
+    },
+    "extinctions/mobile": {
+     "fcp": 1468,
+     "lcp": 2536,
+     "cls": 0,
+     "tbt": 187,
+     "longTasks": 6,
+     "tti": 8161,
+     "settledMs": 11428,
+     "requests": 56,
+     "transferBytes": 339932,
+     "jsHeapMB": 20.4,
+     "byKind": {
+      "other": {
+       "requests": 3,
+       "bytes": 5049,
+       "failed": 0,
+       "slowestMs": 183
+      },
+      "assets": {
+       "requests": 45,
+       "bytes": 249230,
+       "failed": 0,
+       "slowestMs": 793
+      },
+      "applicationData": {
+       "requests": 7,
+       "bytes": 81743,
+       "failed": 0,
+       "slowestMs": 843
+      },
+      "releaseData": {
+       "requests": 1,
+       "bytes": 3910,
+       "failed": 0,
+       "slowestMs": 209
+      }
+     },
+     "applicationData": [
+      {
+       "path": "pages-preview.json",
+       "bytes": 2347,
+       "ms": 784,
+       "status": 200
+      },
+      {
+       "path": "period-map-metadata.json",
+       "bytes": 1507,
+       "ms": 843,
+       "status": 200
+      },
+      {
+       "path": "manifest-summary.json",
+       "bytes": 2563,
+       "ms": 252,
+       "status": 200
+      },
+      {
+       "path": "registry/taxon-profiles~names.json",
+       "bytes": 8723,
+       "ms": 348,
+       "status": 200
+      },
+      {
+       "path": "navigation/atlas-ontology.json",
+       "bytes": 44819,
+       "ms": 676,
+       "status": 200
+      },
+      {
+       "path": "events~timeline.json",
+       "bytes": 14537,
+       "ms": 469,
+       "status": 200
+      },
+      {
+       "path": "registry/package-registry.json",
+       "bytes": 7247,
+       "ms": 341,
+       "status": 200
+      }
+     ],
+     "interaction": {},
+     "samples": 1
+    },
+    "extinctions/desktop": {
+     "fcp": 108,
+     "lcp": 444,
+     "cls": 0,
+     "tbt": 0,
+     "longTasks": 0,
+     "tti": 108,
+     "settledMs": 3314,
+     "requests": 56,
+     "transferBytes": 339932,
+     "jsHeapMB": 21.8,
+     "byKind": {
+      "other": {
+       "requests": 3,
+       "bytes": 5049,
+       "failed": 0,
+       "slowestMs": 3
+      },
+      "assets": {
+       "requests": 45,
+       "bytes": 249230,
+       "failed": 0,
+       "slowestMs": 14
+      },
+      "applicationData": {
+       "requests": 7,
+       "bytes": 81743,
+       "failed": 0,
+       "slowestMs": 11
+      },
+      "releaseData": {
+       "requests": 1,
+       "bytes": 3910,
+       "failed": 0,
+       "slowestMs": 86
+      }
+     },
+     "applicationData": [
+      {
+       "path": "pages-preview.json",
+       "bytes": 2347,
+       "ms": 10,
+       "status": 200
+      },
+      {
+       "path": "period-map-metadata.json",
+       "bytes": 1507,
+       "ms": 11,
+       "status": 200
+      },
+      {
+       "path": "manifest-summary.json",
+       "bytes": 2563,
+       "ms": 2,
+       "status": 200
+      },
+      {
+       "path": "registry/taxon-profiles~names.json",
+       "bytes": 8723,
+       "ms": 4,
+       "status": 200
+      },
+      {
+       "path": "navigation/atlas-ontology.json",
+       "bytes": 44819,
+       "ms": 5,
+       "status": 200
+      },
+      {
+       "path": "events~timeline.json",
+       "bytes": 14537,
+       "ms": 4,
+       "status": 200
+      },
+      {
+       "path": "registry/package-registry.json",
+       "bytes": 7247,
+       "ms": 4,
+       "status": 200
+      }
+     ],
+     "interaction": {},
+     "samples": 1
+    }
+   },
+   {
+    "home/mobile": {
+     "fcp": 1392,
+     "lcp": 2356,
+     "cls": 0,
+     "tbt": 264,
+     "longTasks": 4,
+     "tti": 6674,
+     "settledMs": 9810,
+     "requests": 52,
+     "transferBytes": 288137,
+     "jsHeapMB": 29.7,
+     "byKind": {
+      "other": {
+       "requests": 4,
+       "bytes": 5683,
+       "failed": 0,
+       "slowestMs": 895
+      },
+      "assets": {
+       "requests": 40,
+       "bytes": 196801,
+       "failed": 0,
+       "slowestMs": 1826
+      },
+      "applicationData": {
+       "requests": 7,
+       "bytes": 81743,
+       "failed": 0,
+       "slowestMs": 1442
+      },
+      "releaseData": {
+       "requests": 1,
+       "bytes": 3910,
+       "failed": 0,
+       "slowestMs": 179
+      }
+     },
+     "applicationData": [
+      {
+       "path": "pages-preview.json",
+       "bytes": 2347,
+       "ms": 848,
+       "status": 200
+      },
+      {
+       "path": "period-map-metadata.json",
+       "bytes": 1507,
+       "ms": 988,
+       "status": 200
+      },
+      {
+       "path": "events~timeline.json",
+       "bytes": 14537,
+       "ms": 1207,
+       "status": 200
+      },
+      {
+       "path": "manifest-summary.json",
+       "bytes": 2563,
+       "ms": 988,
+       "status": 200
+      },
+      {
+       "path": "navigation/atlas-ontology.json",
+       "bytes": 44819,
+       "ms": 1442,
+       "status": 200
+      },
+      {
+       "path": "registry/package-registry.json",
+       "bytes": 7247,
+       "ms": 1129,
+       "status": 200
+      },
+      {
+       "path": "registry/taxon-profiles~names.json",
+       "bytes": 8723,
+       "ms": 1175,
+       "status": 200
+      }
+     ],
+     "interaction": {},
+     "samples": 1
+    },
+    "home/desktop": {
+     "fcp": 112,
+     "lcp": 464,
+     "cls": 0,
+     "tbt": 0,
+     "longTasks": 0,
+     "tti": 112,
+     "settledMs": 2912,
+     "requests": 60,
+     "transferBytes": 293209,
+     "jsHeapMB": 14.2,
+     "byKind": {
+      "other": {
+       "requests": 4,
+       "bytes": 5683,
+       "failed": 0,
+       "slowestMs": 2
+      },
+      "assets": {
+       "requests": 40,
+       "bytes": 196801,
+       "failed": 0,
+       "slowestMs": 15
+      },
+      "applicationData": {
+       "requests": 7,
+       "bytes": 81743,
+       "failed": 0,
+       "slowestMs": 10
+      },
+      "releaseData": {
+       "requests": 1,
+       "bytes": 3910,
+       "failed": 0,
+       "slowestMs": 17
+      }
+     },
+     "applicationData": [
+      {
+       "path": "pages-preview.json",
+       "bytes": 2347,
+       "ms": 8,
+       "status": 200
+      },
+      {
+       "path": "period-map-metadata.json",
+       "bytes": 1507,
+       "ms": 8,
+       "status": 200
+      },
+      {
+       "path": "events~timeline.json",
+       "bytes": 14537,
+       "ms": 8,
+       "status": 200
+      },
+      {
+       "path": "manifest-summary.json",
+       "bytes": 2563,
+       "ms": 8,
+       "status": 200
+      },
+      {
+       "path": "navigation/atlas-ontology.json",
+       "bytes": 44819,
+       "ms": 10,
+       "status": 200
+      },
+      {
+       "path": "registry/package-registry.json",
+       "bytes": 7247,
+       "ms": 9,
+       "status": 200
+      },
+      {
+       "path": "registry/taxon-profiles~names.json",
+       "bytes": 8723,
+       "ms": 9,
+       "status": 200
+      }
+     ],
+     "interaction": {
+      "timelineDrag": {
+       "frames": 36,
+       "p50": 16.7,
+       "p95": 16.8,
+       "p99": 16.8
+      },
+      "timelineZoom": {
+       "frames": 43,
+       "p50": 16.7,
+       "p95": 16.8,
+       "p99": 16.8
+      },
+      "mapDrag": {
+       "frames": 40,
+       "p50": 16.7,
+       "p95": 16.8,
+       "p99": 16.8
+      },
+      "mapZoom": {
+       "frames": 46,
+       "p50": 16.7,
+       "p95": 16.8,
+       "p99": 16.8
+      }
+     },
+     "samples": 1
+    },
+    "extinctions/mobile": {
+     "fcp": 1388,
+     "lcp": 2368,
+     "cls": 0,
+     "tbt": 98,
+     "longTasks": 4,
+     "tti": 7746,
+     "settledMs": 10812,
+     "requests": 56,
+     "transferBytes": 339932,
+     "jsHeapMB": 20.6,
+     "byKind": {
+      "other": {
+       "requests": 3,
+       "bytes": 5049,
+       "failed": 0,
+       "slowestMs": 190
+      },
+      "assets": {
+       "requests": 45,
+       "bytes": 249230,
+       "failed": 0,
+       "slowestMs": 811
+      },
+      "applicationData": {
+       "requests": 7,
+       "bytes": 81743,
+       "failed": 0,
+       "slowestMs": 861
+      },
+      "releaseData": {
+       "requests": 1,
+       "bytes": 3910,
+       "failed": 0,
+       "slowestMs": 221
+      }
+     },
+     "applicationData": [
+      {
+       "path": "pages-preview.json",
+       "bytes": 2347,
+       "ms": 800,
+       "status": 200
+      },
+      {
+       "path": "period-map-metadata.json",
+       "bytes": 1507,
+       "ms": 861,
+       "status": 200
+      },
+      {
+       "path": "manifest-summary.json",
+       "bytes": 2563,
+       "ms": 229,
+       "status": 200
+      },
+      {
+       "path": "registry/taxon-profiles~names.json",
+       "bytes": 8723,
+       "ms": 367,
+       "status": 200
+      },
+      {
+       "path": "navigation/atlas-ontology.json",
+       "bytes": 44819,
+       "ms": 682,
+       "status": 200
+      },
+      {
+       "path": "events~timeline.json",
+       "bytes": 14537,
+       "ms": 476,
+       "status": 200
+      },
+      {
+       "path": "registry/package-registry.json",
+       "bytes": 7247,
+       "ms": 348,
+       "status": 200
+      }
+     ],
+     "interaction": {},
+     "samples": 1
+    },
+    "extinctions/desktop": {
+     "fcp": 96,
+     "lcp": 412,
+     "cls": 0,
+     "tbt": 0,
+     "longTasks": 0,
+     "tti": 96,
+     "settledMs": 3293,
+     "requests": 56,
+     "transferBytes": 339932,
+     "jsHeapMB": 22.7,
+     "byKind": {
+      "other": {
+       "requests": 3,
+       "bytes": 5049,
+       "failed": 0,
+       "slowestMs": 4
+      },
+      "assets": {
+       "requests": 45,
+       "bytes": 249230,
+       "failed": 0,
+       "slowestMs": 11
+      },
+      "applicationData": {
+       "requests": 7,
+       "bytes": 81743,
+       "failed": 0,
+       "slowestMs": 7
+      },
+      "releaseData": {
+       "requests": 1,
+       "bytes": 3910,
+       "failed": 0,
+       "slowestMs": 18
+      }
+     },
+     "applicationData": [
+      {
+       "path": "pages-preview.json",
+       "bytes": 2347,
+       "ms": 7,
+       "status": 200
+      },
+      {
+       "path": "period-map-metadata.json",
+       "bytes": 1507,
+       "ms": 7,
+       "status": 200
+      },
+      {
+       "path": "manifest-summary.json",
+       "bytes": 2563,
+       "ms": 1,
+       "status": 200
+      },
+      {
+       "path": "registry/taxon-profiles~names.json",
+       "bytes": 8723,
+       "ms": 2,
+       "status": 200
+      },
+      {
+       "path": "navigation/atlas-ontology.json",
+       "bytes": 44819,
+       "ms": 4,
+       "status": 200
+      },
+      {
+       "path": "events~timeline.json",
+       "bytes": 14537,
+       "ms": 3,
+       "status": 200
+      },
+      {
+       "path": "registry/package-registry.json",
+       "bytes": 7247,
+       "ms": 6,
+       "status": 200
+      }
+     ],
+     "interaction": {},
+     "samples": 1
+    }
+   }
+  ]
+ },
+ "stillFrames": {
+  "desktop": {
+   "pairs": {
+    "rest:b1_a1": {
+     "pixels": 57,
+     "max": 11,
+     "box": [
+      256,
+      204,
+      1151,
+      691
+     ]
+    },
+    "rest:b2_a2": {
+     "pixels": 26,
+     "max": 11,
+     "box": [
+      256,
+      204,
+      1159,
+      669
+     ]
+    },
+    "rest:b1_b2": {
+     "pixels": 61,
+     "max": 11,
+     "box": [
+      256,
+      204,
+      1127,
+      691
+     ]
+    },
+    "rest:a1_a2": {
+     "pixels": 30,
+     "max": 11,
+     "box": [
+      256,
+      204,
+      1159,
+      669
+     ]
+    },
+    "dragged:b1_a1": {
+     "pixels": 17,
+     "max": 6,
+     "box": [
+      360,
+      284,
+      1095,
+      627
+     ]
+    },
+    "dragged:b2_a2": {
+     "pixels": 41,
+     "max": 10,
+     "box": [
+      436,
+      284,
+      1098,
+      627
+     ]
+    },
+    "dragged:b1_b2": {
+     "pixels": 11,
+     "max": 10,
+     "box": [
+      436,
+      323,
+      1043,
+      624
+     ]
+    },
+    "dragged:a1_a2": {
+     "pixels": 31,
+     "max": 8,
+     "box": [
+      360,
+      395,
+      1098,
+      627
+     ]
+    }
+   },
+   "state": {
+    "b1": {
+     "ledger": "Requested age66 Macoastlines65 Ma · Δ 1 MyrplatePolygons66 Ma · Δ 0 MyrplateBoundaries66 Ma · Δ 0 MyrPaleo pointsPBDB bundled fieldRuntimeLive view projection; no live tectonic reconstructionSourceCao et al. 2024 · CC-BY-4.0Terrain sourceScotese & Wright 2018 · CC-BY-4.0",
+     "dragged": "Requested age351.145 Macoastlines350 Ma · Δ 1.145 MyrplatePolygons351.55 Ma · Δ 0.405 MyrplateBoundaries351.55 Ma · Δ 0.405 MyrPaleo pointsPBDB bundled fieldRuntimeLive view projection; no live tectonic reconstructionSourceCao et al. 2024 · CC-BY-4.0Terrain sourceScotese & Wright 2018 · CC-BY-4.0",
+     "controls": [
+      "nearest coastline frame:on:enabled",
+      "tectonic plate polygons:on:enabled",
+      "typed plate boundaries:on:enabled",
+      "continental-crust extent:off:enabled",
+      "continent–ocean boundaries:off:enabled",
+      "static reconstruction partitions:off:enabled",
+      "PALEOMAP elevation and bathymetry:off:enabled",
+      "Palaeomagnetic poles and sample sites:off:enabled",
+      "Global geochemistry observations:off:enabled",
+      "Orogenic metamorphic-gradient constraints:off:enabled",
+      "Rift metamorphic-gradient constraints:off:enabled",
+      "Subduction-zone metamorphic-gradient constraints:off:enabled",
+      "sample centroid trajectory:off:disabled"
+     ],
+     "mapRequests": [
+      "maps/manifest.json",
+      "maps/coastlines/ma-0065.000.json.gz",
+      "maps/plateBoundaries/ma-0066.000.json.gz",
+      "maps/platePolygons/ma-0066.000.json.gz",
+      "maps/coastlines/ma-0430.000.json.gz",
+      "maps/plateBoundaries/ma-0430.000.json.gz",
+      "maps/platePolygons/ma-0430.000.json.gz",
+      "maps/coastlines/ma-0365.000.json.gz",
+      "maps/plateBoundaries/ma-0367.050.json.gz",
+      "maps/platePolygons/ma-0367.050.json.gz",
+      "maps/coastlines/ma-0350.000.json.gz",
+      "maps/plateBoundaries/ma-0351.550.json.gz",
+      "maps/platePolygons/ma-0351.550.json.gz"
+     ]
+    },
+    "a1": {
+     "ledger": "Requested age66 Macoastlines65 Ma · Δ 1 MyrplatePolygons66 Ma · Δ 0 MyrplateBoundaries66 Ma · Δ 0 MyrPaleo pointsPBDB bundled fieldRuntimeLive view projection; no live tectonic reconstructionSourceCao et al. 2024 · CC-BY-4.0Terrain sourceScotese & Wright 2018 · CC-BY-4.0",
+     "dragged": "Requested age351.145 Macoastlines350 Ma · Δ 1.145 MyrplatePolygons351.55 Ma · Δ 0.405 MyrplateBoundaries351.55 Ma · Δ 0.405 MyrPaleo pointsPBDB bundled fieldRuntimeLive view projection; no live tectonic reconstructionSourceCao et al. 2024 · CC-BY-4.0Terrain sourceScotese & Wright 2018 · CC-BY-4.0",
+     "controls": [
+      "nearest coastline frame:on:enabled",
+      "tectonic plate polygons:on:enabled",
+      "typed plate boundaries:on:enabled",
+      "continental-crust extent:off:enabled",
+      "continent–ocean boundaries:off:enabled",
+      "static reconstruction partitions:off:enabled",
+      "PALEOMAP elevation and bathymetry:off:enabled",
+      "Palaeomagnetic poles and sample sites:off:enabled",
+      "Global geochemistry observations:off:enabled",
+      "Orogenic metamorphic-gradient constraints:off:enabled",
+      "Rift metamorphic-gradient constraints:off:enabled",
+      "Subduction-zone metamorphic-gradient constraints:off:enabled",
+      "sample centroid trajectory:off:disabled"
+     ],
+     "mapRequests": [
+      "/evo/map-start.json",
+      "maps/coastlines/ma-0065.000.json.gz",
+      "maps/plateBoundaries/ma-0066.000.json.gz",
+      "maps/platePolygons/ma-0066.000.json.gz",
+      "maps/manifest.json",
+      "maps/coastlines/ma-0430.000.json.gz",
+      "maps/plateBoundaries/ma-0430.000.json.gz",
+      "maps/platePolygons/ma-0430.000.json.gz",
+      "maps/coastlines/ma-0380.000.json.gz",
+      "maps/plateBoundaries/ma-0380.000.json.gz",
+      "maps/platePolygons/ma-0380.000.json.gz",
+      "maps/coastlines/ma-0350.000.json.gz",
+      "maps/plateBoundaries/ma-0351.550.json.gz",
+      "maps/platePolygons/ma-0351.550.json.gz"
+     ]
+    },
+    "b2": {
+     "ledger": "Requested age66 Macoastlines65 Ma · Δ 1 MyrplatePolygons66 Ma · Δ 0 MyrplateBoundaries66 Ma · Δ 0 MyrPaleo pointsPBDB bundled fieldRuntimeLive view projection; no live tectonic reconstructionSourceCao et al. 2024 · CC-BY-4.0Terrain sourceScotese & Wright 2018 · CC-BY-4.0",
+     "dragged": "Requested age351.145 Macoastlines350 Ma · Δ 1.145 MyrplatePolygons351.55 Ma · Δ 0.405 MyrplateBoundaries351.55 Ma · Δ 0.405 MyrPaleo pointsPBDB bundled fieldRuntimeLive view projection; no live tectonic reconstructionSourceCao et al. 2024 · CC-BY-4.0Terrain sourceScotese & Wright 2018 · CC-BY-4.0",
+     "controls": [
+      "nearest coastline frame:on:enabled",
+      "tectonic plate polygons:on:enabled",
+      "typed plate boundaries:on:enabled",
+      "continental-crust extent:off:enabled",
+      "continent–ocean boundaries:off:enabled",
+      "static reconstruction partitions:off:enabled",
+      "PALEOMAP elevation and bathymetry:off:enabled",
+      "Palaeomagnetic poles and sample sites:off:enabled",
+      "Global geochemistry observations:off:enabled",
+      "Orogenic metamorphic-gradient constraints:off:enabled",
+      "Rift metamorphic-gradient constraints:off:enabled",
+      "Subduction-zone metamorphic-gradient constraints:off:enabled",
+      "sample centroid trajectory:off:disabled"
+     ],
+     "mapRequests": [
+      "maps/manifest.json",
+      "maps/coastlines/ma-0065.000.json.gz",
+      "maps/plateBoundaries/ma-0066.000.json.gz",
+      "maps/platePolygons/ma-0066.000.json.gz",
+      "maps/coastlines/ma-0430.000.json.gz",
+      "maps/plateBoundaries/ma-0430.000.json.gz",
+      "maps/platePolygons/ma-0430.000.json.gz",
+      "maps/coastlines/ma-0385.000.json.gz",
+      "maps/plateBoundaries/ma-0383.550.json.gz",
+      "maps/platePolygons/ma-0383.550.json.gz",
+      "maps/coastlines/ma-0350.000.json.gz",
+      "maps/plateBoundaries/ma-0351.550.json.gz",
+      "maps/platePolygons/ma-0351.550.json.gz"
+     ]
+    },
+    "a2": {
+     "ledger": "Requested age66 Macoastlines65 Ma · Δ 1 MyrplatePolygons66 Ma · Δ 0 MyrplateBoundaries66 Ma · Δ 0 MyrPaleo pointsPBDB bundled fieldRuntimeLive view projection; no live tectonic reconstructionSourceCao et al. 2024 · CC-BY-4.0Terrain sourceScotese & Wright 2018 · CC-BY-4.0",
+     "dragged": "Requested age351.145 Macoastlines350 Ma · Δ 1.145 MyrplatePolygons351.55 Ma · Δ 0.405 MyrplateBoundaries351.55 Ma · Δ 0.405 MyrPaleo pointsPBDB bundled fieldRuntimeLive view projection; no live tectonic reconstructionSourceCao et al. 2024 · CC-BY-4.0Terrain sourceScotese & Wright 2018 · CC-BY-4.0",
+     "controls": [
+      "nearest coastline frame:on:enabled",
+      "tectonic plate polygons:on:enabled",
+      "typed plate boundaries:on:enabled",
+      "continental-crust extent:off:enabled",
+      "continent–ocean boundaries:off:enabled",
+      "static reconstruction partitions:off:enabled",
+      "PALEOMAP elevation and bathymetry:off:enabled",
+      "Palaeomagnetic poles and sample sites:off:enabled",
+      "Global geochemistry observations:off:enabled",
+      "Orogenic metamorphic-gradient constraints:off:enabled",
+      "Rift metamorphic-gradient constraints:off:enabled",
+      "Subduction-zone metamorphic-gradient constraints:off:enabled",
+      "sample centroid trajectory:off:disabled"
+     ],
+     "mapRequests": [
+      "/evo/map-start.json",
+      "maps/coastlines/ma-0065.000.json.gz",
+      "maps/plateBoundaries/ma-0066.000.json.gz",
+      "maps/platePolygons/ma-0066.000.json.gz",
+      "maps/manifest.json",
+      "maps/coastlines/ma-0430.000.json.gz",
+      "maps/plateBoundaries/ma-0430.000.json.gz",
+      "maps/platePolygons/ma-0430.000.json.gz",
+      "maps/coastlines/ma-0380.000.json.gz",
+      "maps/plateBoundaries/ma-0380.000.json.gz",
+      "maps/platePolygons/ma-0380.000.json.gz",
+      "maps/coastlines/ma-0350.000.json.gz",
+      "maps/plateBoundaries/ma-0351.550.json.gz",
+      "maps/platePolygons/ma-0351.550.json.gz"
+     ]
+    }
+   }
+  },
+  "mobile": {
+   "pairs": {
+    "rest:b1_a1": {
+     "pixels": 14,
+     "max": 4,
+     "box": [
+      0,
+      1224,
+      782,
+      1298
+     ]
+    },
+    "rest:b2_a2": {
+     "pixels": 14578,
+     "max": 7,
+     "box": [
+      0,
+      26,
+      823,
+      1645
+     ]
+    },
+    "rest:b1_b2": {
+     "pixels": 5,
+     "max": 1,
+     "box": [
+      0,
+      1220,
+      774,
+      1279
+     ]
+    },
+    "rest:a1_a2": {
+     "pixels": 14576,
+     "max": 7,
+     "box": [
+      0,
+      26,
+      823,
+      1645
+     ]
+    },
+    "dragged:b1_a1": {
+     "pixels": 4,
+     "max": 1,
+     "box": [
+      535,
+      721,
+      603,
+      740
+     ]
+    },
+    "dragged:b2_a2": {
+     "pixels": 17897,
+     "max": 14,
+     "box": [
+      0,
+      26,
+      823,
+      1645
+     ]
+    },
+    "dragged:b1_b2": {
+     "pixels": 17894,
+     "max": 14,
+     "box": [
+      0,
+      26,
+      823,
+      1645
+     ]
+    },
+    "dragged:a1_a2": {
+     "pixels": 11,
+     "max": 1,
+     "box": [
+      535,
+      721,
+      719,
+      1319
+     ]
+    }
+   },
+   "state": {
+    "b1": {
+     "ledger": "Requested age66 Macoastlines65 Ma · Δ 1 MyrplatePolygons66 Ma · Δ 0 MyrplateBoundaries66 Ma · Δ 0 MyrPaleo pointsPBDB bundled fieldRuntimeLive view projection; no live tectonic reconstructionSourceCao et al. 2024 · CC-BY-4.0Terrain sourceScotese & Wright 2018 · CC-BY-4.0",
+     "dragged": "Requested age353.715 Macoastlines355 Ma · Δ 1.285 MyrplatePolygons355 Ma · Δ 1.285 MyrplateBoundaries355 Ma · Δ 1.285 MyrPaleo pointsPBDB bundled fieldRuntimeLive view projection; no live tectonic reconstructionSourceCao et al. 2024 · CC-BY-4.0Terrain sourceScotese & Wright 2018 · CC-BY-4.0",
+     "controls": [
+      "nearest coastline frame:on:enabled",
+      "tectonic plate polygons:on:enabled",
+      "typed plate boundaries:on:enabled",
+      "continental-crust extent:off:enabled",
+      "continent–ocean boundaries:off:enabled",
+      "static reconstruction partitions:off:enabled",
+      "PALEOMAP elevation and bathymetry:off:enabled",
+      "Palaeomagnetic poles and sample sites:off:enabled",
+      "Global geochemistry observations:off:enabled",
+      "Orogenic metamorphic-gradient constraints:off:enabled",
+      "Rift metamorphic-gradient constraints:off:enabled",
+      "Subduction-zone metamorphic-gradient constraints:off:enabled",
+      "sample centroid trajectory:off:disabled"
+     ],
+     "mapRequests": [
+      "maps/manifest.json",
+      "maps/coastlines/ma-0065.000.json.gz",
+      "maps/plateBoundaries/ma-0066.000.json.gz",
+      "maps/platePolygons/ma-0066.000.json.gz",
+      "maps/coastlines/ma-0435.000.json.gz",
+      "maps/plateBoundaries/ma-0433.550.json.gz",
+      "maps/platePolygons/ma-0433.550.json.gz",
+      "maps/coastlines/ma-0375.000.json.gz",
+      "maps/plateBoundaries/ma-0375.000.json.gz",
+      "maps/platePolygons/ma-0375.000.json.gz",
+      "maps/coastlines/ma-0355.000.json.gz",
+      "maps/plateBoundaries/ma-0355.000.json.gz",
+      "maps/platePolygons/ma-0355.000.json.gz"
+     ]
+    },
+    "a1": {
+     "ledger": "Requested age66 Macoastlines65 Ma · Δ 1 MyrplatePolygons66 Ma · Δ 0 MyrplateBoundaries66 Ma · Δ 0 MyrPaleo pointsPBDB bundled fieldRuntimeLive view projection; no live tectonic reconstructionSourceCao et al. 2024 · CC-BY-4.0Terrain sourceScotese & Wright 2018 · CC-BY-4.0",
+     "dragged": "Requested age353.715 Macoastlines355 Ma · Δ 1.285 MyrplatePolygons355 Ma · Δ 1.285 MyrplateBoundaries355 Ma · Δ 1.285 MyrPaleo pointsPBDB bundled fieldRuntimeLive view projection; no live tectonic reconstructionSourceCao et al. 2024 · CC-BY-4.0Terrain sourceScotese & Wright 2018 · CC-BY-4.0",
+     "controls": [
+      "nearest coastline frame:on:enabled",
+      "tectonic plate polygons:on:enabled",
+      "typed plate boundaries:on:enabled",
+      "continental-crust extent:off:enabled",
+      "continent–ocean boundaries:off:enabled",
+      "static reconstruction partitions:off:enabled",
+      "PALEOMAP elevation and bathymetry:off:enabled",
+      "Palaeomagnetic poles and sample sites:off:enabled",
+      "Global geochemistry observations:off:enabled",
+      "Orogenic metamorphic-gradient constraints:off:enabled",
+      "Rift metamorphic-gradient constraints:off:enabled",
+      "Subduction-zone metamorphic-gradient constraints:off:enabled",
+      "sample centroid trajectory:off:disabled"
+     ],
+     "mapRequests": [
+      "/evo/map-start.json",
+      "maps/coastlines/ma-0065.000.json.gz",
+      "maps/plateBoundaries/ma-0066.000.json.gz",
+      "maps/platePolygons/ma-0066.000.json.gz",
+      "maps/manifest.json",
+      "maps/coastlines/ma-0435.000.json.gz",
+      "maps/plateBoundaries/ma-0433.550.json.gz",
+      "maps/platePolygons/ma-0433.550.json.gz",
+      "maps/coastlines/ma-0380.000.json.gz",
+      "maps/plateBoundaries/ma-0378.550.json.gz",
+      "maps/platePolygons/ma-0378.550.json.gz",
+      "maps/coastlines/ma-0355.000.json.gz",
+      "maps/plateBoundaries/ma-0355.000.json.gz",
+      "maps/platePolygons/ma-0355.000.json.gz"
+     ]
+    },
+    "b2": {
+     "ledger": "Requested age66 Macoastlines65 Ma · Δ 1 MyrplatePolygons66 Ma · Δ 0 MyrplateBoundaries66 Ma · Δ 0 MyrPaleo pointsPBDB bundled fieldRuntimeLive view projection; no live tectonic reconstructionSourceCao et al. 2024 · CC-BY-4.0Terrain sourceScotese & Wright 2018 · CC-BY-4.0",
+     "dragged": "Requested age353.715 Macoastlines355 Ma · Δ 1.285 MyrplatePolygons355 Ma · Δ 1.285 MyrplateBoundaries355 Ma · Δ 1.285 MyrPaleo pointsPBDB bundled fieldRuntimeLive view projection; no live tectonic reconstructionSourceCao et al. 2024 · CC-BY-4.0Terrain sourceScotese & Wright 2018 · CC-BY-4.0",
+     "controls": [
+      "nearest coastline frame:on:enabled",
+      "tectonic plate polygons:on:enabled",
+      "typed plate boundaries:on:enabled",
+      "continental-crust extent:off:enabled",
+      "continent–ocean boundaries:off:enabled",
+      "static reconstruction partitions:off:enabled",
+      "PALEOMAP elevation and bathymetry:off:enabled",
+      "Palaeomagnetic poles and sample sites:off:enabled",
+      "Global geochemistry observations:off:enabled",
+      "Orogenic metamorphic-gradient constraints:off:enabled",
+      "Rift metamorphic-gradient constraints:off:enabled",
+      "Subduction-zone metamorphic-gradient constraints:off:enabled",
+      "sample centroid trajectory:off:disabled"
+     ],
+     "mapRequests": [
+      "maps/manifest.json",
+      "maps/coastlines/ma-0065.000.json.gz",
+      "maps/plateBoundaries/ma-0066.000.json.gz",
+      "maps/platePolygons/ma-0066.000.json.gz",
+      "maps/coastlines/ma-0435.000.json.gz",
+      "maps/plateBoundaries/ma-0433.550.json.gz",
+      "maps/platePolygons/ma-0433.550.json.gz",
+      "maps/coastlines/ma-0370.000.json.gz",
+      "maps/plateBoundaries/ma-0371.050.json.gz",
+      "maps/platePolygons/ma-0371.050.json.gz",
+      "maps/coastlines/ma-0355.000.json.gz",
+      "maps/plateBoundaries/ma-0355.000.json.gz",
+      "maps/platePolygons/ma-0355.000.json.gz"
+     ]
+    },
+    "a2": {
+     "ledger": "Requested age66 Macoastlines65 Ma · Δ 1 MyrplatePolygons66 Ma · Δ 0 MyrplateBoundaries66 Ma · Δ 0 MyrPaleo pointsPBDB bundled fieldRuntimeLive view projection; no live tectonic reconstructionSourceCao et al. 2024 · CC-BY-4.0Terrain sourceScotese & Wright 2018 · CC-BY-4.0",
+     "dragged": "Requested age353.715 Macoastlines355 Ma · Δ 1.285 MyrplatePolygons355 Ma · Δ 1.285 MyrplateBoundaries355 Ma · Δ 1.285 MyrPaleo pointsPBDB bundled fieldRuntimeLive view projection; no live tectonic reconstructionSourceCao et al. 2024 · CC-BY-4.0Terrain sourceScotese & Wright 2018 · CC-BY-4.0",
+     "controls": [
+      "nearest coastline frame:on:enabled",
+      "tectonic plate polygons:on:enabled",
+      "typed plate boundaries:on:enabled",
+      "continental-crust extent:off:enabled",
+      "continent–ocean boundaries:off:enabled",
+      "static reconstruction partitions:off:enabled",
+      "PALEOMAP elevation and bathymetry:off:enabled",
+      "Palaeomagnetic poles and sample sites:off:enabled",
+      "Global geochemistry observations:off:enabled",
+      "Orogenic metamorphic-gradient constraints:off:enabled",
+      "Rift metamorphic-gradient constraints:off:enabled",
+      "Subduction-zone metamorphic-gradient constraints:off:enabled",
+      "sample centroid trajectory:off:disabled"
+     ],
+     "mapRequests": [
+      "/evo/map-start.json",
+      "maps/coastlines/ma-0065.000.json.gz",
+      "maps/plateBoundaries/ma-0066.000.json.gz",
+      "maps/platePolygons/ma-0066.000.json.gz",
+      "maps/manifest.json",
+      "maps/coastlines/ma-0435.000.json.gz",
+      "maps/plateBoundaries/ma-0433.550.json.gz",
+      "maps/platePolygons/ma-0433.550.json.gz",
+      "maps/coastlines/ma-0385.000.json.gz",
+      "maps/plateBoundaries/ma-0383.550.json.gz",
+      "maps/platePolygons/ma-0383.550.json.gz",
+      "maps/coastlines/ma-0355.000.json.gz",
+      "maps/plateBoundaries/ma-0355.000.json.gz",
+      "maps/platePolygons/ma-0355.000.json.gz"
+     ]
+    }
+   }
+  }
+ },
+ "fold": {
+  "ledger": {
+   "name": "ledger q",
+   "documents": 60,
+   "queries": 10252,
+   "withHitsLower": 10230,
+   "withHitsDefault": 10242,
+   "differ": 18,
+   "defaultFindsMore": 18,
+   "defaultLoses": 0,
+   "onlyOrder": 0,
+   "examples": [
+    {
+     "q": "Qué",
+     "lower": [
+      "manicouagan-impact"
+     ],
+     "default": [
+      "manicouagan-impact",
+      "grande-coupure"
+     ],
+     "lost": [],
+     "gained": [
+      "grande-coupure"
+     ]
+    },
+    {
+     "q": "qué",
+     "lower": [
+      "manicouagan-impact"
+     ],
+     "default": [
+      "manicouagan-impact",
+      "grande-coupure"
+     ],
+     "lost": [],
+     "gained": [
+      "grande-coupure"
+     ]
+    },
+    {
+     "q": "QUÉ",
+     "lower": [
+      "manicouagan-impact"
+     ],
+     "default": [
+      "manicouagan-impact",
+      "grande-coupure"
+     ],
+     "lost": [],
+     "gained": [
+      "grande-coupure"
+     ]
+    },
+    {
+     "q": "Quebec",
+     "lower": [],
+     "default": [
+      "manicouagan-impact"
+     ],
+     "lost": [],
+     "gained": [
+      "manicouagan-impact"
+     ]
+    },
+    {
+     "q": "Que",
+     "lower": [
+      "grande-coupure"
+     ],
+     "default": [
+      "manicouagan-impact",
+      "grande-coupure"
+     ],
+     "lost": [],
+     "gained": [
+      "manicouagan-impact"
+     ]
+    },
+    {
+     "q": "Queb",
+     "lower": [],
+     "default": [
+      "manicouagan-impact"
+     ],
+     "lost": [],
+     "gained": [
+      "manicouagan-impact"
+     ]
+    },
+    {
+     "q": "Quebe",
+     "lower": [],
+     "default": [
+      "manicouagan-impact"
+     ],
+     "lost": [],
+     "gained": [
+      "manicouagan-impact"
+     ]
+    },
+    {
+     "q": "quebec",
+     "lower": [],
+     "default": [
+      "manicouagan-impact"
+     ],
+     "lost": [],
+     "gained": [
+      "manicouagan-impact"
+     ]
+    },
+    {
+     "q": "que",
+     "lower": [
+      "grande-coupure"
+     ],
+     "default": [
+      "manicouagan-impact",
+      "grande-coupure"
+     ],
+     "lost": [],
+     "gained": [
+      "manicouagan-impact"
+     ]
+    },
+    {
+     "q": "queb",
+     "lower": [],
+     "default": [
+      "manicouagan-impact"
+     ],
+     "lost": [],
+     "gained": [
+      "manicouagan-impact"
+     ]
+    },
+    {
+     "q": "quebe",
+     "lower": [],
+     "default": [
+      "manicouagan-impact"
+     ],
+     "lost": [],
+     "gained": [
+      "manicouagan-impact"
+     ]
+    },
+    {
+     "q": "Yucatan",
+     "lower": [],
+     "default": [
+      "chicxulub-impact"
+     ],
+     "lost": [],
+     "gained": [
+      "chicxulub-impact"
+     ]
+    },
+    {
+     "q": "Yucata",
+     "lower": [],
+     "default": [
+      "chicxulub-impact"
+     ],
+     "lost": [],
+     "gained": [
+      "chicxulub-impact"
+     ]
+    },
+    {
+     "q": "yucatan",
+     "lower": [],
+     "default": [
+      "chicxulub-impact"
+     ],
+     "lost": [],
+     "gained": [
+      "chicxulub-impact"
+     ]
+    },
+    {
+     "q": "yucata",
+     "lower": [],
+     "default": [
+      "chicxulub-impact"
+     ],
+     "lost": [],
+     "gained": [
+      "chicxulub-impact"
+     ]
+    },
+    {
+     "q": "QUE",
+     "lower": [
+      "grande-coupure"
+     ],
+     "default": [
+      "manicouagan-impact",
+      "grande-coupure"
+     ],
+     "lost": [],
+     "gained": [
+      "manicouagan-impact"
+     ]
+    },
+    {
+     "q": "ＰＥＴＭ",
+     "lower": [],
+     "default": [
+      "petm",
+      "petm-benthic-extinction"
+     ],
+     "lost": [],
+     "gained": [
+      "petm",
+      "petm-benthic-extinction"
+     ]
+    },
+    {
+     "q": "Ｋ－Ｐｇ",
+     "lower": [],
+     "default": [
+      "k-pg-extinction"
+     ],
+     "lost": [],
+     "gained": [
+      "k-pg-extinction"
+     ]
+    }
+   ]
+  },
+  "site": {
+   "name": "site search names",
+   "documents": 60,
+   "queries": 10252,
+   "withHitsLower": 3248,
+   "withHitsDefault": 3250,
+   "differ": 2,
+   "defaultFindsMore": 2,
+   "defaultLoses": 0,
+   "onlyOrder": 0,
+   "examples": [
+    {
+     "q": "ＰＥＴＭ",
+     "lower": [],
+     "default": [
+      "petm",
+      "petm-benthic-extinction"
+     ],
+     "lost": [],
+     "gained": [
+      "petm",
+      "petm-benthic-extinction"
+     ]
+    },
+    {
+     "q": "Ｋ－Ｐｇ",
+     "lower": [],
+     "default": [
+      "k-pg-extinction"
+     ],
+     "lost": [],
+     "gained": [
+      "k-pg-extinction"
+     ]
+    }
+   ]
+  },
+  "timingLedger": {
+   "lower": {
+    "firstSearchMs": 0.258,
+    "perQueryUs": 15.966
+   },
+   "default": {
+    "firstSearchMs": 0.698,
+    "perQueryUs": 17.583
+   }
+  },
+  "timingSite": {
+   "lower": {
+    "firstSearchMs": 0.094,
+    "perQueryUs": 5.363
+   },
+   "default": {
+    "firstSearchMs": 0.175,
+    "perQueryUs": 5.553
+   }
+  }
+ },
+ "ledgerBrowser": {
+  "before": {
+   "quebec": 0,
+   "yucatan": 0,
+   "permian": 2,
+   "二叠纪": 2
+  },
+  "after": {
+   "quebec": 1,
+   "yucatan": 1,
+   "permian": 2,
+   "二叠纪": 2
+  }
+ }
+}
