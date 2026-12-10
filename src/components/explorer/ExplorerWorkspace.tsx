@@ -1,5 +1,4 @@
 import { Activity, lazy, Suspense, useEffect, useEffectEvent, useMemo, useRef, useState } from 'react'
-import treeData from '../../../data/navigation/atlas-ontology.json'
 import manifest from '../../../data/manifest.json'
 import { useAppStore } from '../../store'
 import { useNodeMapStore } from '../../store/nodeMapStore'
@@ -84,6 +83,30 @@ function flattenTree(node: TreeNode, output: FlatNode[] = []): FlatNode[] {
   output.push(node)
   for (const child of node.children ?? []) flattenTree(child, output)
   return output
+}
+
+// The navigation tree (navigation/atlas-ontology.json, about 1 MB of JSON) feeds the search, quick access and a
+// route's ?taxon=, none of which the map's first frame needs. Read with a static import, its top-level await held
+// back the whole workspace, map included, until the document had arrived and been parsed (round 13 in
+// docs/performance.md); it is now read once the workspace runs and the route waits for it only when it names a taxon.
+let treeNodes: FlatNode[] | null = null
+let treeLoading: Promise<FlatNode[]> | null = null
+function loadTreeNodes(): Promise<FlatNode[]> {
+  treeLoading ??= import('../../../data/navigation/atlas-ontology.json')
+    .then(({ default: tree }) => (treeNodes = flattenTree(tree as TreeNode)))
+    .catch((error: unknown) => { treeLoading = null; throw error })
+  return treeLoading
+}
+const NO_NODES: FlatNode[] = []
+function useTreeNodes(): FlatNode[] | null {
+  const [nodes, setNodes] = useState(treeNodes)
+  useEffect(() => {
+    if (nodes) return
+    let current = true
+    void loadTreeNodes().then(loaded => { if (current) setNodes(loaded) }, () => undefined)
+    return () => { current = false }
+  }, [nodes])
+  return nodes
 }
 
 function ViewFallback({ label }: { label: string }) {
@@ -191,7 +214,8 @@ export function ExplorerWorkspace({ params, syncRoute = true }: ExplorerWorkspac
       return language === 'zh' ? (unit?.namZh ?? name) : name
     })
 
-  const nodes = useMemo(() => flattenTree(treeData as TreeNode), [])
+  const loadedNodes = useTreeNodes()
+  const nodes = loadedNodes ?? NO_NODES
   const { ready: profileReady, profile: profileContext } = useRouteProfile(context.profile)
   const { event: eventContext, story: storyContext, error: contextError } = useCatalogContext(context.event, context.story)
   const storyStep = storyContext?.steps.find((step) => step.id === context.step)
@@ -213,6 +237,7 @@ export function ExplorerWorkspace({ params, syncRoute = true }: ExplorerWorkspac
 
   const hydrateRoute = useEffectEvent(() => {
     if (!datasetAccepted || !profileReady || hydratedRoute === initialRoute) return
+    if (!loadedNodes && initialRoute.params.get('taxon')) return
     historySelection.current = null
     appliedHash.current = window.location.hash
     pendingOccurrence.current = initialRoute.params.get('occurrence')
@@ -259,7 +284,7 @@ export function ExplorerWorkspace({ params, syncRoute = true }: ExplorerWorkspac
   })
   // URL navigation is an external event: apply its complete snapshot before writing it back.
   // eslint-disable-next-line react-hooks/set-state-in-effect
-  useEffect(() => { hydrateRoute() }, [initialRoute, datasetAccepted, profileReady])
+  useEffect(() => { hydrateRoute() }, [initialRoute, datasetAccepted, profileReady, loadedNodes])
 
   useEffect(() => {
     if (currentPeriod) void loadOccurrencesForInterval(currentPeriod)
