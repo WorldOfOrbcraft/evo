@@ -6,7 +6,7 @@
 // Budgets record the results of the fifth round, 2026-12-09 (Orbcraft 0.14.3), kept in the sixth (0.14.4) and later rounds
 // (the map vector worker set in the eighth, Orbcraft 0.15.0, again in the ninth, 0.15.2 and the projection choice, and in the tenth, 0.15.3, to its measured size plus 2%;
 // all scripts raised in the ninth by the map's projections, guides and fossil download plus 2%; both set again in the tenth and the eleventh, 0.15.4, to their measured size plus 2%,
-// where the eleventh also gives the terrain worker a budget of its measured size plus 2%),
+// where the eleventh also gives the terrain worker a budget of its measured size plus 2%; the map vector worker set again in the twelfth, 0.15.5, to its measured size plus 2%),
 // with about 3–10% headroom (15% on the 2.6 KiB evidence chunk); raise one only with a measured reason written into
 // docs/performance.md.
 import { readFile, readdir, stat } from 'node:fs/promises'
@@ -23,7 +23,7 @@ export const BUDGETS = {
   largestScriptGzip: 330 * KiB, // the DuckDB SQL worker, loaded only by the data lab
   largestPageChunkGzip: 110 * KiB, // any chunk other than the SQL worker
   scriptsGzip: 1072 * KiB, // eleventh round, Orbcraft 0.15.4 and its CSV writer: 1,076,487 bytes (tenth: 1,076,362)
-  mapVectorWorkerGzip: 26.2 * KiB, // draws the map's vectors with viewGeometry (Orbcraft 0.15.4: 26,311 bytes; 0.15.3: 25,822)
+  mapVectorWorkerGzip: 27.0 * KiB, // draws the map's vectors with viewGeometry (Orbcraft 0.15.5: 27,119 bytes, +808 for viewGeometry's own growth; 0.15.4: 26,311)
   terrainWorkerGzip: 14.5 * KiB, // PALEOMAP terrain for the map (Orbcraft 0.15.4: 14,570 bytes; 0.15.3: 14,601)
   contentPacksGzip: 120 * KiB,
   homeApplicationDataGzip: 88 * KiB, // documents the map and tree read at start
