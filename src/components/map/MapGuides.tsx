@@ -5,7 +5,7 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { geoPath } from 'd3'
 import { invertPoint, visiblePointProjector, type LonLat } from '@dajiaohuang/orbcraft'
-import { graticule, graticuleLabels, graticuleText, scaleBar } from '@dajiaohuang/orbcraft/guides'
+import { graticule, graticuleLabels, scaleBar, type GraticuleLabel } from '@dajiaohuang/orbcraft/guides'
 import { Ellipsoid, WGS84 } from '@dajiaohuang/orbcraft/geodesy'
 import type { MapViewFrame } from '@dajiaohuang/orbcraft/view'
 import type { MapProjectionId } from '../../utils/mapProjection'
@@ -102,28 +102,28 @@ export default function MapGuides({ scale, measure, projectionId, frameAgeMa, re
       const bottom = firstOnMap(width / 2, height - 16, 0, -1)
       const left = firstOnMap(12, height / 2, 1, 0)
       if (bottom && left) {
-        // Parallels first; a label whose box (about 6 px a character) meets one already placed is left out.
-        // seamLabels: the meridian on the map's seam is labelled on both edges where both show (zoom 1–1.5); its
-        // second label follows the first and its text runs inwards from the edge.
-        const placed: [number, number, number, number][] = []
-        const all = graticuleLabels(lines, { meridianLatitude: Math.max(-60, Math.min(60, bottom[1])), parallelLongitude: left[0], projection: visible, seamLabels: 'both' })
-        const seam = new Set(all.filter((item, index) => index > 0 && item.kind === 'meridian' && all[index - 1].kind === 'meridian' && all[index - 1].value === item.value))
-        for (const label of [...all.filter(item => item.kind === 'parallel'), ...all.filter(item => item.kind === 'meridian')]) {
-          const pixel = visible(label.position)
-          if (!inside(pixel)) continue
-          const w = graticuleText(label.kind, label.value).length * 6 + 4
-          const edge = seam.has(label) ? (pixel[0] < width / 2 ? 'start' : 'end') : null
-          const box: [number, number, number, number] = label.kind === 'parallel' ? [pixel[0], pixel[1] - 7, pixel[0] + w, pixel[1] + 7]
-            : edge === 'start' ? [pixel[0], pixel[1] - 12, pixel[0] + w, pixel[1] + 2]
-            : edge === 'end' ? [pixel[0] - w, pixel[1] - 12, pixel[0], pixel[1] + 2]
-            : [pixel[0] - w / 2, pixel[1] - 12, pixel[0] + w / 2, pixel[1] + 2]
-          if (placed.some(other => box[0] < other[2] && other[0] < box[2] && box[1] < other[3] && other[1] < box[3])) continue
-          placed.push(box)
+        // Parallels first, then meridians, each in the order of the lines; a label whose box (about 6 px a character)
+        // meets one already kept is left out (Orbcraft's order 'parallels-first' with measure). The canvas test is in the
+        // projection the library sees. seamLabels: the meridian on the map's seam is labelled on both edges where both
+        // show (zoom 1–1.5); each of the two carries its edge as side and its text runs inwards from there.
+        const onCanvas = (position: LonLat) => { const pixel = visible(position); return inside(pixel) ? pixel : null }
+        const edgeOf = (label: GraticuleLabel) => label.side === 'left' ? 'start' : label.side === 'right' ? 'end' : null
+        const kept = graticuleLabels(lines, {
+          meridianLatitude: Math.max(-60, Math.min(60, bottom[1])), parallelLongitude: left[0], projection: onCanvas,
+          seamLabels: 'both', order: 'parallels-first',
+          measure: (text, label) => {
+            const w = text.length * 6 + 4, edge = edgeOf(label)
+            return label.kind === 'parallel' ? [w, 14, w / 2, 0] : [w, 14, edge === 'start' ? w / 2 : edge === 'end' ? -w / 2 : 0, -5]
+          },
+        })
+        for (const label of kept) {
+          const pixel = visible(label.position)!
+          const edge = edgeOf(label)
           const text = document.createElementNS('http://www.w3.org/2000/svg', 'text')
           text.setAttribute('x', pixel[0].toFixed(1))
           text.setAttribute('y', pixel[1].toFixed(1))
           text.setAttribute('class', `map-guides__label map-guides__label--${label.kind}${edge ? ` map-guides__label--${edge}` : ''}`)
-          text.textContent = graticuleText(label.kind, label.value)
+          text.textContent = label.text
           labels.append(text)
         }
       }
