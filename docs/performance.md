@@ -680,6 +680,13 @@ as before: `node scripts/check.mjs`, then `node scripts/perf/serve.mjs --port 52
 Nothing this round changes the first screen beyond one byte; these differences are noise
 (home's mobile TBT ranged 47–157 ms before and 41–66 after).
 
+Live, after deploying `1518ce4` (`perf:pages`, home on the mobile profile, seven runs at
+17:35–17:38 +08:00 while other agents' headless browsers were running on this machine;
+the site's TTFB from here 43–79 ms): LCP 2376, 2388, 2388, 2404, 2452, 2624, 2648 ms,
+median 2404 (FCP 2032, TBT 160 ms, TTI 6.96 s). The round before measured 2.78–2.86 s
+with the same first screen (it changed by one byte this round), so that was the network
+or the machine at the time, not the page.
+
 ### Remaining
 
 * Orbcraft gaps met, left to the library: culling for conic maps, transverse Mercator and
