@@ -125,6 +125,7 @@ export function PaleoMap() {
     selections: mapSelections,
     settledAgeMa,
     manifest: mapManifest,
+    source: mapSource,
     loadingLayers,
     layerErrors,
   } = usePaleogeography(currentAge, requestedPaleogeographyLayers)
@@ -359,14 +360,14 @@ export function PaleoMap() {
         {visibleLayerErrors.map(([layerId, message]) => <small role="alert" title={message} key={layerId}>{t('{layer} is unavailable; other verified layers remain visible.', { layer: t(layerId) })}</small>)}
         {primaryMapSelection && <small>{t('Nearest published CAO2024 frame; no interpolation. Each layer may use a different cadence and reports its own selected age.')}</small>}
         {primaryMapSelection && <small>{t('Tectonic polygons and boundaries do not encode elevation, bathymetry or terrain relief.')}</small>}
-        {mapManifest && <small>{t('Land and occurrence paleocoordinates may use different models and are not spatially co-registered.')}</small>}
+        {mapSource && <small>{t('Land and occurrence paleocoordinates may use different models and are not spatially co-registered.')}</small>}
         <small>{t(coordinateMode === 'paleo' ? 'Only records with paired reconstructed coordinates are shown; no modern fallback.' : 'Only paired modern collection coordinates are shown; not aligned to reconstructed land.')}</small>
         <dl className="map-model-ledger">
           <div><dt>{t('Requested age')}</dt><dd>{number(currentAge)} Ma</dd></div>
           {requestedPaleogeographyLayers.map((layerId) => <div key={layerId}><dt>{t(layerId)}</dt><dd>{mapSelections[layerId] ? `${number(mapSelections[layerId]!.selectedAgeMa)} Ma · Δ ${number(mapSelections[layerId]!.deltaMa)} Myr` : t('unavailable')}</dd></div>)}
           <div><dt>{t('Paleo points')}</dt><dd>{t('PBDB bundled field')}</dd></div>
           <div><dt>{t('Runtime')}</dt><dd>{t('Live view projection; no live tectonic reconstruction')}</dd></div>
-          {mapManifest && <div><dt>{t('Source')}</dt><dd><a href={mapManifest.source.url} target="_blank" rel="noreferrer">Cao et al. 2024 · {mapManifest.source.license}</a></dd></div>}
+          {mapSource && <div><dt>{t('Source')}</dt><dd><a href={mapSource.url} target="_blank" rel="noreferrer">Cao et al. 2024 · {mapSource.license}</a></dd></div>}
           {paleotopographyFrame && <div><dt>{t('Terrain source')}</dt><dd><a href={mapManifest?.paleotopography?.source.recordUrl} target="_blank" rel="noreferrer">Scotese &amp; Wright 2018 · {mapManifest?.paleotopography?.source.license}</a></dd></div>}
         </dl>
       </div>

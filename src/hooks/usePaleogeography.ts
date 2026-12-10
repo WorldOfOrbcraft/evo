@@ -1,8 +1,10 @@
 import { useEffect, useEffectEvent, useMemo, useRef, useState } from 'react'
 import {
   loadMapManifest,
-  loadPaleogeographyLayerAtAge,
+  loadMapStart,
+  loadPaleogeographyFrame,
   resolvePaleogeographyFrame,
+  type RuntimeMapStart,
 } from '../data-client/staticDataClient'
 import type { PaleogeographyLayerId, PaleogeographyLayers } from '../types'
 import type { RuntimeMapFrameSelection, RuntimeMapManifest } from '../data-client/types'
@@ -14,6 +16,8 @@ interface PaleogeographyState {
   layers: PaleogeographyLayers
   selections: Partial<Record<PaleogeographyLayerId, RuntimeMapFrameSelection>>
   manifest: RuntimeMapManifest | null
+  // The deploy-time start document: the start age's frames, until the manifest is read.
+  start: RuntimeMapStart | null
   loading: boolean
   error: string | null
   loadingLayers: Partial<Record<PaleogeographyLayerId, boolean>>
@@ -25,6 +29,7 @@ const EMPTY_STATE: PaleogeographyState = {
   layers: {},
   selections: {},
   manifest: null,
+  start: null,
   loading: true,
   error: null,
   loadingLayers: {},
@@ -40,8 +45,23 @@ export function usePaleogeography(ageMa: number | null, requestedLayers: readonl
   const [settledAgeMa, setSettledAgeMa] = useState(ageMa)
   const [state, setState] = useState<PaleogeographyState>(EMPTY_STATE)
   const generation = useRef(new Generation())
+  // The whole manifest (895 kB) is read once the start age's frames have arrived, or at
+  // once when the start document is unusable or another age is asked for: read first, it
+  // held the first frame's layers back by its whole transfer (1.4 s on slow 4G).
+  const [manifestWanted, setManifestWanted] = useState(false)
 
   useEffect(() => {
+    let active = true
+    loadMapStart().then((start) => {
+      if (active) setState((current) => current.manifest ? current : ({ ...current, start, loading: false }))
+    }, () => {
+      if (active) setManifestWanted(true)
+    })
+    return () => { active = false }
+  }, [])
+
+  useEffect(() => {
+    if (!manifestWanted) return
     let active = true
     loadMapManifest().then((manifest) => {
       if (active) setState((current) => ({ ...current, manifest, loading: false, error: null }))
@@ -49,7 +69,7 @@ export function usePaleogeography(ageMa: number | null, requestedLayers: readonl
       if (active) setState((current) => ({ ...current, loading: false, error: error instanceof Error ? error.message : String(error) }))
     })
     return () => { active = false }
-  }, [])
+  }, [manifestWanted])
 
   // A data clock has a deadline even while the interaction clock keeps moving.
   // Debouncing every cursor change can starve frame loading during playback.
@@ -63,18 +83,24 @@ export function usePaleogeography(ageMa: number | null, requestedLayers: readonl
   }, [commit, ageMa, settledAgeMa])
   useEffect(() => () => commit.cancel(), [commit])
 
+  const startUsable = !state.manifest && state.start !== null && settledAgeMa === state.start.ageMa
+  const selectionSource = state.manifest ?? (startUsable ? state.start : null)
+  useEffect(() => {
+    if (state.start && !state.manifest && settledAgeMa !== state.start.ageMa) setManifestWanted(true)
+  }, [settledAgeMa, state.manifest, state.start])
   const requestedKey = [...new Set(requestedLayers)].sort().join('|')
   const targetSelections = useMemo(() => {
-    if (!state.manifest || settledAgeMa === null) return []
+    if (!selectionSource || settledAgeMa === null) return []
     return requestedKey.split('|').filter(Boolean).map((layerId) => (
-      resolvePaleogeographyFrame(state.manifest!, settledAgeMa, layerId as PaleogeographyLayerId)
+      resolvePaleogeographyFrame(selectionSource, settledAgeMa, layerId as PaleogeographyLayerId)
     )).filter((selection): selection is RuntimeMapFrameSelection => Boolean(selection))
-  }, [requestedKey, settledAgeMa, state.manifest])
+  }, [requestedKey, settledAgeMa, selectionSource])
+  const hasSource = selectionSource !== null
   const targetKey = targetSelections.map((selection) => `${selection.layerId}:${selection.frame.url}#${selection.frame.sha256 ?? ''}`).join('|')
 
   useEffect(() => {
     const currentGeneration = generation.current.bump()
-    if (!state.manifest) return
+    if (!hasSource) return
     const wantedIds = requestedKey.split('|').filter(Boolean) as PaleogeographyLayerId[]
     const selectionByLayer = new Map(targetSelections.map((selection) => [selection.layerId, selection]))
     queueMicrotask(() => {
@@ -108,9 +134,8 @@ export function usePaleogeography(ageMa: number | null, requestedLayers: readonl
 
     // Commit one coherent visible frame, instead of repainting the full globe
     // separately for coastline, plate polygons, and each boundary response.
-    void Promise.allSettled(targetSelections.map(selection =>
-      loadPaleogeographyLayerAtAge(selection.selectedAgeMa, selection.layerId),
-    )).then(results => {
+    void Promise.allSettled(targetSelections.map(loadPaleogeographyFrame)).then(results => {
+      setManifestWanted(true)
       if (!generation.current.isCurrent(currentGeneration)) return
       setState(current => {
         const layers = { ...current.layers }
@@ -120,7 +145,7 @@ export function usePaleogeography(ageMa: number | null, requestedLayers: readonl
         results.forEach((result, index) => {
           const id = targetSelections[index].layerId
           loadingLayers[id] = false
-          if (result.status === 'fulfilled' && result.value) {
+          if (result.status === 'fulfilled') {
             layers[id] = result.value.collection
             selections[id] = result.value.selection
             delete layerErrors[id]
@@ -134,14 +159,16 @@ export function usePaleogeography(ageMa: number | null, requestedLayers: readonl
     return () => { generation.current.bump() }
   // targetKey is the stable checksum-addressed generation identity for every requested layer.
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [requestedKey, state.manifest, targetKey])
+  }, [requestedKey, hasSource, targetKey])
 
-  const range = state.manifest?.ageRangeMa
+  const range = (state.manifest ?? state.start)?.ageRangeMa
   const available = ageMa !== null && Boolean(range && ageMa >= range.youngest && ageMa <= range.oldest)
   const selections = Object.fromEntries(Object.entries(state.selections).map(([id, selection]) => [id, {
     ...selection,
     requestedAgeMa: settledAgeMa ?? selection.requestedAgeMa,
     deltaMa: settledAgeMa === null ? 0 : Math.abs(selection.selectedAgeMa - settledAgeMa),
   }])) as PaleogeographyState['selections']
-  return { ...state, selections, settledAgeMa, requestedAgeMa: ageMa, available }
+  // The source record is the same in the start document and the manifest.
+  const source = (state.manifest ?? state.start)?.source ?? null
+  return { ...state, selections, settledAgeMa, requestedAgeMa: ageMa, available, source }
 }
