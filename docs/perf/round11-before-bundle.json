@@ -1,0 +1,2225 @@
+{
+ "directory": "C:/Windows/TEMP/claude/c3ba9fca7e682202/455c3a7e-4fd0-4752-ad57-4b8828061d80/scratchpad/siteA/evo",
+ "totals": {
+  "files": 1699,
+  "raw": 205633460,
+  "gzip": 114561877,
+  "brotli": 108533363
+ },
+ "javascript": {
+  "files": 174,
+  "raw": 3802521,
+  "gzip": 1178953,
+  "brotli": 875521
+ },
+ "css": {
+  "files": 16,
+  "raw": 160406,
+  "gzip": 34815,
+  "brotli": 29936
+ },
+ "packs": {
+  "files": 3,
+  "raw": 542441,
+  "gzip": 115528,
+  "brotli": 78239
+ },
+ "firstScreen": {
+  "requests": 17,
+  "raw": 479340,
+  "gzip": 121982,
+  "brotli": 104635,
+  "files": [
+   "index.html",
+   "assets/index-CODvrhk2.js",
+   "assets/rolldown-runtime-Dl_DZoUm.js",
+   "assets/orbcraft~index~WorkbenchPages~GlobalSearch~InformationPage~PortalPages~InfoPages~Extinction~k0ceonj4-MQP3RPYC.js",
+   "assets/vendor~index~web~web~web~eventOutline~WorkbenchPages~GlobalSearch~InformationPage~PortalPag~dbrfacjv-Bv867OY6.js",
+   "assets/vendor~index~SpeciesDetail~EvoTree-CD7wBB1d.js",
+   "assets/vendor~index~orbcraft-XSKxBSjO.js",
+   "assets/geology-C7Kns-Rh.js",
+   "assets/staticDataClient-s9J9HUCI.js",
+   "assets/store-DIliAqSq.js",
+   "assets/ErrorBoundary-drivVHCK.js",
+   "assets/i18n~index~WorkbenchPages~GlobalSearch~InformationPage~PortalPages~InfoPages~ExtinctionLedg~bwj7gji9-CQLsg9BD.js",
+   "assets/pagesPreview-D4MfhZD_.js",
+   "assets/routing-HlGgi12a.js",
+   "assets/wikipediaReading-6sXTrwZP.js",
+   "assets/backendClient-DhvMvL6i.js",
+   "assets/index-uVXh4D2k.css"
+  ]
+ },
+ "largest": [
+  {
+   "path": "application-data-snapshot/manifest.json",
+   "raw": 7118912,
+   "gzip": 2051454,
+   "brotli": 1789958
+  },
+  {
+   "path": "application-data-snapshot/registry/taxon-profiles~details.json",
+   "raw": 6449280,
+   "gzip": 946383,
+   "brotli": 433064
+  },
+  {
+   "path": "application-data-snapshot/references.json",
+   "raw": 5871248,
+   "gzip": 585167,
+   "brotli": 438348
+  },
+  {
+   "path": "application-data-snapshot/registry/entities/entities.json",
+   "raw": 2274581,
+   "gzip": 207520,
+   "brotli": 124745
+  },
+  {
+   "path": "application-data-snapshot/manifest.json.br",
+   "raw": 1789958,
+   "gzip": 1789958,
+   "brotli": 1789958
+  },
+  {
+   "path": "application-data-snapshot/registry/taxon-profiles~core.json",
+   "raw": 1549712,
+   "gzip": 216138,
+   "brotli": 148341
+  },
+  {
+   "path": "application-data-snapshot/indexes/entity-occurrence-index.json",
+   "raw": 1456235,
+   "gzip": 132129,
+   "brotli": 33796
+  },
+  {
+   "path": "application-data-snapshot/evidence/claims.json",
+   "raw": 1406125,
+   "gzip": 241446,
+   "brotli": 172782
+  },
+  {
+   "path": "assets/sql.worker-Cx6FKYQX.js",
+   "raw": 1405838,
+   "gzip": 324054,
+   "brotli": 164865
+  },
+  {
+   "path": "wikipedia-reading/atlas/mammalia/zh/index.html",
+   "raw": 1090392,
+   "gzip": 238556,
+   "brotli": 141446
+  },
+  {
+   "path": "application-data-snapshot/navigation/atlas-ontology.json",
+   "raw": 1033729,
+   "gzip": 47334,
+   "brotli": 34583
+  },
+  {
+   "path": "application-data-snapshot/events~evidence.json",
+   "raw": 871457,
+   "gzip": 239653,
+   "brotli": 150857
+  },
+  {
+   "path": "wikipedia-reading/atlas/homo_sapiens/zh/index.html",
+   "raw": 796257,
+   "gzip": 189109,
+   "brotli": 129020
+  },
+  {
+   "path": "application-data-snapshot/events.json",
+   "raw": 637809,
+   "gzip": 181981,
+   "brotli": 139463
+  },
+  {
+   "path": "wikipedia-reading/atlas/dinosauria/en/index.html",
+   "raw": 614858,
+   "gzip": 122978,
+   "brotli": 92721
+  },
+  {
+   "path": "application-data-snapshot/evidence/claim-statements.zh.json",
+   "raw": 574191,
+   "gzip": 207107,
+   "brotli": 152491
+  },
+  {
+   "path": "wikipedia-reading/atlas/homo_sapiens/en/index.html",
+   "raw": 566688,
+   "gzip": 116119,
+   "brotli": 88059
+  },
+  {
+   "path": "wikipedia-reading/atlas/neornithes/en/index.html",
+   "raw": 517386,
+   "gzip": 109729,
+   "brotli": 85483
+  },
+  {
+   "path": "wikipedia-reading/atlas/mammalia/en/index.html",
+   "raw": 514585,
+   "gzip": 105620,
+   "brotli": 81681
+  },
+  {
+   "path": "wikipedia-reading/atlas/neornithes/zh/index.html",
+   "raw": 490365,
+   "gzip": 118331,
+   "brotli": 91492
+  }
+ ],
+ "entries": [
+  {
+   "path": "assets/vendor~index~SpeciesDetail~EvoTree-CD7wBB1d.js",
+   "raw": 182366,
+   "gzip": 56812,
+   "brotli": 49230
+  },
+  {
+   "path": "assets/index-uVXh4D2k.css",
+   "raw": 39426,
+   "gzip": 7744,
+   "brotli": 6895
+  },
+  {
+   "path": "assets/vendor~index~orbcraft-XSKxBSjO.js",
+   "raw": 27671,
+   "gzip": 9221,
+   "brotli": 8364
+  },
+  {
+   "path": "assets/index-CODvrhk2.js",
+   "raw": 24646,
+   "gzip": 8833,
+   "brotli": 7594
+  },
+  {
+   "path": "assets/WorkbenchPages-DbglYM-T.css",
+   "raw": 22515,
+   "gzip": 4093,
+   "brotli": 3579
+  },
+  {
+   "path": "assets/EventPages-i6CDv2Q3.css",
+   "raw": 22111,
+   "gzip": 4109,
+   "brotli": 3592
+  },
+  {
+   "path": "assets/ExplorerWorkspace-AxyAH7uN.css",
+   "raw": 17870,
+   "gzip": 3655,
+   "brotli": 3153
+  },
+  {
+   "path": "assets/EvoTree-BF-r8-zj.css",
+   "raw": 11944,
+   "gzip": 2562,
+   "brotli": 2205
+  },
+  {
+   "path": "assets/InfoPages-B-CJLoJZ.css",
+   "raw": 11292,
+   "gzip": 2430,
+   "brotli": 2067
+  },
+  {
+   "path": "assets/vendor~index~web~web~web~eventOutline~WorkbenchPages~GlobalSearch~InformationPage~PortalPag~dbrfacjv-Bv867OY6.js",
+   "raw": 10228,
+   "gzip": 4181,
+   "brotli": 3729
+  },
+  {
+   "path": "assets/PortalPages-D_d8q92S.css",
+   "raw": 7815,
+   "gzip": 1658,
+   "brotli": 1405
+  },
+  {
+   "path": "assets/ExtinctionLedgerPage-BiqutV89.css",
+   "raw": 5292,
+   "gzip": 1362,
+   "brotli": 1130
+  },
+  {
+   "path": "assets/GlobalSearch-BNjfoCgZ.css",
+   "raw": 5097,
+   "gzip": 1417,
+   "brotli": 1180
+  },
+  {
+   "path": "assets/PaleoMap-eYIkw1Xd.css",
+   "raw": 5048,
+   "gzip": 1554,
+   "brotli": 1298
+  },
+  {
+   "path": "assets/DiversityView-CggOgnkA.css",
+   "raw": 3641,
+   "gzip": 1112,
+   "brotli": 955
+  },
+  {
+   "path": "assets/WikipediaWindow-Bi4DAO30.css",
+   "raw": 2153,
+   "gzip": 783,
+   "brotli": 645
+  },
+  {
+   "path": "assets/MapGuides-C406fHOv.css",
+   "raw": 2116,
+   "gzip": 887,
+   "brotli": 722
+  },
+  {
+   "path": "assets/LocalTreePanel-BolcZd3T.css",
+   "raw": 1898,
+   "gzip": 653,
+   "brotli": 510
+  },
+  {
+   "path": "assets/NodeReadingSections-Da6xL0cv.css",
+   "raw": 1701,
+   "gzip": 535,
+   "brotli": 419
+  },
+  {
+   "path": "assets/DeploymentDownloads-6BPUA0lA.css",
+   "raw": 487,
+   "gzip": 261,
+   "brotli": 181
+  }
+ ],
+ "allFiles": 1699,
+ "entryChunks": [
+  {
+   "entry": "src/components/extinctions/ExtinctionLedgerPage.tsx",
+   "chunks": 5,
+   "gzip": 65759,
+   "files": [
+    "assets/ExtinctionLedgerPage-BuUENrdC.js",
+    "assets/orbcraft~ExtinctionLedgerPage~ExplorerWorkspace-BxOjq6PE.js",
+    "assets/orbcraft~ExtinctionLedgerPage-BOCN0mEF.js",
+    "assets/extinctionTime-CRY5YKCG.js",
+    "assets/DeploymentDownloads-C1WKDkkU.js"
+   ],
+   "documents": []
+  },
+  {
+   "entry": "src/components/tree/EvoTree.tsx",
+   "chunks": 13,
+   "gzip": 52307,
+   "files": [
+    "assets/EvoTree-D0XEI0cH.js",
+    "assets/nodeMapStore-BvagpWAr.js",
+    "assets/atlas-ontology.json-D3j0ugZu.js",
+    "assets/calibrations.json-ChKJrrIr.js",
+    "assets/vendor~GlobalSearch~EvoTree-CWkoeBuP.js",
+    "assets/profileText-BfS_RgVl.js",
+    "assets/catalogProfiles-D4ag2vMg.js",
+    "assets/orbcraft~GlobalSearch~EvoTree-B0Mfm_wq.js",
+    "assets/orbcraft~ExplorerWorkspace~PaleoMap~EvoTree-BCz647Bb.js",
+    "assets/WikipediaWindow-DIVIF2Fp.js",
+    "assets/NodeReadingSections-z4n1mwbN.js",
+    "assets/ReaderInlineText-B3GLHyit.js",
+    "assets/navigationTree-Deruqx-X.js"
+   ],
+   "documents": [
+    "mapping.json",
+    "navigation/atlas-ontology.json",
+    "packages/mammalia/perissodactyla/phylogeny/calibrations.json",
+    "packages/mammalia/perissodactyla/phylogeny/hypothesis.json",
+    "registry/taxon-profiles~core.json"
+   ]
+  },
+  {
+   "entry": "src/components/map/PaleoMap.tsx",
+   "chunks": 7,
+   "gzip": 42286,
+   "files": [
+    "assets/PaleoMap-URjLSPeP.js",
+    "assets/orbcraft~PaleoMap-C3724vzX.js",
+    "assets/orbcraft~ExplorerWorkspace~PaleoMap-D4BLisQC.js",
+    "assets/orbcraft~ExplorerWorkspace~PaleoMap~EvoTree-BCz647Bb.js",
+    "assets/spatial-D4LyGU4J.js",
+    "assets/mapProjection-f-6ZXUCv.js",
+    "assets/nodeMapStore-BvagpWAr.js"
+   ],
+   "documents": []
+  },
+  {
+   "entry": "src/components/explorer/ExplorerWorkspace.tsx",
+   "chunks": 12,
+   "gzip": 36536,
+   "files": [
+    "assets/ExplorerWorkspace-B0DWLidY.js",
+    "assets/atlas-ontology.json-D3j0ugZu.js",
+    "assets/_evo-hosted-data_json_manifest-summary.json-BZL2yIBA.js",
+    "assets/nodeMapStore-BvagpWAr.js",
+    "assets/publication-fGFII1qc.js",
+    "assets/searchMapNavigation-Dch4dKxa.js",
+    "assets/mapProjection-f-6ZXUCv.js",
+    "assets/orbcraft~ExplorerWorkspace~PaleoMap-D4BLisQC.js",
+    "assets/orbcraft~ExplorerWorkspace~PaleoMap~EvoTree-BCz647Bb.js",
+    "assets/profileText-BfS_RgVl.js",
+    "assets/orbcraft~ExtinctionLedgerPage~ExplorerWorkspace-BxOjq6PE.js",
+    "assets/extinctionTime-CRY5YKCG.js"
+   ],
+   "documents": [
+    "events~timeline.json",
+    "manifest-summary.json",
+    "navigation/atlas-ontology.json",
+    "registry/package-registry.json",
+    "registry/taxon-profiles~names.json"
+   ]
+  },
+  {
+   "entry": "_worker_assets/mollweide-Bs8jnWw-.js",
+   "chunks": 3,
+   "gzip": 27053,
+   "files": [
+    "assets/mollweide-Bs8jnWw-.js",
+    "assets/mapVectors.worker-C2gSQhZ6.js",
+    "assets/define-Boi6-qFD.js"
+   ],
+   "documents": []
+  },
+  {
+   "entry": "_worker_assets/azimuthal-equal-area-DSG3REVS.js",
+   "chunks": 3,
+   "gzip": 26965,
+   "files": [
+    "assets/azimuthal-equal-area-DSG3REVS.js",
+    "assets/mapVectors.worker-C2gSQhZ6.js",
+    "assets/define-Boi6-qFD.js"
+   ],
+   "documents": []
+  },
+  {
+   "entry": "src/components/workbench/WorkbenchPages.tsx",
+   "chunks": 10,
+   "gzip": 24821,
+   "files": [
+    "assets/WorkbenchPages-BKRDVE8q.js",
+    "assets/catalogProfiles-D4ag2vMg.js",
+    "assets/eventOutline-BPav_U_d.js",
+    "assets/vendor~WorkbenchPages-D4LCHtnt.js",
+    "assets/_evo-hosted-data_json_manifest-summary.json-BZL2yIBA.js",
+    "assets/spatial-D4LyGU4J.js",
+    "assets/release-BJe3Pty3.js",
+    "assets/fossilCsv-BXHo0cqG.js",
+    "assets/profileText-BfS_RgVl.js",
+    "assets/ReaderInlineText-B3GLHyit.js"
+   ],
+   "documents": [
+    "events~outline.json",
+    "manifest-summary.json",
+    "registry/taxon-profiles~core.json"
+   ]
+  },
+  {
+   "entry": "src/components/map/MapGuides.tsx",
+   "chunks": 3,
+   "gzip": 19923,
+   "files": [
+    "assets/MapGuides-Dg0oQoxG.js",
+    "assets/orbcraft~ExplorerWorkspace~PaleoMap-D4BLisQC.js",
+    "assets/orbcraft~MapGuides-Bi3V5vRl.js"
+   ],
+   "documents": []
+  },
+  {
+   "entry": "src/components/details/SpeciesDetail.tsx",
+   "chunks": 13,
+   "gzip": 18229,
+   "files": [
+    "assets/SpeciesDetail-fhqZTjv3.js",
+    "assets/_evo-hosted-data_json_manifest-summary.json-BZL2yIBA.js",
+    "assets/atlas-ontology.json-D3j0ugZu.js",
+    "assets/_evo-hosted-data_json_references.json-CuUY4PYI.js",
+    "assets/spatial-D4LyGU4J.js",
+    "assets/catalogProfiles-D4ag2vMg.js",
+    "assets/claims.json-BCJ06xq6.js",
+    "assets/publication-fGFII1qc.js",
+    "assets/LocalTreePanel-DEZ2gzWj.js",
+    "assets/navigationTree-Deruqx-X.js",
+    "assets/WikipediaWindow-DIVIF2Fp.js",
+    "assets/NodeReadingSections-z4n1mwbN.js",
+    "assets/ReaderInlineText-B3GLHyit.js"
+   ],
+   "documents": [
+    "evidence/claim-rationales.zh.json",
+    "evidence/claims.json",
+    "manifest-summary.json",
+    "mapping.json",
+    "navigation/atlas-ontology.json",
+    "references.json",
+    "registry/package-registry.json",
+    "registry/taxon-profiles~core.json",
+    "tree/evidence.json"
+   ]
+  },
+  {
+   "entry": "_worker_assets/mollweide-B9DAtVcq.js",
+   "chunks": 3,
+   "gzip": 15839,
+   "files": [
+    "assets/mollweide-B9DAtVcq.js",
+    "assets/paleotopography.worker-CmZKKREy.js",
+    "assets/define-BLht_ZP5.js"
+   ],
+   "documents": []
+  },
+  {
+   "entry": "_worker_assets/azimuthal-equal-area-C8AQGUSz.js",
+   "chunks": 3,
+   "gzip": 15752,
+   "files": [
+    "assets/azimuthal-equal-area-C8AQGUSz.js",
+    "assets/paleotopography.worker-CmZKKREy.js",
+    "assets/define-BLht_ZP5.js"
+   ],
+   "documents": []
+  },
+  {
+   "entry": "src/components/pages/InfoPages.tsx",
+   "chunks": 4,
+   "gzip": 15353,
+   "files": [
+    "assets/InfoPages-C7F9Vipa.js",
+    "assets/_evo-hosted-data_json_manifest-summary.json-BZL2yIBA.js",
+    "assets/release-BJe3Pty3.js",
+    "assets/DeploymentDownloads-C1WKDkkU.js"
+   ],
+   "documents": [
+    "manifest-summary.json"
+   ]
+  },
+  {
+   "entry": "src/components/catalog/EventPages.tsx",
+   "chunks": 4,
+   "gzip": 7581,
+   "files": [
+    "assets/EventPages-DQDMkqA1.js",
+    "assets/eventOutline-BPav_U_d.js",
+    "assets/NodeReadingSections-z4n1mwbN.js",
+    "assets/ReaderInlineText-B3GLHyit.js"
+   ],
+   "documents": [
+    "events~outline.json"
+   ]
+  },
+  {
+   "entry": "src/components/search/GlobalSearch.tsx",
+   "chunks": 4,
+   "gzip": 5448,
+   "files": [
+    "assets/GlobalSearch-1vwK5XR5.js",
+    "assets/orbcraft~GlobalSearch~EvoTree-B0Mfm_wq.js",
+    "assets/searchMapNavigation-Dch4dKxa.js",
+    "assets/_evo-hosted-data_json_manifest-summary.json-BZL2yIBA.js"
+   ],
+   "documents": [
+    "manifest-summary.json"
+   ]
+  },
+  {
+   "entry": "src/components/pages/PortalPages.tsx",
+   "chunks": 3,
+   "gzip": 3575,
+   "files": [
+    "assets/PortalPages-CJxm0SJU.js",
+    "assets/_evo-hosted-data_json_manifest-summary.json-BZL2yIBA.js",
+    "assets/publication-fGFII1qc.js"
+   ],
+   "documents": [
+    "manifest-summary.json",
+    "registry/package-registry.json"
+   ]
+  },
+  {
+   "entry": "src/components/tree/LocalTreePanel.tsx",
+   "chunks": 6,
+   "gzip": 2946,
+   "files": [
+    "assets/LocalTreePanel-Dy6Odr2O.js",
+    "assets/LocalTreePanel-DEZ2gzWj.js",
+    "assets/_evo-hosted-data_json_manifest-summary.json-BZL2yIBA.js",
+    "assets/catalogProfiles-D4ag2vMg.js",
+    "assets/navigationTree-Deruqx-X.js",
+    "assets/atlas-ontology.json-D3j0ugZu.js"
+   ],
+   "documents": [
+    "manifest-summary.json",
+    "navigation/atlas-ontology.json",
+    "registry/taxon-profiles~core.json"
+   ]
+  },
+  {
+   "entry": "virtual:evo-ledger-evidence/late-ordovician-mass-extinction",
+   "chunks": 1,
+   "gzip": 2706,
+   "files": [
+    "assets/late-ordovician-mass-extinction-VSGeUZe3.js"
+   ],
+   "documents": []
+  },
+  {
+   "entry": "src/components/diversity/DiversityView.tsx",
+   "chunks": 2,
+   "gzip": 2673,
+   "files": [
+    "assets/DiversityView-BQ3oL7lO.js",
+    "assets/spatial-D4LyGU4J.js"
+   ],
+   "documents": []
+  },
+  {
+   "entry": "virtual:evo-ledger-evidence/kellwasser-extinction",
+   "chunks": 1,
+   "gzip": 2503,
+   "files": [
+    "assets/kellwasser-extinction-Khca1nD6.js"
+   ],
+   "documents": []
+  },
+  {
+   "entry": "virtual:evo-ledger-evidence/sturtian-glaciation",
+   "chunks": 1,
+   "gzip": 2404,
+   "files": [
+    "assets/sturtian-glaciation-2P4hpWI0.js"
+   ],
+   "documents": []
+  },
+  {
+   "entry": "virtual:evo-ledger-evidence/hangenberg-extinction",
+   "chunks": 1,
+   "gzip": 2352,
+   "files": [
+    "assets/hangenberg-extinction-BokR0K7X.js"
+   ],
+   "documents": []
+  },
+  {
+   "entry": "virtual:evo-ledger-evidence/botomian-sinsk-extinction",
+   "chunks": 1,
+   "gzip": 2311,
+   "files": [
+    "assets/botomian-sinsk-extinction-CrWQvbqj.js"
+   ],
+   "documents": []
+  },
+  {
+   "entry": "virtual:evo-ledger-evidence/carnian-pluvial-turnover",
+   "chunks": 1,
+   "gzip": 2266,
+   "files": [
+    "assets/carnian-pluvial-turnover-545m6Csx.js"
+   ],
+   "documents": []
+  },
+  {
+   "entry": "virtual:evo-ledger-evidence/deccan-traps",
+   "chunks": 1,
+   "gzip": 2246,
+   "files": [
+    "assets/deccan-traps-Co7on3w2.js"
+   ],
+   "documents": []
+  },
+  {
+   "entry": "virtual:evo-ledger-evidence/end-permian-extinction",
+   "chunks": 1,
+   "gzip": 2229,
+   "files": [
+    "assets/end-permian-extinction-DTbVJ9Rf.js"
+   ],
+   "documents": []
+  },
+  {
+   "entry": "virtual:evo-ledger-evidence/siberian-traps",
+   "chunks": 1,
+   "gzip": 2091,
+   "files": [
+    "assets/siberian-traps-DZlm777j.js"
+   ],
+   "documents": []
+  },
+  {
+   "entry": "virtual:evo-ledger-evidence/cenomanian-turonian-oae2",
+   "chunks": 1,
+   "gzip": 2020,
+   "files": [
+    "assets/cenomanian-turonian-oae2-kavaXS-D.js"
+   ],
+   "documents": []
+  },
+  {
+   "entry": "virtual:evo-ledger-evidence/karoo-ferrar-lip",
+   "chunks": 1,
+   "gzip": 1976,
+   "files": [
+    "assets/karoo-ferrar-lip-BADrBuKh.js"
+   ],
+   "documents": []
+  },
+  {
+   "entry": "virtual:evo-ledger-evidence/kalkarindji-lip",
+   "chunks": 1,
+   "gzip": 1892,
+   "files": [
+    "assets/kalkarindji-lip-Bcz9htNK.js"
+   ],
+   "documents": []
+  },
+  {
+   "entry": "virtual:evo-ledger-evidence/mid-eocene-climatic-optimum",
+   "chunks": 1,
+   "gzip": 1851,
+   "files": [
+    "assets/mid-eocene-climatic-optimum-B-y73aL9.js"
+   ],
+   "documents": []
+  },
+  {
+   "entry": "virtual:evo-ledger-evidence/mid-pleistocene-transition",
+   "chunks": 1,
+   "gzip": 1847,
+   "files": [
+    "assets/mid-pleistocene-transition-Cq0JYxzl.js"
+   ],
+   "documents": []
+  },
+  {
+   "entry": "virtual:evo-ledger-evidence/ordovician-meteor-event",
+   "chunks": 1,
+   "gzip": 1842,
+   "files": [
+    "assets/ordovician-meteor-event-JR4fzJ6W.js"
+   ],
+   "documents": []
+  },
+  {
+   "entry": "virtual:evo-ledger-evidence/spice-trilobite-turnover",
+   "chunks": 1,
+   "gzip": 1842,
+   "files": [
+    "assets/spice-trilobite-turnover-CAjlEXDp.js"
+   ],
+   "documents": []
+  },
+  {
+   "entry": "virtual:evo-ledger-evidence/kacak-event",
+   "chunks": 1,
+   "gzip": 1789,
+   "files": [
+    "assets/kacak-event-Cv81ArP8.js"
+   ],
+   "documents": []
+  },
+  {
+   "entry": "virtual:evo-ledger-evidence/petm",
+   "chunks": 1,
+   "gzip": 1780,
+   "files": [
+    "assets/petm-CuBMIQ4f.js"
+   ],
+   "documents": []
+  },
+  {
+   "entry": "src/services/catalog.ts",
+   "chunks": 5,
+   "gzip": 1749,
+   "files": [
+    "assets/catalog-DwSyzbtb.js",
+    "assets/catalogProfiles-D4ag2vMg.js",
+    "assets/_evo-hosted-data_json_references.json-CuUY4PYI.js",
+    "assets/calibrations.json-ChKJrrIr.js",
+    "assets/claims.json-BCJ06xq6.js"
+   ],
+   "documents": [
+    "events.json",
+    "evidence/claims.json",
+    "media.json",
+    "packages/mammalia/perissodactyla/phylogeny/calibrations.json",
+    "packages/mammalia/perissodactyla/phylogeny/hypothesis.json",
+    "places.json",
+    "references.json",
+    "registry/taxon-profiles~core.json",
+    "stories.json"
+   ]
+  },
+  {
+   "entry": "virtual:evo-ledger-evidence/roece-extinction",
+   "chunks": 1,
+   "gzip": 1699,
+   "files": [
+    "assets/roece-extinction-Dg2SxpNO.js"
+   ],
+   "documents": []
+  },
+  {
+   "entry": "virtual:evo-ledger-evidence/carboniferous-rainforest-collapse",
+   "chunks": 1,
+   "gzip": 1675,
+   "files": [
+    "assets/carboniferous-rainforest-collapse-Yj9DPKSx.js"
+   ],
+   "documents": []
+  },
+  {
+   "entry": "virtual:evo-ledger-evidence/viluy-lip",
+   "chunks": 1,
+   "gzip": 1658,
+   "files": [
+    "assets/viluy-lip-GLaTkoxv.js"
+   ],
+   "documents": []
+  },
+  {
+   "entry": "virtual:evo-ledger-evidence/end-triassic-extinction",
+   "chunks": 1,
+   "gzip": 1655,
+   "files": [
+    "assets/end-triassic-extinction-ZK5YOumJ.js"
+   ],
+   "documents": []
+  },
+  {
+   "entry": "virtual:evo-ledger-evidence/shuram-excursion",
+   "chunks": 1,
+   "gzip": 1641,
+   "files": [
+    "assets/shuram-excursion-q5Mz1b95.js"
+   ],
+   "documents": []
+  },
+  {
+   "entry": "virtual:evo-ledger-evidence/lau-kozlowskii-extinction",
+   "chunks": 1,
+   "gzip": 1619,
+   "files": [
+    "assets/lau-kozlowskii-extinction-CA6xpKIa.js"
+   ],
+   "documents": []
+  },
+  {
+   "entry": "virtual:evo-ledger-evidence/gobe-radiation",
+   "chunks": 1,
+   "gzip": 1543,
+   "files": [
+    "assets/gobe-radiation-CxaEpqv1.js"
+   ],
+   "documents": []
+  },
+  {
+   "entry": "virtual:evo-ledger-evidence/emeishan-lip",
+   "chunks": 1,
+   "gzip": 1534,
+   "files": [
+    "assets/emeishan-lip-DnZFvZv0.js"
+   ],
+   "documents": []
+  },
+  {
+   "entry": "virtual:evo-ledger-evidence/grande-coupure",
+   "chunks": 1,
+   "gzip": 1502,
+   "files": [
+    "assets/grande-coupure-tWXTC4TL.js"
+   ],
+   "documents": []
+  },
+  {
+   "entry": "virtual:evo-ledger-evidence/dinosaur-radiation",
+   "chunks": 1,
+   "gzip": 1500,
+   "files": [
+    "assets/dinosaur-radiation-BLEvKLXq.js"
+   ],
+   "documents": []
+  },
+  {
+   "entry": "virtual:evo-ledger-evidence/pliocene-marine-megafauna-extinction",
+   "chunks": 1,
+   "gzip": 1473,
+   "files": [
+    "assets/pliocene-marine-megafauna-extinction-BhEITNvS.js"
+   ],
+   "documents": []
+  },
+  {
+   "entry": "virtual:evo-ledger-evidence/hirnantian-glaciation",
+   "chunks": 1,
+   "gzip": 1460,
+   "files": [
+    "assets/hirnantian-glaciation-ZBaSGSjQ.js"
+   ],
+   "documents": []
+  },
+  {
+   "entry": "virtual:evo-ledger-evidence/chicxulub-impact",
+   "chunks": 1,
+   "gzip": 1459,
+   "files": [
+    "assets/chicxulub-impact-BJg9hh9x.js"
+   ],
+   "documents": []
+  },
+  {
+   "entry": "virtual:evo-ledger-evidence/manicouagan-impact",
+   "chunks": 1,
+   "gzip": 1447,
+   "files": [
+    "assets/manicouagan-impact-B3hoXvgh.js"
+   ],
+   "documents": []
+  },
+  {
+   "entry": "virtual:evo-ledger-evidence/late-paleozoic-ice-age",
+   "chunks": 1,
+   "gzip": 1405,
+   "files": [
+    "assets/late-paleozoic-ice-age-DFxHozDD.js"
+   ],
+   "documents": []
+  },
+  {
+   "entry": "virtual:evo-ledger-evidence/k-pg-extinction",
+   "chunks": 1,
+   "gzip": 1385,
+   "files": [
+    "assets/k-pg-extinction-DizK4zKl.js"
+   ],
+   "documents": []
+  },
+  {
+   "entry": "virtual:evo-ledger-evidence/ontong-java-lip",
+   "chunks": 1,
+   "gzip": 1374,
+   "files": [
+    "assets/ontong-java-lip-CUBU7ofa.js"
+   ],
+   "documents": []
+  },
+  {
+   "entry": "virtual:evo-ledger-evidence/quaternary-megafauna-extinction",
+   "chunks": 1,
+   "gzip": 1363,
+   "files": [
+    "assets/quaternary-megafauna-extinction-DFmG4B48.js"
+   ],
+   "documents": []
+  },
+  {
+   "entry": "virtual:evo-ledger-evidence/oae1a-selli",
+   "chunks": 1,
+   "gzip": 1355,
+   "files": [
+    "assets/oae1a-selli-BU56X2Db.js"
+   ],
+   "documents": []
+  },
+  {
+   "entry": "virtual:evo-ledger-evidence/gaskiers-glaciation",
+   "chunks": 1,
+   "gzip": 1332,
+   "files": [
+    "assets/gaskiers-glaciation-Cl7T_aCT.js"
+   ],
+   "documents": []
+  },
+  {
+   "entry": "virtual:evo-ledger-evidence/ediacaran-white-sea-kotlin",
+   "chunks": 1,
+   "gzip": 1325,
+   "files": [
+    "assets/ediacaran-white-sea-kotlin-BAevpjFc.js"
+   ],
+   "documents": []
+  },
+  {
+   "entry": "virtual:evo-ledger-evidence/ireviken-extinction",
+   "chunks": 1,
+   "gzip": 1322,
+   "files": [
+    "assets/ireviken-extinction-Btq5wpF_.js"
+   ],
+   "documents": []
+  },
+  {
+   "entry": "virtual:evo-ledger-evidence/wrangellia-lip",
+   "chunks": 1,
+   "gzip": 1309,
+   "files": [
+    "assets/wrangellia-lip-D2W9bLEk.js"
+   ],
+   "documents": []
+  },
+  {
+   "entry": "virtual:evo-ledger-evidence/camp-lip",
+   "chunks": 1,
+   "gzip": 1224,
+   "files": [
+    "assets/camp-lip-Dd3NanC5.js"
+   ],
+   "documents": []
+  },
+  {
+   "entry": "virtual:evo-ledger-evidence/taghanic-event",
+   "chunks": 1,
+   "gzip": 1213,
+   "files": [
+    "assets/taghanic-event-_g_n1-ox.js"
+   ],
+   "documents": []
+  },
+  {
+   "entry": "virtual:evo-ledger-evidence/capitanian-extinction",
+   "chunks": 1,
+   "gzip": 1199,
+   "files": [
+    "assets/capitanian-extinction-Cf4GK7f8.js"
+   ],
+   "documents": []
+  },
+  {
+   "entry": "virtual:evo-ledger-evidence/marinoan-glaciation",
+   "chunks": 1,
+   "gzip": 1199,
+   "files": [
+    "assets/marinoan-glaciation-CRtUaRu-.js"
+   ],
+   "documents": []
+  },
+  {
+   "entry": "src/components/reading/InformationPage.tsx",
+   "chunks": 1,
+   "gzip": 1180,
+   "files": [
+    "assets/InformationPage-DS73KEJW.js"
+   ],
+   "documents": []
+  },
+  {
+   "entry": "virtual:evo-ledger-evidence/eocene-oligocene-transition",
+   "chunks": 1,
+   "gzip": 1162,
+   "files": [
+    "assets/eocene-oligocene-transition-Cq93w9H5.js"
+   ],
+   "documents": []
+  },
+  {
+   "entry": "virtual:evo-ledger-evidence/columbia-river-basalt",
+   "chunks": 1,
+   "gzip": 1157,
+   "files": [
+    "assets/columbia-river-basalt-BD7hq_nh.js"
+   ],
+   "documents": []
+  },
+  {
+   "entry": "virtual:evo-ledger-evidence/terminal-ediacaran-extinction",
+   "chunks": 1,
+   "gzip": 1134,
+   "files": [
+    "assets/terminal-ediacaran-extinction-CeATBsLs.js"
+   ],
+   "documents": []
+  },
+  {
+   "entry": "virtual:evo-ledger-evidence/avalon-explosion",
+   "chunks": 1,
+   "gzip": 1122,
+   "files": [
+    "assets/avalon-explosion-BvrmS2wt.js"
+   ],
+   "documents": []
+  },
+  {
+   "entry": "virtual:evo-ledger-evidence/mammal-radiation-paleogene",
+   "chunks": 1,
+   "gzip": 1113,
+   "files": [
+    "assets/mammal-radiation-paleogene-Dg48ND-3.js"
+   ],
+   "documents": []
+  },
+  {
+   "entry": "virtual:evo-ledger-evidence/middle-miocene-climatic-optimum",
+   "chunks": 1,
+   "gzip": 1064,
+   "files": [
+    "assets/middle-miocene-climatic-optimum-DqR4bJYw.js"
+   ],
+   "documents": []
+  },
+  {
+   "entry": "virtual:evo-ledger-evidence/cambrian-explosion",
+   "chunks": 1,
+   "gzip": 1029,
+   "files": [
+    "assets/cambrian-explosion-C2ncnIIU.js"
+   ],
+   "documents": []
+  },
+  {
+   "entry": "virtual:evo-ledger-evidence/serpukhovian-crisis",
+   "chunks": 1,
+   "gzip": 1000,
+   "files": [
+    "assets/serpukhovian-crisis-gKArzCrZ.js"
+   ],
+   "documents": []
+  },
+  {
+   "entry": "virtual:evo-ledger-evidence/devonian-forest-expansion",
+   "chunks": 1,
+   "gzip": 987,
+   "files": [
+    "assets/devonian-forest-expansion-DXIaqXm4.js"
+   ],
+   "documents": []
+  },
+  {
+   "entry": "virtual:evo-ledger-evidence/early-triassic-hothouse",
+   "chunks": 1,
+   "gzip": 980,
+   "files": [
+    "assets/early-triassic-hothouse-Dotra5BK.js"
+   ],
+   "documents": []
+  },
+  {
+   "entry": "src/services/fossilCsv.ts",
+   "chunks": 3,
+   "gzip": 957,
+   "files": [
+    "assets/fossilCsv-CMGshioq.js",
+    "assets/fossilCsv-BXHo0cqG.js",
+    "assets/spatial-D4LyGU4J.js"
+   ],
+   "documents": []
+  },
+  {
+   "entry": "virtual:evo-ledger-evidence/mulde-extinction",
+   "chunks": 1,
+   "gzip": 932,
+   "files": [
+    "assets/mulde-extinction-Bi5EelZ5.js"
+   ],
+   "documents": []
+  },
+  {
+   "entry": "virtual:evo-ledger-evidence/messinian-salinity-crisis",
+   "chunks": 1,
+   "gzip": 891,
+   "files": [
+    "assets/messinian-salinity-crisis-dY2jitQn.js"
+   ],
+   "documents": []
+  },
+  {
+   "entry": "virtual:evo-ledger-evidence/gice-excursion",
+   "chunks": 1,
+   "gzip": 870,
+   "files": [
+    "assets/gice-excursion-C9T6YsyH.js"
+   ],
+   "documents": []
+  },
+  {
+   "entry": "virtual:evo-ledger-evidence/petm-benthic-extinction",
+   "chunks": 1,
+   "gzip": 806,
+   "files": [
+    "assets/petm-benthic-extinction-pcxNS4o_.js"
+   ],
+   "documents": []
+  },
+  {
+   "entry": "virtual:evo-ledger-evidence/toarcian-oae-extinction",
+   "chunks": 1,
+   "gzip": 680,
+   "files": [
+    "assets/toarcian-oae-extinction-B-s21oZp.js"
+   ],
+   "documents": []
+  },
+  {
+   "entry": "src/services/catalogProfiles.ts",
+   "chunks": 2,
+   "gzip": 416,
+   "files": [
+    "assets/catalogProfiles-Dnv0hqva.js",
+    "assets/catalogProfiles-D4ag2vMg.js"
+   ],
+   "documents": [
+    "registry/taxon-profiles~core.json"
+   ]
+  },
+  {
+   "entry": "src/services/eventOutline.ts",
+   "chunks": 2,
+   "gzip": 328,
+   "files": [
+    "assets/eventOutline-51JvFn8L.js",
+    "assets/eventOutline-BPav_U_d.js"
+   ],
+   "documents": [
+    "events~outline.json"
+   ]
+  }
+ ],
+ "scripts": [
+  {
+   "path": "assets/sql.worker-Cx6FKYQX.js",
+   "raw": 1405838,
+   "gzip": 324054,
+   "brotli": 164865
+  },
+  {
+   "path": "assets/baseChinese-BP8zuzGK.js",
+   "raw": 266494,
+   "gzip": 105594,
+   "brotli": 84342
+  },
+  {
+   "path": "assets/vendor~index~SpeciesDetail~EvoTree-CD7wBB1d.js",
+   "raw": 182366,
+   "gzip": 56812,
+   "brotli": 49230
+  },
+  {
+   "path": "assets/ExtinctionLedgerPage-BuUENrdC.js",
+   "raw": 152265,
+   "gzip": 43822,
+   "brotli": 34902
+  },
+  {
+   "path": "assets/geology-C7Kns-Rh.js",
+   "raw": 145568,
+   "gzip": 15287,
+   "brotli": 11396
+  },
+  {
+   "path": "assets/vendor~GlobalSearch~EvoTree-CWkoeBuP.js",
+   "raw": 86376,
+   "gzip": 27631,
+   "brotli": 24392
+  },
+  {
+   "path": "assets/PaleoMap-URjLSPeP.js",
+   "raw": 70378,
+   "gzip": 22855,
+   "brotli": 20100
+  },
+  {
+   "path": "assets/mapVectors.worker-C2gSQhZ6.js",
+   "raw": 67888,
+   "gzip": 25822,
+   "brotli": 22998
+  },
+  {
+   "path": "assets/mammalProfilesZh-FdOxcdG3.js",
+   "raw": 59623,
+   "gzip": 22381,
+   "brotli": 18348
+  },
+  {
+   "path": "assets/primatesZh-BiuP7lkT.js",
+   "raw": 51631,
+   "gzip": 20586,
+   "brotli": 17007
+  },
+  {
+   "path": "assets/WorkbenchPages-BKRDVE8q.js",
+   "raw": 50225,
+   "gzip": 15627,
+   "brotli": 13822
+  },
+  {
+   "path": "assets/InfoPages-C7F9Vipa.js",
+   "raw": 45039,
+   "gzip": 13411,
+   "brotli": 11340
+  },
+  {
+   "path": "assets/spongesCnidariansZh-BW-V4G7A.js",
+   "raw": 41316,
+   "gzip": 17403,
+   "brotli": 14279
+  },
+  {
+   "path": "assets/crustaceansInsectsZh-CIEMpakK.js",
+   "raw": 39247,
+   "gzip": 15392,
+   "brotli": 12738
+  },
+  {
+   "path": "assets/paleotopography.worker-CmZKKREy.js",
+   "raw": 37595,
+   "gzip": 14601,
+   "brotli": 13154
+  },
+  {
+   "path": "assets/EvoTree-D0XEI0cH.js",
+   "raw": 36662,
+   "gzip": 12407,
+   "brotli": 10954
+  },
+  {
+   "path": "assets/plantInvertebrateProfilesZh-DXYEFBkQ.js",
+   "raw": 35484,
+   "gzip": 14795,
+   "brotli": 12200
+  },
+  {
+   "path": "assets/dinosaurZh-DWURfXfw.js",
+   "raw": 35139,
+   "gzip": 13866,
+   "brotli": 11359
+  },
+  {
+   "path": "assets/vertebrateDeepeningZh-iCGl61vS.js",
+   "raw": 32968,
+   "gzip": 13713,
+   "brotli": 11212
+  },
+  {
+   "path": "assets/ExplorerWorkspace-B0DWLidY.js",
+   "raw": 32783,
+   "gzip": 11335,
+   "brotli": 9902
+  },
+  {
+   "path": "assets/trilobitesCheliceratesZh-B3ZGNp9f.js",
+   "raw": 32641,
+   "gzip": 12835,
+   "brotli": 10480
+  },
+  {
+   "path": "assets/turtleLepidosaurZh-Cvdr0q-p.js",
+   "raw": 32063,
+   "gzip": 12309,
+   "brotli": 10155
+  },
+  {
+   "path": "assets/extinctionTime-CRY5YKCG.js",
+   "raw": 28640,
+   "gzip": 7351,
+   "brotli": 6137
+  },
+  {
+   "path": "assets/orbcraft~ExplorerWorkspace~PaleoMap-D4BLisQC.js",
+   "raw": 28480,
+   "gzip": 10959,
+   "brotli": 9857
+  },
+  {
+   "path": "assets/vendor~index~orbcraft-XSKxBSjO.js",
+   "raw": 27671,
+   "gzip": 9221,
+   "brotli": 8364
+  },
+  {
+   "path": "assets/orbcraft~ExtinctionLedgerPage-BOCN0mEF.js",
+   "raw": 26168,
+   "gzip": 10240,
+   "brotli": 8810
+  },
+  {
+   "path": "assets/carnivoraZh-CWNut-CP.js",
+   "raw": 25759,
+   "gzip": 11155,
+   "brotli": 9085
+  },
+  {
+   "path": "assets/index-CODvrhk2.js",
+   "raw": 24646,
+   "gzip": 8833,
+   "brotli": 7594
+  },
+  {
+   "path": "assets/molluscsBrachiopodsZh-D18blpgJ.js",
+   "raw": 23617,
+   "gzip": 10251,
+   "brotli": 8338
+  },
+  {
+   "path": "assets/marineZh-BfkTL7zr.js",
+   "raw": 23343,
+   "gzip": 10093,
+   "brotli": 8125
+  },
+  {
+   "path": "assets/issue84Rc45Zh-C_j0vQbq.js",
+   "raw": 23108,
+   "gzip": 10560,
+   "brotli": 8617
+  },
+  {
+   "path": "workbox-35f09345.js",
+   "raw": 22764,
+   "gzip": 7709,
+   "brotli": 6974
+  },
+  {
+   "path": "assets/atlasArchosaurDeepeningZh-BolmpMX6.js",
+   "raw": 21792,
+   "gzip": 10305,
+   "brotli": 8213
+  },
+  {
+   "path": "assets/cetartiodactylaZh-CjTcSAvQ.js",
+   "raw": 21241,
+   "gzip": 9277,
+   "brotli": 7453
+  },
+  {
+   "path": "assets/otherMammalsZh-E9bVOHFn.js",
+   "raw": 18731,
+   "gzip": 8625,
+   "brotli": 6977
+  },
+  {
+   "path": "assets/crocBirdZh-CsaOIGmt.js",
+   "raw": 17976,
+   "gzip": 8519,
+   "brotli": 6748
+  },
+  {
+   "path": "assets/runtimeData.worker-1zquJ7fp.js",
+   "raw": 16409,
+   "gzip": 6071,
+   "brotli": 5556
+  },
+  {
+   "path": "assets/SpeciesDetail-fhqZTjv3.js",
+   "raw": 16238,
+   "gzip": 4721,
+   "brotli": 4022
+  },
+  {
+   "path": "assets/rc77EchinodermsZh-bD6hKH_j.js",
+   "raw": 14303,
+   "gzip": 4664,
+   "brotli": 3711
+  },
+  {
+   "path": "assets/staticDataClient-s9J9HUCI.js",
+   "raw": 14280,
+   "gzip": 5267,
+   "brotli": 4758
+  },
+  {
+   "path": "assets/orbcraft~PaleoMap-C3724vzX.js",
+   "raw": 14079,
+   "gzip": 5845,
+   "brotli": 5290
+  },
+  {
+   "path": "assets/GlobalSearch-1vwK5XR5.js",
+   "raw": 12779,
+   "gzip": 4681,
+   "brotli": 4037
+  },
+  {
+   "path": "assets/WikipediaWindow-DIVIF2Fp.js",
+   "raw": 12591,
+   "gzip": 5092,
+   "brotli": 4306
+  },
+  {
+   "path": "assets/orbcraft~MapGuides-Bi3V5vRl.js",
+   "raw": 12505,
+   "gzip": 6165,
+   "brotli": 5509
+  },
+  {
+   "path": "assets/rc77PlantsZh-h-Snsz2j.js",
+   "raw": 11225,
+   "gzip": 4543,
+   "brotli": 3600
+  },
+  {
+   "path": "assets/rc77TetrapodProfilesZh-BTHP0hso.js",
+   "raw": 11093,
+   "gzip": 4399,
+   "brotli": 3426
+  },
+  {
+   "path": "assets/queryPackage.worker-CgSWveMR.js",
+   "raw": 10323,
+   "gzip": 5116,
+   "brotli": 4661
+  },
+  {
+   "path": "assets/vendor~index~web~web~web~eventOutline~WorkbenchPages~GlobalSearch~InformationPage~PortalPag~dbrfacjv-Bv867OY6.js",
+   "raw": 10228,
+   "gzip": 4181,
+   "brotli": 3729
+  },
+  {
+   "path": "assets/vendor~WorkbenchPages-D4LCHtnt.js",
+   "raw": 9278,
+   "gzip": 4635,
+   "brotli": 4229
+  },
+  {
+   "path": "assets/EventPages-DQDMkqA1.js",
+   "raw": 8797,
+   "gzip": 3241,
+   "brotli": 2743
+  },
+  {
+   "path": "assets/orbcraft~index~WorkbenchPages~GlobalSearch~InformationPage~PortalPages~InfoPages~Extinction~k0ceonj4-MQP3RPYC.js",
+   "raw": 8480,
+   "gzip": 3268,
+   "brotli": 2928
+  },
+  {
+   "path": "assets/late-ordovician-mass-extinction-VSGeUZe3.js",
+   "raw": 7946,
+   "gzip": 2706,
+   "brotli": 2079
+  },
+  {
+   "path": "assets/kellwasser-extinction-Khca1nD6.js",
+   "raw": 7051,
+   "gzip": 2503,
+   "brotli": 1954
+  },
+  {
+   "path": "assets/store-DIliAqSq.js",
+   "raw": 7017,
+   "gzip": 2591,
+   "brotli": 2330
+  },
+  {
+   "path": "assets/sturtian-glaciation-2P4hpWI0.js",
+   "raw": 6955,
+   "gzip": 2404,
+   "brotli": 1878
+  },
+  {
+   "path": "assets/vendor~web~web~web~workbox-window.prod.es5~ExtinctionLedgerPage~azimuthal-equal-area~mollweide-Dk6-E_Uo.js",
+   "raw": 6949,
+   "gzip": 2676,
+   "brotli": 2357
+  },
+  {
+   "path": "assets/orbcraft~ExtinctionLedgerPage~ExplorerWorkspace-BxOjq6PE.js",
+   "raw": 6891,
+   "gzip": 2988,
+   "brotli": 2649
+  },
+  {
+   "path": "assets/carnian-pluvial-turnover-545m6Csx.js",
+   "raw": 6811,
+   "gzip": 2266,
+   "brotli": 1727
+  },
+  {
+   "path": "assets/PortalPages-CJxm0SJU.js",
+   "raw": 6751,
+   "gzip": 2691,
+   "brotli": 2022
+  },
+  {
+   "path": "assets/DiversityView-BQ3oL7lO.js",
+   "raw": 6627,
+   "gzip": 2254,
+   "brotli": 1990
+  },
+  {
+   "path": "assets/hangenberg-extinction-BokR0K7X.js",
+   "raw": 6286,
+   "gzip": 2352,
+   "brotli": 1809
+  },
+  {
+   "path": "assets/botomian-sinsk-extinction-CrWQvbqj.js",
+   "raw": 6152,
+   "gzip": 2311,
+   "brotli": 1745
+  },
+  {
+   "path": "assets/siberian-traps-DZlm777j.js",
+   "raw": 6140,
+   "gzip": 2091,
+   "brotli": 1656
+  },
+  {
+   "path": "assets/end-permian-extinction-DTbVJ9Rf.js",
+   "raw": 6115,
+   "gzip": 2229,
+   "brotli": 1698
+  },
+  {
+   "path": "assets/deccan-traps-Co7on3w2.js",
+   "raw": 5931,
+   "gzip": 2246,
+   "brotli": 1699
+  },
+  {
+   "path": "assets/MapGuides-Dg0oQoxG.js",
+   "raw": 5849,
+   "gzip": 2799,
+   "brotli": 2429
+  },
+  {
+   "path": "assets/shuram-excursion-q5Mz1b95.js",
+   "raw": 5460,
+   "gzip": 1641,
+   "brotli": 1299
+  },
+  {
+   "path": "assets/cenomanian-turonian-oae2-kavaXS-D.js",
+   "raw": 5403,
+   "gzip": 2020,
+   "brotli": 1602
+  },
+  {
+   "path": "assets/ordovician-meteor-event-JR4fzJ6W.js",
+   "raw": 5379,
+   "gzip": 1842,
+   "brotli": 1397
+  },
+  {
+   "path": "assets/backendClient-DhvMvL6i.js",
+   "raw": 5346,
+   "gzip": 1991,
+   "brotli": 1753
+  },
+  {
+   "path": "assets/mid-eocene-climatic-optimum-B-y73aL9.js",
+   "raw": 5290,
+   "gzip": 1851,
+   "brotli": 1463
+  },
+  {
+   "path": "assets/carboniferous-rainforest-collapse-Yj9DPKSx.js",
+   "raw": 5140,
+   "gzip": 1675,
+   "brotli": 1294
+  },
+  {
+   "path": "assets/karoo-ferrar-lip-BADrBuKh.js",
+   "raw": 5099,
+   "gzip": 1976,
+   "brotli": 1538
+  },
+  {
+   "path": "assets/kalkarindji-lip-Bcz9htNK.js",
+   "raw": 5038,
+   "gzip": 1892,
+   "brotli": 1454
+  },
+  {
+   "path": "assets/mid-pleistocene-transition-Cq0JYxzl.js",
+   "raw": 4865,
+   "gzip": 1847,
+   "brotli": 1366
+  },
+  {
+   "path": "assets/NodeReadingSections-z4n1mwbN.js",
+   "raw": 4865,
+   "gzip": 1882,
+   "brotli": 1478
+  },
+  {
+   "path": "assets/kacak-event-Cv81ArP8.js",
+   "raw": 4707,
+   "gzip": 1789,
+   "brotli": 1320
+  },
+  {
+   "path": "assets/spice-trilobite-turnover-CAjlEXDp.js",
+   "raw": 4703,
+   "gzip": 1842,
+   "brotli": 1434
+  },
+  {
+   "path": "sw.js",
+   "raw": 4696,
+   "gzip": 1935,
+   "brotli": 1654
+  },
+  {
+   "path": "assets/petm-CuBMIQ4f.js",
+   "raw": 4644,
+   "gzip": 1780,
+   "brotli": 1375
+  },
+  {
+   "path": "assets/viluy-lip-GLaTkoxv.js",
+   "raw": 4582,
+   "gzip": 1658,
+   "brotli": 1239
+  },
+  {
+   "path": "assets/emeishan-lip-DnZFvZv0.js",
+   "raw": 4430,
+   "gzip": 1534,
+   "brotli": 1223
+  },
+  {
+   "path": "assets/LocalTreePanel-DEZ2gzWj.js",
+   "raw": 4325,
+   "gzip": 1995,
+   "brotli": 1706
+  },
+  {
+   "path": "assets/roece-extinction-Dg2SxpNO.js",
+   "raw": 4223,
+   "gzip": 1699,
+   "brotli": 1308
+  },
+  {
+   "path": "assets/chicxulub-impact-BJg9hh9x.js",
+   "raw": 4204,
+   "gzip": 1459,
+   "brotli": 1115
+  },
+  {
+   "path": "assets/end-triassic-extinction-ZK5YOumJ.js",
+   "raw": 4147,
+   "gzip": 1655,
+   "brotli": 1270
+  },
+  {
+   "path": "assets/grande-coupure-tWXTC4TL.js",
+   "raw": 4039,
+   "gzip": 1502,
+   "brotli": 1116
+  },
+  {
+   "path": "assets/ReaderInlineText-B3GLHyit.js",
+   "raw": 3999,
+   "gzip": 2209,
+   "brotli": 1754
+  },
+  {
+   "path": "assets/lau-kozlowskii-extinction-CA6xpKIa.js",
+   "raw": 3919,
+   "gzip": 1619,
+   "brotli": 1224
+  },
+  {
+   "path": "assets/orbcraft~ExplorerWorkspace~PaleoMap~EvoTree-BCz647Bb.js",
+   "raw": 3919,
+   "gzip": 1248,
+   "brotli": 1141
+  },
+  {
+   "path": "assets/ontong-java-lip-CUBU7ofa.js",
+   "raw": 3912,
+   "gzip": 1374,
+   "brotli": 1038
+  },
+  {
+   "path": "assets/pliocene-marine-megafauna-extinction-BhEITNvS.js",
+   "raw": 3879,
+   "gzip": 1473,
+   "brotli": 1106
+  },
+  {
+   "path": "assets/oae1a-selli-BU56X2Db.js",
+   "raw": 3854,
+   "gzip": 1355,
+   "brotli": 1055
+  },
+  {
+   "path": "assets/dinosaur-radiation-BLEvKLXq.js",
+   "raw": 3722,
+   "gzip": 1500,
+   "brotli": 1114
+  },
+  {
+   "path": "assets/gobe-radiation-CxaEpqv1.js",
+   "raw": 3689,
+   "gzip": 1543,
+   "brotli": 1155
+  },
+  {
+   "path": "assets/wrangellia-lip-D2W9bLEk.js",
+   "raw": 3623,
+   "gzip": 1309,
+   "brotli": 977
+  },
+  {
+   "path": "assets/late-paleozoic-ice-age-DFxHozDD.js",
+   "raw": 3606,
+   "gzip": 1405,
+   "brotli": 1049
+  },
+  {
+   "path": "assets/i18n~index~WorkbenchPages~GlobalSearch~InformationPage~PortalPages~InfoPages~ExtinctionLedg~bwj7gji9-CQLsg9BD.js",
+   "raw": 3530,
+   "gzip": 1649,
+   "brotli": 1447
+  },
+  {
+   "path": "assets/manicouagan-impact-B3hoXvgh.js",
+   "raw": 3453,
+   "gzip": 1447,
+   "brotli": 1099
+  },
+  {
+   "path": "assets/gaskiers-glaciation-Cl7T_aCT.js",
+   "raw": 3444,
+   "gzip": 1332,
+   "brotli": 1037
+  },
+  {
+   "path": "assets/marinoan-glaciation-CRtUaRu-.js",
+   "raw": 3387,
+   "gzip": 1199,
+   "brotli": 959
+  },
+  {
+   "path": "assets/hirnantian-glaciation-ZBaSGSjQ.js",
+   "raw": 3353,
+   "gzip": 1460,
+   "brotli": 1098
+  },
+  {
+   "path": "assets/k-pg-extinction-DizK4zKl.js",
+   "raw": 3296,
+   "gzip": 1385,
+   "brotli": 1039
+  },
+  {
+   "path": "assets/taghanic-event-_g_n1-ox.js",
+   "raw": 3244,
+   "gzip": 1213,
+   "brotli": 909
+  },
+  {
+   "path": "assets/columbia-river-basalt-BD7hq_nh.js",
+   "raw": 3015,
+   "gzip": 1157,
+   "brotli": 872
+  },
+  {
+   "path": "assets/quaternary-megafauna-extinction-DFmG4B48.js",
+   "raw": 3009,
+   "gzip": 1363,
+   "brotli": 988
+  },
+  {
+   "path": "assets/mammal-radiation-paleogene-Dg48ND-3.js",
+   "raw": 3003,
+   "gzip": 1113,
+   "brotli": 855
+  },
+  {
+   "path": "assets/eocene-oligocene-transition-Cq93w9H5.js",
+   "raw": 2903,
+   "gzip": 1162,
+   "brotli": 882
+  },
+  {
+   "path": "assets/DeploymentDownloads-C1WKDkkU.js",
+   "raw": 2872,
+   "gzip": 1358,
+   "brotli": 1115
+  },
+  {
+   "path": "assets/ediacaran-white-sea-kotlin-BAevpjFc.js",
+   "raw": 2854,
+   "gzip": 1325,
+   "brotli": 977
+  },
+  {
+   "path": "assets/ireviken-extinction-Btq5wpF_.js",
+   "raw": 2849,
+   "gzip": 1322,
+   "brotli": 992
+  },
+  {
+   "path": "assets/avalon-explosion-BvrmS2wt.js",
+   "raw": 2812,
+   "gzip": 1122,
+   "brotli": 876
+  },
+  {
+   "path": "assets/pagesPreview-D4MfhZD_.js",
+   "raw": 2781,
+   "gzip": 1530,
+   "brotli": 1230
+  },
+  {
+   "path": "assets/middle-miocene-climatic-optimum-DqR4bJYw.js",
+   "raw": 2758,
+   "gzip": 1064,
+   "brotli": 785
+  },
+  {
+   "path": "assets/InformationPage-DS73KEJW.js",
+   "raw": 2718,
+   "gzip": 1180,
+   "brotli": 990
+  },
+  {
+   "path": "cache-lifecycle.js",
+   "raw": 2708,
+   "gzip": 1203,
+   "brotli": 977
+  },
+  {
+   "path": "assets/capitanian-extinction-Cf4GK7f8.js",
+   "raw": 2686,
+   "gzip": 1199,
+   "brotli": 904
+  },
+  {
+   "path": "assets/camp-lip-Dd3NanC5.js",
+   "raw": 2645,
+   "gzip": 1224,
+   "brotli": 925
+  },
+  {
+   "path": "assets/messinian-salinity-crisis-dY2jitQn.js",
+   "raw": 2603,
+   "gzip": 891,
+   "brotli": 682
+  },
+  {
+   "path": "assets/cambrian-explosion-C2ncnIIU.js",
+   "raw": 2502,
+   "gzip": 1029,
+   "brotli": 767
+  },
+  {
+   "path": "assets/serpukhovian-crisis-gKArzCrZ.js",
+   "raw": 2495,
+   "gzip": 1000,
+   "brotli": 735
+  },
+  {
+   "path": "assets/terminal-ediacaran-extinction-CeATBsLs.js",
+   "raw": 2394,
+   "gzip": 1134,
+   "brotli": 842
+  },
+  {
+   "path": "assets/early-triassic-hothouse-Dotra5BK.js",
+   "raw": 2387,
+   "gzip": 980,
+   "brotli": 705
+  },
+  {
+   "path": "assets/devonian-forest-expansion-DXIaqXm4.js",
+   "raw": 2122,
+   "gzip": 987,
+   "brotli": 749
+  },
+  {
+   "path": "assets/mulde-extinction-Bi5EelZ5.js",
+   "raw": 1951,
+   "gzip": 932,
+   "brotli": 712
+  },
+  {
+   "path": "assets/catalog-DwSyzbtb.js",
+   "raw": 1948,
+   "gzip": 943,
+   "brotli": 848
+  },
+  {
+   "path": "assets/gice-excursion-C9T6YsyH.js",
+   "raw": 1591,
+   "gzip": 870,
+   "brotli": 635
+  },
+  {
+   "path": "assets/petm-benthic-extinction-pcxNS4o_.js",
+   "raw": 1432,
+   "gzip": 806,
+   "brotli": 630
+  },
+  {
+   "path": "assets/mapProjection-f-6ZXUCv.js",
+   "raw": 1285,
+   "gzip": 655,
+   "brotli": 609
+  },
+  {
+   "path": "assets/publication-fGFII1qc.js",
+   "raw": 1247,
+   "gzip": 734,
+   "brotli": 601
+  },
+  {
+   "path": "assets/toarcian-oae-extinction-B-s21oZp.js",
+   "raw": 1180,
+   "gzip": 680,
+   "brotli": 535
+  },
+  {
+   "path": "assets/orbcraft~mollweide-Qf3eqY59.js",
+   "raw": 1027,
+   "gzip": 634,
+   "brotli": 585
+  },
+  {
+   "path": "assets/mollweide-B9DAtVcq.js",
+   "raw": 1019,
+   "gzip": 639,
+   "brotli": 586
+  },
+  {
+   "path": "assets/mollweide-Bs8jnWw-.js",
+   "raw": 1014,
+   "gzip": 635,
+   "brotli": 590
+  },
+  {
+   "path": "assets/orbcraft~azimuthal-equal-area~mollweide-BeBMWwNh.js",
+   "raw": 977,
+   "gzip": 611,
+   "brotli": 551
+  },
+  {
+   "path": "assets/spatial-D4LyGU4J.js",
+   "raw": 975,
+   "gzip": 419,
+   "brotli": 362
+  },
+  {
+   "path": "assets/define-BLht_ZP5.js",
+   "raw": 964,
+   "gzip": 599,
+   "brotli": 544
+  },
+  {
+   "path": "assets/define-Boi6-qFD.js",
+   "raw": 959,
+   "gzip": 596,
+   "brotli": 540
+  },
+  {
+   "path": "assets/fossilCsv-BXHo0cqG.js",
+   "raw": 836,
+   "gzip": 467,
+   "brotli": 407
+  },
+  {
+   "path": "assets/ErrorBoundary-drivVHCK.js",
+   "raw": 831,
+   "gzip": 542,
+   "brotli": 422
+  },
+  {
+   "path": "assets/azimuthal-equal-area-C8AQGUSz.js",
+   "raw": 824,
+   "gzip": 552,
+   "brotli": 502
+  },
+  {
+   "path": "assets/azimuthal-equal-area-DSG3REVS.js",
+   "raw": 819,
+   "gzip": 547,
+   "brotli": 503
+  },
+  {
+   "path": "assets/routing-HlGgi12a.js",
+   "raw": 813,
+   "gzip": 459,
+   "brotli": 404
+  },
+  {
+   "path": "assets/orbcraft~azimuthal-equal-area-DfRw37GP.js",
+   "raw": 781,
+   "gzip": 533,
+   "brotli": 494
+  },
+  {
+   "path": "assets/release-BJe3Pty3.js",
+   "raw": 735,
+   "gzip": 434,
+   "brotli": 370
+  },
+  {
+   "path": "assets/wikipediaReading-6sXTrwZP.js",
+   "raw": 711,
+   "gzip": 477,
+   "brotli": 408
+  },
+  {
+   "path": "assets/profileText-BfS_RgVl.js",
+   "raw": 605,
+   "gzip": 321,
+   "brotli": 278
+  },
+  {
+   "path": "assets/rolldown-runtime-Dl_DZoUm.js",
+   "raw": 590,
+   "gzip": 356,
+   "brotli": 318
+  },
+  {
+   "path": "assets/searchMapNavigation-Dch4dKxa.js",
+   "raw": 550,
+   "gzip": 336,
+   "brotli": 290
+  },
+  {
+   "path": "assets/nodeMapStore-BvagpWAr.js",
+   "raw": 482,
+   "gzip": 305,
+   "brotli": 245
+  },
+  {
+   "path": "assets/catalogProfiles-D4ag2vMg.js",
+   "raw": 428,
+   "gzip": 310,
+   "brotli": 268
+  },
+  {
+   "path": "assets/navigationTree-Deruqx-X.js",
+   "raw": 419,
+   "gzip": 267,
+   "brotli": 229
+  },
+  {
+   "path": "assets/orbcraft~GlobalSearch~EvoTree-B0Mfm_wq.js",
+   "raw": 378,
+   "gzip": 281,
+   "brotli": 233
+  },
+  {
+   "path": "assets/eventOutline-BPav_U_d.js",
+   "raw": 308,
+   "gzip": 249,
+   "brotli": 213
+  },
+  {
+   "path": "assets/calibrations.json-ChKJrrIr.js",
+   "raw": 284,
+   "gzip": 200,
+   "brotli": 168
+  },
+  {
+   "path": "assets/entity-occurrence-index.json-f1xSL089.js",
+   "raw": 180,
+   "gzip": 162,
+   "brotli": 135
+  },
+  {
+   "path": "assets/entities.json-BetJWpnG.js",
+   "raw": 175,
+   "gzip": 159,
+   "brotli": 134
+  },
+  {
+   "path": "assets/atlas-ontology.json-D3j0ugZu.js",
+   "raw": 168,
+   "gzip": 154,
+   "brotli": 136
+  },
+  {
+   "path": "assets/_evo-hosted-data_json_events~evidence.json-Dsp7S03t.js",
+   "raw": 164,
+   "gzip": 154,
+   "brotli": 120
+  },
+  {
+   "path": "assets/_evo-hosted-data_json_manifest-summary.json-BZL2yIBA.js",
+   "raw": 159,
+   "gzip": 150,
+   "brotli": 122
+  },
+  {
+   "path": "assets/claims.json-BCJ06xq6.js",
+   "raw": 158,
+   "gzip": 150,
+   "brotli": 121
+  },
+  {
+   "path": "assets/_evo-hosted-data_json_references.json-CuUY4PYI.js",
+   "raw": 153,
+   "gzip": 146,
+   "brotli": 118
+  },
+  {
+   "path": "assets/web-DR9ndBeb.js",
+   "raw": 143,
+   "gzip": 141,
+   "brotli": 116
+  },
+  {
+   "path": "assets/web-DgwnO5RN.js",
+   "raw": 138,
+   "gzip": 137,
+   "brotli": 112
+  },
+  {
+   "path": "assets/workbox-window.prod.es5-BCd5IoXs.js",
+   "raw": 135,
+   "gzip": 135,
+   "brotli": 108
+  },
+  {
+   "path": "assets/web-CzBw7EBV.js",
+   "raw": 134,
+   "gzip": 136,
+   "brotli": 113
+  },
+  {
+   "path": "assets/_evo-hosted-data_text_manifest.json-DSf1wKLB.js",
+   "raw": 124,
+   "gzip": 132,
+   "brotli": 128
+  },
+  {
+   "path": "assets/azimuthal-equal-area-2AvOCmgn.js",
+   "raw": 116,
+   "gzip": 123,
+   "brotli": 103
+  },
+  {
+   "path": "assets/catalogProfiles-Dnv0hqva.js",
+   "raw": 106,
+   "gzip": 106,
+   "brotli": 85
+  },
+  {
+   "path": "assets/mollweide-BYNlBf95.js",
+   "raw": 96,
+   "gzip": 104,
+   "brotli": 79
+  },
+  {
+   "path": "assets/eventOutline-51JvFn8L.js",
+   "raw": 80,
+   "gzip": 79,
+   "brotli": 72
+  },
+  {
+   "path": "assets/_evo-hosted-data_json_references.json-DFmM_w50.js",
+   "raw": 78,
+   "gzip": 95,
+   "brotli": 73
+  },
+  {
+   "path": "assets/LocalTreePanel-Dy6Odr2O.js",
+   "raw": 62,
+   "gzip": 70,
+   "brotli": 60
+  },
+  {
+   "path": "assets/fossilCsv-CMGshioq.js",
+   "raw": 55,
+   "gzip": 71,
+   "brotli": 59
+  }
+ ]
+}

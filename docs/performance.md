@@ -46,24 +46,29 @@ The tenth (Orbcraft 0.15.3) first set the worker's limit to 26.6 KiB for the lib
 +1,032 B in Orbcraft's `docs/entry-sizes.md`), then, with each projection loaded from its own entry and
 d3 split into modules, to 25.8 KiB (25,822 bytes), and all scripts to 1073 KiB (1,076,362 bytes), each
 its measured size plus 2 %.
+The eleventh (Orbcraft 0.15.4) sets the worker's limit to 26.2 KiB (25,822 → 26,311 bytes with the library
+alone: Winkel tripel's frame and the idle preparation of lines in `viewGeometry`), all scripts to 1072 KiB
+(1,076,487 bytes) and gives the terrain worker a limit of 14.5 KiB (14,570 bytes), each its measured size
+plus 2 %.
 A route budget is the gzip size of the scripts a lazily loaded entry adds to the
 first screen plus the application documents those scripts read.
 
 | Budget | Limit | Now |
 | --- | --- | --- |
 | First-screen requests | 18 | 17 |
-| First-screen gzip | 125 KiB | 119.1 KiB |
+| First-screen gzip | 125 KiB | 119.2 KiB |
 | Largest script (DuckDB SQL worker, data lab only) | 330 KiB | 316.5 KiB |
 | Largest other chunk (Chinese interface text) | 110 KiB | 103.1 KiB |
-| All scripts (without the ledger's evidence chunks) | 1073 KiB | 1051.1 KiB |
-| Map vector worker | 25.8 KiB | 25.2 KiB |
+| All scripts (without the ledger's evidence chunks) | 1072 KiB | 1051.3 KiB |
+| Map vector worker | 26.2 KiB | 25.7 KiB |
+| Terrain worker (PALEOMAP grid) | 14.5 KiB | 14.2 KiB |
 | Content packs | 120 KiB | 112.8 KiB |
 | Application data read at start (map and tree) | 88 KiB | 82.9 KiB |
-| Map route (map, timeline and tree behind every page) | 120 KiB | 115.2 KiB |
+| Map route (map, timeline and tree behind every page) | 120 KiB | 115.1 KiB |
 | Events route (directory and headings) | 115 KiB | 109.1 KiB |
 | Research route | 14 KiB | 12.9 KiB |
 | Event evidence document (loaded when an event opens) | 255 KiB | 234.0 KiB |
-| Extinction ledger route (cards without their evidence) | 68 KiB | 64.2 KiB |
+| Extinction ledger route (cards without their evidence) | 68 KiB | 64.4 KiB |
 | Largest ledger evidence chunk (one event's claims and sources) | 3 KiB | 2.6 KiB |
 | All ledger evidence chunks | 96 KiB | 89.6 KiB |
 | Snapshot documents | 26 | 26 |
@@ -928,4 +933,103 @@ only with terrain on), the URL follows, no console errors, and the map's canvas 
 * `splitModules()` and a site's own chunk groups: the plugin's part ids are not documented as an
   interface. This site matches `d3-geo.mjs?orbcraft-split=N` to keep the map route at 15 requests; if
   the id form changes the route returns to 16 (the budgets would not catch one more request there).
+* The database stays as it is (Neon quota); the API answers from the snapshot.
+
+## Eleventh round, 2026-12-10 (Orbcraft 0.15.4)
+
+Measured locally with `perf:serve` (application data from each build's snapshot; the database was
+not touched): 0.15.3 (`97122fc`, A), the upgrade alone (`bdb4288`, B), the writer and `splitSource`
+with the ledger's writer in its route (`3cc89e2`, C) and this round (`6aa9052`, D), runs alternating.
+Other agents may have been measuring on the machine at the same time. Raw runs, worker frames, still
+frames and the CSV comparison: `docs/perf/round11-pages.json`; bundles:
+`docs/perf/round11-before-bundle.json` (A), `docs/perf/round11-after-bundle.json` (D).
+
+### What changed
+
+* **Orbcraft 0.15.4** (own commit, `bdb4288`): the map vector worker grows 25,822 → 26,311 bytes with
+  the library alone (Winkel tripel's frame and the idle preparation of lines in `viewGeometry`); the
+  terrain worker 14,601 → 14,570; the content packs keep their SHA-256; still frames of five routes on
+  desktop and mobile differ from 0.15.3 by 0–36 pixels where two loads of one build differ by 0–46.
+  Each projection's entry is now one chunk: choosing Mollweide fetches 830 bytes in 2 requests on the
+  page (1,448 in 3 before) and 698 bytes in 1 in the vector worker (1,267 in 2); the azimuthal map 713 in
+  2 and 570 in 1 (1,391 in 3 and 1,190 in 2).
+* **CSV writers**: `src/services/fossilCsv.ts` and `ledgerCsv` in `src/components/extinctions/ledgerView.ts`
+  write with `writeDelimited` from `@dajiaohuang/orbcraft/data/points` (`{formulaGuard: true, newline:
+  '\n'}` and `{newline: '\n'}`); both `csvCell` functions are gone. Compared byte for byte with the old
+  functions, under Node on the same records and in the browser on the downloaded files:
+
+  | Export | Old | New |
+  | --- | --- | --- |
+  | Ledger, both packs (60 events) and the page's download | 34,840 B | identical |
+  | Fossils, each of the twelve periods (13,600 records; Cretaceous 800) | e.g. Cretaceous 117,963 B | the old text plus a final line break (117,964 B) |
+
+  The fossil file now ends its last record with a line break, as RFC 4180 and the ledger's file end
+  theirs; `parseDelimited` and `readPointTable` read the same 800 records. Cases that are not in the data
+  differ in two ways: a field holding a byte order mark is now quoted, and -0 is written as `-0` (the
+  reader gives -0 back). Formula guards, quotes, commas, CR, LF, empty and missing fields are the same.
+* **Where the writer loads**: imported by the ledger, the writer (548 bytes) became a chunk of the ledger
+  route shared with the data lab and the fossil download, and the ledger's mobile LCP went 2,246 →
+  2,524 ms (B 2,264; six alternating rounds). `ledgerCsv` now imports the writer when the download panel
+  opens (2 requests, 733 bytes); the first-screen chunk group's `data-*` pattern no longer takes
+  `data-points.js` (it had moved it to the first screen, +401 bytes, once it was imported lazily).
+* **`splitSource`**: the map route's chunk group in `vite.config.ts` matches d3-geo's split parts by
+  `splitSource(id)` instead of the `?orbcraft-split=N` pattern. The map route keeps its 15 requests.
+* **Projection names**: the toolbar keeps the site's own names, which add what each map preserves
+  ("equal-area" and so on); there was no name table to replace with the new constants.
+
+### Sizes
+
+| | 0.15.3 | 0.15.4 | this round |
+| --- | --- | --- | --- |
+| First screen | 17 requests, 121,982 B | 17, 121,999 B | 17, 122,021 B |
+| Map route (explorer and map) | 15 requests, 65,655 B | 15, 65,656 B | 15, 65,681 B |
+| Map route (budget measure) | 117,914 B | 117,903 B | 117,903 B |
+| Ledger route (budget measure) | 65,759 B | 65,759 B | 65,930 B |
+| Map vector worker | 25,822 B | 26,311 B | 26,311 B |
+| Terrain worker | 14,601 B | 14,570 B | 14,570 B |
+| All scripts (budget measure) | 1,076,362 B | 1,075,634 B | 1,076,487 B |
+
+### Map vector worker frames
+
+Home on a phone viewport (412×823, DPR 2), Equal Earth at 66 Ma centred on 0°, 0°, a 40-step drag; six
+alternating rounds of A and C (the worker is the same in D), CPU not throttled; the machine was busier
+than in the tenth round. Medians, ms:
+
+| Zoom | | first | second | steady | rest frame after the drag |
+| --- | --- | --- | --- | --- | --- |
+| 2 | 0.15.3 | 69.2 | 37.7 | 41.8 | 137.1 |
+| 2 | 0.15.4 | 61.8 | 30.6 | 38.5 | 136.0 |
+| 4 | 0.15.3 | 44.3 | 6.5 | 7.5 | 8.2 |
+| 4 | 0.15.4 | 50.1 | 6.6 | 7.0 | 8.5 |
+| 6 | 0.15.3 | 49.7 | 6.8 | 5.2 | 3.6 |
+| 6 | 0.15.4 | 55.5 | 3.9 | 5.1 | 3.2 |
+
+All within the noise (first frames ranged 39–90 ms in both builds). The phone view at zoom 2 shows
+45.7 % of the sphere, inside 0.15.4's 0.4–0.55 band, but the band's first-sight rule needs
+`requestIdleCallback`, which a dedicated worker does not have, so the worker draws as with 0.15.3.
+
+### Pages (medians of alternating rounds)
+
+| Route | Profile | Rounds | LCP | TBT | FCP | TTI | Requests |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| home | mobile | 6 (A, C) | 2318 → 2316 ms | 117 → 46 ms | 1336 → 1354 ms | 6610 → 6558 ms | 52 → 52 |
+| home | mobile | 4 (A, D) | 2306 → 2258 ms | 93 → 96 ms | 1334 → 1300 ms | 6464 → 6428 ms | 52 → 52 |
+| home | desktop | 6 (A, C) | 428 → 430 ms | 0 → 0 | 92 → 88 ms | 92 → 88 ms | 60 → 60 |
+| extinctions | mobile | 6 (A, B, C) | 2246 / 2264 / 2524 ms | | | | 56 / 56 / 57 |
+| extinctions | mobile | 6 (A, B, D) | 2214 / 2226 / 2204 ms | 19 / 27 / 22 ms | 1224 / 1232 / 1232 ms | 7346 / 7346 / 7323 ms | 56 / 56 / 56 |
+| extinctions | desktop | 6 (A, C) | 396 → 394 ms | 0 → 0 | 74 → 78 ms | 74 → 78 ms | 56 → 57 |
+
+Home's TBT on mobile ranged 47–246 ms in A and 34–107 in C: noise. D's first screen and map route are C's
+to within 25 bytes. Still frames of five routes on desktop and mobile, two loads each:
+A against D differ by 0–52 pixels where two loads of one build differ by 0–43, no console errors. Choosing
+each of the six projections on home (desktop) in D fetches only the chosen map's entry, the URL follows,
+no console errors.
+
+### Remaining
+
+* The tenth round's note on the plugin's part ids is resolved: `splitSource` is a documented interface.
+* Library: `registerProjection` still shares its module with `createProjection` (0.1–0.2 kB per worker).
+* Library: Rolldown names a chunk by every entry that reaches it, so the data lab's fflate chunk is now
+  called `vendor~WorkbenchPages~data-points~fossilCsv` although only the data lab imports it; contents
+  and hash are unchanged.
 * The database stays as it is (Neon quota); the API answers from the snapshot.
