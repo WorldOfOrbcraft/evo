@@ -190,10 +190,15 @@ async function sendSnapshot(request, response, path) {
   const host = request.headers['x-forwarded-host'] ?? request.headers.host
   if (!host) return false
   const url = `https://${host}/evo/application-data-snapshot/${path}`
+  // On a deployment behind Vercel Authentication (previews) the snapshot fetch would get
+  // the login page; a request that reached this function has passed that protection, so
+  // the fetch carries the automation bypass (the deployment's own, or the request's).
+  const bypass = process.env.VERCEL_AUTOMATION_BYPASS_SECRET || request.headers['x-vercel-protection-bypass']
+  const init = { signal: AbortSignal.timeout(8000), ...(bypass ? { headers: { 'x-vercel-protection-bypass': bypass } } : {}) }
   // Both encodings of a snapshot answer share the URL.
   response.setHeader('Vary', 'Accept-Encoding')
   try {
-    const snapshot = await fetch(`${url}.br`, { signal: AbortSignal.timeout(8000) })
+    const snapshot = await fetch(`${url}.br`, init)
     if (snapshot.ok) {
       const encoded = Buffer.from(await snapshot.arrayBuffer())
       const body = brotliDecompressSync(encoded)
@@ -206,8 +211,8 @@ async function sendSnapshot(request, response, path) {
     }
   } catch {}
   try {
-    const snapshot = await fetch(url, { signal: AbortSignal.timeout(8000) })
-    if (!snapshot.ok) return false
+    const snapshot = await fetch(url, init)
+    if (!snapshot.ok || /html/.test(snapshot.headers.get('content-type') ?? '')) return false
     const body = Buffer.from(await snapshot.arrayBuffer())
     response.setHeader('X-Evo-Source', 'snapshot')
     sendCached(request, response, { etag: createHash('sha256').update(body).digest('hex'), body, cacheControl: FALLBACK_CACHE })
