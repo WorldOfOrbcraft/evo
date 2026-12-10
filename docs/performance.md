@@ -1140,3 +1140,91 @@ previous deployment is behind Vercel Authentication and could not be measured al
   are d3 projecting and stroking.
 * Library: `registerProjection` still shares its module with `createProjection` (0.1–0.2 kB per worker).
 * The database stays as it is (Neon quota); the API answers from the snapshot.
+
+## Thirteenth round, 2026-12-11 (home's mobile LCP on the live site)
+
+The twelfth round measured home on a phone at 2,584 ms LCP live against 2,304 locally, with FCP about
+2,000 ms live against 1,350. This round finds where the difference comes from and removes most of it. All
+runs use the mobile profile of `perf:pages` (412×823, DPR 2, 4× CPU, 150 ms, 1.6 Mbps, cache disabled,
+service workers blocked), home, one run per variant in turn; the LCP element is the map's projection summary
+in every run. Application data comes from the snapshot (the database was not touched). Raw runs:
+`docs/perf/round13-pages.json` (alternations) and `docs/perf/round13-live.json` (after the deployment).
+
+### Where the live time went
+
+Every first-screen file was a CDN hit with a TTFB of 160–430 ms (the 150 ms emulated latency included) and
+the connection cost about 30 ms; neither explains 650 ms. Two things did:
+
+* **HTTP/2 shares the bandwidth.** `perf:serve` speaks HTTP/1.1, where the browser's six connections sent the
+  entry's chunks first and queued the map's early requests (`scripts/early-start.mjs`: 14 chunks, 2
+  stylesheets, 5 documents). Over the CDN's HTTP/2 they all left at once and shared the 1.6 Mbps, so the entry's
+  largest chunk (`vendor~index~SpeciesDetail~EvoTree`, 58 kB) finished at 1.87 s instead of 1.03 s. Behind a
+  local HTTP/2 front for `perf:serve` the same build gave FCP 1,926 ms, as live: this, not the CDN, was most of
+  the FCP gap.
+* **The CDN's Brotli is weak.** Vercel compresses static files itself, at a level where Brotli is larger than
+  its own gzip (the 58 kB chunk: 58,456 bytes br, 57,460 gzip, 49,311 at quality 11). The first screen and the
+  map's chunks transferred 192 kB where quality 11 gives 161 kB, about 0.15 s at 1.6 Mbps. The application
+  documents were not affected: `api/evo.js` already sends the build's quality-11 copies.
+
+The hashed assets were also served `public, max-age=0, must-revalidate`, so every repeat visit revalidated
+each file; this does not show in the cold-cache measurement.
+
+### What changed
+
+* **The map's early requests wait for the entry's files** (`e069463`, fixed in `e1fd5d9`). The inline script
+  still requests the first screen's documents at once, and on the map route starts the map's chunks and
+  documents when the modulepreload links and stylesheet that `index.html` lists have loaded or failed (4 s at
+  most). The first version waited for every such link in the document, including those the application adds
+  once it runs, so live the map waited until 1.9 s and its documents were requested twice; the set is now
+  taken when the first of the entry's files loads.
+* **Scripts and stylesheets at Brotli quality 11** (`a4429eb`). Vercel does not serve precompressed copies,
+  and a rewrite does not apply where a file exists: a first preview that only set `Content-Encoding: br` on
+  `/evo/assets/` sent the raw bytes labelled br. `scripts/precompress-assets.mjs`, run by Vercel's build command
+  after the hosted build, moves `assets/` into `assets-identity/` (as built) and `assets-br/` (quality 11,
+  each checked to decode to the original); `vercel.json` rewrites `/evo/assets/<file>` to the second with
+  `Content-Encoding: br` for clients that accept Brotli (`br;q=0` excluded) and to the first for the rest,
+  which the CDN compresses as before. The local build keeps `site/evo/assets/`, so `perf:check` and
+  `perf:bundle` are unchanged; `perf:serve` now compresses `/evo/assets/` at quality 11 as well.
+* **Hashed assets cached for a year** (`public, max-age=31536000, immutable`, `Vary: Accept-Encoding`).
+* **Previews answer application documents** (`421f16c`). Behind Vercel Authentication the function's fetch of
+  its own snapshot got the login page, sent as a 200 JSON answer, so previews painted nothing (the reason the
+  twelfth round could not measure one). The fetch carries the automation bypass (the deployment's
+  `VERCEL_AUTOMATION_BYPASS_SECRET` or the request's header); a request that reaches the function has already
+  passed the protection. An HTML answer is no longer taken for a snapshot. Production is not protected and is
+  unchanged.
+
+Checked live after the deployment: for a script and a stylesheet, `br`, `gzip`, identity, no header and
+`br;q=0, gzip` all decode to the built file's SHA-256, a gzip request after a Brotli one still gets gzip, and
+404s stay 404s; the three content packs keep their SHA-256; with service workers allowed, four routes
+(home, extinctions, events, home in Chinese) load with no console error or failed request, the worker
+precaches 109 entries and the map draws.
+
+### Pages (home, mobile)
+
+| Where, when (UTC 2026-12-10) | Variant | Runs | LCP median (range) | FCP median |
+| --- | --- | --- | --- | --- |
+| Local, HTTP/2 front | `173ae6c` | 6 | 2,578 (2,340–3,076) | 1,926 |
+| Local, HTTP/2 front | early start, first version | 6 | 2,420 (2,380–2,460) | 1,186 |
+| Live 20:15 | production `173ae6c` | 8 | 2,652 (2,612–2,744) | 2,158 |
+| Live 20:15 | preview `e1fd5d9` (early start) | 8 | 2,666 (2,624–2,676) | 1,420 |
+| Live 20:24 | production `173ae6c` | 8 | 2,744 (2,692–2,768) | 2,180 |
+| Live 20:24 | preview `e1fd5d9` (early start) | 8 | 2,716 (2,572–2,784) | 1,434 |
+| Live 20:24 | preview, early start + quality 11 | 8 | 2,490 (2,472–2,548) | 1,318 |
+| Live 20:35 | production `a4429eb`, `perf:pages` | 9 | **2,388** | 1,320 |
+
+Live, the early start alone moves FCP by about 0.75 s and leaves LCP where it was: the map's bytes still end
+at about 2.0–2.2 s either way, and LCP follows them by the time it takes to run the map's code. Quality 11
+takes 37 kB off the bytes requested before LCP (295 → 257 kB) and LCP by about 0.23 s. Both are kept: the
+first for FCP, the second for LCP. After the deployment `perf:pages` measured 2,388 ms LCP (target 2.5 s),
+1,320 ms FCP, TBT 179 ms (144 in the twelfth round; with FCP 0.7 s earlier, more of the entry's long tasks
+fall after it and count), TTI 6,856 ms, 52 requests, assets 179,940 bytes (217,576).
+
+### Remaining
+
+* LCP now follows the last of the map's bytes (`navigation/atlas-ontology.json`, read with top-level await by
+  the map's chunks, at about 2.0 s) by about 0.5 s of running the map's code on the 4× CPU. The next steps are
+  the map rendering its frame before the ontology arrives, or less work before its first paint.
+* Previews must be measured with the automation bypass header; the service worker's registration additionally
+  needs the bypass cookie (`x-vercel-set-bypass-cookie`).
+* `br;q=0` clients get Brotli from the CDN's own compression, as before this round.
+* The database stays as it is (Neon quota); the API answers from the snapshot.
