@@ -1,0 +1,308 @@
+{
+ "note": "Mobile profile of scripts/perf/pages.mjs (412x823, DPR 2, 4x CPU, 150 ms, 1.6 Mbps down, cache disabled, service workers blocked), home, one run per variant in turn; LCP element in every run: the map projection summary. bytesBeforeLcp: encoded bytes of requests started before LCP. h2-local: perf:serve behind a local HTTP/2 TLS front. Application data from the snapshot.",
+ "measuredOn": "2026-12-11 (UTC 2026-12-10 evening)",
+ "sets": {
+  "h2-local: before (index.html of 173ae6c)": {
+   "medianLcp": 2578,
+   "medianFcp": 1926,
+   "runs": [
+    {
+     "lcp": 2340,
+     "fcp": 1908,
+     "bytesBeforeLcp": 280255
+    },
+    {
+     "lcp": 3076,
+     "fcp": 1924,
+     "bytesBeforeLcp": 280255
+    },
+    {
+     "lcp": 2432,
+     "fcp": 1932,
+     "bytesBeforeLcp": 280232
+    },
+    {
+     "lcp": 2344,
+     "fcp": 1928,
+     "bytesBeforeLcp": 280255
+    },
+    {
+     "lcp": 2752,
+     "fcp": 1968,
+     "bytesBeforeLcp": 280255
+    },
+    {
+     "lcp": 2724,
+     "fcp": 1924,
+     "bytesBeforeLcp": 280255
+    }
+   ]
+  },
+  "h2-local: early start (e069463)": {
+   "medianLcp": 2420,
+   "medianFcp": 1186,
+   "runs": [
+    {
+     "lcp": 2412,
+     "fcp": 1196,
+     "bytesBeforeLcp": 355139
+    },
+    {
+     "lcp": 2428,
+     "fcp": 1176,
+     "bytesBeforeLcp": 357607
+    },
+    {
+     "lcp": 2432,
+     "fcp": 1212,
+     "bytesBeforeLcp": 357607
+    },
+    {
+     "lcp": 2460,
+     "fcp": 1228,
+     "bytesBeforeLcp": 357607
+    },
+    {
+     "lcp": 2392,
+     "fcp": 1160,
+     "bytesBeforeLcp": 357607
+    },
+    {
+     "lcp": 2380,
+     "fcp": 1160,
+     "bytesBeforeLcp": 357607
+    }
+   ]
+  },
+  "live 20:15 UTC: production 173ae6c": {
+   "medianLcp": 2652,
+   "medianFcp": 2158,
+   "runs": [
+    {
+     "lcp": 2700,
+     "fcp": 2200,
+     "bytesBeforeLcp": 294715
+    },
+    {
+     "lcp": 2612,
+     "fcp": 2144,
+     "bytesBeforeLcp": 294758
+    },
+    {
+     "lcp": 2652,
+     "fcp": 2152,
+     "bytesBeforeLcp": 294751
+    },
+    {
+     "lcp": 2636,
+     "fcp": 2136,
+     "bytesBeforeLcp": 294638
+    },
+    {
+     "lcp": 2648,
+     "fcp": 2132,
+     "bytesBeforeLcp": 294253
+    },
+    {
+     "lcp": 2664,
+     "fcp": 2164,
+     "bytesBeforeLcp": 294769
+    },
+    {
+     "lcp": 2652,
+     "fcp": 2168,
+     "bytesBeforeLcp": 294172
+    },
+    {
+     "lcp": 2744,
+     "fcp": 2208,
+     "bytesBeforeLcp": 294833
+    }
+   ]
+  },
+  "live 20:15 UTC: preview e1fd5d9 (early start)": {
+   "medianLcp": 2666,
+   "medianFcp": 1420,
+   "runs": [
+    {
+     "lcp": 2624,
+     "fcp": 1440,
+     "bytesBeforeLcp": 294699
+    },
+    {
+     "lcp": 2668,
+     "fcp": 1484,
+     "bytesBeforeLcp": 292014
+    },
+    {
+     "lcp": 2668,
+     "fcp": 1404,
+     "bytesBeforeLcp": 295176
+    },
+    {
+     "lcp": 2648,
+     "fcp": 1412,
+     "bytesBeforeLcp": 295272
+    },
+    {
+     "lcp": 2648,
+     "fcp": 1428,
+     "bytesBeforeLcp": 294591
+    },
+    {
+     "lcp": 2672,
+     "fcp": 1372,
+     "bytesBeforeLcp": 295129
+    },
+    {
+     "lcp": 2664,
+     "fcp": 1380,
+     "bytesBeforeLcp": 295088
+    },
+    {
+     "lcp": 2676,
+     "fcp": 1444,
+     "bytesBeforeLcp": 294668
+    }
+   ]
+  },
+  "live 20:24 UTC: production 173ae6c": {
+   "medianLcp": 2744,
+   "medianFcp": 2180,
+   "runs": [
+    {
+     "lcp": 2768,
+     "fcp": 2216,
+     "bytesBeforeLcp": 294031
+    },
+    {
+     "lcp": 2744,
+     "fcp": 2180,
+     "bytesBeforeLcp": 294752
+    },
+    {
+     "lcp": 2692,
+     "fcp": 2160,
+     "bytesBeforeLcp": 294215
+    },
+    {
+     "lcp": 2764,
+     "fcp": 2180,
+     "bytesBeforeLcp": 294782
+    },
+    {
+     "lcp": 2744,
+     "fcp": 2176,
+     "bytesBeforeLcp": 294624
+    },
+    {
+     "lcp": 2736,
+     "fcp": 2168,
+     "bytesBeforeLcp": 294769
+    },
+    {
+     "lcp": 2748,
+     "fcp": 2200,
+     "bytesBeforeLcp": 294775
+    },
+    {
+     "lcp": 2724,
+     "fcp": 2192,
+     "bytesBeforeLcp": 294183
+    }
+   ]
+  },
+  "live 20:24 UTC: preview e1fd5d9 (early start)": {
+   "medianLcp": 2716,
+   "medianFcp": 1434,
+   "runs": [
+    {
+     "lcp": 2704,
+     "fcp": 1436,
+     "bytesBeforeLcp": 295176
+    },
+    {
+     "lcp": 2680,
+     "fcp": 1432,
+     "bytesBeforeLcp": 294498
+    },
+    {
+     "lcp": 2728,
+     "fcp": 1428,
+     "bytesBeforeLcp": 295207
+    },
+    {
+     "lcp": 2752,
+     "fcp": 1468,
+     "bytesBeforeLcp": 295126
+    },
+    {
+     "lcp": 2656,
+     "fcp": 1408,
+     "bytesBeforeLcp": 294535
+    },
+    {
+     "lcp": 2784,
+     "fcp": 1484,
+     "bytesBeforeLcp": 295339
+    },
+    {
+     "lcp": 2572,
+     "fcp": 1424,
+     "bytesBeforeLcp": 291970
+    },
+    {
+     "lcp": 2732,
+     "fcp": 1464,
+     "bytesBeforeLcp": 295190
+    }
+   ]
+  },
+  "live 20:24 UTC: preview early start + precompressed assets": {
+   "medianLcp": 2490,
+   "medianFcp": 1318,
+   "runs": [
+    {
+     "lcp": 2488,
+     "fcp": 1304,
+     "bytesBeforeLcp": 257645
+    },
+    {
+     "lcp": 2472,
+     "fcp": 1308,
+     "bytesBeforeLcp": 254207
+    },
+    {
+     "lcp": 2480,
+     "fcp": 1296,
+     "bytesBeforeLcp": 254226
+    },
+    {
+     "lcp": 2536,
+     "fcp": 1336,
+     "bytesBeforeLcp": 257576
+    },
+    {
+     "lcp": 2496,
+     "fcp": 1328,
+     "bytesBeforeLcp": 254228
+    },
+    {
+     "lcp": 2484,
+     "fcp": 1336,
+     "bytesBeforeLcp": 257103
+    },
+    {
+     "lcp": 2492,
+     "fcp": 1292,
+     "bytesBeforeLcp": 257574
+    },
+    {
+     "lcp": 2548,
+     "fcp": 1348,
+     "bytesBeforeLcp": 257477
+    }
+   ]
+  }
+ }
+}

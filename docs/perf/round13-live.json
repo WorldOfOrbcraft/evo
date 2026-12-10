@@ -1,0 +1,91 @@
+{
+ "base": "https://evo-lovat.vercel.app",
+ "measuredAt": "2026-12-10T20:36:46.093Z",
+ "runs": 9,
+ "results": {
+  "home/mobile": {
+   "fcp": 1320,
+   "lcp": 2388,
+   "cls": 0,
+   "tbt": 179,
+   "longTasks": 5,
+   "tti": 6856,
+   "settledMs": 9947,
+   "requests": 52,
+   "transferBytes": 257258,
+   "jsHeapMB": 29.9,
+   "byKind": {
+    "other": {
+     "requests": 4,
+     "bytes": 6282,
+     "failed": 0,
+     "slowestMs": 235
+    },
+    "assets": {
+     "requests": 40,
+     "bytes": 179940,
+     "failed": 0,
+     "slowestMs": 851
+    },
+    "applicationData": {
+     "requests": 7,
+     "bytes": 66948,
+     "failed": 0,
+     "slowestMs": 941
+    },
+    "releaseData": {
+     "requests": 1,
+     "bytes": 4084,
+     "failed": 0,
+     "slowestMs": 185
+    }
+   },
+   "applicationData": [
+    {
+     "path": "pages-preview.json",
+     "bytes": 2105,
+     "ms": 363,
+     "status": 200
+    },
+    {
+     "path": "period-map-metadata.json",
+     "bytes": 1323,
+     "ms": 268,
+     "status": 200
+    },
+    {
+     "path": "events~timeline.json",
+     "bytes": 13064,
+     "ms": 783,
+     "status": 200
+    },
+    {
+     "path": "manifest-summary.json",
+     "bytes": 2112,
+     "ms": 340,
+     "status": 200
+    },
+    {
+     "path": "navigation/atlas-ontology.json",
+     "bytes": 34837,
+     "ms": 941,
+     "status": 200
+    },
+    {
+     "path": "registry/package-registry.json",
+     "bytes": 6071,
+     "ms": 625,
+     "status": 200
+    },
+    {
+     "path": "registry/taxon-profiles~names.json",
+     "bytes": 7436,
+     "ms": 640,
+     "status": 200
+    }
+   ],
+   "interaction": {},
+   "samples": 9
+  }
+ }
+}
