@@ -1,0 +1,4223 @@
+{
+ "note": "Ninth round (Orbcraft 0.15.2, projections, guides, fossil CSV). before = upgrade-only build 1da49dd, after = this round; runs alternate before/after. pagesA: info and home, mobile and desktop, 5 rounds; pagesB: home, desktop and mobile, 7 more rounds.",
+ "pagesA": {
+  "before": [
+   {
+    "base": "http://127.0.0.1:52962",
+    "measuredAt": "2026-12-10T11:05:55.755Z",
+    "runs": 1,
+    "results": {
+     "info/mobile": {
+      "fcp": 1296,
+      "lcp": 1996,
+      "cls": 0,
+      "tbt": 43,
+      "longTasks": 3,
+      "tti": 7179,
+      "settledMs": 10406,
+      "requests": 57,
+      "transferBytes": 306977,
+      "jsHeapMB": 18.5,
+      "byKind": {
+       "other": {
+        "requests": 3,
+        "bytes": 5050,
+        "failed": 0,
+        "slowestMs": 187
+       },
+       "assets": {
+        "requests": 46,
+        "bytes": 216274,
+        "failed": 0,
+        "slowestMs": 908
+       },
+       "applicationData": {
+        "requests": 7,
+        "bytes": 81743,
+        "failed": 0,
+        "slowestMs": 858
+       },
+       "releaseData": {
+        "requests": 1,
+        "bytes": 3910,
+        "failed": 0,
+        "slowestMs": 183
+       }
+      },
+      "interaction": {},
+      "samples": 1
+     },
+     "info/desktop": {
+      "fcp": 64,
+      "lcp": 364,
+      "cls": 0,
+      "tbt": 0,
+      "longTasks": 0,
+      "tti": 64,
+      "settledMs": 2904,
+      "requests": 57,
+      "transferBytes": 306977,
+      "jsHeapMB": 23.5,
+      "byKind": {
+       "other": {
+        "requests": 3,
+        "bytes": 5050,
+        "failed": 0,
+        "slowestMs": 1
+       },
+       "assets": {
+        "requests": 46,
+        "bytes": 216274,
+        "failed": 0,
+        "slowestMs": 6
+       },
+       "applicationData": {
+        "requests": 7,
+        "bytes": 81743,
+        "failed": 0,
+        "slowestMs": 3
+       },
+       "releaseData": {
+        "requests": 1,
+        "bytes": 3910,
+        "failed": 0,
+        "slowestMs": 17
+       }
+      },
+      "interaction": {
+       "timelineDrag": {
+        "frames": 33,
+        "p50": 16.7,
+        "p95": 16.8,
+        "p99": 16.8
+       },
+       "timelineZoom": {
+        "frames": 40,
+        "p50": 16.7,
+        "p95": 16.8,
+        "p99": 16.8
+       }
+      },
+      "samples": 1
+     },
+     "home/mobile": {
+      "fcp": 1356,
+      "lcp": 2656,
+      "cls": 0,
+      "tbt": 189,
+      "longTasks": 4,
+      "tti": 6803,
+      "settledMs": 9886,
+      "requests": 52,
+      "transferBytes": 288670,
+      "jsHeapMB": 30,
+      "byKind": {
+       "other": {
+        "requests": 4,
+        "bytes": 5684,
+        "failed": 0,
+        "slowestMs": 917
+       },
+       "assets": {
+        "requests": 40,
+        "bytes": 197333,
+        "failed": 0,
+        "slowestMs": 1794
+       },
+       "applicationData": {
+        "requests": 7,
+        "bytes": 81743,
+        "failed": 0,
+        "slowestMs": 1422
+       },
+       "releaseData": {
+        "requests": 1,
+        "bytes": 3910,
+        "failed": 0,
+        "slowestMs": 221
+       }
+      },
+      "interaction": {},
+      "samples": 1
+     },
+     "home/desktop": {
+      "fcp": 112,
+      "lcp": 428,
+      "cls": 0,
+      "tbt": 0,
+      "longTasks": 0,
+      "tti": 112,
+      "settledMs": 2737,
+      "requests": 59,
+      "transferBytes": 293108,
+      "jsHeapMB": 31.2,
+      "byKind": {
+       "other": {
+        "requests": 4,
+        "bytes": 5684,
+        "failed": 0,
+        "slowestMs": 1
+       },
+       "assets": {
+        "requests": 40,
+        "bytes": 197333,
+        "failed": 0,
+        "slowestMs": 17
+       },
+       "applicationData": {
+        "requests": 7,
+        "bytes": 81743,
+        "failed": 0,
+        "slowestMs": 11
+       },
+       "releaseData": {
+        "requests": 1,
+        "bytes": 3910,
+        "failed": 0,
+        "slowestMs": 16
+       }
+      },
+      "interaction": {
+       "timelineDrag": {
+        "frames": 33,
+        "p50": 16.7,
+        "p95": 16.8,
+        "p99": 16.8
+       },
+       "timelineZoom": {
+        "frames": 40,
+        "p50": 16.7,
+        "p95": 16.8,
+        "p99": 16.8
+       },
+       "mapDrag": {
+        "frames": 40,
+        "p50": 16.7,
+        "p95": 16.8,
+        "p99": 16.8
+       },
+       "mapZoom": {
+        "frames": 46,
+        "p50": 16.7,
+        "p95": 16.8,
+        "p99": 16.9
+       }
+      },
+      "samples": 1
+     }
+    }
+   },
+   {
+    "base": "http://127.0.0.1:52962",
+    "measuredAt": "2026-12-10T11:06:57.205Z",
+    "runs": 1,
+    "results": {
+     "info/mobile": {
+      "fcp": 1280,
+      "lcp": 1964,
+      "cls": 0,
+      "tbt": 146,
+      "longTasks": 4,
+      "tti": 7144,
+      "settledMs": 10399,
+      "requests": 57,
+      "transferBytes": 306977,
+      "jsHeapMB": 18.5,
+      "byKind": {
+       "other": {
+        "requests": 3,
+        "bytes": 5050,
+        "failed": 0,
+        "slowestMs": 205
+       },
+       "assets": {
+        "requests": 46,
+        "bytes": 216274,
+        "failed": 0,
+        "slowestMs": 888
+       },
+       "applicationData": {
+        "requests": 7,
+        "bytes": 81743,
+        "failed": 0,
+        "slowestMs": 823
+       },
+       "releaseData": {
+        "requests": 1,
+        "bytes": 3910,
+        "failed": 0,
+        "slowestMs": 196
+       }
+      },
+      "interaction": {},
+      "samples": 1
+     },
+     "info/desktop": {
+      "fcp": 104,
+      "lcp": 388,
+      "cls": 0,
+      "tbt": 0,
+      "longTasks": 0,
+      "tti": 104,
+      "settledMs": 3336,
+      "requests": 57,
+      "transferBytes": 306977,
+      "jsHeapMB": 23.9,
+      "byKind": {
+       "other": {
+        "requests": 3,
+        "bytes": 5050,
+        "failed": 0,
+        "slowestMs": 2
+       },
+       "assets": {
+        "requests": 46,
+        "bytes": 216274,
+        "failed": 0,
+        "slowestMs": 11
+       },
+       "applicationData": {
+        "requests": 7,
+        "bytes": 81743,
+        "failed": 0,
+        "slowestMs": 8
+       },
+       "releaseData": {
+        "requests": 1,
+        "bytes": 3910,
+        "failed": 0,
+        "slowestMs": 60
+       }
+      },
+      "interaction": {
+       "timelineDrag": {
+        "frames": 34,
+        "p50": 16.7,
+        "p95": 16.8,
+        "p99": 16.9
+       },
+       "timelineZoom": {
+        "frames": 41,
+        "p50": 16.7,
+        "p95": 16.8,
+        "p99": 16.8
+       }
+      },
+      "samples": 1
+     },
+     "home/mobile": {
+      "fcp": 1552,
+      "lcp": 2568,
+      "cls": 0,
+      "tbt": 154,
+      "longTasks": 6,
+      "tti": 6899,
+      "settledMs": 10125,
+      "requests": 52,
+      "transferBytes": 288670,
+      "jsHeapMB": 29.6,
+      "byKind": {
+       "other": {
+        "requests": 4,
+        "bytes": 5684,
+        "failed": 0,
+        "slowestMs": 895
+       },
+       "assets": {
+        "requests": 40,
+        "bytes": 197333,
+        "failed": 0,
+        "slowestMs": 1786
+       },
+       "applicationData": {
+        "requests": 7,
+        "bytes": 81743,
+        "failed": 0,
+        "slowestMs": 1417
+       },
+       "releaseData": {
+        "requests": 1,
+        "bytes": 3910,
+        "failed": 0,
+        "slowestMs": 174
+       }
+      },
+      "interaction": {},
+      "samples": 1
+     },
+     "home/desktop": {
+      "fcp": 96,
+      "lcp": 412,
+      "cls": 0,
+      "tbt": 0,
+      "longTasks": 0,
+      "tti": 96,
+      "settledMs": 2757,
+      "requests": 60,
+      "transferBytes": 293742,
+      "jsHeapMB": 18.3,
+      "byKind": {
+       "other": {
+        "requests": 4,
+        "bytes": 5684,
+        "failed": 0,
+        "slowestMs": 2
+       },
+       "assets": {
+        "requests": 40,
+        "bytes": 197333,
+        "failed": 0,
+        "slowestMs": 18
+       },
+       "applicationData": {
+        "requests": 7,
+        "bytes": 81743,
+        "failed": 0,
+        "slowestMs": 13
+       },
+       "releaseData": {
+        "requests": 1,
+        "bytes": 3910,
+        "failed": 0,
+        "slowestMs": 22
+       }
+      },
+      "interaction": {
+       "timelineDrag": {
+        "frames": 34,
+        "p50": 16.7,
+        "p95": 16.8,
+        "p99": 16.8
+       },
+       "timelineZoom": {
+        "frames": 41,
+        "p50": 16.7,
+        "p95": 16.8,
+        "p99": 16.8
+       },
+       "mapDrag": {
+        "frames": 40,
+        "p50": 16.7,
+        "p95": 16.7,
+        "p99": 16.8
+       },
+       "mapZoom": {
+        "frames": 45,
+        "p50": 16.7,
+        "p95": 16.8,
+        "p99": 17
+       }
+      },
+      "samples": 1
+     }
+    }
+   },
+   {
+    "base": "http://127.0.0.1:52962",
+    "measuredAt": "2026-12-10T11:07:58.632Z",
+    "runs": 1,
+    "results": {
+     "info/mobile": {
+      "fcp": 1288,
+      "lcp": 1972,
+      "cls": 0,
+      "tbt": 166,
+      "longTasks": 4,
+      "tti": 7030,
+      "settledMs": 10209,
+      "requests": 57,
+      "transferBytes": 306977,
+      "jsHeapMB": 18.5,
+      "byKind": {
+       "other": {
+        "requests": 3,
+        "bytes": 5050,
+        "failed": 0,
+        "slowestMs": 188
+       },
+       "assets": {
+        "requests": 46,
+        "bytes": 216274,
+        "failed": 0,
+        "slowestMs": 886
+       },
+       "applicationData": {
+        "requests": 7,
+        "bytes": 81743,
+        "failed": 0,
+        "slowestMs": 855
+       },
+       "releaseData": {
+        "requests": 1,
+        "bytes": 3910,
+        "failed": 0,
+        "slowestMs": 217
+       }
+      },
+      "interaction": {},
+      "samples": 1
+     },
+     "info/desktop": {
+      "fcp": 72,
+      "lcp": 372,
+      "cls": 0,
+      "tbt": 0,
+      "longTasks": 0,
+      "tti": 72,
+      "settledMs": 2897,
+      "requests": 57,
+      "transferBytes": 306977,
+      "jsHeapMB": 21.9,
+      "byKind": {
+       "other": {
+        "requests": 3,
+        "bytes": 5050,
+        "failed": 0,
+        "slowestMs": 2
+       },
+       "assets": {
+        "requests": 46,
+        "bytes": 216274,
+        "failed": 0,
+        "slowestMs": 9
+       },
+       "applicationData": {
+        "requests": 7,
+        "bytes": 81743,
+        "failed": 0,
+        "slowestMs": 7
+       },
+       "releaseData": {
+        "requests": 1,
+        "bytes": 3910,
+        "failed": 0,
+        "slowestMs": 18
+       }
+      },
+      "interaction": {
+       "timelineDrag": {
+        "frames": 33,
+        "p50": 16.7,
+        "p95": 16.8,
+        "p99": 16.8
+       },
+       "timelineZoom": {
+        "frames": 40,
+        "p50": 16.7,
+        "p95": 16.8,
+        "p99": 16.8
+       }
+      },
+      "samples": 1
+     },
+     "home/mobile": {
+      "fcp": 1324,
+      "lcp": 2672,
+      "cls": 0,
+      "tbt": 48,
+      "longTasks": 2,
+      "tti": 6729,
+      "settledMs": 9813,
+      "requests": 52,
+      "transferBytes": 288670,
+      "jsHeapMB": 30.1,
+      "byKind": {
+       "other": {
+        "requests": 4,
+        "bytes": 5684,
+        "failed": 0,
+        "slowestMs": 880
+       },
+       "assets": {
+        "requests": 40,
+        "bytes": 197333,
+        "failed": 0,
+        "slowestMs": 1791
+       },
+       "applicationData": {
+        "requests": 7,
+        "bytes": 81743,
+        "failed": 0,
+        "slowestMs": 1424
+       },
+       "releaseData": {
+        "requests": 1,
+        "bytes": 3910,
+        "failed": 0,
+        "slowestMs": 178
+       }
+      },
+      "interaction": {},
+      "samples": 1
+     },
+     "home/desktop": {
+      "fcp": 96,
+      "lcp": 428,
+      "cls": 0,
+      "tbt": 0,
+      "longTasks": 0,
+      "tti": 96,
+      "settledMs": 2710,
+      "requests": 60,
+      "transferBytes": 293742,
+      "jsHeapMB": 18.3,
+      "byKind": {
+       "other": {
+        "requests": 4,
+        "bytes": 5684,
+        "failed": 0,
+        "slowestMs": 2
+       },
+       "assets": {
+        "requests": 40,
+        "bytes": 197333,
+        "failed": 0,
+        "slowestMs": 17
+       },
+       "applicationData": {
+        "requests": 7,
+        "bytes": 81743,
+        "failed": 0,
+        "slowestMs": 11
+       },
+       "releaseData": {
+        "requests": 1,
+        "bytes": 3910,
+        "failed": 0,
+        "slowestMs": 46
+       }
+      },
+      "interaction": {
+       "timelineDrag": {
+        "frames": 36,
+        "p50": 16.7,
+        "p95": 16.8,
+        "p99": 16.8
+       },
+       "timelineZoom": {
+        "frames": 44,
+        "p50": 16.7,
+        "p95": 16.8,
+        "p99": 16.8
+       },
+       "mapDrag": {
+        "frames": 40,
+        "p50": 16.7,
+        "p95": 16.8,
+        "p99": 16.8
+       },
+       "mapZoom": {
+        "frames": 45,
+        "p50": 16.7,
+        "p95": 16.8,
+        "p99": 16.8
+       }
+      },
+      "samples": 1
+     }
+    }
+   },
+   {
+    "base": "http://127.0.0.1:52962",
+    "measuredAt": "2026-12-10T11:09:01.384Z",
+    "runs": 1,
+    "results": {
+     "info/mobile": {
+      "fcp": 1388,
+      "lcp": 2036,
+      "cls": 0,
+      "tbt": 165,
+      "longTasks": 4,
+      "tti": 7318,
+      "settledMs": 10574,
+      "requests": 57,
+      "transferBytes": 306977,
+      "jsHeapMB": 18.5,
+      "byKind": {
+       "other": {
+        "requests": 3,
+        "bytes": 5050,
+        "failed": 0,
+        "slowestMs": 177
+       },
+       "assets": {
+        "requests": 46,
+        "bytes": 216274,
+        "failed": 0,
+        "slowestMs": 923
+       },
+       "applicationData": {
+        "requests": 7,
+        "bytes": 81743,
+        "failed": 0,
+        "slowestMs": 859
+       },
+       "releaseData": {
+        "requests": 1,
+        "bytes": 3910,
+        "failed": 0,
+        "slowestMs": 189
+       }
+      },
+      "interaction": {},
+      "samples": 1
+     },
+     "info/desktop": {
+      "fcp": 100,
+      "lcp": 384,
+      "cls": 0,
+      "tbt": 0,
+      "longTasks": 0,
+      "tti": 100,
+      "settledMs": 2899,
+      "requests": 57,
+      "transferBytes": 306977,
+      "jsHeapMB": 21.6,
+      "byKind": {
+       "other": {
+        "requests": 3,
+        "bytes": 5050,
+        "failed": 0,
+        "slowestMs": 2
+       },
+       "assets": {
+        "requests": 46,
+        "bytes": 216274,
+        "failed": 0,
+        "slowestMs": 10
+       },
+       "applicationData": {
+        "requests": 7,
+        "bytes": 81743,
+        "failed": 0,
+        "slowestMs": 8
+       },
+       "releaseData": {
+        "requests": 1,
+        "bytes": 3910,
+        "failed": 0,
+        "slowestMs": 45
+       }
+      },
+      "interaction": {
+       "timelineDrag": {
+        "frames": 35,
+        "p50": 16.7,
+        "p95": 16.8,
+        "p99": 33.3
+       },
+       "timelineZoom": {
+        "frames": 42,
+        "p50": 16.7,
+        "p95": 16.8,
+        "p99": 16.8
+       }
+      },
+      "samples": 1
+     },
+     "home/mobile": {
+      "fcp": 1392,
+      "lcp": 2340,
+      "cls": 0,
+      "tbt": 168,
+      "longTasks": 4,
+      "tti": 6786,
+      "settledMs": 10009,
+      "requests": 52,
+      "transferBytes": 288670,
+      "jsHeapMB": 29.7,
+      "byKind": {
+       "other": {
+        "requests": 4,
+        "bytes": 5684,
+        "failed": 0,
+        "slowestMs": 887
+       },
+       "assets": {
+        "requests": 40,
+        "bytes": 197333,
+        "failed": 0,
+        "slowestMs": 1794
+       },
+       "applicationData": {
+        "requests": 7,
+        "bytes": 81743,
+        "failed": 0,
+        "slowestMs": 1417
+       },
+       "releaseData": {
+        "requests": 1,
+        "bytes": 3910,
+        "failed": 0,
+        "slowestMs": 197
+       }
+      },
+      "interaction": {},
+      "samples": 1
+     },
+     "home/desktop": {
+      "fcp": 92,
+      "lcp": 428,
+      "cls": 0,
+      "tbt": 0,
+      "longTasks": 0,
+      "tti": 92,
+      "settledMs": 2715,
+      "requests": 60,
+      "transferBytes": 293742,
+      "jsHeapMB": 18.2,
+      "byKind": {
+       "other": {
+        "requests": 4,
+        "bytes": 5684,
+        "failed": 0,
+        "slowestMs": 2
+       },
+       "assets": {
+        "requests": 40,
+        "bytes": 197333,
+        "failed": 0,
+        "slowestMs": 18
+       },
+       "applicationData": {
+        "requests": 7,
+        "bytes": 81743,
+        "failed": 0,
+        "slowestMs": 12
+       },
+       "releaseData": {
+        "requests": 1,
+        "bytes": 3910,
+        "failed": 0,
+        "slowestMs": 18
+       }
+      },
+      "interaction": {
+       "timelineDrag": {
+        "frames": 34,
+        "p50": 16.7,
+        "p95": 16.8,
+        "p99": 16.9
+       },
+       "timelineZoom": {
+        "frames": 42,
+        "p50": 16.7,
+        "p95": 16.7,
+        "p99": 16.8
+       },
+       "mapDrag": {
+        "frames": 40,
+        "p50": 16.7,
+        "p95": 16.8,
+        "p99": 16.8
+       },
+       "mapZoom": {
+        "frames": 45,
+        "p50": 16.7,
+        "p95": 16.8,
+        "p99": 16.8
+       }
+      },
+      "samples": 1
+     }
+    }
+   },
+   {
+    "base": "http://127.0.0.1:52962",
+    "measuredAt": "2026-12-10T11:10:04.248Z",
+    "runs": 1,
+    "results": {
+     "info/mobile": {
+      "fcp": 1400,
+      "lcp": 2000,
+      "cls": 0,
+      "tbt": 118,
+      "longTasks": 4,
+      "tti": 7292,
+      "settledMs": 10384,
+      "requests": 57,
+      "transferBytes": 306977,
+      "jsHeapMB": 18.5,
+      "byKind": {
+       "other": {
+        "requests": 3,
+        "bytes": 5050,
+        "failed": 0,
+        "slowestMs": 180
+       },
+       "assets": {
+        "requests": 46,
+        "bytes": 216274,
+        "failed": 0,
+        "slowestMs": 915
+       },
+       "applicationData": {
+        "requests": 7,
+        "bytes": 81743,
+        "failed": 0,
+        "slowestMs": 864
+       },
+       "releaseData": {
+        "requests": 1,
+        "bytes": 3910,
+        "failed": 0,
+        "slowestMs": 189
+       }
+      },
+      "interaction": {},
+      "samples": 1
+     },
+     "info/desktop": {
+      "fcp": 128,
+      "lcp": 376,
+      "cls": 0,
+      "tbt": 0,
+      "longTasks": 0,
+      "tti": 128,
+      "settledMs": 2902,
+      "requests": 57,
+      "transferBytes": 306977,
+      "jsHeapMB": 29.6,
+      "byKind": {
+       "other": {
+        "requests": 3,
+        "bytes": 5050,
+        "failed": 0,
+        "slowestMs": 2
+       },
+       "assets": {
+        "requests": 46,
+        "bytes": 216274,
+        "failed": 0,
+        "slowestMs": 14
+       },
+       "applicationData": {
+        "requests": 7,
+        "bytes": 81743,
+        "failed": 0,
+        "slowestMs": 8
+       },
+       "releaseData": {
+        "requests": 1,
+        "bytes": 3910,
+        "failed": 0,
+        "slowestMs": 15
+       }
+      },
+      "interaction": {
+       "timelineDrag": {
+        "frames": 33,
+        "p50": 16.7,
+        "p95": 16.8,
+        "p99": 16.8
+       },
+       "timelineZoom": {
+        "frames": 41,
+        "p50": 16.7,
+        "p95": 16.8,
+        "p99": 16.8
+       }
+      },
+      "samples": 1
+     },
+     "home/mobile": {
+      "fcp": 1476,
+      "lcp": 2392,
+      "cls": 0,
+      "tbt": 179,
+      "longTasks": 6,
+      "tti": 6899,
+      "settledMs": 10068,
+      "requests": 52,
+      "transferBytes": 288670,
+      "jsHeapMB": 30.1,
+      "byKind": {
+       "other": {
+        "requests": 4,
+        "bytes": 5684,
+        "failed": 0,
+        "slowestMs": 894
+       },
+       "assets": {
+        "requests": 40,
+        "bytes": 197333,
+        "failed": 0,
+        "slowestMs": 1810
+       },
+       "applicationData": {
+        "requests": 7,
+        "bytes": 81743,
+        "failed": 0,
+        "slowestMs": 1455
+       },
+       "releaseData": {
+        "requests": 1,
+        "bytes": 3910,
+        "failed": 0,
+        "slowestMs": 194
+       }
+      },
+      "interaction": {},
+      "samples": 1
+     },
+     "home/desktop": {
+      "fcp": 108,
+      "lcp": 424,
+      "cls": 0,
+      "tbt": 0,
+      "longTasks": 0,
+      "tti": 108,
+      "settledMs": 2710,
+      "requests": 60,
+      "transferBytes": 293742,
+      "jsHeapMB": 21.3,
+      "byKind": {
+       "other": {
+        "requests": 4,
+        "bytes": 5684,
+        "failed": 0,
+        "slowestMs": 2
+       },
+       "assets": {
+        "requests": 40,
+        "bytes": 197333,
+        "failed": 0,
+        "slowestMs": 20
+       },
+       "applicationData": {
+        "requests": 7,
+        "bytes": 81743,
+        "failed": 0,
+        "slowestMs": 13
+       },
+       "releaseData": {
+        "requests": 1,
+        "bytes": 3910,
+        "failed": 0,
+        "slowestMs": 15
+       }
+      },
+      "interaction": {
+       "timelineDrag": {
+        "frames": 36,
+        "p50": 16.7,
+        "p95": 16.8,
+        "p99": 16.8
+       },
+       "timelineZoom": {
+        "frames": 39,
+        "p50": 16.7,
+        "p95": 16.8,
+        "p99": 16.8
+       },
+       "mapDrag": {
+        "frames": 40,
+        "p50": 16.7,
+        "p95": 16.8,
+        "p99": 16.8
+       },
+       "mapZoom": {
+        "frames": 46,
+        "p50": 16.7,
+        "p95": 16.8,
+        "p99": 16.8
+       }
+      },
+      "samples": 1
+     }
+    }
+   }
+  ],
+  "after": [
+   {
+    "base": "http://127.0.0.1:52963",
+    "measuredAt": "2026-12-10T11:06:25.428Z",
+    "runs": 1,
+    "results": {
+     "info/mobile": {
+      "fcp": 1340,
+      "lcp": 1924,
+      "cls": 0,
+      "tbt": 155,
+      "longTasks": 4,
+      "tti": 7060,
+      "settledMs": 10218,
+      "requests": 57,
+      "transferBytes": 309500,
+      "jsHeapMB": 18.6,
+      "byKind": {
+       "other": {
+        "requests": 3,
+        "bytes": 5052,
+        "failed": 0,
+        "slowestMs": 182
+       },
+       "assets": {
+        "requests": 46,
+        "bytes": 218795,
+        "failed": 0,
+        "slowestMs": 927
+       },
+       "applicationData": {
+        "requests": 7,
+        "bytes": 81743,
+        "failed": 0,
+        "slowestMs": 874
+       },
+       "releaseData": {
+        "requests": 1,
+        "bytes": 3910,
+        "failed": 0,
+        "slowestMs": 223
+       }
+      },
+      "interaction": {},
+      "samples": 1
+     },
+     "info/desktop": {
+      "fcp": 80,
+      "lcp": 364,
+      "cls": 0,
+      "tbt": 0,
+      "longTasks": 0,
+      "tti": 80,
+      "settledMs": 2079,
+      "requests": 57,
+      "transferBytes": 309500,
+      "jsHeapMB": 23.7,
+      "byKind": {
+       "other": {
+        "requests": 3,
+        "bytes": 5052,
+        "failed": 0,
+        "slowestMs": 2
+       },
+       "assets": {
+        "requests": 46,
+        "bytes": 218795,
+        "failed": 0,
+        "slowestMs": 10
+       },
+       "applicationData": {
+        "requests": 7,
+        "bytes": 81743,
+        "failed": 0,
+        "slowestMs": 7
+       },
+       "releaseData": {
+        "requests": 1,
+        "bytes": 3910,
+        "failed": 0,
+        "slowestMs": 12
+       }
+      },
+      "interaction": {
+       "timelineDrag": {
+        "frames": 34,
+        "p50": 16.7,
+        "p95": 16.9,
+        "p99": 16.9
+       },
+       "timelineZoom": {
+        "frames": 41,
+        "p50": 16.7,
+        "p95": 16.8,
+        "p99": 16.8
+       }
+      },
+      "samples": 1
+     },
+     "home/mobile": {
+      "fcp": 1436,
+      "lcp": 2352,
+      "cls": 0,
+      "tbt": 78,
+      "longTasks": 4,
+      "tti": 6611,
+      "settledMs": 9692,
+      "requests": 52,
+      "transferBytes": 291193,
+      "jsHeapMB": 30.2,
+      "byKind": {
+       "other": {
+        "requests": 4,
+        "bytes": 5686,
+        "failed": 0,
+        "slowestMs": 878
+       },
+       "assets": {
+        "requests": 40,
+        "bytes": 199854,
+        "failed": 0,
+        "slowestMs": 1780
+       },
+       "applicationData": {
+        "requests": 7,
+        "bytes": 81743,
+        "failed": 0,
+        "slowestMs": 1404
+       },
+       "releaseData": {
+        "requests": 1,
+        "bytes": 3910,
+        "failed": 0,
+        "slowestMs": 174
+       }
+      },
+      "interaction": {},
+      "samples": 1
+     },
+     "home/desktop": {
+      "fcp": 124,
+      "lcp": 456,
+      "cls": 0,
+      "tbt": 0,
+      "longTasks": 0,
+      "tti": 124,
+      "settledMs": 2744,
+      "requests": 60,
+      "transferBytes": 296265,
+      "jsHeapMB": 14.4,
+      "byKind": {
+       "other": {
+        "requests": 4,
+        "bytes": 5686,
+        "failed": 0,
+        "slowestMs": 2
+       },
+       "assets": {
+        "requests": 40,
+        "bytes": 199854,
+        "failed": 0,
+        "slowestMs": 22
+       },
+       "applicationData": {
+        "requests": 7,
+        "bytes": 81743,
+        "failed": 0,
+        "slowestMs": 17
+       },
+       "releaseData": {
+        "requests": 1,
+        "bytes": 3910,
+        "failed": 0,
+        "slowestMs": 17
+       }
+      },
+      "interaction": {
+       "timelineDrag": {
+        "frames": 33,
+        "p50": 16.7,
+        "p95": 16.8,
+        "p99": 16.8
+       },
+       "timelineZoom": {
+        "frames": 40,
+        "p50": 16.7,
+        "p95": 16.8,
+        "p99": 16.8
+       },
+       "mapDrag": {
+        "frames": 40,
+        "p50": 16.7,
+        "p95": 16.8,
+        "p99": 16.8
+       },
+       "mapZoom": {
+        "frames": 46,
+        "p50": 16.7,
+        "p95": 16.7,
+        "p99": 16.8
+       }
+      },
+      "samples": 1
+     }
+    }
+   },
+   {
+    "base": "http://127.0.0.1:52963",
+    "measuredAt": "2026-12-10T11:07:27.920Z",
+    "runs": 1,
+    "results": {
+     "info/mobile": {
+      "fcp": 1344,
+      "lcp": 1944,
+      "cls": 0,
+      "tbt": 174,
+      "longTasks": 4,
+      "tti": 7021,
+      "settledMs": 10193,
+      "requests": 57,
+      "transferBytes": 309500,
+      "jsHeapMB": 18.6,
+      "byKind": {
+       "other": {
+        "requests": 3,
+        "bytes": 5052,
+        "failed": 0,
+        "slowestMs": 177
+       },
+       "assets": {
+        "requests": 46,
+        "bytes": 218795,
+        "failed": 0,
+        "slowestMs": 927
+       },
+       "applicationData": {
+        "requests": 7,
+        "bytes": 81743,
+        "failed": 0,
+        "slowestMs": 875
+       },
+       "releaseData": {
+        "requests": 1,
+        "bytes": 3910,
+        "failed": 0,
+        "slowestMs": 212
+       }
+      },
+      "interaction": {},
+      "samples": 1
+     },
+     "info/desktop": {
+      "fcp": 72,
+      "lcp": 372,
+      "cls": 0,
+      "tbt": 0,
+      "longTasks": 0,
+      "tti": 72,
+      "settledMs": 3110,
+      "requests": 57,
+      "transferBytes": 309500,
+      "jsHeapMB": 18.3,
+      "byKind": {
+       "other": {
+        "requests": 3,
+        "bytes": 5052,
+        "failed": 0,
+        "slowestMs": 1
+       },
+       "assets": {
+        "requests": 46,
+        "bytes": 218795,
+        "failed": 0,
+        "slowestMs": 9
+       },
+       "applicationData": {
+        "requests": 7,
+        "bytes": 81743,
+        "failed": 0,
+        "slowestMs": 7
+       },
+       "releaseData": {
+        "requests": 1,
+        "bytes": 3910,
+        "failed": 0,
+        "slowestMs": 16
+       }
+      },
+      "interaction": {
+       "timelineDrag": {
+        "frames": 33,
+        "p50": 16.7,
+        "p95": 16.8,
+        "p99": 16.8
+       },
+       "timelineZoom": {
+        "frames": 41,
+        "p50": 16.7,
+        "p95": 16.8,
+        "p99": 16.9
+       }
+      },
+      "samples": 1
+     },
+     "home/mobile": {
+      "fcp": 1328,
+      "lcp": 2596,
+      "cls": 0,
+      "tbt": 191,
+      "longTasks": 3,
+      "tti": 6727,
+      "settledMs": 9867,
+      "requests": 52,
+      "transferBytes": 291193,
+      "jsHeapMB": 30.1,
+      "byKind": {
+       "other": {
+        "requests": 4,
+        "bytes": 5686,
+        "failed": 0,
+        "slowestMs": 892
+       },
+       "assets": {
+        "requests": 40,
+        "bytes": 199854,
+        "failed": 0,
+        "slowestMs": 1820
+       },
+       "applicationData": {
+        "requests": 7,
+        "bytes": 81743,
+        "failed": 0,
+        "slowestMs": 1449
+       },
+       "releaseData": {
+        "requests": 1,
+        "bytes": 3910,
+        "failed": 0,
+        "slowestMs": 196
+       }
+      },
+      "interaction": {},
+      "samples": 1
+     },
+     "home/desktop": {
+      "fcp": 88,
+      "lcp": 404,
+      "cls": 0,
+      "tbt": 0,
+      "longTasks": 0,
+      "tti": 88,
+      "settledMs": 2499,
+      "requests": 60,
+      "transferBytes": 296265,
+      "jsHeapMB": 21.5,
+      "byKind": {
+       "other": {
+        "requests": 4,
+        "bytes": 5686,
+        "failed": 0,
+        "slowestMs": 1
+       },
+       "assets": {
+        "requests": 40,
+        "bytes": 199854,
+        "failed": 0,
+        "slowestMs": 17
+       },
+       "applicationData": {
+        "requests": 7,
+        "bytes": 81743,
+        "failed": 0,
+        "slowestMs": 11
+       },
+       "releaseData": {
+        "requests": 1,
+        "bytes": 3910,
+        "failed": 0,
+        "slowestMs": 16
+       }
+      },
+      "interaction": {
+       "timelineDrag": {
+        "frames": 34,
+        "p50": 16.7,
+        "p95": 16.8,
+        "p99": 16.8
+       },
+       "timelineZoom": {
+        "frames": 42,
+        "p50": 16.7,
+        "p95": 16.8,
+        "p99": 16.8
+       },
+       "mapDrag": {
+        "frames": 40,
+        "p50": 16.7,
+        "p95": 16.8,
+        "p99": 16.9
+       },
+       "mapZoom": {
+        "frames": 46,
+        "p50": 16.7,
+        "p95": 16.8,
+        "p99": 17
+       }
+      },
+      "samples": 1
+     }
+    }
+   },
+   {
+    "base": "http://127.0.0.1:52963",
+    "measuredAt": "2026-12-10T11:08:29.807Z",
+    "runs": 1,
+    "results": {
+     "info/mobile": {
+      "fcp": 1388,
+      "lcp": 1988,
+      "cls": 0,
+      "tbt": 179,
+      "longTasks": 4,
+      "tti": 7272,
+      "settledMs": 10404,
+      "requests": 57,
+      "transferBytes": 309500,
+      "jsHeapMB": 18.5,
+      "byKind": {
+       "other": {
+        "requests": 3,
+        "bytes": 5052,
+        "failed": 0,
+        "slowestMs": 194
+       },
+       "assets": {
+        "requests": 46,
+        "bytes": 218795,
+        "failed": 0,
+        "slowestMs": 940
+       },
+       "applicationData": {
+        "requests": 7,
+        "bytes": 81743,
+        "failed": 0,
+        "slowestMs": 845
+       },
+       "releaseData": {
+        "requests": 1,
+        "bytes": 3910,
+        "failed": 0,
+        "slowestMs": 177
+       }
+      },
+      "interaction": {},
+      "samples": 1
+     },
+     "info/desktop": {
+      "fcp": 96,
+      "lcp": 380,
+      "cls": 0,
+      "tbt": 0,
+      "longTasks": 0,
+      "tti": 96,
+      "settledMs": 3107,
+      "requests": 57,
+      "transferBytes": 309500,
+      "jsHeapMB": 21.9,
+      "byKind": {
+       "other": {
+        "requests": 3,
+        "bytes": 5052,
+        "failed": 0,
+        "slowestMs": 2
+       },
+       "assets": {
+        "requests": 46,
+        "bytes": 218795,
+        "failed": 0,
+        "slowestMs": 13
+       },
+       "applicationData": {
+        "requests": 7,
+        "bytes": 81743,
+        "failed": 0,
+        "slowestMs": 10
+       },
+       "releaseData": {
+        "requests": 1,
+        "bytes": 3910,
+        "failed": 0,
+        "slowestMs": 28
+       }
+      },
+      "interaction": {
+       "timelineDrag": {
+        "frames": 36,
+        "p50": 16.7,
+        "p95": 16.8,
+        "p99": 16.8
+       },
+       "timelineZoom": {
+        "frames": 43,
+        "p50": 16.7,
+        "p95": 16.8,
+        "p99": 16.8
+       }
+      },
+      "samples": 1
+     },
+     "home/mobile": {
+      "fcp": 1424,
+      "lcp": 2308,
+      "cls": 0,
+      "tbt": 301,
+      "longTasks": 6,
+      "tti": 6582,
+      "settledMs": 9840,
+      "requests": 52,
+      "transferBytes": 291193,
+      "jsHeapMB": 30.2,
+      "byKind": {
+       "other": {
+        "requests": 4,
+        "bytes": 5686,
+        "failed": 0,
+        "slowestMs": 893
+       },
+       "assets": {
+        "requests": 40,
+        "bytes": 199854,
+        "failed": 0,
+        "slowestMs": 1801
+       },
+       "applicationData": {
+        "requests": 7,
+        "bytes": 81743,
+        "failed": 0,
+        "slowestMs": 1418
+       },
+       "releaseData": {
+        "requests": 1,
+        "bytes": 3910,
+        "failed": 0,
+        "slowestMs": 193
+       }
+      },
+      "interaction": {},
+      "samples": 1
+     },
+     "home/desktop": {
+      "fcp": 124,
+      "lcp": 440,
+      "cls": 0,
+      "tbt": 0,
+      "longTasks": 0,
+      "tti": 124,
+      "settledMs": 2511,
+      "requests": 60,
+      "transferBytes": 296265,
+      "jsHeapMB": 31.2,
+      "byKind": {
+       "other": {
+        "requests": 4,
+        "bytes": 5686,
+        "failed": 0,
+        "slowestMs": 2
+       },
+       "assets": {
+        "requests": 40,
+        "bytes": 199854,
+        "failed": 0,
+        "slowestMs": 15
+       },
+       "applicationData": {
+        "requests": 7,
+        "bytes": 81743,
+        "failed": 0,
+        "slowestMs": 10
+       },
+       "releaseData": {
+        "requests": 1,
+        "bytes": 3910,
+        "failed": 0,
+        "slowestMs": 18
+       }
+      },
+      "interaction": {
+       "timelineDrag": {
+        "frames": 36,
+        "p50": 16.7,
+        "p95": 16.8,
+        "p99": 49.9
+       },
+       "timelineZoom": {
+        "frames": 43,
+        "p50": 16.7,
+        "p95": 16.8,
+        "p99": 50
+       },
+       "mapDrag": {
+        "frames": 40,
+        "p50": 16.7,
+        "p95": 16.8,
+        "p99": 16.8
+       },
+       "mapZoom": {
+        "frames": 45,
+        "p50": 16.7,
+        "p95": 16.8,
+        "p99": 17.2
+       }
+      },
+      "samples": 1
+     }
+    }
+   },
+   {
+    "base": "http://127.0.0.1:52963",
+    "measuredAt": "2026-12-10T11:09:33.007Z",
+    "runs": 1,
+    "results": {
+     "info/mobile": {
+      "fcp": 1388,
+      "lcp": 2004,
+      "cls": 0,
+      "tbt": 194,
+      "longTasks": 4,
+      "tti": 7337,
+      "settledMs": 10568,
+      "requests": 57,
+      "transferBytes": 309500,
+      "jsHeapMB": 18.6,
+      "byKind": {
+       "other": {
+        "requests": 3,
+        "bytes": 5052,
+        "failed": 0,
+        "slowestMs": 184
+       },
+       "assets": {
+        "requests": 46,
+        "bytes": 218795,
+        "failed": 0,
+        "slowestMs": 896
+       },
+       "applicationData": {
+        "requests": 7,
+        "bytes": 81743,
+        "failed": 0,
+        "slowestMs": 831
+       },
+       "releaseData": {
+        "requests": 1,
+        "bytes": 3910,
+        "failed": 0,
+        "slowestMs": 185
+       }
+      },
+      "interaction": {},
+      "samples": 1
+     },
+     "info/desktop": {
+      "fcp": 108,
+      "lcp": 376,
+      "cls": 0,
+      "tbt": 0,
+      "longTasks": 0,
+      "tti": 108,
+      "settledMs": 3107,
+      "requests": 57,
+      "transferBytes": 309500,
+      "jsHeapMB": 23.6,
+      "byKind": {
+       "other": {
+        "requests": 3,
+        "bytes": 5052,
+        "failed": 0,
+        "slowestMs": 2
+       },
+       "assets": {
+        "requests": 46,
+        "bytes": 218795,
+        "failed": 0,
+        "slowestMs": 11
+       },
+       "applicationData": {
+        "requests": 7,
+        "bytes": 81743,
+        "failed": 0,
+        "slowestMs": 8
+       },
+       "releaseData": {
+        "requests": 1,
+        "bytes": 3910,
+        "failed": 0,
+        "slowestMs": 49
+       }
+      },
+      "interaction": {
+       "timelineDrag": {
+        "frames": 35,
+        "p50": 16.7,
+        "p95": 33.3,
+        "p99": 33.7
+       },
+       "timelineZoom": {
+        "frames": 43,
+        "p50": 16.7,
+        "p95": 16.8,
+        "p99": 17
+       }
+      },
+      "samples": 1
+     },
+     "home/mobile": {
+      "fcp": 1460,
+      "lcp": 2360,
+      "cls": 0,
+      "tbt": 155,
+      "longTasks": 4,
+      "tti": 6692,
+      "settledMs": 9819,
+      "requests": 52,
+      "transferBytes": 291193,
+      "jsHeapMB": 29.9,
+      "byKind": {
+       "other": {
+        "requests": 4,
+        "bytes": 5686,
+        "failed": 0,
+        "slowestMs": 893
+       },
+       "assets": {
+        "requests": 40,
+        "bytes": 199854,
+        "failed": 0,
+        "slowestMs": 1787
+       },
+       "applicationData": {
+        "requests": 7,
+        "bytes": 81743,
+        "failed": 0,
+        "slowestMs": 1418
+       },
+       "releaseData": {
+        "requests": 1,
+        "bytes": 3910,
+        "failed": 0,
+        "slowestMs": 174
+       }
+      },
+      "interaction": {},
+      "samples": 1
+     },
+     "home/desktop": {
+      "fcp": 124,
+      "lcp": 440,
+      "cls": 0,
+      "tbt": 0,
+      "longTasks": 0,
+      "tti": 124,
+      "settledMs": 2707,
+      "requests": 60,
+      "transferBytes": 296265,
+      "jsHeapMB": 31.4,
+      "byKind": {
+       "other": {
+        "requests": 4,
+        "bytes": 5686,
+        "failed": 0,
+        "slowestMs": 2
+       },
+       "assets": {
+        "requests": 40,
+        "bytes": 199854,
+        "failed": 0,
+        "slowestMs": 20
+       },
+       "applicationData": {
+        "requests": 7,
+        "bytes": 81743,
+        "failed": 0,
+        "slowestMs": 13
+       },
+       "releaseData": {
+        "requests": 1,
+        "bytes": 3910,
+        "failed": 0,
+        "slowestMs": 16
+       }
+      },
+      "interaction": {
+       "timelineDrag": {
+        "frames": 34,
+        "p50": 16.7,
+        "p95": 16.8,
+        "p99": 16.9
+       },
+       "timelineZoom": {
+        "frames": 40,
+        "p50": 16.7,
+        "p95": 16.8,
+        "p99": 16.8
+       },
+       "mapDrag": {
+        "frames": 40,
+        "p50": 16.7,
+        "p95": 16.8,
+        "p99": 16.8
+       },
+       "mapZoom": {
+        "frames": 46,
+        "p50": 16.7,
+        "p95": 16.8,
+        "p99": 17.1
+       }
+      },
+      "samples": 1
+     }
+    }
+   },
+   {
+    "base": "http://127.0.0.1:52963",
+    "measuredAt": "2026-12-10T11:10:35.076Z",
+    "runs": 1,
+    "results": {
+     "info/mobile": {
+      "fcp": 1312,
+      "lcp": 1980,
+      "cls": 0,
+      "tbt": 141,
+      "longTasks": 3,
+      "tti": 7233,
+      "settledMs": 10383,
+      "requests": 57,
+      "transferBytes": 309500,
+      "jsHeapMB": 18.5,
+      "byKind": {
+       "other": {
+        "requests": 3,
+        "bytes": 5052,
+        "failed": 0,
+        "slowestMs": 198
+       },
+       "assets": {
+        "requests": 46,
+        "bytes": 218795,
+        "failed": 0,
+        "slowestMs": 887
+       },
+       "applicationData": {
+        "requests": 7,
+        "bytes": 81743,
+        "failed": 0,
+        "slowestMs": 866
+       },
+       "releaseData": {
+        "requests": 1,
+        "bytes": 3910,
+        "failed": 0,
+        "slowestMs": 170
+       }
+      },
+      "interaction": {},
+      "samples": 1
+     },
+     "info/desktop": {
+      "fcp": 104,
+      "lcp": 384,
+      "cls": 0,
+      "tbt": 0,
+      "longTasks": 0,
+      "tti": 104,
+      "settledMs": 2892,
+      "requests": 57,
+      "transferBytes": 309500,
+      "jsHeapMB": 30.2,
+      "byKind": {
+       "other": {
+        "requests": 3,
+        "bytes": 5052,
+        "failed": 0,
+        "slowestMs": 2
+       },
+       "assets": {
+        "requests": 46,
+        "bytes": 218795,
+        "failed": 0,
+        "slowestMs": 11
+       },
+       "applicationData": {
+        "requests": 7,
+        "bytes": 81743,
+        "failed": 0,
+        "slowestMs": 7
+       },
+       "releaseData": {
+        "requests": 1,
+        "bytes": 3910,
+        "failed": 0,
+        "slowestMs": 17
+       }
+      },
+      "interaction": {
+       "timelineDrag": {
+        "frames": 34,
+        "p50": 16.7,
+        "p95": 16.7,
+        "p99": 16.7
+       },
+       "timelineZoom": {
+        "frames": 41,
+        "p50": 16.7,
+        "p95": 16.8,
+        "p99": 16.8
+       }
+      },
+      "samples": 1
+     },
+     "home/mobile": {
+      "fcp": 1468,
+      "lcp": 2336,
+      "cls": 0,
+      "tbt": 220,
+      "longTasks": 5,
+      "tti": 6580,
+      "settledMs": 9808,
+      "requests": 52,
+      "transferBytes": 291193,
+      "jsHeapMB": 30.4,
+      "byKind": {
+       "other": {
+        "requests": 4,
+        "bytes": 5686,
+        "failed": 0,
+        "slowestMs": 895
+       },
+       "assets": {
+        "requests": 40,
+        "bytes": 199854,
+        "failed": 0,
+        "slowestMs": 1808
+       },
+       "applicationData": {
+        "requests": 7,
+        "bytes": 81743,
+        "failed": 0,
+        "slowestMs": 1429
+       },
+       "releaseData": {
+        "requests": 1,
+        "bytes": 3910,
+        "failed": 0,
+        "slowestMs": 191
+       }
+      },
+      "interaction": {},
+      "samples": 1
+     },
+     "home/desktop": {
+      "fcp": 124,
+      "lcp": 460,
+      "cls": 0,
+      "tbt": 0,
+      "longTasks": 0,
+      "tti": 124,
+      "settledMs": 2724,
+      "requests": 60,
+      "transferBytes": 296265,
+      "jsHeapMB": 14.4,
+      "byKind": {
+       "other": {
+        "requests": 4,
+        "bytes": 5686,
+        "failed": 0,
+        "slowestMs": 2
+       },
+       "assets": {
+        "requests": 40,
+        "bytes": 199854,
+        "failed": 0,
+        "slowestMs": 18
+       },
+       "applicationData": {
+        "requests": 7,
+        "bytes": 81743,
+        "failed": 0,
+        "slowestMs": 13
+       },
+       "releaseData": {
+        "requests": 1,
+        "bytes": 3910,
+        "failed": 0,
+        "slowestMs": 15
+       }
+      },
+      "interaction": {
+       "timelineDrag": {
+        "frames": 35,
+        "p50": 16.7,
+        "p95": 16.8,
+        "p99": 16.8
+       },
+       "timelineZoom": {
+        "frames": 40,
+        "p50": 16.7,
+        "p95": 16.8,
+        "p99": 16.8
+       },
+       "mapDrag": {
+        "frames": 40,
+        "p50": 16.7,
+        "p95": 16.8,
+        "p99": 16.8
+       },
+       "mapZoom": {
+        "frames": 44,
+        "p50": 16.7,
+        "p95": 16.8,
+        "p99": 17.8
+       }
+      },
+      "samples": 1
+     }
+    }
+   }
+  ]
+ },
+ "pagesB": {
+  "before": [
+   {
+    "base": "http://127.0.0.1:52962",
+    "measuredAt": "2026-12-10T11:11:02.302Z",
+    "runs": 1,
+    "results": {
+     "home/desktop": {
+      "fcp": 376,
+      "lcp": 460,
+      "cls": 0,
+      "tbt": 0,
+      "longTasks": 0,
+      "tti": 376,
+      "settledMs": 2518,
+      "requests": 60,
+      "transferBytes": 293742,
+      "jsHeapMB": 31.1,
+      "byKind": {
+       "other": {
+        "requests": 4,
+        "bytes": 5684,
+        "failed": 0,
+        "slowestMs": 3
+       },
+       "assets": {
+        "requests": 40,
+        "bytes": 197333,
+        "failed": 0,
+        "slowestMs": 16
+       },
+       "applicationData": {
+        "requests": 7,
+        "bytes": 81743,
+        "failed": 0,
+        "slowestMs": 12
+       },
+       "releaseData": {
+        "requests": 1,
+        "bytes": 3910,
+        "failed": 0,
+        "slowestMs": 53
+       }
+      },
+      "interaction": {
+       "timelineDrag": {
+        "frames": 33,
+        "p50": 16.7,
+        "p95": 16.8,
+        "p99": 16.8
+       },
+       "timelineZoom": {
+        "frames": 41,
+        "p50": 16.7,
+        "p95": 16.7,
+        "p99": 16.8
+       },
+       "mapDrag": {
+        "frames": 40,
+        "p50": 16.7,
+        "p95": 16.8,
+        "p99": 16.8
+       },
+       "mapZoom": {
+        "frames": 44,
+        "p50": 16.7,
+        "p95": 16.8,
+        "p99": 16.9
+       }
+      },
+      "samples": 1
+     },
+     "home/mobile": {
+      "fcp": 1292,
+      "lcp": 2256,
+      "cls": 0,
+      "tbt": 54,
+      "longTasks": 2,
+      "tti": 6503,
+      "settledMs": 9633,
+      "requests": 52,
+      "transferBytes": 288670,
+      "jsHeapMB": 30.2,
+      "byKind": {
+       "other": {
+        "requests": 4,
+        "bytes": 5684,
+        "failed": 0,
+        "slowestMs": 914
+       },
+       "assets": {
+        "requests": 40,
+        "bytes": 197333,
+        "failed": 0,
+        "slowestMs": 1789
+       },
+       "applicationData": {
+        "requests": 7,
+        "bytes": 81743,
+        "failed": 0,
+        "slowestMs": 1417
+       },
+       "releaseData": {
+        "requests": 1,
+        "bytes": 3910,
+        "failed": 0,
+        "slowestMs": 197
+       }
+      },
+      "interaction": {},
+      "samples": 1
+     }
+    }
+   },
+   {
+    "base": "http://127.0.0.1:52962",
+    "measuredAt": "2026-12-10T11:11:34.746Z",
+    "runs": 1,
+    "results": {
+     "home/desktop": {
+      "fcp": 356,
+      "lcp": 472,
+      "cls": 0,
+      "tbt": 0,
+      "longTasks": 0,
+      "tti": 356,
+      "settledMs": 2795,
+      "requests": 59,
+      "transferBytes": 293108,
+      "jsHeapMB": 18.6,
+      "byKind": {
+       "other": {
+        "requests": 4,
+        "bytes": 5684,
+        "failed": 0,
+        "slowestMs": 2
+       },
+       "assets": {
+        "requests": 40,
+        "bytes": 197333,
+        "failed": 0,
+        "slowestMs": 12
+       },
+       "applicationData": {
+        "requests": 7,
+        "bytes": 81743,
+        "failed": 0,
+        "slowestMs": 9
+       },
+       "releaseData": {
+        "requests": 1,
+        "bytes": 3910,
+        "failed": 0,
+        "slowestMs": 69
+       }
+      },
+      "interaction": {
+       "timelineDrag": {
+        "frames": 33,
+        "p50": 16.7,
+        "p95": 16.8,
+        "p99": 16.8
+       },
+       "timelineZoom": {
+        "frames": 40,
+        "p50": 16.7,
+        "p95": 16.8,
+        "p99": 16.8
+       },
+       "mapDrag": {
+        "frames": 40,
+        "p50": 16.7,
+        "p95": 16.8,
+        "p99": 16.8
+       },
+       "mapZoom": {
+        "frames": 44,
+        "p50": 16.7,
+        "p95": 16.7,
+        "p99": 16.8
+       }
+      },
+      "samples": 1
+     },
+     "home/mobile": {
+      "fcp": 1396,
+      "lcp": 2348,
+      "cls": 0,
+      "tbt": 123,
+      "longTasks": 4,
+      "tti": 6657,
+      "settledMs": 9934,
+      "requests": 52,
+      "transferBytes": 288670,
+      "jsHeapMB": 30,
+      "byKind": {
+       "other": {
+        "requests": 4,
+        "bytes": 5684,
+        "failed": 0,
+        "slowestMs": 899
+       },
+       "assets": {
+        "requests": 40,
+        "bytes": 197333,
+        "failed": 0,
+        "slowestMs": 1793
+       },
+       "applicationData": {
+        "requests": 7,
+        "bytes": 81743,
+        "failed": 0,
+        "slowestMs": 1435
+       },
+       "releaseData": {
+        "requests": 1,
+        "bytes": 3910,
+        "failed": 0,
+        "slowestMs": 191
+       }
+      },
+      "interaction": {},
+      "samples": 1
+     }
+    }
+   },
+   {
+    "base": "http://127.0.0.1:52962",
+    "measuredAt": "2026-12-10T11:12:07.400Z",
+    "runs": 1,
+    "results": {
+     "home/desktop": {
+      "fcp": 336,
+      "lcp": 484,
+      "cls": 0,
+      "tbt": 0,
+      "longTasks": 0,
+      "tti": 336,
+      "settledMs": 2959,
+      "requests": 60,
+      "transferBytes": 293742,
+      "jsHeapMB": 30.7,
+      "byKind": {
+       "other": {
+        "requests": 4,
+        "bytes": 5684,
+        "failed": 0,
+        "slowestMs": 2
+       },
+       "assets": {
+        "requests": 40,
+        "bytes": 197333,
+        "failed": 0,
+        "slowestMs": 14
+       },
+       "applicationData": {
+        "requests": 7,
+        "bytes": 81743,
+        "failed": 0,
+        "slowestMs": 9
+       },
+       "releaseData": {
+        "requests": 1,
+        "bytes": 3910,
+        "failed": 0,
+        "slowestMs": 42
+       }
+      },
+      "interaction": {
+       "timelineDrag": {
+        "frames": 35,
+        "p50": 16.7,
+        "p95": 16.8,
+        "p99": 16.8
+       },
+       "timelineZoom": {
+        "frames": 42,
+        "p50": 16.7,
+        "p95": 16.8,
+        "p99": 17
+       },
+       "mapDrag": {
+        "frames": 41,
+        "p50": 16.7,
+        "p95": 16.7,
+        "p99": 16.8
+       },
+       "mapZoom": {
+        "frames": 45,
+        "p50": 16.7,
+        "p95": 16.8,
+        "p99": 16.8
+       }
+      },
+      "samples": 1
+     },
+     "home/mobile": {
+      "fcp": 1328,
+      "lcp": 2344,
+      "cls": 0,
+      "tbt": 106,
+      "longTasks": 3,
+      "tti": 6641,
+      "settledMs": 9764,
+      "requests": 52,
+      "transferBytes": 288670,
+      "jsHeapMB": 30.2,
+      "byKind": {
+       "other": {
+        "requests": 4,
+        "bytes": 5684,
+        "failed": 0,
+        "slowestMs": 913
+       },
+       "assets": {
+        "requests": 40,
+        "bytes": 197333,
+        "failed": 0,
+        "slowestMs": 1791
+       },
+       "applicationData": {
+        "requests": 7,
+        "bytes": 81743,
+        "failed": 0,
+        "slowestMs": 1420
+       },
+       "releaseData": {
+        "requests": 1,
+        "bytes": 3910,
+        "failed": 0,
+        "slowestMs": 178
+       }
+      },
+      "interaction": {},
+      "samples": 1
+     }
+    }
+   },
+   {
+    "base": "http://127.0.0.1:52962",
+    "measuredAt": "2026-12-10T11:12:39.772Z",
+    "runs": 1,
+    "results": {
+     "home/desktop": {
+      "fcp": 396,
+      "lcp": 512,
+      "cls": 0,
+      "tbt": 0,
+      "longTasks": 0,
+      "tti": 396,
+      "settledMs": 2932,
+      "requests": 60,
+      "transferBytes": 293742,
+      "jsHeapMB": 31.2,
+      "byKind": {
+       "other": {
+        "requests": 4,
+        "bytes": 5684,
+        "failed": 0,
+        "slowestMs": 3
+       },
+       "assets": {
+        "requests": 40,
+        "bytes": 197333,
+        "failed": 0,
+        "slowestMs": 20
+       },
+       "applicationData": {
+        "requests": 7,
+        "bytes": 81743,
+        "failed": 0,
+        "slowestMs": 14
+       },
+       "releaseData": {
+        "requests": 1,
+        "bytes": 3910,
+        "failed": 0,
+        "slowestMs": 63
+       }
+      },
+      "interaction": {
+       "timelineDrag": {
+        "frames": 36,
+        "p50": 16.7,
+        "p95": 16.8,
+        "p99": 16.8
+       },
+       "timelineZoom": {
+        "frames": 43,
+        "p50": 16.7,
+        "p95": 16.7,
+        "p99": 16.7
+       },
+       "mapDrag": {
+        "frames": 40,
+        "p50": 16.7,
+        "p95": 16.8,
+        "p99": 16.8
+       },
+       "mapZoom": {
+        "frames": 44,
+        "p50": 16.7,
+        "p95": 16.7,
+        "p99": 16.8
+       }
+      },
+      "samples": 1
+     },
+     "home/mobile": {
+      "fcp": 1360,
+      "lcp": 2328,
+      "cls": 0,
+      "tbt": 120,
+      "longTasks": 2,
+      "tti": 6636,
+      "settledMs": 9801,
+      "requests": 52,
+      "transferBytes": 288670,
+      "jsHeapMB": 30.2,
+      "byKind": {
+       "other": {
+        "requests": 4,
+        "bytes": 5684,
+        "failed": 0,
+        "slowestMs": 912
+       },
+       "assets": {
+        "requests": 40,
+        "bytes": 197333,
+        "failed": 0,
+        "slowestMs": 1791
+       },
+       "applicationData": {
+        "requests": 7,
+        "bytes": 81743,
+        "failed": 0,
+        "slowestMs": 1428
+       },
+       "releaseData": {
+        "requests": 1,
+        "bytes": 3910,
+        "failed": 0,
+        "slowestMs": 190
+       }
+      },
+      "interaction": {},
+      "samples": 1
+     }
+    }
+   },
+   {
+    "base": "http://127.0.0.1:52962",
+    "measuredAt": "2026-12-10T11:13:12.545Z",
+    "runs": 1,
+    "results": {
+     "home/desktop": {
+      "fcp": 288,
+      "lcp": 452,
+      "cls": 0,
+      "tbt": 0,
+      "longTasks": 0,
+      "tti": 288,
+      "settledMs": 2684,
+      "requests": 60,
+      "transferBytes": 293742,
+      "jsHeapMB": 18.1,
+      "byKind": {
+       "other": {
+        "requests": 4,
+        "bytes": 5684,
+        "failed": 0,
+        "slowestMs": 2
+       },
+       "assets": {
+        "requests": 40,
+        "bytes": 197333,
+        "failed": 0,
+        "slowestMs": 11
+       },
+       "applicationData": {
+        "requests": 7,
+        "bytes": 81743,
+        "failed": 0,
+        "slowestMs": 7
+       },
+       "releaseData": {
+        "requests": 1,
+        "bytes": 3910,
+        "failed": 0,
+        "slowestMs": 39
+       }
+      },
+      "interaction": {
+       "timelineDrag": {
+        "frames": 33,
+        "p50": 16.7,
+        "p95": 16.8,
+        "p99": 33.3
+       },
+       "timelineZoom": {
+        "frames": 42,
+        "p50": 16.7,
+        "p95": 16.7,
+        "p99": 16.8
+       },
+       "mapDrag": {
+        "frames": 40,
+        "p50": 16.7,
+        "p95": 16.8,
+        "p99": 16.8
+       },
+       "mapZoom": {
+        "frames": 46,
+        "p50": 16.7,
+        "p95": 16.7,
+        "p99": 16.8
+       }
+      },
+      "samples": 1
+     },
+     "home/mobile": {
+      "fcp": 1384,
+      "lcp": 2264,
+      "cls": 0,
+      "tbt": 69,
+      "longTasks": 3,
+      "tti": 6529,
+      "settledMs": 9623,
+      "requests": 52,
+      "transferBytes": 288670,
+      "jsHeapMB": 18.5,
+      "byKind": {
+       "other": {
+        "requests": 4,
+        "bytes": 5684,
+        "failed": 0,
+        "slowestMs": 892
+       },
+       "assets": {
+        "requests": 40,
+        "bytes": 197333,
+        "failed": 0,
+        "slowestMs": 1803
+       },
+       "applicationData": {
+        "requests": 7,
+        "bytes": 81743,
+        "failed": 0,
+        "slowestMs": 1435
+       },
+       "releaseData": {
+        "requests": 1,
+        "bytes": 3910,
+        "failed": 0,
+        "slowestMs": 196
+       }
+      },
+      "interaction": {},
+      "samples": 1
+     }
+    }
+   },
+   {
+    "base": "http://127.0.0.1:52962",
+    "measuredAt": "2026-12-10T11:13:44.415Z",
+    "runs": 1,
+    "results": {
+     "home/desktop": {
+      "fcp": 352,
+      "lcp": 488,
+      "cls": 0,
+      "tbt": 0,
+      "longTasks": 0,
+      "tti": 352,
+      "settledMs": 2697,
+      "requests": 59,
+      "transferBytes": 293108,
+      "jsHeapMB": 20.7,
+      "byKind": {
+       "other": {
+        "requests": 4,
+        "bytes": 5684,
+        "failed": 0,
+        "slowestMs": 2
+       },
+       "assets": {
+        "requests": 40,
+        "bytes": 197333,
+        "failed": 0,
+        "slowestMs": 13
+       },
+       "applicationData": {
+        "requests": 7,
+        "bytes": 81743,
+        "failed": 0,
+        "slowestMs": 8
+       },
+       "releaseData": {
+        "requests": 1,
+        "bytes": 3910,
+        "failed": 0,
+        "slowestMs": 47
+       }
+      },
+      "interaction": {
+       "timelineDrag": {
+        "frames": 33,
+        "p50": 16.7,
+        "p95": 16.8,
+        "p99": 16.8
+       },
+       "timelineZoom": {
+        "frames": 39,
+        "p50": 16.7,
+        "p95": 16.8,
+        "p99": 16.8
+       },
+       "mapDrag": {
+        "frames": 40,
+        "p50": 16.7,
+        "p95": 16.8,
+        "p99": 16.8
+       },
+       "mapZoom": {
+        "frames": 45,
+        "p50": 16.7,
+        "p95": 16.8,
+        "p99": 16.8
+       }
+      },
+      "samples": 1
+     },
+     "home/mobile": {
+      "fcp": 1324,
+      "lcp": 2272,
+      "cls": 0,
+      "tbt": 61,
+      "longTasks": 2,
+      "tti": 6513,
+      "settledMs": 9578,
+      "requests": 52,
+      "transferBytes": 288670,
+      "jsHeapMB": 18.4,
+      "byKind": {
+       "other": {
+        "requests": 4,
+        "bytes": 5684,
+        "failed": 0,
+        "slowestMs": 906
+       },
+       "assets": {
+        "requests": 40,
+        "bytes": 197333,
+        "failed": 0,
+        "slowestMs": 1820
+       },
+       "applicationData": {
+        "requests": 7,
+        "bytes": 81743,
+        "failed": 0,
+        "slowestMs": 1436
+       },
+       "releaseData": {
+        "requests": 1,
+        "bytes": 3910,
+        "failed": 0,
+        "slowestMs": 189
+       }
+      },
+      "interaction": {},
+      "samples": 1
+     }
+    }
+   },
+   {
+    "base": "http://127.0.0.1:52962",
+    "measuredAt": "2026-12-10T11:14:16.039Z",
+    "runs": 1,
+    "results": {
+     "home/desktop": {
+      "fcp": 364,
+      "lcp": 480,
+      "cls": 0,
+      "tbt": 0,
+      "longTasks": 0,
+      "tti": 364,
+      "settledMs": 2506,
+      "requests": 60,
+      "transferBytes": 293742,
+      "jsHeapMB": 18.3,
+      "byKind": {
+       "other": {
+        "requests": 4,
+        "bytes": 5684,
+        "failed": 0,
+        "slowestMs": 2
+       },
+       "assets": {
+        "requests": 40,
+        "bytes": 197333,
+        "failed": 0,
+        "slowestMs": 11
+       },
+       "applicationData": {
+        "requests": 7,
+        "bytes": 81743,
+        "failed": 0,
+        "slowestMs": 7
+       },
+       "releaseData": {
+        "requests": 1,
+        "bytes": 3910,
+        "failed": 0,
+        "slowestMs": 41
+       }
+      },
+      "interaction": {
+       "timelineDrag": {
+        "frames": 33,
+        "p50": 16.7,
+        "p95": 16.8,
+        "p99": 16.8
+       },
+       "timelineZoom": {
+        "frames": 43,
+        "p50": 16.7,
+        "p95": 16.8,
+        "p99": 16.8
+       },
+       "mapDrag": {
+        "frames": 40,
+        "p50": 16.7,
+        "p95": 16.8,
+        "p99": 16.8
+       },
+       "mapZoom": {
+        "frames": 46,
+        "p50": 16.7,
+        "p95": 16.8,
+        "p99": 16.9
+       }
+      },
+      "samples": 1
+     },
+     "home/mobile": {
+      "fcp": 1308,
+      "lcp": 2392,
+      "cls": 0,
+      "tbt": 173,
+      "longTasks": 3,
+      "tti": 6534,
+      "settledMs": 9638,
+      "requests": 52,
+      "transferBytes": 288670,
+      "jsHeapMB": 29.9,
+      "byKind": {
+       "other": {
+        "requests": 4,
+        "bytes": 5684,
+        "failed": 0,
+        "slowestMs": 895
+       },
+       "assets": {
+        "requests": 40,
+        "bytes": 197333,
+        "failed": 0,
+        "slowestMs": 1807
+       },
+       "applicationData": {
+        "requests": 7,
+        "bytes": 81743,
+        "failed": 0,
+        "slowestMs": 1441
+       },
+       "releaseData": {
+        "requests": 1,
+        "bytes": 3910,
+        "failed": 0,
+        "slowestMs": 218
+       }
+      },
+      "interaction": {},
+      "samples": 1
+     }
+    }
+   }
+  ],
+  "after": [
+   {
+    "base": "http://127.0.0.1:52963",
+    "measuredAt": "2026-12-10T11:11:18.617Z",
+    "runs": 1,
+    "results": {
+     "home/desktop": {
+      "fcp": 388,
+      "lcp": 472,
+      "cls": 0,
+      "tbt": 0,
+      "longTasks": 0,
+      "tti": 388,
+      "settledMs": 2785,
+      "requests": 60,
+      "transferBytes": 296265,
+      "jsHeapMB": 31.3,
+      "byKind": {
+       "other": {
+        "requests": 4,
+        "bytes": 5686,
+        "failed": 0,
+        "slowestMs": 2
+       },
+       "assets": {
+        "requests": 40,
+        "bytes": 199854,
+        "failed": 0,
+        "slowestMs": 13
+       },
+       "applicationData": {
+        "requests": 7,
+        "bytes": 81743,
+        "failed": 0,
+        "slowestMs": 8
+       },
+       "releaseData": {
+        "requests": 1,
+        "bytes": 3910,
+        "failed": 0,
+        "slowestMs": 57
+       }
+      },
+      "interaction": {
+       "timelineDrag": {
+        "frames": 34,
+        "p50": 16.7,
+        "p95": 16.7,
+        "p99": 16.7
+       },
+       "timelineZoom": {
+        "frames": 44,
+        "p50": 16.7,
+        "p95": 16.8,
+        "p99": 16.8
+       },
+       "mapDrag": {
+        "frames": 40,
+        "p50": 16.7,
+        "p95": 16.8,
+        "p99": 17.2
+       },
+       "mapZoom": {
+        "frames": 47,
+        "p50": 16.7,
+        "p95": 16.7,
+        "p99": 16.8
+       }
+      },
+      "samples": 1
+     },
+     "home/mobile": {
+      "fcp": 1396,
+      "lcp": 2396,
+      "cls": 0,
+      "tbt": 94,
+      "longTasks": 4,
+      "tti": 6695,
+      "settledMs": 9916,
+      "requests": 52,
+      "transferBytes": 291193,
+      "jsHeapMB": 30.3,
+      "byKind": {
+       "other": {
+        "requests": 4,
+        "bytes": 5686,
+        "failed": 0,
+        "slowestMs": 902
+       },
+       "assets": {
+        "requests": 40,
+        "bytes": 199854,
+        "failed": 0,
+        "slowestMs": 1776
+       },
+       "applicationData": {
+        "requests": 7,
+        "bytes": 81743,
+        "failed": 0,
+        "slowestMs": 1410
+       },
+       "releaseData": {
+        "requests": 1,
+        "bytes": 3910,
+        "failed": 0,
+        "slowestMs": 192
+       }
+      },
+      "interaction": {},
+      "samples": 1
+     }
+    }
+   },
+   {
+    "base": "http://127.0.0.1:52963",
+    "measuredAt": "2026-12-10T11:11:50.993Z",
+    "runs": 1,
+    "results": {
+     "home/desktop": {
+      "fcp": 432,
+      "lcp": 532,
+      "cls": 0,
+      "tbt": 0,
+      "longTasks": 0,
+      "tti": 432,
+      "settledMs": 2558,
+      "requests": 60,
+      "transferBytes": 296265,
+      "jsHeapMB": 31.3,
+      "byKind": {
+       "other": {
+        "requests": 4,
+        "bytes": 5686,
+        "failed": 0,
+        "slowestMs": 2
+       },
+       "assets": {
+        "requests": 40,
+        "bytes": 199854,
+        "failed": 0,
+        "slowestMs": 17
+       },
+       "applicationData": {
+        "requests": 7,
+        "bytes": 81743,
+        "failed": 0,
+        "slowestMs": 12
+       },
+       "releaseData": {
+        "requests": 1,
+        "bytes": 3910,
+        "failed": 0,
+        "slowestMs": 50
+       }
+      },
+      "interaction": {
+       "timelineDrag": {
+        "frames": 34,
+        "p50": 16.7,
+        "p95": 16.8,
+        "p99": 33.3
+       },
+       "timelineZoom": {
+        "frames": 41,
+        "p50": 16.7,
+        "p95": 16.8,
+        "p99": 16.8
+       },
+       "mapDrag": {
+        "frames": 40,
+        "p50": 16.7,
+        "p95": 16.8,
+        "p99": 16.8
+       },
+       "mapZoom": {
+        "frames": 48,
+        "p50": 16.7,
+        "p95": 16.8,
+        "p99": 16.8
+       }
+      },
+      "samples": 1
+     },
+     "home/mobile": {
+      "fcp": 1504,
+      "lcp": 2424,
+      "cls": 0,
+      "tbt": 304,
+      "longTasks": 5,
+      "tti": 6960,
+      "settledMs": 10110,
+      "requests": 52,
+      "transferBytes": 291193,
+      "jsHeapMB": 30,
+      "byKind": {
+       "other": {
+        "requests": 4,
+        "bytes": 5686,
+        "failed": 0,
+        "slowestMs": 866
+       },
+       "assets": {
+        "requests": 40,
+        "bytes": 199854,
+        "failed": 0,
+        "slowestMs": 1791
+       },
+       "applicationData": {
+        "requests": 7,
+        "bytes": 81743,
+        "failed": 0,
+        "slowestMs": 1419
+       },
+       "releaseData": {
+        "requests": 1,
+        "bytes": 3910,
+        "failed": 0,
+        "slowestMs": 191
+       }
+      },
+      "interaction": {},
+      "samples": 1
+     }
+    }
+   },
+   {
+    "base": "http://127.0.0.1:52963",
+    "measuredAt": "2026-12-10T11:12:23.262Z",
+    "runs": 1,
+    "results": {
+     "home/desktop": {
+      "fcp": 364,
+      "lcp": 480,
+      "cls": 0,
+      "tbt": 0,
+      "longTasks": 0,
+      "tti": 364,
+      "settledMs": 2526,
+      "requests": 60,
+      "transferBytes": 296265,
+      "jsHeapMB": 18.3,
+      "byKind": {
+       "other": {
+        "requests": 4,
+        "bytes": 5686,
+        "failed": 0,
+        "slowestMs": 2
+       },
+       "assets": {
+        "requests": 40,
+        "bytes": 199854,
+        "failed": 0,
+        "slowestMs": 18
+       },
+       "applicationData": {
+        "requests": 7,
+        "bytes": 81743,
+        "failed": 0,
+        "slowestMs": 10
+       },
+       "releaseData": {
+        "requests": 1,
+        "bytes": 3910,
+        "failed": 0,
+        "slowestMs": 40
+       }
+      },
+      "interaction": {
+       "timelineDrag": {
+        "frames": 34,
+        "p50": 16.7,
+        "p95": 16.7,
+        "p99": 16.9
+       },
+       "timelineZoom": {
+        "frames": 42,
+        "p50": 16.7,
+        "p95": 16.8,
+        "p99": 17
+       },
+       "mapDrag": {
+        "frames": 40,
+        "p50": 16.7,
+        "p95": 16.8,
+        "p99": 16.9
+       },
+       "mapZoom": {
+        "frames": 45,
+        "p50": 16.7,
+        "p95": 16.8,
+        "p99": 17.1
+       }
+      },
+      "samples": 1
+     },
+     "home/mobile": {
+      "fcp": 1444,
+      "lcp": 2380,
+      "cls": 0,
+      "tbt": 72,
+      "longTasks": 4,
+      "tti": 6637,
+      "settledMs": 9796,
+      "requests": 52,
+      "transferBytes": 291193,
+      "jsHeapMB": 30.3,
+      "byKind": {
+       "other": {
+        "requests": 4,
+        "bytes": 5686,
+        "failed": 0,
+        "slowestMs": 912
+       },
+       "assets": {
+        "requests": 40,
+        "bytes": 199854,
+        "failed": 0,
+        "slowestMs": 1828
+       },
+       "applicationData": {
+        "requests": 7,
+        "bytes": 81743,
+        "failed": 0,
+        "slowestMs": 1441
+       },
+       "releaseData": {
+        "requests": 1,
+        "bytes": 3910,
+        "failed": 0,
+        "slowestMs": 186
+       }
+      },
+      "interaction": {},
+      "samples": 1
+     }
+    }
+   },
+   {
+    "base": "http://127.0.0.1:52963",
+    "measuredAt": "2026-12-10T11:12:56.574Z",
+    "runs": 1,
+    "results": {
+     "home/desktop": {
+      "fcp": 392,
+      "lcp": 508,
+      "cls": 0,
+      "tbt": 0,
+      "longTasks": 0,
+      "tti": 392,
+      "settledMs": 3743,
+      "requests": 60,
+      "transferBytes": 296265,
+      "jsHeapMB": 31.1,
+      "byKind": {
+       "other": {
+        "requests": 4,
+        "bytes": 5686,
+        "failed": 0,
+        "slowestMs": 2
+       },
+       "assets": {
+        "requests": 40,
+        "bytes": 199854,
+        "failed": 0,
+        "slowestMs": 16
+       },
+       "applicationData": {
+        "requests": 7,
+        "bytes": 81743,
+        "failed": 0,
+        "slowestMs": 13
+       },
+       "releaseData": {
+        "requests": 1,
+        "bytes": 3910,
+        "failed": 0,
+        "slowestMs": 1083
+       }
+      },
+      "interaction": {
+       "timelineDrag": {
+        "frames": 33,
+        "p50": 16.7,
+        "p95": 16.8,
+        "p99": 16.8
+       },
+       "timelineZoom": {
+        "frames": 40,
+        "p50": 16.7,
+        "p95": 16.8,
+        "p99": 16.8
+       },
+       "mapDrag": {
+        "frames": 40,
+        "p50": 16.7,
+        "p95": 16.8,
+        "p99": 16.8
+       },
+       "mapZoom": {
+        "frames": 44,
+        "p50": 16.7,
+        "p95": 16.7,
+        "p99": 16.8
+       }
+      },
+      "samples": 1
+     },
+     "home/mobile": {
+      "fcp": 1324,
+      "lcp": 2256,
+      "cls": 0,
+      "tbt": 129,
+      "longTasks": 3,
+      "tti": 6409,
+      "settledMs": 9560,
+      "requests": 52,
+      "transferBytes": 291193,
+      "jsHeapMB": 30.3,
+      "byKind": {
+       "other": {
+        "requests": 4,
+        "bytes": 5686,
+        "failed": 0,
+        "slowestMs": 910
+       },
+       "assets": {
+        "requests": 40,
+        "bytes": 199854,
+        "failed": 0,
+        "slowestMs": 1790
+       },
+       "applicationData": {
+        "requests": 7,
+        "bytes": 81743,
+        "failed": 0,
+        "slowestMs": 1419
+       },
+       "releaseData": {
+        "requests": 1,
+        "bytes": 3910,
+        "failed": 0,
+        "slowestMs": 246
+       }
+      },
+      "interaction": {},
+      "samples": 1
+     }
+    }
+   },
+   {
+    "base": "http://127.0.0.1:52963",
+    "measuredAt": "2026-12-10T11:13:28.633Z",
+    "runs": 1,
+    "results": {
+     "home/desktop": {
+      "fcp": 360,
+      "lcp": 476,
+      "cls": 0,
+      "tbt": 0,
+      "longTasks": 0,
+      "tti": 360,
+      "settledMs": 2706,
+      "requests": 60,
+      "transferBytes": 296265,
+      "jsHeapMB": 30.7,
+      "byKind": {
+       "other": {
+        "requests": 4,
+        "bytes": 5686,
+        "failed": 0,
+        "slowestMs": 2
+       },
+       "assets": {
+        "requests": 40,
+        "bytes": 199854,
+        "failed": 0,
+        "slowestMs": 14
+       },
+       "applicationData": {
+        "requests": 7,
+        "bytes": 81743,
+        "failed": 0,
+        "slowestMs": 9
+       },
+       "releaseData": {
+        "requests": 1,
+        "bytes": 3910,
+        "failed": 0,
+        "slowestMs": 192
+       }
+      },
+      "interaction": {
+       "timelineDrag": {
+        "frames": 35,
+        "p50": 16.7,
+        "p95": 16.8,
+        "p99": 16.8
+       },
+       "timelineZoom": {
+        "frames": 41,
+        "p50": 16.7,
+        "p95": 16.8,
+        "p99": 16.8
+       },
+       "mapDrag": {
+        "frames": 40,
+        "p50": 16.7,
+        "p95": 16.8,
+        "p99": 16.8
+       },
+       "mapZoom": {
+        "frames": 46,
+        "p50": 16.7,
+        "p95": 16.8,
+        "p99": 16.8
+       }
+      },
+      "samples": 1
+     },
+     "home/mobile": {
+      "fcp": 1380,
+      "lcp": 2364,
+      "cls": 0,
+      "tbt": 91,
+      "longTasks": 3,
+      "tti": 6665,
+      "settledMs": 9815,
+      "requests": 52,
+      "transferBytes": 291193,
+      "jsHeapMB": 30.2,
+      "byKind": {
+       "other": {
+        "requests": 4,
+        "bytes": 5686,
+        "failed": 0,
+        "slowestMs": 893
+       },
+       "assets": {
+        "requests": 40,
+        "bytes": 199854,
+        "failed": 0,
+        "slowestMs": 1806
+       },
+       "applicationData": {
+        "requests": 7,
+        "bytes": 81743,
+        "failed": 0,
+        "slowestMs": 1440
+       },
+       "releaseData": {
+        "requests": 1,
+        "bytes": 3910,
+        "failed": 0,
+        "slowestMs": 184
+       }
+      },
+      "interaction": {},
+      "samples": 1
+     }
+    }
+   },
+   {
+    "base": "http://127.0.0.1:52963",
+    "measuredAt": "2026-12-10T11:14:00.395Z",
+    "runs": 1,
+    "results": {
+     "home/desktop": {
+      "fcp": 288,
+      "lcp": 488,
+      "cls": 0,
+      "tbt": 0,
+      "longTasks": 0,
+      "tti": 288,
+      "settledMs": 2689,
+      "requests": 60,
+      "transferBytes": 296265,
+      "jsHeapMB": 31.1,
+      "byKind": {
+       "other": {
+        "requests": 4,
+        "bytes": 5686,
+        "failed": 0,
+        "slowestMs": 2
+       },
+       "assets": {
+        "requests": 40,
+        "bytes": 199854,
+        "failed": 0,
+        "slowestMs": 12
+       },
+       "applicationData": {
+        "requests": 7,
+        "bytes": 81743,
+        "failed": 0,
+        "slowestMs": 8
+       },
+       "releaseData": {
+        "requests": 1,
+        "bytes": 3910,
+        "failed": 0,
+        "slowestMs": 44
+       }
+      },
+      "interaction": {
+       "timelineDrag": {
+        "frames": 32,
+        "p50": 16.7,
+        "p95": 16.8,
+        "p99": 33.3
+       },
+       "timelineZoom": {
+        "frames": 40,
+        "p50": 16.7,
+        "p95": 16.8,
+        "p99": 16.8
+       },
+       "mapDrag": {
+        "frames": 40,
+        "p50": 16.7,
+        "p95": 16.8,
+        "p99": 16.8
+       },
+       "mapZoom": {
+        "frames": 44,
+        "p50": 16.7,
+        "p95": 16.7,
+        "p99": 16.8
+       }
+      },
+      "samples": 1
+     },
+     "home/mobile": {
+      "fcp": 1376,
+      "lcp": 2328,
+      "cls": 0,
+      "tbt": 67,
+      "longTasks": 2,
+      "tti": 6578,
+      "settledMs": 9798,
+      "requests": 52,
+      "transferBytes": 291193,
+      "jsHeapMB": 30.3,
+      "byKind": {
+       "other": {
+        "requests": 4,
+        "bytes": 5686,
+        "failed": 0,
+        "slowestMs": 896
+       },
+       "assets": {
+        "requests": 40,
+        "bytes": 199854,
+        "failed": 0,
+        "slowestMs": 1811
+       },
+       "applicationData": {
+        "requests": 7,
+        "bytes": 81743,
+        "failed": 0,
+        "slowestMs": 1445
+       },
+       "releaseData": {
+        "requests": 1,
+        "bytes": 3910,
+        "failed": 0,
+        "slowestMs": 189
+       }
+      },
+      "interaction": {},
+      "samples": 1
+     }
+    }
+   },
+   {
+    "base": "http://127.0.0.1:52963",
+    "measuredAt": "2026-12-10T11:14:32.127Z",
+    "runs": 1,
+    "results": {
+     "home/desktop": {
+      "fcp": 280,
+      "lcp": 464,
+      "cls": 0,
+      "tbt": 0,
+      "longTasks": 0,
+      "tti": 280,
+      "settledMs": 2689,
+      "requests": 60,
+      "transferBytes": 296265,
+      "jsHeapMB": 31.2,
+      "byKind": {
+       "other": {
+        "requests": 4,
+        "bytes": 5686,
+        "failed": 0,
+        "slowestMs": 2
+       },
+       "assets": {
+        "requests": 40,
+        "bytes": 199854,
+        "failed": 0,
+        "slowestMs": 12
+       },
+       "applicationData": {
+        "requests": 7,
+        "bytes": 81743,
+        "failed": 0,
+        "slowestMs": 9
+       },
+       "releaseData": {
+        "requests": 1,
+        "bytes": 3910,
+        "failed": 0,
+        "slowestMs": 64
+       }
+      },
+      "interaction": {
+       "timelineDrag": {
+        "frames": 33,
+        "p50": 16.7,
+        "p95": 16.8,
+        "p99": 16.8
+       },
+       "timelineZoom": {
+        "frames": 40,
+        "p50": 16.7,
+        "p95": 16.8,
+        "p99": 16.8
+       },
+       "mapDrag": {
+        "frames": 40,
+        "p50": 16.7,
+        "p95": 16.8,
+        "p99": 16.8
+       },
+       "mapZoom": {
+        "frames": 46,
+        "p50": 16.7,
+        "p95": 16.8,
+        "p99": 16.8
+       }
+      },
+      "samples": 1
+     },
+     "home/mobile": {
+      "fcp": 1360,
+      "lcp": 2624,
+      "cls": 0,
+      "tbt": 135,
+      "longTasks": 4,
+      "tti": 6758,
+      "settledMs": 10002,
+      "requests": 52,
+      "transferBytes": 291193,
+      "jsHeapMB": 30,
+      "byKind": {
+       "other": {
+        "requests": 4,
+        "bytes": 5686,
+        "failed": 0,
+        "slowestMs": 914
+       },
+       "assets": {
+        "requests": 40,
+        "bytes": 199854,
+        "failed": 0,
+        "slowestMs": 1782
+       },
+       "applicationData": {
+        "requests": 7,
+        "bytes": 81743,
+        "failed": 0,
+        "slowestMs": 1431
+       },
+       "releaseData": {
+        "requests": 1,
+        "bytes": 3910,
+        "failed": 0,
+        "slowestMs": 179
+       }
+      },
+      "interaction": {},
+      "samples": 1
+     }
+    }
+   }
+  ]
+ },
+ "stillFrames": {
+  "home-desktop": {
+   "52962 self": {
+    "pixels": 0,
+    "max": 0
+   },
+   "52963 self": {
+    "pixels": 0,
+    "max": 0
+   },
+   "52962-0 vs 52963-0": {
+    "pixels": 0,
+    "max": 0
+   },
+   "52962-1 vs 52963-1": {
+    "pixels": 0,
+    "max": 0
+   }
+  },
+  "home-mobile": {
+   "52962 self": {
+    "pixels": 0,
+    "max": 0
+   },
+   "52963 self": {
+    "pixels": 0,
+    "max": 0
+   },
+   "52962-0 vs 52963-0": {
+    "pixels": 0,
+    "max": 0
+   },
+   "52962-1 vs 52963-1": {
+    "pixels": 0,
+    "max": 0
+   }
+  },
+  "extinctions-desktop": {
+   "52962 self": {
+    "pixels": 0,
+    "max": 0
+   },
+   "52963 self": {
+    "pixels": 0,
+    "max": 0
+   },
+   "52962-0 vs 52963-0": {
+    "pixels": 0,
+    "max": 0
+   },
+   "52962-1 vs 52963-1": {
+    "pixels": 0,
+    "max": 0
+   }
+  },
+  "extinctions-mobile": {
+   "52962 self": {
+    "pixels": 0,
+    "max": 0
+   },
+   "52963 self": {
+    "pixels": 0,
+    "max": 0
+   },
+   "52962-0 vs 52963-0": {
+    "pixels": 0,
+    "max": 0
+   },
+   "52962-1 vs 52963-1": {
+    "pixels": 0,
+    "max": 0
+   }
+  },
+  "events-desktop": {
+   "52962 self": {
+    "pixels": 0,
+    "max": 0
+   },
+   "52963 self": {
+    "pixels": 0,
+    "max": 0
+   },
+   "52962-0 vs 52963-0": {
+    "pixels": 0,
+    "max": 0
+   },
+   "52962-1 vs 52963-1": {
+    "pixels": 0,
+    "max": 0
+   }
+  },
+  "events-mobile": {
+   "52962 self": {
+    "pixels": 0,
+    "max": 0
+   },
+   "52963 self": {
+    "pixels": 0,
+    "max": 0
+   },
+   "52962-0 vs 52963-0": {
+    "pixels": 0,
+    "max": 0
+   },
+   "52962-1 vs 52963-1": {
+    "pixels": 0,
+    "max": 0
+   }
+  },
+  "research-desktop": {
+   "52962 self": {
+    "pixels": 0,
+    "max": 0
+   },
+   "52963 self": {
+    "pixels": 0,
+    "max": 0
+   },
+   "52962-0 vs 52963-0": {
+    "pixels": 0,
+    "max": 0
+   },
+   "52962-1 vs 52963-1": {
+    "pixels": 0,
+    "max": 0
+   }
+  },
+  "research-mobile": {
+   "52962 self": {
+    "pixels": 0,
+    "max": 0
+   },
+   "52963 self": {
+    "pixels": 0,
+    "max": 0
+   },
+   "52962-0 vs 52963-0": {
+    "pixels": 0,
+    "max": 0
+   },
+   "52962-1 vs 52963-1": {
+    "pixels": 0,
+    "max": 0
+   }
+  },
+  "info-desktop": {
+   "52962 self": {
+    "pixels": 0,
+    "max": 0
+   },
+   "52963 self": {
+    "pixels": 0,
+    "max": 0
+   },
+   "52962-0 vs 52963-0": {
+    "pixels": 0,
+    "max": 0
+   },
+   "52962-1 vs 52963-1": {
+    "pixels": 0,
+    "max": 0
+   }
+  },
+  "info-mobile": {
+   "52962 self": {
+    "pixels": 0,
+    "max": 0
+   },
+   "52963 self": {
+    "pixels": 0,
+    "max": 0
+   },
+   "52962-0 vs 52963-0": {
+    "pixels": 0,
+    "max": 0
+   },
+   "52962-1 vs 52963-1": {
+    "pixels": 0,
+    "max": 0
+   }
+  }
+ },
+ "interactions": {
+  "desktop-en": {
+   "profile": "desktop",
+   "lang": "en",
+   "steps": [
+    {
+     "name": "initial",
+     "projectionChunks": [],
+     "workers": 2
+    },
+    {
+     "name": "options",
+     "options": [
+      "Equal Earth (equal-area)",
+      "Mollweide (equal-area)",
+      "Lambert azimuthal equal-area (poles, hemispheres)",
+      "Orthographic globe",
+      "Natural Earth (compromise)",
+      "Mercator"
+     ],
+     "value": "equal-earth"
+    },
+    {
+     "name": "projection",
+     "id": "mollweide",
+     "value": "mollweide",
+     "hash": "projection=mollweide",
+     "projectionChunks": [
+      "projections-COsZ06j6.js",
+      "orbcraft~projections-DATMj2nW.js",
+      "projections-C0WvW0wf.js"
+     ],
+     "status": []
+    },
+    {
+     "name": "projection",
+     "id": "azimuthal-equal-area",
+     "value": "azimuthal-equal-area",
+     "hash": "projection=azimuthal-equal-area",
+     "projectionChunks": [
+      "projections-COsZ06j6.js",
+      "orbcraft~projections-DATMj2nW.js",
+      "projections-C0WvW0wf.js"
+     ],
+     "status": []
+    },
+    {
+     "name": "projection",
+     "id": "orthographic",
+     "value": "orthographic",
+     "hash": "projection=orthographic",
+     "projectionChunks": [
+      "projections-COsZ06j6.js",
+      "orbcraft~projections-DATMj2nW.js",
+      "projections-C0WvW0wf.js"
+     ],
+     "status": []
+    },
+    {
+     "name": "projection",
+     "id": "natural-earth",
+     "value": "natural-earth",
+     "hash": "projection=natural-earth",
+     "projectionChunks": [
+      "projections-COsZ06j6.js",
+      "orbcraft~projections-DATMj2nW.js",
+      "projections-C0WvW0wf.js"
+     ],
+     "status": []
+    },
+    {
+     "name": "projection",
+     "id": "mercator",
+     "value": "mercator",
+     "hash": "projection=mercator",
+     "projectionChunks": [
+      "projections-COsZ06j6.js",
+      "orbcraft~projections-DATMj2nW.js",
+      "projections-C0WvW0wf.js"
+     ],
+     "status": []
+    },
+    {
+     "name": "projection",
+     "id": "equal-earth",
+     "value": "equal-earth",
+     "hash": "projection=equal-earth",
+     "projectionChunks": [
+      "projections-COsZ06j6.js",
+      "orbcraft~projections-DATMj2nW.js",
+      "projections-C0WvW0wf.js"
+     ],
+     "status": []
+    },
+    {
+     "name": "url-hydration",
+     "value": "azimuthal-equal-area",
+     "hash": "#/home?age=66&view=map&dataset=2026.09-2026.10-static-v5-rc156&lat=-60.000&lng=20.000&zoom=2.00&projection=azimuthal-equal-area&markers=clusters&coords=paleo&mapContent=featured&treeMode=navigation"
+    },
+    {
+     "name": "scale",
+     "text": "5,000 km · east–west at the view centre\nScale: a sphere of WGS84’s mean radius, 6,371 km",
+     "labels": 16
+    },
+    {
+     "name": "measure-1",
+     "output": "Click or tap the map to add positions (1 of at least 2)."
+    },
+    {
+     "name": "measure-2",
+     "output": "10,145 km",
+     "markers": 2,
+     "line": 238
+    },
+    {
+     "name": "after-drag",
+     "output": "10,145 km",
+     "line": "M632.885,270L651.868,258.016L671.97,247."
+    },
+    {
+     "name": "keyboard-add",
+     "output": "20,463 km · 2 legs",
+     "markers": 3
+    },
+    {
+     "name": "cleared",
+     "output": "Click or tap the map to add positions (0 of at least 2)."
+    },
+    {
+     "name": "sources",
+     "small": [
+      "Positions on the CAO2024 v2.4 reconstruction (Cao et al. 2024) at its 65 Ma frame, not present-day places.",
+      "Geodesic lengths on today’s WGS84 ellipsoid; the reconstruction gives latitudes and longitudes, not the Earth’s past shape.",
+      "PBDB fossil palaeocoordinates may come from another reconstruction model and are not co-registered with this map."
+     ],
+     "visible": [
+      "Positions on the CAO2024 v2.4 reconstruction (Cao et al. 2024) at its 65 Ma frame, not present-day places."
+     ]
+    },
+    {
+     "name": "terrain",
+     "alerts": [],
+     "projectionChunks": [
+      "projections-COsZ06j6.js",
+      "orbcraft~projections-DATMj2nW.js",
+      "projections-C0WvW0wf.js",
+      "projections-DK_H-oKU.js"
+     ]
+    },
+    {
+     "name": "csv-button",
+     "text": "Download this interval’s 800 fossil records (CSV)",
+     "note": "PBDB occurrence records (CC0): modern and PBDB palaeocoordinates, ages, collection and reference identifiers. Cite the Paleobiology Database."
+    },
+    {
+     "name": "csv",
+     "file": "C:/Windows/TEMP/claude/c3ba9fca7e682202/f6dc7d1c-965e-4ce7-8a8d-5f4f9278b6eb/scratchpad/interact-fix/desktop-en-evo-pbdb-cretaceous-fossils.csv",
+     "bytes": 117963
+    },
+    {
+     "name": "errors",
+     "errors": []
+    }
+   ]
+  },
+  "mobile-zh": {
+   "profile": "mobile",
+   "lang": "zh",
+   "steps": [
+    {
+     "name": "initial",
+     "projectionChunks": [],
+     "workers": 2
+    },
+    {
+     "name": "options",
+     "options": [
+      "Equal Earth（等面积）",
+      "摩尔威德（等面积）",
+      "兰伯特方位等积（极区、半球）",
+      "正射（地球仪）",
+      "自然地球（折中）",
+      "墨卡托"
+     ],
+     "value": "equal-earth"
+    },
+    {
+     "name": "projection",
+     "id": "mollweide",
+     "value": "mollweide",
+     "hash": "projection=mollweide",
+     "projectionChunks": [
+      "projections-COsZ06j6.js",
+      "orbcraft~projections-DATMj2nW.js",
+      "projections-C0WvW0wf.js"
+     ],
+     "status": []
+    },
+    {
+     "name": "projection",
+     "id": "azimuthal-equal-area",
+     "value": "azimuthal-equal-area",
+     "hash": "projection=azimuthal-equal-area",
+     "projectionChunks": [
+      "projections-COsZ06j6.js",
+      "orbcraft~projections-DATMj2nW.js",
+      "projections-C0WvW0wf.js"
+     ],
+     "status": []
+    },
+    {
+     "name": "projection",
+     "id": "orthographic",
+     "value": "orthographic",
+     "hash": "projection=orthographic",
+     "projectionChunks": [
+      "projections-COsZ06j6.js",
+      "orbcraft~projections-DATMj2nW.js",
+      "projections-C0WvW0wf.js"
+     ],
+     "status": []
+    },
+    {
+     "name": "projection",
+     "id": "natural-earth",
+     "value": "natural-earth",
+     "hash": "projection=natural-earth",
+     "projectionChunks": [
+      "projections-COsZ06j6.js",
+      "orbcraft~projections-DATMj2nW.js",
+      "projections-C0WvW0wf.js"
+     ],
+     "status": []
+    },
+    {
+     "name": "projection",
+     "id": "mercator",
+     "value": "mercator",
+     "hash": "projection=mercator",
+     "projectionChunks": [
+      "projections-COsZ06j6.js",
+      "orbcraft~projections-DATMj2nW.js",
+      "projections-C0WvW0wf.js"
+     ],
+     "status": []
+    },
+    {
+     "name": "projection",
+     "id": "equal-earth",
+     "value": "equal-earth",
+     "hash": "projection=equal-earth",
+     "projectionChunks": [
+      "projections-COsZ06j6.js",
+      "orbcraft~projections-DATMj2nW.js",
+      "projections-C0WvW0wf.js"
+     ],
+     "status": []
+    },
+    {
+     "name": "url-hydration",
+     "value": "azimuthal-equal-area",
+     "hash": "#/home?age=66&view=map&dataset=2026.09-2026.10-static-v5-rc156&lat=-60.000&lng=20.000&zoom=2.00&projection=azimuthal-equal-area&markers=clusters&coords=paleo&mapContent=featured&treeMode=navigation"
+    },
+    {
+     "name": "scale",
+     "text": "5,000 km · 视图中心的东西向\n比例尺：WGS84 平均半径 6,371 km 的球面",
+     "labels": 11
+    },
+    {
+     "name": "measure-1",
+     "output": "点击地图添加位置（已有 1 个，至少需要 2 个）。"
+    },
+    {
+     "name": "measure-2",
+     "output": "4,309 km",
+     "markers": 2,
+     "line": 74
+    },
+    {
+     "name": "after-drag",
+     "output": "4,309 km",
+     "line": "M226.069,246.89L255.049,262.579L282.308,"
+    },
+    {
+     "name": "keyboard-add",
+     "output": "9,970 km · 2 段",
+     "markers": 3
+    },
+    {
+     "name": "cleared",
+     "output": "点击地图添加位置（已有 0 个，至少需要 2 个）。"
+    },
+    {
+     "name": "sources",
+     "small": [
+      "位置取自 CAO2024 v2.4 复原（Cao et al. 2024）的 65 Ma 帧，不是今天的地点。",
+      "按今天的 WGS84 椭球计算测地线长度；复原模型只给出经纬度，不给出地球过去的形状。",
+      "PBDB 化石古坐标可能来自另一个复原模型，与本图未经配准。"
+     ],
+     "visible": [
+      "位置取自 CAO2024 v2.4 复原（Cao et al. 2024）的 65 Ma 帧，不是今天的地点。"
+     ]
+    },
+    {
+     "name": "terrain",
+     "alerts": [],
+     "projectionChunks": [
+      "projections-COsZ06j6.js",
+      "orbcraft~projections-DATMj2nW.js",
+      "projections-C0WvW0wf.js",
+      "projections-DK_H-oKU.js"
+     ]
+    },
+    {
+     "name": "csv-button",
+     "text": "下载本时段的 800 条化石记录（CSV）",
+     "note": "PBDB 产出记录（CC0）：含今天坐标与 PBDB 古坐标、年龄、采集与文献编号。请引用古生物学数据库（PBDB）。"
+    },
+    {
+     "name": "csv",
+     "file": "C:/Windows/TEMP/claude/c3ba9fca7e682202/f6dc7d1c-965e-4ce7-8a8d-5f4f9278b6eb/scratchpad/interact-fix-m/mobile-zh-evo-pbdb-cretaceous-fossils.csv",
+     "bytes": 117963
+    },
+    {
+     "name": "errors",
+     "errors": []
+    }
+   ]
+  }
+ },
+ "guidesDragFrames": {
+  "profile": "home, desktop 1440x900, page at 4x CPU, 60 pointer moves per drag, four alternating rounds each",
+  "off": {
+   "medianFrameMs": 16.7,
+   "p90Ms": 16.8,
+   "medianLongTaskMs": 0
+  },
+  "on": {
+   "medianFrameMs": 16.7,
+   "p90Ms": 16.8,
+   "medianLongTaskMs": 0
+  },
+  "runs": [
+   [
+    "off",
+    68,
+    16.7,
+    16.8,
+    0
+   ],
+   [
+    "on",
+    101,
+    16.7,
+    16.8,
+    0
+   ],
+   [
+    "on",
+    120,
+    16.7,
+    16.8,
+    118
+   ],
+   [
+    "off",
+    71,
+    16.7,
+    16.7,
+    0
+   ],
+   [
+    "off",
+    76,
+    16.7,
+    16.7,
+    0
+   ],
+   [
+    "on",
+    92,
+    16.7,
+    16.7,
+    0
+   ],
+   [
+    "on",
+    92,
+    16.7,
+    16.8,
+    0
+   ],
+   [
+    "off",
+    78,
+    16.7,
+    16.8,
+    69
+   ]
+  ],
+  "runColumns": [
+   "guides",
+   "frames",
+   "medianMs",
+   "p90Ms",
+   "longTaskMs"
+  ]
+ }
+}
