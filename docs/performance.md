@@ -39,8 +39,8 @@ first screen plus the application documents those scripts read.
 | First-screen gzip | 125 KiB | 119.1 KiB |
 | Largest script (DuckDB SQL worker, data lab only) | 330 KiB | 316.5 KiB |
 | Largest other chunk | 110 KiB | 101.9 KiB |
-| All scripts (without the ledger's evidence chunks) | 1060 KiB | 1031.9 KiB |
-| Map vector worker | 23.8 KiB | 23.4 KiB |
+| All scripts (without the ledger's evidence chunks) | 1060 KiB | 1031.6 KiB |
+| Map vector worker | 23.8 KiB | 23.2 KiB |
 | Content packs | 120 KiB | 112.8 KiB |
 | Application data read at start (map and tree) | 88 KiB | 82.9 KiB |
 | Map route (map, timeline and tree behind every page) | 120 KiB | 114.8 KiB |
@@ -603,4 +603,89 @@ noise of earlier rounds.
 * Equal Earth's whole-world z2 view still gives d3 every preview point (about 34 ms a
   frame at 4× CPU); the map worker's Orbcraft gap (`paintMapGeometry` without
   `viewGeometry`) is unchanged.
+* The database stays as it is (Neon quota); the API answers from the snapshot.
+
+## Eighth round, 2026-12-10 (Orbcraft 0.15.0)
+
+Measured locally with `perf:serve` (application data from the build's snapshot; the
+database was not touched), alternating the build of `3a9b78a` (before, Orbcraft 0.14.4)
+and of this round (after); the upgrade alone (`7a687f1`) served as a third build for the
+still frames of the replacement. Raw runs, the 247 replayed worker views, still-frame
+differences and tooltips: `docs/perf/round8-pages.json`; bundles:
+`docs/perf/round8-before-bundle.json`, `docs/perf/round8-after-bundle.json`. Local preview
+as before: `node scripts/check.mjs`, then `node scripts/perf/serve.mjs --port 52954 --dir site`.
+
+### What changed
+
+* **Orbcraft 0.15.0** (own commit): the three content packs keep their SHA-256, the first
+  screen stays 17 requests (121,913 → 121,914 bytes gzip), all scripts 1,154,705 →
+  1,159,235 bytes gzip, the map route 114.1 → 114.8 KiB (the projection registry) and the
+  map vector worker 20,904 → 23,932 bytes, which is the library's growth alone; its budget
+  rises to 23.8 KiB (see Budgets). No code change was needed: the site's two projections
+  are core ids, it uses neither `TimeAxis` nor `drawRegions`. Still frames of five routes
+  on desktop and mobile differ from 0.14.4 no more than two loads of one build differ
+  (info on mobile first differed by about 4,470 pixels of at most 6 levels in both
+  pairs: the screenshot was taken while the map was still changing frames; taken 12 s
+  after load the builds differ by 8 pixels where one build differs by 3–16, and by 0 with
+  the canvases hidden).
+* **Path strings**: the map worker's 247 render requests of one drag sequence (Equal Earth
+  and Mercator, zoom 2–6, while dragging and at rest, 194 shapes of 105,943 points)
+  replayed under Node with a canvas that records every call and every path's commands.
+  Under 0.15.0 each shape's culled path is the same string as its whole path in every
+  view; against 0.14.4 the visible canvas calls and the hits are the same in all 247
+  views (in 18 chosen views — each projection at zoom 2, 4 and 6, one at rest and two
+  while dragging — all 194 strings). What goes are the empty paths of shapes that
+  0.15.0 now knows draw nothing (437 of 970 in the Equal Earth z2 rest views).
+* **The worker's view culling is Orbcraft's**: `src/utils/mapVectorRendering.ts` passes
+  `{view: viewGeometry}` to `paintMapGeometry` instead of applying the preview detail,
+  keeping the viewed geometry per projection and mapping hit indices back itself
+  (28 lines removed, 10 added). In all 247 views the canvas calls, the hits with their
+  indices and paths, and the points given to d3 are identical to the old layer's; the
+  tooltips under 540 pointer positions on home (both projections, zoom 2 and 4) are the
+  same text (357 with a tooltip); still frames of five routes on desktop and mobile
+  differ from the upgrade-only build no more than two loads of one build differ. The
+  worker shrinks 23,932 → 23,786 bytes gzip.
+* **Equal Earth is culled by its formula**. Points given to d3 per preview frame on the
+  phone (median) and the worker's drag frame (mobile profile, 412×823, page at 4× CPU;
+  Chrome refuses CPU throttling on a dedicated worker — "Operation is only supported
+  for pages, not workers" — so the worker runs at full speed, as in earlier rounds;
+  ten alternating runs, median), with the same views painted under Node (median of 7
+  per view, three alternating processes):
+
+  | | points to d3 | worker frame | of it geometry | Node paint |
+  | --- | --- | --- | --- | --- |
+  | Equal Earth z2 | 26,268 → 20,016 (of 26,268) | 28.7 → 26.9 ms | 27.2 → 25.5 | 10.1 → 8.6 ms |
+  | Equal Earth z4 | 5,942 → 4,059 (of 57,784) | 5.2 → 5.6 ms | 3.1 → 3.8 | 2.96 → 2.33 ms |
+  | Equal Earth z6 | 2,088 → 2,022 (of 68,923) | 4.7 → 4.5 ms | 1.7 → 2.2 | 1.82 → 1.81 ms |
+  | Mercator z2 | 15,798 → 15,673 | 30.4 → 30.7 ms | 27.8 → 29.0 | 6.49 → 6.75 ms |
+  | Mercator z4 | 4,865 → 4,865 | 6.6 → 6.8 ms | 4.3 → 5.1 | 2.36 → 2.42 ms |
+  | Mercator z6 | 2,079 → 2,079 | 3.8 → 3.9 ms | 1.8 → 2.4 | 1.42 → 1.46 ms |
+
+  The whole-world z2 view gains least in points per shape but most in time: about a
+  quarter of its preview points go and its frame is 1.5–1.8 ms shorter. At z4 the points
+  fall by a third and the Node paint by a fifth; the worker's frames there are bimodal
+  (3.5–8 ms in both builds), so the browser does not resolve it. At z6 the view already
+  gave d3 little. Mercator, which 0.14.4 already knew, costs 2–4 % more under Node (the
+  checks 0.15.0 adds to draw culled geometry as d3 draws the whole); the worker's
+  `geometryMs` reads 0.6 ms more at z4 and z6 in both projections, which the Node paint
+  does not show (+0.03–0.06 ms; making the view, 0.04–0.07 ms, is unchanged).
+
+### Pages, before → after (median of 3)
+
+| Route | Profile | LCP | TBT | TTI | FCP | Transferred |
+| --- | --- | --- | --- | --- | --- | --- |
+| home | mobile | 2276 → 2252 ms | 96 → 44 ms | 6.50 → 6.37 s | 1308 → 1292 ms | 288.1 → 288.6 KB |
+| home | desktop | 408 → 412 ms | 0 → 0 | 92 → 96 ms | 92 → 96 ms | 292.6 → 293.7 KB |
+
+Nothing this round changes the first screen beyond one byte; these differences are noise
+(home's mobile TBT ranged 47–157 ms before and 41–66 after).
+
+### Remaining
+
+* Orbcraft gaps met, left to the library: culling for conic maps, transverse Mercator and
+  Winkel Tripel (not Evo's maps); thinning of ring points on azimuthal maps under a clip
+  circle; the per-frame cost of judging one long line stretch by stretch (cached stretches
+  are the library's next step); culling of point geometry.
+* The 65 Ma coastline (649 kB gzip) is still the end of the map's first loading on a
+  phone; a lighter first coastline would be a change to the data release.
 * The database stays as it is (Neon quota); the API answers from the snapshot.
