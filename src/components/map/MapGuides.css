@@ -2,6 +2,8 @@
 .map-guides__label{fill:#c9dad3;font:10px/1 system-ui,sans-serif;paint-order:stroke;stroke:#07171c;stroke-width:3px;stroke-linejoin:round}
 .map-guides__label--meridian{text-anchor:middle;dominant-baseline:auto}
 .map-guides__label--parallel{text-anchor:start;dominant-baseline:middle}
+.map-guides__label--start{text-anchor:start}
+.map-guides__label--end{text-anchor:end}
 .map-guides__line{fill:none;stroke:#ffd27a;stroke-width:2;stroke-dasharray:6 4}
 .map-guides__markers circle{fill:#ffd27a;stroke:#07171c;stroke-width:1.5}
 /* Bottom centre, clear of the corner buttons, the side panels and (in the immersive shell) the timeline. */

@@ -103,20 +103,26 @@ export default function MapGuides({ scale, measure, projectionId, frameAgeMa, re
       const left = firstOnMap(12, height / 2, 1, 0)
       if (bottom && left) {
         // Parallels first; a label whose box (about 6 px a character) meets one already placed is left out.
+        // seamLabels: the meridian on the map's seam is labelled on both edges where both show (zoom 1–1.5); its
+        // second label follows the first and its text runs inwards from the edge.
         const placed: [number, number, number, number][] = []
-        const all = graticuleLabels(lines, { meridianLatitude: Math.max(-60, Math.min(60, bottom[1])), parallelLongitude: left[0] })
+        const all = graticuleLabels(lines, { meridianLatitude: Math.max(-60, Math.min(60, bottom[1])), parallelLongitude: left[0], projection: visible, seamLabels: 'both' })
+        const seam = new Set(all.filter((item, index) => index > 0 && item.kind === 'meridian' && all[index - 1].kind === 'meridian' && all[index - 1].value === item.value))
         for (const label of [...all.filter(item => item.kind === 'parallel'), ...all.filter(item => item.kind === 'meridian')]) {
           const pixel = visible(label.position)
           if (!inside(pixel)) continue
           const w = graticuleText(label.kind, label.value).length * 6 + 4
-          const box: [number, number, number, number] = label.kind === 'parallel'
-            ? [pixel[0], pixel[1] - 7, pixel[0] + w, pixel[1] + 7] : [pixel[0] - w / 2, pixel[1] - 12, pixel[0] + w / 2, pixel[1] + 2]
+          const edge = seam.has(label) ? (pixel[0] < width / 2 ? 'start' : 'end') : null
+          const box: [number, number, number, number] = label.kind === 'parallel' ? [pixel[0], pixel[1] - 7, pixel[0] + w, pixel[1] + 7]
+            : edge === 'start' ? [pixel[0], pixel[1] - 12, pixel[0] + w, pixel[1] + 2]
+            : edge === 'end' ? [pixel[0] - w, pixel[1] - 12, pixel[0], pixel[1] + 2]
+            : [pixel[0] - w / 2, pixel[1] - 12, pixel[0] + w / 2, pixel[1] + 2]
           if (placed.some(other => box[0] < other[2] && other[0] < box[2] && box[1] < other[3] && other[1] < box[3])) continue
           placed.push(box)
           const text = document.createElementNS('http://www.w3.org/2000/svg', 'text')
           text.setAttribute('x', pixel[0].toFixed(1))
           text.setAttribute('y', pixel[1].toFixed(1))
-          text.setAttribute('class', `map-guides__label map-guides__label--${label.kind}`)
+          text.setAttribute('class', `map-guides__label map-guides__label--${label.kind}${edge ? ` map-guides__label--${edge}` : ''}`)
           text.textContent = graticuleText(label.kind, label.value)
           labels.append(text)
         }
