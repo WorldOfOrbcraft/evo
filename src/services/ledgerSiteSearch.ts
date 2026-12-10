@@ -8,10 +8,9 @@ import { buildRouteHash } from '../utils/routing'
 import { ledgerCatalogue } from './extinctions'
 import type { SearchResult } from '../types'
 
-// Names only (id and both titles), folded by lower case like the ledger's own search box.
+// Names only (id and both titles), folded like the ledger's own search box (Orbcraft's default).
 const search = createScanSearch(
   ledgerCatalogue.map(event => ({ ref: event.ref, fields: { title: [event.title.en, event.title.zh ?? ''], id: event.id } })),
-  { fold: text => text.toLowerCase() },
 )
 
 export function searchLedgerEvents(query: string, limit: number): SearchResult[] {

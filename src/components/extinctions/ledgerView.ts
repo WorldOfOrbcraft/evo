@@ -47,9 +47,10 @@ export function ledgerViewParams(view: LedgerView, extra: Record<string, string 
   }
 }
 
-// The search box (q): every word must occur, in lower case, inside the id, a title, a
+// The search box (q): every word must occur, folded, inside the id, a title, a
 // region, a cause, a measure's metric or scope, or a participant. Orbcraft
-// createScanSearch, folding by lower case only, as the board has always matched.
+// createScanSearch with its default fold (NFKD, marks removed, lower case), so that
+// "quebec" finds Québec and a full-width "ＰＥＴＭ" finds PETM.
 const values = (...texts: (string | undefined)[]) => texts.filter((text): text is string => Boolean(text))
 export const ledgerSearchDocument = (event: ContentEvent): SearchDocument => ({ ref: event.ref, fields: {
   id: event.id,
@@ -64,7 +65,7 @@ const searches = new WeakMap<readonly ContentEvent[], ScanSearch>()
 export function ledgerMatches(events: readonly ContentEvent[], query: string): Set<number> | null {
   if (!query.trim()) return null
   let search = searches.get(events)
-  if (!search) searches.set(events, search = createScanSearch(events.map(ledgerSearchDocument), { fold: text => text.toLowerCase() }))
+  if (!search) searches.set(events, search = createScanSearch(events.map(ledgerSearchDocument)))
   return new Set(search.search(query, { limit: Infinity }).map(hit => hit.index))
 }
 
