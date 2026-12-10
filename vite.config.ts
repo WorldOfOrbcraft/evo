@@ -3,6 +3,7 @@ import { fileURLToPath } from 'node:url'
 import { defineConfig, type ProxyOptions } from 'vite'
 import react from '@vitejs/plugin-react'
 import { VitePWA } from 'vite-plugin-pwa'
+import { splitModules } from '@dajiaohuang/orbcraft/bundler'
 import { applicationDataPlugin } from './scripts/application-data.mjs'
 import { extinctionOutline } from './scripts/extinction-outline.mjs'
 import { earlyStart } from './scripts/early-start.mjs'
@@ -64,6 +65,9 @@ export default defineConfig(({ mode, command }) => {
     },
     publicDir: nativeBuild || hosted ? false : 'public',
     plugins: [
+      // d3-geo and d3-array split into modules, so the map's lazily loaded projections and guides carry the d3 only
+      // they use instead of moving it into the chunks every map page loads (Orbcraft's docs/bundling.md).
+      splitModules(),
       hostedData ? hostedApplicationData(process.cwd()) : applicationDataPlugin(process.cwd()),
       extinctionOutline(),
       ...(hostedData ? [earlyStart()] : []),
@@ -142,7 +146,8 @@ export default defineConfig(({ mode, command }) => {
     },
     // Every worker is created with `type: 'module'`; DuckDB's in-thread build
     // splits into chunks, which only module workers can load.
-    worker: { format: 'es' },
+    // The map workers load projections lazily too, so they split d3 the same way.
+    worker: { format: 'es', plugins: () => [splitModules()] },
     server: {
       ...(release && command === 'serve' ? { proxy: hostedDataProxy(release.origin) } : {}),
       watch: {
@@ -166,13 +171,16 @@ export default defineConfig(({ mode, command }) => {
               // rest is grouped by the entries that use it without merging small groups,
               // which otherwise put map and Capacitor modules into the ledger's chunks.
               { name: 'vendor~index~orbcraft', test: /node_modules[\\/]@dajiaohuang[\\/]orbcraft[\\/]dist[\\/](data-[\w-]+\.js|data[\\/]sha256\.js|render[\\/]workerRpc\.js)$/, priority: 3 },
-              // The map's guides and Orbcraft's projection catalogue load only after the map route
-              // but share these modules with it; grouped by entries, each of the map route's two
-              // chunks would split in two (two more requests before a phone's map paints). Keep
-              // them as Orbcraft 0.15.2 alone gives them; the first-screen budgets catch a module
-              // here that the first screen comes to need.
-              { name: 'orbcraft~ExplorerWorkspace~PaleoMap~EvoTree', test: /(@dajiaohuang[\\/]orbcraft[\\/]dist[\\/]render-worker\.js|[\\/]d3-array[\\/]dist[\\/]d3-array\.mjs)$/, priority: 2.5 },
-              { name: 'orbcraft~ExplorerWorkspace~PaleoMap', test: /(@dajiaohuang[\\/]orbcraft[\\/]dist[\\/](adapters|core[\\/](angles|projectionIds|types|projection))\.js|[\\/]d3-geo[\\/]dist[\\/]d3-geo\.mjs)$/, priority: 2.5 },
+              // The map's guides and its two lazily loaded projections load only after the map route
+              // but share these modules with it; grouped by entries, the map route would take two
+              // more requests before a phone's map paints (measured again with Orbcraft 0.15.3 and
+              // splitModules(): 17 instead of 15). d3-geo's parts (splitModules() names them
+              // `d3-geo.mjs?orbcraft-split=N`) join the second group: otherwise its path code, which
+              // the map and the lazy guides share, becomes a 16th request. The lazy chunks still keep
+              // the d3 only they use outside d3-geo (d3-array, d3-geo-projection); the first-screen
+              // budgets catch a module here that the first screen comes to need.
+              { name: 'orbcraft~ExplorerWorkspace~PaleoMap~EvoTree', test: /@dajiaohuang[\\/]orbcraft[\\/]dist[\\/]render-worker\.js$/, priority: 2.5 },
+              { name: 'orbcraft~ExplorerWorkspace~PaleoMap', test: /(@dajiaohuang[\\/]orbcraft[\\/]dist[\\/](adapters|core[\\/](angles|projectionIds|types|projection))\.js|[\\/]d3-geo[\\/]dist[\\/]d3-geo\.mjs(\?orbcraft-split=\d+)?)$/, priority: 2.5 },
               { name: 'orbcraft', test: /node_modules[\\/]@dajiaohuang[\\/]orbcraft[\\/]/, entriesAware: true, entriesAwareMergeThreshold: 1, priority: 2 },
               { name: 'vendor', test: /node_modules[\\/]/, entriesAware: true, entriesAwareMergeThreshold: 24 * 1024 },
               { name: 'i18n', test: /src[\\/]i18n[\\/]index\.tsx$/, entriesAware: true },
