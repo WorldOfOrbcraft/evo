@@ -3,7 +3,7 @@ import { fileURLToPath } from 'node:url'
 import { defineConfig, type ProxyOptions } from 'vite'
 import react from '@vitejs/plugin-react'
 import { VitePWA } from 'vite-plugin-pwa'
-import { copySharedChunks, firstScreenGuard, splitModules, splitSource } from '@dajiaohuang/orbcraft/bundler'
+import { firstScreenGuard, splitModules, splitSource } from '@dajiaohuang/orbcraft/bundler'
 import { applicationDataPlugin } from './scripts/application-data.mjs'
 import { extinctionOutline } from './scripts/extinction-outline.mjs'
 import { earlyStart } from './scripts/early-start.mjs'
@@ -77,7 +77,6 @@ export default defineConfig(({ mode, command }) => {
       // d3-geo and d3-array split into modules, so the map's lazily loaded projections and guides carry the d3 only
       // they use instead of moving it into the chunks every map page loads (Orbcraft's docs/bundling.md).
       splitModules(),
-      copySharedChunks(),
       // Fails the build when a chunk index.html loads statically holds a module only import() reaches (a chunk group
       // that matches too much; Orbcraft's docs/bundling.md, "The first-screen guard").
       firstScreenGuard({ entries: /index\.html$/, allow: ROLLDOWN_RUNTIME }),
