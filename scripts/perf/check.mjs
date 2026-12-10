@@ -4,7 +4,7 @@
 //   node scripts/perf/check.mjs [--dir site/evo]
 //
 // Budgets record the results of the fifth round, 2026-12-09 (Orbcraft 0.14.3), kept in the sixth (0.14.4) and later rounds
-// (the map vector worker set in the eighth, Orbcraft 0.15.0, and again in the ninth, 0.15.2 and the projection choice, to its measured size plus 2%;
+// (the map vector worker set in the eighth, Orbcraft 0.15.0, again in the ninth, 0.15.2 and the projection choice, and in the tenth, 0.15.3, to its measured size plus 2%;
 // all scripts raised in the ninth by the map's projections, guides and fossil download plus 2%),
 // with about 3–10% headroom (15% on the 2.6 KiB evidence chunk); raise one only with a measured reason written into
 // docs/performance.md.
@@ -22,7 +22,7 @@ export const BUDGETS = {
   largestScriptGzip: 330 * KiB, // the DuckDB SQL worker, loaded only by the data lab
   largestPageChunkGzip: 110 * KiB, // any chunk other than the SQL worker
   scriptsGzip: 1090 * KiB, // ninth round: 1,093,366 bytes with the projections, guides and fossil CSV (1,057,321 before)
-  mapVectorWorkerGzip: 25.6 * KiB, // draws the map's vectors with viewGeometry (Orbcraft 0.15.2: 24,700 bytes; 25,690 with projection registration)
+  mapVectorWorkerGzip: 26.6 * KiB, // draws the map's vectors with viewGeometry (Orbcraft 0.15.2: 24,700 bytes; 25,690 with projection registration; 0.15.3: 26,731)
   contentPacksGzip: 120 * KiB,
   homeApplicationDataGzip: 88 * KiB, // documents the map and tree read at start
   // Scripts a route adds to the first screen plus the documents they read.
