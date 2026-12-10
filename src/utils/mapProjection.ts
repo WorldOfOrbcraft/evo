@@ -8,30 +8,37 @@ import type { MapViewState } from '../types'
 
 /** The map's projections, default first: three equal-area maps (one azimuthal, for polar and hemispheric views of
  *  past continents), a globe, a compromise map and Mercator. Mollweide and the azimuthal equal-area map come from
- *  Orbcraft's catalogue (`/projections`), which loads only when one of them is chosen. */
+ *  Orbcraft's catalogue, each from its own entry (`/projections/<id>`), loaded only when that map is chosen. */
 export const MAP_PROJECTIONS = ['equal-earth', 'mollweide', 'azimuthal-equal-area', 'orthographic', 'natural-earth', 'mercator'] as const
 export type MapProjectionId = Extract<ProjectionId, typeof MAP_PROJECTIONS[number]>
-const EXTENDED_PROJECTIONS = ['mollweide', 'azimuthal-equal-area'] as const satisfies readonly MapProjectionId[]
+const EXTENDED_PROJECTIONS: Partial<Record<MapProjectionId, () => Promise<{ register(): void }>>> = {
+  mollweide: () => import('@dajiaohuang/orbcraft/projections/mollweide'),
+  'azimuthal-equal-area': () => import('@dajiaohuang/orbcraft/projections/azimuthal-equal-area'),
+}
 
 export function isMapProjectionId(value: unknown): value is MapProjectionId {
   return (MAP_PROJECTIONS as readonly unknown[]).includes(value)
 }
 
-let extendedProjections: Promise<void> | undefined
-let extendedRegistered = false
+const loading = new Map<MapProjectionId, Promise<void>>()
+const registered = new Set<MapProjectionId>()
 /** Whether the projection can be created in this realm now, without waiting. */
 export function mapProjectionLoaded(id: MapProjectionId): boolean {
-  return extendedRegistered || !(EXTENDED_PROJECTIONS as readonly MapProjectionId[]).includes(id)
+  return registered.has(id) || !EXTENDED_PROJECTIONS[id]
 }
 /** Resolves once the projection can be created in this realm (page or worker); core projections at once. */
 export function loadMapProjection(id: MapProjectionId): Promise<void> {
   if (mapProjectionLoaded(id)) return Promise.resolve()
-  extendedProjections ??= import('@dajiaohuang/orbcraft/projections').then(({ registerExtendedProjections }) => {
-    registerExtendedProjections(EXTENDED_PROJECTIONS)
-    extendedRegistered = true
-  })
-  extendedProjections.catch(() => { extendedProjections = undefined })
-  return extendedProjections
+  let pending = loading.get(id)
+  if (!pending) {
+    pending = EXTENDED_PROJECTIONS[id]!().then(({ register }) => {
+      register()
+      registered.add(id)
+    })
+    pending.catch(() => loading.delete(id))
+    loading.set(id, pending)
+  }
+  return pending
 }
 export type MapViewport = Viewport
 export { MERCATOR_LATITUDE_LIMIT, visiblePointProjector, wrapLongitude } from '@dajiaohuang/orbcraft'
