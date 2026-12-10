@@ -1,7 +1,7 @@
 import { MapGeometryPathCache } from '@dajiaohuang/orbcraft/canvas'
 import { pickMapPath, viewGeometry } from '@dajiaohuang/orbcraft/overlays'
 import { serveWorkerRpc, WorkerSceneDecoder, type WorkerSceneUpdate } from '@dajiaohuang/orbcraft/render/worker'
-import { createMapProjection, type MapProjectionId, type MapViewport } from '../utils/mapProjection'
+import { createMapProjection, loadMapProjection, mapProjectionLoaded, type MapProjectionId, type MapViewport } from '../utils/mapProjection'
 import { paintMapGeometry, type VectorHit } from '../utils/mapVectorRendering'
 import type { MapViewState } from '../types'
 import type { MapShape } from '../components/map/mapScene'
@@ -46,7 +46,10 @@ serveWorkerRpc<HitRequest, VectorHitReply>((request) => ({
     if ('cancel' in request) return { id: request.id, cancel: true }
     if (request.type === 'hit') return { id: request.id, request }
     if (request.type === 'display') { if (rendered?.id === request.frameId) displayed = rendered }
-    else render(request)
+    // A projection of Orbcraft's catalogue is registered in this worker on its first frame.
+    else if (mapProjectionLoaded(request.projectionId)) render(request)
+    else loadMapProjection(request.projectionId).then(() => render(request),
+      error => self.postMessage({ type: 'error', id: request.id, message: String(error) }))
     return undefined
   },
 })

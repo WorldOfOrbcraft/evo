@@ -11,6 +11,7 @@ import { FOSSIL_PERIODS, getFossilsByInterval } from './localFossils'
 import { getSpatialPosition, hasSpatialPosition, type CoordinateMode } from '../utils/spatial'
 import { EARTH_HISTORY_TOTAL_MA } from '../constants'
 import { loadReleaseMetadata, localReleaseMetadata, type ReleaseMetadata } from './release'
+import { fossilsToCsv } from './fossilCsv'
 
 export interface LabQuery {
   periods: string[]
@@ -153,27 +154,7 @@ export async function runLabQuery(query: LabQuery): Promise<LabResult> {
   }
 }
 
-function csvCell(value: unknown): string {
-  const raw = String(value ?? '')
-  const text = typeof value === 'string' && /^[=+\-@]/.test(raw) ? `'${raw}` : raw
-  return /[",\r\n]/.test(text) ? `"${text.replaceAll('"', '""')}"` : text
-}
-
-export function fossilsToCsv(records: FossilOccurrence[]): string {
-  const headers = ['occurrence_id', 'accepted_name', 'identified_name', 'taxon_id', 'early_age_ma', 'late_age_ma', 'country', 'modern_lng', 'modern_lat', 'paleo_lng', 'paleo_lat', 'paleo_model', 'coordinate_precision', 'formation', 'member', 'environment', 'reference_id', 'collection_id']
-  const rows = records.map((record) => {
-    const modern = getSpatialPosition(record, 'modern')
-    const paleo = getSpatialPosition(record, 'paleo')
-    return [
-    record.oid, record.tna, record.idn, record.tid, record.eag, record.lag, record.cc2,
-    modern.mode === 'modern' ? modern.lng : null, modern.mode === 'modern' ? modern.lat : null,
-    paleo.mode === 'paleo' ? paleo.lng : null, paleo.mode === 'paleo' ? paleo.lat : null, record.paleoModelId,
-    record.coordinatePrecision, record.formation, record.member, record.paleoenvironment,
-    record.referenceId, record.cid,
-    ].map(csvCell).join(',')
-  })
-  return [headers.join(','), ...rows].join('\n')
-}
+export { fossilsToCsv }
 
 export function fossilsToGeoJson(records: FossilOccurrence[], mode: CoordinateMode) {
   return {

@@ -1,4 +1,4 @@
-import { useEffectEvent, useLayoutEffect, useRef, useState } from 'react'
+import { lazy, Suspense, useCallback, useEffectEvent, useLayoutEffect, useRef, useState } from 'react'
 import { qualityPresets, type QualityPreset } from '@dajiaohuang/orbcraft'
 import { fromLegacyView, toLegacyView } from '@dajiaohuang/orbcraft/adapters'
 import { pickMapPath, pickScreenPoint } from '@dajiaohuang/orbcraft/overlays'
@@ -7,7 +7,9 @@ import { mountMapView, resizeViewportCanvas, type MapViewFrame } from '@dajiaohu
 import { Generation } from '@dajiaohuang/orbcraft/render/worker'
 import type { MapViewState } from '../../types'
 import type { RuntimePaleotopographyCollection, RuntimePaleotopographyFrame } from '../../data-client/types'
-import { ATLAS_ZOOM_LIMITS, createMapProjection, normalizeMapView, type MapProjectionId } from '../../utils/mapProjection'
+import { ATLAS_ZOOM_LIMITS, MAP_PROJECTIONS, createMapProjection, normalizeMapView, type MapProjectionId } from '../../utils/mapProjection'
+import type { CoordinateMode } from '../../utils/spatial'
+import type { MapGuidesHandle } from './MapGuides'
 import { useI18n } from '../../i18n'
 import { PaleotopographyLayer } from './PaleotopographyLayer'
 import type { MapPoint, MapShape } from './mapScene'
@@ -17,12 +19,25 @@ import { paintMapGeometry } from '../../utils/mapVectorRendering'
 import { paintMapPoints, type ScreenPoint } from '../../utils/mapCanvasPoints'
 import { useMapVectorWorker } from '../../hooks/useMapVectorWorker'
 
+// The scale bar, graticule labels and distance measurement load when a reader turns one on.
+const MapGuides = lazy(() => import('./MapGuides'))
+
+const PROJECTION_LABELS: Record<MapProjectionId, string> = {
+  'equal-earth': 'Equal Earth (equal-area)',
+  mollweide: 'Mollweide (equal-area)',
+  'azimuthal-equal-area': 'Lambert azimuthal equal-area (poles, hemispheres)',
+  orthographic: 'Orthographic globe',
+  'natural-earth': 'Natural Earth (compromise)',
+  mercator: 'Mercator',
+}
+
 interface Props {
   timeInteracting?: boolean
   projectionId: MapProjectionId
   view: MapViewState
   onViewChange: (view: MapViewState) => void
-  onProjectionChange: (projection: MapProjectionId) => void
+  /** Resolves once the projection (a lazily loaded one included) is shown. */
+  onProjectionChange: (projection: MapProjectionId) => Promise<void>
   panelsVisible: boolean
   onTogglePanels: () => void
   shapes: MapShape[]
@@ -31,6 +46,8 @@ interface Props {
   onSelect: (point: MapPoint) => void
   terrain?: { collection: RuntimePaleotopographyCollection; frame: RuntimePaleotopographyFrame }
   onTerrainStatus: (status: 'loading' | 'ready' | 'error', error?: string) => void
+  /** For the measurement's source line: the CAO2024 frame shown, the requested age and the fossils' coordinates. */
+  reconstruction: { frameAgeMa: number | null; requestedAgeMa: number; coordinateMode: CoordinateMode }
 }
 
 interface ShapeHit { path: Path2D; shape: MapShape; line: boolean; fill: boolean; width: number }
@@ -59,7 +76,7 @@ interface MainVectors {
   size: MapViewFrame['viewport']
 }
 
-export function ProjectedMap({ timeInteracting = false, projectionId, view, onViewChange, onProjectionChange, panelsVisible, onTogglePanels, shapes, observations, nodePoints = NO_NODE_POINTS, onSelect, terrain, onTerrainStatus }: Props) {
+export function ProjectedMap({ timeInteracting = false, projectionId, view, onViewChange, onProjectionChange, panelsVisible, onTogglePanels, shapes, observations, nodePoints = NO_NODE_POINTS, onSelect, terrain, onTerrainStatus, reconstruction }: Props) {
   const { t, number, language } = useI18n()
   const hostRef = useRef<HTMLDivElement>(null)
   const canvasRef = useRef<HTMLCanvasElement>(null)
@@ -75,6 +92,12 @@ export function ProjectedMap({ timeInteracting = false, projectionId, view, onVi
   const mainVectors = useRef<MainVectors | null>(null)
   const hoverSequence = useRef(new Generation())
   const hasTerrain = Boolean(terrain)
+  const [guides, setGuides] = useState({ scale: false, measure: false })
+  const [projectionStatus, setProjectionStatus] = useState<'ready' | 'loading' | 'error'>('ready')
+  const guidesRef = useRef<MapGuidesHandle | null>(null)
+  const lastFrame = useRef<MapViewFrame | null>(null)
+  const connectGuides = useCallback((handle: MapGuidesHandle | null) => { guidesRef.current = handle }, [])
+  const latestFrame = useCallback(() => lastFrame.current, [])
   const vectorWorker = useMapVectorWorker(!hasTerrain, (frame, snapshot) => {
     const canvas = canvasRef.current
     const context = canvas?.getContext('2d')
@@ -100,6 +123,8 @@ export function ProjectedMap({ timeInteracting = false, projectionId, view, onVi
     const canvas = canvasRef.current
     const { viewport: size, pixelRatio: ratio, interacting } = frame
     if (!canvas || size.width < 2 || size.height < 2) return
+    lastFrame.current = frame
+    guidesRef.current?.draw(frame)
     const camera = toLegacyView(frame.camera)
     const last = displayRef.current
     // The terrain layer repaints from the exact camera. Without it React only
@@ -163,6 +188,7 @@ export function ProjectedMap({ timeInteracting = false, projectionId, view, onVi
     onViewChange(cameraRef.current)
   })
   const pick = useEffectEvent(([x, y]: [number, number]) => {
+    if (guides.measure && guidesRef.current?.pick([x, y])) return
     const point = hitAt(x, y)?.point
     if (point) onSelect(point)
     else if (vectorWorker.active) {
@@ -233,6 +259,9 @@ export function ProjectedMap({ timeInteracting = false, projectionId, view, onVi
       ref={canvasRef} className="projected-map__vectors" tabIndex={0} role="application"
       aria-label={t('Interactive map: drag to change the view centre; arrow keys pan, plus/minus zoom, Home resets.')}
     />
+    {(guides.scale || guides.measure) && <Suspense fallback={null}><MapGuides scale={guides.scale} measure={guides.measure} projectionId={projectionId}
+      frameAgeMa={reconstruction.frameAgeMa} requestedAgeMa={reconstruction.requestedAgeMa} coordinateMode={reconstruction.coordinateMode}
+      connect={connectGuides} lastFrame={latestFrame} /></Suspense>}
     {tooltip && <MapPopup anchor={[tooltip.x, tooltip.y]} viewport={size}
       options={{ placement: 'top', gap: 12 }} role="tooltip" className="projected-map__tooltip">
       {tooltip.label}
@@ -241,9 +270,19 @@ export function ProjectedMap({ timeInteracting = false, projectionId, view, onVi
     <details className="map-controls-window">
     <summary>{t('Map projection')} · + / −</summary>
     <div className="projected-map__controls">
-      <label>{t('Projection')}<select aria-label={t('Map projection')} value={projectionId} onChange={(event) => onProjectionChange(event.target.value as MapProjectionId)}>
-        <option value="mercator">{t('Mercator')}</option><option value="equal-earth">{t('Equal Earth (equal-area)')}</option>
+      <label>{t('Projection')}<select aria-label={t('Map projection')} value={projectionId} aria-busy={projectionStatus === 'loading'} onChange={(event) => {
+        setProjectionStatus('loading')
+        onProjectionChange(event.target.value as MapProjectionId).then(() => setProjectionStatus('ready'), () => setProjectionStatus('error'))
+      }}>
+        {MAP_PROJECTIONS.map(id => <option key={id} value={id}>{t(PROJECTION_LABELS[id])}</option>)}
       </select></label>
+      {projectionStatus === 'loading' && <small role="status">{t('Loading projection…')}</small>}
+      {projectionStatus === 'error' && <small role="alert">{t('The projection could not be loaded; the map keeps its current projection.')}</small>}
+      <fieldset className="projected-map__guides">
+        <legend>{t('Map guides')}</legend>
+        <label><input type="checkbox" checked={guides.scale} onChange={(event) => setGuides(current => ({ ...current, scale: event.target.checked }))} /> {t('Scale bar and graticule labels')}</label>
+        <label><input type="checkbox" checked={guides.measure} onChange={(event) => setGuides(current => ({ ...current, measure: event.target.checked }))} /> {t('Measure distance')}</label>
+      </fieldset>
       <label>{t('Rendering quality')}<select value={qualityPreset} onChange={(event) => setQualityPreset(event.target.value as QualityPreset)}>
         <option value="performance">{t('Performance')}</option>
         <option value="balanced">{t('Balanced')}</option>

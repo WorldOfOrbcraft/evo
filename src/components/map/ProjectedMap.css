@@ -16,3 +16,8 @@
 .paleo-map .map-layer-control{top:96px;max-height:calc(100% - 108px);overflow:auto}
 .projected-map__tooltip{position:absolute;z-index:3;max-width:230px;padding:7px 9px;background:#09171f;border:1px solid #61756b;color:#e6edf3;font-size:11px;pointer-events:none}
 @media(max-width:700px){.projected-map__controls{grid-template-columns:minmax(115px,1fr) auto;font-size:10px;padding:6px;gap:3px}.projected-map__zoom{gap:3px}.projected-map__controls select,.projected-map__controls button{min-height:44px;padding:3px 5px}.projected-map__controls output{grid-column:1/-1}.projected-map__controls small{display:none}.paleo-map .map-layer-control{top:96px;bottom:auto}}
+.projected-map__guides{display:flex;flex-wrap:wrap;gap:4px 10px;margin:0;padding:0;border:0;min-width:0}
+.projected-map__guides legend{padding:0;margin-bottom:3px;float:left;width:100%}
+.projected-map__guides label{flex-direction:row;align-items:center;gap:5px;min-height:36px}
+.projected-map__guides input{width:18px;height:18px;margin:0}
+.projected-map__controls small[role]{display:block}

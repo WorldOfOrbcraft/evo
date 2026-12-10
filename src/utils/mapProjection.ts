@@ -6,7 +6,33 @@ import { fromLegacyView, toLegacyView } from '@dajiaohuang/orbcraft/adapters'
 import type { GeoProjection } from 'd3'
 import type { MapViewState } from '../types'
 
-export type MapProjectionId = Extract<ProjectionId, 'mercator' | 'equal-earth'>
+/** The map's projections, default first: three equal-area maps (one azimuthal, for polar and hemispheric views of
+ *  past continents), a globe, a compromise map and Mercator. Mollweide and the azimuthal equal-area map come from
+ *  Orbcraft's catalogue (`/projections`), which loads only when one of them is chosen. */
+export const MAP_PROJECTIONS = ['equal-earth', 'mollweide', 'azimuthal-equal-area', 'orthographic', 'natural-earth', 'mercator'] as const
+export type MapProjectionId = Extract<ProjectionId, typeof MAP_PROJECTIONS[number]>
+const EXTENDED_PROJECTIONS = ['mollweide', 'azimuthal-equal-area'] as const satisfies readonly MapProjectionId[]
+
+export function isMapProjectionId(value: unknown): value is MapProjectionId {
+  return (MAP_PROJECTIONS as readonly unknown[]).includes(value)
+}
+
+let extendedProjections: Promise<void> | undefined
+let extendedRegistered = false
+/** Whether the projection can be created in this realm now, without waiting. */
+export function mapProjectionLoaded(id: MapProjectionId): boolean {
+  return extendedRegistered || !(EXTENDED_PROJECTIONS as readonly MapProjectionId[]).includes(id)
+}
+/** Resolves once the projection can be created in this realm (page or worker); core projections at once. */
+export function loadMapProjection(id: MapProjectionId): Promise<void> {
+  if (mapProjectionLoaded(id)) return Promise.resolve()
+  extendedProjections ??= import('@dajiaohuang/orbcraft/projections').then(({ registerExtendedProjections }) => {
+    registerExtendedProjections(EXTENDED_PROJECTIONS)
+    extendedRegistered = true
+  })
+  extendedProjections.catch(() => { extendedProjections = undefined })
+  return extendedProjections
+}
 export type MapViewport = Viewport
 export { MERCATOR_LATITUDE_LIMIT, visiblePointProjector, wrapLongitude } from '@dajiaohuang/orbcraft'
 
