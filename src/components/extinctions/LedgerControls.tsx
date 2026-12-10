@@ -167,8 +167,13 @@ export function LedgerCompare({ ids, language, onChange }: { ids: readonly strin
 export function LedgerData({ events, language }: { events: readonly ContentEvent[]; language: Language }) {
   const zh = language === 'zh'
   const [open, setOpen] = useState(false)
-  const csv = useMemo(() => open ? URL.createObjectURL(new Blob([ledgerCsv(events)], { type: 'text/csv;charset=utf-8' })) : null, [events, open])
-  useEffect(() => () => { if (csv) URL.revokeObjectURL(csv) }, [csv])
+  const [csv, setCsv] = useState<string | null>(null)
+  useEffect(() => {
+    if (!open) return
+    let url: string | null = null, live = true
+    void ledgerCsv(events).then(text => { if (live) setCsv(url = URL.createObjectURL(new Blob([text], { type: 'text/csv;charset=utf-8' }))) })
+    return () => { live = false; setCsv(null); if (url) URL.revokeObjectURL(url) }
+  }, [events, open])
   return <details className="ledger-data" onToggle={event => setOpen(event.currentTarget.open)}>
     <summary>{zh ? '数据下载与校验和' : 'Data downloads and checksums'}</summary>
     <p className="extinction-method-note">{zh
