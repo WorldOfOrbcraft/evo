@@ -22,18 +22,19 @@ connection set-up, which once inflated home's desktop FCP to 2.3 s.
 ## Budgets (`scripts/perf/check.mjs`)
 
 Tightened in the fifth round (Orbcraft 0.14.3) to its results with 3–10 % headroom
-(15 % on the 2.6 KiB evidence chunk); the sixth round (Orbcraft 0.14.4) keeps
-the limits, which its results meet with the same headroom.
+(15 % on the 2.6 KiB evidence chunk); the sixth round (Orbcraft 0.14.4) and the
+seventh (map start document, search fold) keep the limits, which their results meet
+with the same headroom.
 A route budget is the gzip size of the scripts a lazily loaded entry adds to the
 first screen plus the application documents those scripts read.
 
 | Budget | Limit | Now |
 | --- | --- | --- |
 | First-screen requests | 18 | 17 |
-| First-screen gzip | 125 KiB | 119.0 KiB |
+| First-screen gzip | 125 KiB | 119.1 KiB |
 | Largest script (DuckDB SQL worker, data lab only) | 330 KiB | 316.5 KiB |
 | Largest other chunk | 110 KiB | 101.9 KiB |
-| All scripts (without the ledger's evidence chunks) | 1060 KiB | 1027.3 KiB |
+| All scripts (without the ledger's evidence chunks) | 1060 KiB | 1027.5 KiB |
 | Map vector worker | 22 KiB | 20.4 KiB |
 | Content packs | 120 KiB | 112.8 KiB |
 | Application data read at start (map and tree) | 88 KiB | 82.9 KiB |
@@ -511,3 +512,90 @@ changes the first screen beyond 40 bytes, so these differences are noise.
   `viewGeometry` itself, so `src/utils/mapVectorRendering.ts` keeps about 20
   lines that repeat its preview-detail rule, keep the viewed geometry per
   projection and map hit indices back.
+
+## Seventh round, 2026-12-10 (map start document, search fold)
+
+The two items left to the user, decided by the coordinator's criteria (keep a change
+only if alternating runs show a gain with the same picture and content). Measured
+locally with `perf:serve` (application data from the build's snapshot; the database
+was not touched) on a machine shared with other agents' builds (sampled load 0 % of
+32 logical CPUs between runs), alternating the build of `17b575c` (before) and of
+this round (after). Raw runs, map timelines, still-frame differences and the fold
+comparison: `docs/perf/round7-pages.json`; bundles: `docs/perf/round7-before-bundle.json`,
+`docs/perf/round7-after-bundle.json`. Local preview as before:
+`node scripts/check.mjs`, then `node scripts/perf/serve.mjs --port 52954 --dir site`.
+
+### What changed
+
+* **Map start document instead of waiting for the whole manifest.** The release data
+  is not changed. The build writes `/evo/map-start.json` (`scripts/map-start.mjs`,
+  8.4 kB, 2.6 kB on the wire): the release map manifest's own frame entries for the
+  timeline's start age (66 Ma) and their neighbours in every layer, made from the
+  manifest whose SHA-256 the release's `current.json` names (checked at build time)
+  and carrying that SHA-256; the build also checks that every layer resolves 66 Ma
+  from it exactly as from the whole list. The page uses it only when the
+  `current.json` it reads names the same manifest and only at that age; the frames
+  themselves are checked against their SHA-256 as before. The whole manifest
+  (895 kB, 214 kB on the wire) is read once the start frames have arrived, or at
+  once when the start document is unusable or another age is asked for.
+  `perf:pages` throttles only the page's own requests, not a worker's, so the map's
+  release data arrived unthrottled in earlier rounds; this round's map timeline
+  throttles the workers too (slow 4G, 4× CPU, five alternating runs, median):
+
+  | | before | after |
+  | --- | --- | --- |
+  | map layers requested | 4281 ms (after the manifest, 2798–4233) | 2803 ms (after the start document) |
+  | plate boundaries / polygons arrived | 4686 / 4936 ms | 3315 / 3613 ms |
+  | 65 Ma coastline arrived | 7838 ms (7756–7891) | 6584 ms (6567–6715) |
+  | TTI (end of the last long task) | 8247 ms (8213–8328) | 7035 ms (6982–7166) |
+  | whole manifest arrived | 4233 ms | 8226 ms |
+  | LCP / FCP / TBT | 2512 / 1548 / 248 ms | 2572 / 1536 / 224 ms |
+
+  Still frames of home on desktop and mobile, at rest and after a timeline drag, differ
+  between the builds by 4–57 pixels (largest channel difference 1–11) where two loads
+  of one build differ by 5–61, apart from one load of each build that differs from
+  every other by about 15,000–18,000 pixels of at most 7–14 levels; the layer
+  controls, the frame ledger (requested age, each layer's selected frame) and the
+  source line are the same text before and after the drag. Dragging the timeline
+  while the start frames are still arriving reads the manifest at once and ends on
+  the same frames (355 Ma) as before.
+* **Search fold: Orbcraft's default.** The ledger's `q` search and the site search's
+  ledger names folded by lower case only; they now use `createScanSearch`'s default
+  fold (NFKD, combining marks removed, lower case). Over 10,252 queries (every word of
+  every searched value in its own, lower, upper and accent-free spelling and their
+  prefixes from three letters, every Chinese character and pair, the ids and 60
+  likely searches) the ledger search answers 18 differently and the site search 2,
+  and in all 20 the default finds more and loses nothing: `quebec`/`que…` finds
+  Manicouagan (Québec), `yucatan` finds Chicxulub (Yucatán), full-width `ＰＥＴＭ` and
+  `Ｋ－Ｐｇ` (as a Chinese input method writes them) find PETM and K–Pg. The one
+  broadening is `qué`, which now also finds the Grande Coupure through "Quercy".
+  Cost under Node on this machine (15 alternating rounds, median of three
+  invocations): the first search, which folds the 60 events, 0.25 → 0.67 ms for the
+  ledger and 0.09 → 0.18 ms for the site search; a query 16.4 → 17.5–18.2 µs and
+  5.2–5.5 → 5.6–6.0 µs. Both run once per keystroke over 60 events, far below a frame.
+* The first screen stays 17 requests (121,816 → 121,913 bytes gzip); all scripts
+  1,127.5 → 1,127.6 KiB gzip.
+
+### Pages, before → after (median of 3)
+
+| Route | Profile | LCP | TBT | TTI | FCP | Transferred |
+| --- | --- | --- | --- | --- | --- | --- |
+| home | mobile | 2612 → 2568 ms | 245 → 264 ms | 8.30 → 7.08 s | 1552 → 1532 ms | 285 → 288 KB |
+| home | desktop | 488 → 508 ms | 0 → 0 | 140 → 156 ms | 140 → 156 ms | 290 → 293 KB |
+| extinctions | mobile | 2508 → 2448 ms | 160 → 143 ms | 9.35 → 8.01 s | 1476 → 1468 ms | 337 → 340 KB |
+| extinctions | desktop | 436 → 440 ms | 0 → 0 | 104 → 108 ms | 104 → 108 ms | 337 → 340 KB |
+
+Mobile TTI runs: home 8270, 8296, 8388 before and 7080, 7231, 6674 after;
+extinctions 9352, 9559, 9276 before and 8009, 8161, 7746 after. The pages
+transfer 2.9 kB more (the start document); the whole manifest now arrives after the
+first frames instead of before them. LCP, FCP and TBT differences are within the
+noise of earlier rounds.
+
+### Remaining
+
+* The 65 Ma coastline (649 kB gzip) is still the end of the map's first loading on a
+  phone; a lighter first coastline would be a change to the data release.
+* Equal Earth's whole-world z2 view still gives d3 every preview point (about 34 ms a
+  frame at 4× CPU); the map worker's Orbcraft gap (`paintMapGeometry` without
+  `viewGeometry`) is unchanged.
+* The database stays as it is (Neon quota); the API answers from the snapshot.
