@@ -1,0 +1,202 @@
+// Map guides, loaded only when a reader turns one on: a scale bar with graticule labels, and a
+// distance measurement between positions on the reconstructed map. Both are drawn over the map
+// imperatively on every map frame (ProjectedMap calls `draw`), so they follow a drag without a
+// React render per frame.
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { geoPath } from 'd3'
+import { invertPoint, visiblePointProjector, type LonLat } from '@dajiaohuang/orbcraft'
+import { graticule, graticuleLabels, graticuleText, scaleBar } from '@dajiaohuang/orbcraft/guides'
+import { Ellipsoid, WGS84 } from '@dajiaohuang/orbcraft/geodesy'
+import type { MapViewFrame } from '@dajiaohuang/orbcraft/view'
+import type { MapProjectionId } from '../../utils/mapProjection'
+import type { CoordinateMode } from '../../utils/spatial'
+import { useI18n } from '../../i18n'
+import './MapGuides.css'
+
+/** Distances are geodesics on the WGS84 ellipsoid; the scale bar takes the map to be of a sphere of
+ *  WGS84's mean radius R1 = a(1 − f/3) = 6,371,008.8 m (Orbcraft's scaleBar maps a sphere). */
+const ELLIPSOID = new Ellipsoid(WGS84.a, WGS84.f)
+export const EARTH_MEAN_RADIUS_M = WGS84.a * (1 - WGS84.f / 3)
+const LINES_30 = graticule({ step: [30, 30] })
+const LINES_10 = graticule({ step: [10, 10] })
+const MAX_POINTS = 20
+
+export interface MapGuidesHandle {
+  draw: (frame: MapViewFrame) => void
+  /** Adds a measured position at a pixel of the map; false where the map shows no position. */
+  pick: (pixel: [number, number]) => boolean
+}
+
+interface Props {
+  scale: boolean
+  measure: boolean
+  projectionId: MapProjectionId
+  /** The CAO2024 frame shown, and the requested age, for the measurement's source line. */
+  frameAgeMa: number | null
+  requestedAgeMa: number
+  coordinateMode: CoordinateMode
+  connect: (handle: MapGuidesHandle | null) => void
+  /** The latest frame, to draw at once when the guides mount or change. */
+  lastFrame: () => MapViewFrame | null
+}
+
+/** Total and per-leg geodesic lengths in metres. */
+export function measuredLegs(points: readonly LonLat[]): { legs: number[]; total: number } {
+  const legs = points.slice(1).map((point, index) => ELLIPSOID.inverse(points[index], point).distance)
+  return { legs, total: legs.reduce((sum, leg) => sum + leg, 0) }
+}
+
+export function formatDistance(metres: number, number: (value: number) => string): string {
+  if (metres < 1000) return `${number(Math.round(metres))} m`
+  const km = metres / 1000
+  return `${number(Number(km.toFixed(km < 10 ? 2 : km < 100 ? 1 : 0)))} km`
+}
+
+export default function MapGuides({ scale, measure, projectionId, frameAgeMa, requestedAgeMa, coordinateMode, connect, lastFrame }: Props) {
+  const { t, number, language } = useI18n()
+  const [points, setPoints] = useState<LonLat[]>([])
+  const pointsRef = useRef(points)
+  pointsRef.current = points
+  const frameRef = useRef<MapViewFrame | null>(null)
+  const svgRef = useRef<SVGSVGElement>(null)
+  const lineRef = useRef<SVGPathElement>(null)
+  const markersRef = useRef<SVGGElement>(null)
+  const labelsRef = useRef<SVGGElement>(null)
+  const barRef = useRef<HTMLDivElement>(null)
+  const barTextRef = useRef<HTMLSpanElement>(null)
+  const kind = projectionId
+
+  function draw(frame: MapViewFrame) {
+    frameRef.current = frame
+    const svg = svgRef.current
+    if (!svg) return
+    const { width, height } = frame.viewport
+    svg.setAttribute('viewBox', `0 0 ${width} ${height}`)
+    const visible = visiblePointProjector(frame.projection)
+    const inside = (pixel: [number, number] | null): pixel is [number, number] => Boolean(pixel)
+      && pixel![0] >= 0 && pixel![0] <= width && pixel![1] >= 0 && pixel![1] <= height
+    const at = (x: number, y: number) => invertPoint(frame.projection, kind, [x, y], visible)
+
+    // Scale bar at the view centre, with graticule labels where the map meets the bottom and the
+    // left of the view: meridians along the parallel there (within ±60°, so that they do not crowd
+    // towards a pole), parallels along the meridian there.
+    const labels = labelsRef.current!
+    labels.replaceChildren()
+    if (scale && barRef.current && barTextRef.current) {
+      const centre = at(width / 2, height / 2)
+      const bar = centre && scaleBar(frame.projection, centre, EARTH_MEAN_RADIUS_M, { maxPixels: Math.min(140, width / 3) })
+      barRef.current.hidden = !bar
+      if (bar) {
+        barRef.current.style.setProperty('--bar', `${bar.pixels.toFixed(1)}px`)
+        barTextRef.current.textContent = formatDistance(bar.metres, number)
+          + (bar.isotropic ? '' : ` · ${t('east–west at the view centre')}`)
+      }
+      const lines = frame.camera.zoom < 3 ? LINES_30 : LINES_10
+      const firstOnMap = (x: number, y: number, dx: number, dy: number) => {
+        for (let step = 0; step * 8 < Math.max(width, height) / 2; step += 1) {
+          const position = at(x + dx * step * 8, y + dy * step * 8)
+          if (position) return position
+        }
+        return centre
+      }
+      const bottom = firstOnMap(width / 2, height - 16, 0, -1)
+      const left = firstOnMap(12, height / 2, 1, 0)
+      if (bottom && left) {
+        // Parallels first; a label whose box (about 6 px a character) meets one already placed is left out.
+        const placed: [number, number, number, number][] = []
+        const all = graticuleLabels(lines, { meridianLatitude: Math.max(-60, Math.min(60, bottom[1])), parallelLongitude: left[0] })
+        for (const label of [...all.filter(item => item.kind === 'parallel'), ...all.filter(item => item.kind === 'meridian')]) {
+          const pixel = visible(label.position)
+          if (!inside(pixel)) continue
+          const w = graticuleText(label.kind, label.value).length * 6 + 4
+          const box: [number, number, number, number] = label.kind === 'parallel'
+            ? [pixel[0], pixel[1] - 7, pixel[0] + w, pixel[1] + 7] : [pixel[0] - w / 2, pixel[1] - 12, pixel[0] + w / 2, pixel[1] + 2]
+          if (placed.some(other => box[0] < other[2] && other[0] < box[2] && box[1] < other[3] && other[1] < box[3])) continue
+          placed.push(box)
+          const text = document.createElementNS('http://www.w3.org/2000/svg', 'text')
+          text.setAttribute('x', pixel[0].toFixed(1))
+          text.setAttribute('y', pixel[1].toFixed(1))
+          text.setAttribute('class', `map-guides__label map-guides__label--${label.kind}`)
+          text.textContent = graticuleText(label.kind, label.value)
+          labels.append(text)
+        }
+      }
+    } else if (barRef.current) barRef.current.hidden = true
+
+    // The measured positions, joined along great circles as d3 draws them.
+    const markers = markersRef.current!
+    markers.replaceChildren()
+    const measured = measure ? pointsRef.current : []
+    lineRef.current!.setAttribute('d', measured.length > 1 ? geoPath(frame.projection)({ type: 'LineString', coordinates: measured }) ?? '' : '')
+    for (const point of measured) {
+      const pixel = visible(point)
+      if (!pixel) continue
+      const circle = document.createElementNS('http://www.w3.org/2000/svg', 'circle')
+      circle.setAttribute('cx', pixel[0].toFixed(1))
+      circle.setAttribute('cy', pixel[1].toFixed(1))
+      circle.setAttribute('r', '4')
+      markers.append(circle)
+    }
+  }
+
+  function add(point: LonLat | null) {
+    if (!point || pointsRef.current.length >= MAX_POINTS) return false
+    setPoints(current => [...current, point])
+    return true
+  }
+
+  const handle = useRef<MapGuidesHandle>({ draw: () => undefined, pick: () => false })
+  handle.current.draw = draw
+  handle.current.pick = (pixel) => {
+    const frame = frameRef.current
+    return measure && frame ? add(invertPoint(frame.projection, kind, pixel, visiblePointProjector(frame.projection))) : false
+  }
+  useLayoutEffect(() => {
+    connect(handle.current)
+    return () => connect(null)
+  }, [connect])
+  useLayoutEffect(() => {
+    const frame = lastFrame()
+    if (frame) draw(frame)
+  })
+  useEffect(() => { if (!measure) setPoints([]) }, [measure])
+
+  const { legs, total } = measuredLegs(points)
+  const zh = language === 'zh'
+  return <>
+    <svg ref={svgRef} className="map-guides" aria-hidden="true">
+      <g ref={labelsRef} />
+      <path ref={lineRef} className="map-guides__line" />
+      <g ref={markersRef} className="map-guides__markers" />
+    </svg>
+    <div className="map-guides__panel">
+      {measure && <section className="map-guides__measure" aria-label={t('Distance between reconstructed positions')}>
+        <strong>{t('Distance between reconstructed positions')}</strong>
+        <output aria-live="polite">{points.length < 2
+          ? t('Click or tap the map to add positions ({count} of at least 2).', { count: points.length })
+          : `${formatDistance(total, number)}${legs.length > 1 ? ` · ${t('{count} legs', { count: legs.length })}` : ''}`}</output>
+        <div className="map-guides__buttons">
+          <button type="button" onClick={() => { const frame = frameRef.current; if (frame) add(invertPoint(frame.projection, kind, [frame.viewport.width / 2, frame.viewport.height / 2], visiblePointProjector(frame.projection))) }}>{t('Add view centre')}</button>
+          <button type="button" disabled={!points.length} onClick={() => setPoints(current => current.slice(0, -1))}>{t('Remove last')}</button>
+          <button type="button" disabled={!points.length} onClick={() => setPoints([])}>{t('Clear')}</button>
+        </div>
+        <small>{frameAgeMa === null
+          ? t('Positions on the map at the requested age {age} Ma; no CAO2024 frame is shown.', { age: number(requestedAgeMa) })
+          : t('Positions on the CAO2024 v2.4 reconstruction (Cao et al. 2024) at its {age} Ma frame, not present-day places.', { age: number(frameAgeMa) })}</small>
+        <details>
+          <summary>{zh ? '计算方法与局限' : 'Method and limits'}</summary>
+          <small>{zh
+            ? '按今天的 WGS84 椭球计算测地线长度；复原模型只给出经纬度，不给出地球过去的形状。'
+            : 'Geodesic lengths on today’s WGS84 ellipsoid; the reconstruction gives latitudes and longitudes, not the Earth’s past shape.'}</small>
+          <small>{t(coordinateMode === 'paleo'
+            ? 'PBDB fossil palaeocoordinates may come from another reconstruction model and are not co-registered with this map.'
+            : 'Fossil points now show modern collection coordinates, which are not aligned to this reconstruction.')}</small>
+        </details>
+      </section>}
+      {scale && <div ref={barRef} className="map-guides__scale" hidden>
+        <span ref={barTextRef} /><i />
+        <small>{zh ? '比例尺：WGS84 平均半径 6,371 km 的球面' : 'Scale: a sphere of WGS84’s mean radius, 6,371 km'}</small>
+      </div>}
+    </div>
+  </>
+}

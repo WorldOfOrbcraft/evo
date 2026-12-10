@@ -14,7 +14,7 @@ import { periods, timeScaleUnits } from '../../services/geology'
 import { buildRouteHash, explorationShareUrl, getFiniteRouteNumber } from '../../utils/routing'
 import { searchReturnHash } from '../../utils/searchMapNavigation'
 import { MAX_MAP_ZOOM, MIN_MAP_ZOOM } from '../../constants'
-import { normalizeMapView } from '../../utils/mapProjection'
+import { isMapProjectionId, loadMapProjection, normalizeMapView } from '../../utils/mapProjection'
 import { Generation } from '@dajiaohuang/orbcraft/render/worker'
 import { loadPackageForEntity } from '../../data-client/staticDataClient'
 import { useI18n } from '../../i18n'
@@ -226,7 +226,9 @@ export function ExplorerWorkspace({ params, syncRoute = true }: ExplorerWorkspac
     const lng = getFiniteRouteNumber(params, 'lng')
     const zoom = getFiniteRouteNumber(params, 'zoom')
     const projection = params.get('projection')
-    if (projection === 'mercator' || projection === 'equal-earth') setMapProjection(projection, normalizeMapView(useAppStore.getState().viewState, projection))
+    // A projection of Orbcraft's catalogue applies once its chunk has loaded; the map keeps the default until then.
+    if (isMapProjectionId(projection)) void loadMapProjection(projection)
+      .then(() => setMapProjection(projection, normalizeMapView(useAppStore.getState().viewState, projection)), () => undefined)
     if (lat !== null && lng !== null && lat >= -90 && lat <= 90 && lng >= -180 && lng <= 180) {
       setViewState({ center: [lat, lng] })
     }

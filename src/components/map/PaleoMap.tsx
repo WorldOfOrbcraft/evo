@@ -6,7 +6,7 @@ import { useCaoObservations } from '../../hooks/useCaoObservations'
 import { getSpatialPosition, hasSpatialPosition, type CoordinateMode } from '../../utils/spatial'
 import { observationsToGeoJson, visibleCaoObservations } from '../../utils/caoObservations'
 import { resolvePaleotopographyFrame, runtimeDataUrl } from '../../data-client/staticDataClient'
-import { normalizeMapView, type MapProjectionId } from '../../utils/mapProjection'
+import { loadMapProjection, normalizeMapView, type MapProjectionId } from '../../utils/mapProjection'
 import { ProjectedMap } from './ProjectedMap'
 import { NodeMapPanel } from './NodeMapPanel'
 import { nodeMapScene } from './nodeMapScene'
@@ -17,6 +17,15 @@ import { vectorShapes, observationPoints, type MapShape, type MapPoint } from '.
 import { useI18n } from '../../i18n'
 import { CAO_OBSERVATION_DATASET_IDS, type CaoObservationDatasetId, type CaoObservationRecord, type FossilOccurrence, type PaleogeographyLayerId } from '../../types'
 import type { RuntimeMapObservationDataset } from '../../data-client/types'
+
+const PROJECTION_NOTES: Record<MapProjectionId, string> = {
+  mercator: 'Web Mercator display ends at ±85.051° latitude; the source and native grids retain both polar rows.',
+  'equal-earth': 'Equal Earth preserves relative areas and includes the poles. Dragging changes the projection centre; shapes and directions are distorted.',
+  mollweide: 'Mollweide preserves relative areas and includes the poles. Dragging changes the projection centre; shapes and directions are distorted.',
+  'azimuthal-equal-area': 'The Lambert azimuthal equal-area map preserves relative areas; shapes are distorted more the farther they lie from the centre, so drag a region or pole to the centre to view it.',
+  orthographic: 'The orthographic globe shows one hemisphere as seen from far away; areas and shapes shrink towards its edge.',
+  'natural-earth': 'Natural Earth is a compromise: neither areas nor shapes are exact. Dragging changes the projection centre.',
+}
 
 interface TrajectoryBin {
   ageMa: number
@@ -108,7 +117,8 @@ export function PaleoMap() {
   const selectedNodeId = useAppStore((s) => s.selectedNodeId)
   const mapProjection = useAppStore((s) => s.mapProjection)
   const setMapProjection = useAppStore((s) => s.setMapProjection)
-  const changeProjection = useCallback((projection: MapProjectionId) => setMapProjection(projection, normalizeMapView(useAppStore.getState().viewState, projection)), [setMapProjection])
+  const changeProjection = useCallback((projection: MapProjectionId) => loadMapProjection(projection)
+    .then(() => setMapProjection(projection, normalizeMapView(useAppStore.getState().viewState, projection))), [setMapProjection])
   const requestedPaleogeographyLayers = useMemo(() => [
     ...(showContinents ? ['coastlines'] as const : []),
     ...(showPlatePolygons ? ['platePolygons'] as const : []),
@@ -212,6 +222,17 @@ export function PaleoMap() {
     if (!enabled && selectedObservation?.record.observationKind === datasetId) setSelectedObservation(null)
   }
 
+  async function exportIntervalFossils() {
+    // PBDB marks these records CC0 (DATA_LICENSES.md); the CSV is the data lab's, loaded on demand.
+    const { fossilsToCsv } = await import('../../services/fossilCsv')
+    const url = URL.createObjectURL(new Blob([fossilsToCsv(records)], { type: 'text/csv;charset=utf-8' }))
+    const link = document.createElement('a')
+    link.href = url
+    link.download = `evo-pbdb-${(currentPeriod ?? 'interval').toLowerCase()}-fossils.csv`
+    link.click()
+    setTimeout(() => URL.revokeObjectURL(url), 0)
+  }
+
   function exportVisibleObservations() {
     const features = observationGroups.flatMap(({ collection, descriptor }) => observationsToGeoJson(collection.records, descriptor, currentAge).features)
     downloadJson(`evo-cao2024-observations-${currentAge.toFixed(3)}-ma.geojson`, { type: 'FeatureCollection', features })
@@ -246,6 +267,7 @@ export function PaleoMap() {
         }}
         terrain={showPaleotopography && paleotopographyCollection && paleotopographyFrame ? { collection: paleotopographyCollection, frame: paleotopographyFrame } : undefined}
         onTerrainStatus={handlePaleotopographyStatus}
+        reconstruction={{ frameAgeMa: primaryMapSelection?.selectedAgeMa ?? null, requestedAgeMa: currentAge, coordinateMode }}
       />
 
       <NodeMapPanel model={nodeMap} requestedAge={currentAge} gridColumns={nodeGridColumns} setGridColumns={setNodeGridColumns} layerBlock={nodeMapLayerBlock}
@@ -327,7 +349,7 @@ export function PaleoMap() {
         </label>
         {paleotopographyFrame && paleotopographyCollection && <small>{t('Nearest nominal frame {selected} Ma for requested {requested} Ma; no temporal interpolation. A worker loads only this independent {resolution}° integer-metre grid and reprojects it into the current map view.', { selected: paleotopographyFrame.archiveNominalAgeMa, requested: currentAge, resolution: paleotopographyCollection.delivery.resolutionDegrees })}</small>}
         {paleotopographyCollection?.delivery.profile === 'web-preview' && <small>{t('Web and browser-offline use a checksummed 0.3° exact every-third-cell preview. Android and iOS bundle every independent lossless 0.1° source grid.')}</small>}
-        {paleotopographyFrame && <small>{t(mapProjection === 'mercator' ? 'Web Mercator display ends at ±85.051° latitude; the source and native grids retain both polar rows.' : 'Equal Earth preserves relative areas and includes the poles. Dragging changes the projection centre; shapes and directions are distorted.')}</small>}
+        {paleotopographyFrame && <small>{t(PROJECTION_NOTES[mapProjection])}</small>}
         {showPaleotopography && <small>{t('Terrain is reprojected from the same grid during dragging, with a coarse display preview refined when the drag ends.')}</small>}
         {paleotopographyFrame && <small>{t('Internal NetCDF description: {description}', { description: paleotopographyFrame.internalDescription })}</small>}
         {showPaleotopography && paleotopographyStatus === 'loading' && <small role="status">{t('Loading one checksum-verified PALEOMAP grid…')}</small>}
@@ -351,6 +373,10 @@ export function PaleoMap() {
         {anyObservationLoading && <small role="status">{t('Loading checksum-verified CAO2024 observations…')}</small>}
         {requestedObservationDatasets.flatMap((datasetId) => observationErrors[datasetId] ? [<small role="alert" title={observationErrors[datasetId]} key={datasetId}>{t('{dataset} observations are unavailable.', { dataset: t(mapManifest?.observations?.datasets[datasetId]?.title ?? datasetId) })}</small>] : [])}
         {visibleObservationRecords.length > 0 && <button type="button" className="observation-export" onClick={exportVisibleObservations}>{t('Export visible observations GeoJSON')}</button>}
+        {currentPeriod && recordsLoaded && records.length > 0 && <>
+          <button type="button" className="observation-export" onClick={() => void exportIntervalFossils()}>{t('Download this interval’s {count} fossil records (CSV)', { count: number(records.length) })}</button>
+          <small>{t('PBDB occurrence records (CC0): modern and PBDB palaeocoordinates, ages, collection and reference identifiers. Cite the Paleobiology Database.')}</small>
+        </>}
         <label title={t('Connects time-binned sample centroids; it is not a biological dispersal route.')}>
           <input type="checkbox" checked={showTrajectory && trajectory.length > 1} disabled={trajectory.length < 2} onChange={(event) => setShowTrajectory(event.target.checked)} /> {t('sample centroid trajectory')}
         </label>

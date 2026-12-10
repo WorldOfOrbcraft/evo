@@ -3,6 +3,7 @@ import { serveWorkerRpc } from '@dajiaohuang/orbcraft/render/worker'
 import { fetchVerified } from '@dajiaohuang/orbcraft/data/verified'
 import { decodeInt16Grid, type ElevationGridView } from '@dajiaohuang/orbcraft/terrain'
 import { renderProjectedGrid, type ProjectedGridRequest } from '../utils/paleotopographyRendering'
+import { loadMapProjection, mapProjectionLoaded } from '../utils/mapProjection'
 
 /** A WorkerRpc call (`{id, ...message}`) answered `{id, data: grid}` or `{id, error}`. */
 export interface PaleotopographyInitializeMessage {
@@ -63,7 +64,10 @@ serveWorkerRpc<PaleotopographyInitializeMessage, ElevationGridView>((message, { 
     const message = data as RequestMessage
     if ('cancel' in message) return { id: message.id, cancel: true }
     if (message.type === 'initialize') { const { id, ...request } = message; return { id, request } }
-    render(message)
+    // A projection of Orbcraft's catalogue is registered in this worker on its first frame.
+    if (mapProjectionLoaded(message.projectionId)) render(message)
+    else loadMapProjection(message.projectionId).then(() => render(message),
+      error => reply({ type: 'render-error', slice: message.slice, id: message.id, error: String(error) }))
     return undefined
   },
 })
