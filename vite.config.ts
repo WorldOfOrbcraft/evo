@@ -175,7 +175,8 @@ export default defineConfig(({ mode, command }) => {
               // screen reads (data loading, worker RPC, projection) stay in one chunk; the
               // rest is grouped by the entries that use it without merging small groups,
               // which otherwise put map and Capacitor modules into the ledger's chunks.
-              { name: 'vendor~index~orbcraft', test: /node_modules[\\/]@dajiaohuang[\\/]orbcraft[\\/]dist[\\/](data-[\w-]+\.js|data[\\/]sha256\.js|render[\\/]workerRpc\.js)$/, priority: 3 },
+              // The point writers (data-points.js) load only with the CSV downloads, so they stay out.
+              { name: 'vendor~index~orbcraft', test: /node_modules[\\/]@dajiaohuang[\\/]orbcraft[\\/]dist[\\/](data-(?!points)[\w-]+\.js|data[\\/]sha256\.js|render[\\/]workerRpc\.js)$/, priority: 3 },
               // The map's guides and its two lazily loaded projections load only after the map route
               // but share these modules with it; grouped by entries, the map route would take two
               // more requests before a phone's map paints (measured again with Orbcraft 0.15.3 and

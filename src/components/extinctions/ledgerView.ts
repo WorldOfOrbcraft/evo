@@ -1,5 +1,4 @@
 import { createScanSearch, ledgerComparisons, localized, measureKey, measureValue } from '@dajiaohuang/orbcraft/content'
-import { writeDelimited } from '@dajiaohuang/orbcraft/data/points'
 import type { ContentEvent, LedgerSort, Measure, ScanSearch, SearchDocument } from '@dajiaohuang/orbcraft/content'
 
 // View state of the ledger, kept in the route hash so every view is a deep link:
@@ -101,8 +100,9 @@ export function formatMeasure(measure: Measure, language: 'en' | 'zh'): string {
   return `${number} ${measure.unit} · ${localized(measure.scope, language)}`
 }
 
-/** One row per measure of the listed events; ages in Ma. */
-export function ledgerCsv(events: readonly ContentEvent[]): string {
+/** One row per measure of the listed events; ages in Ma. The writer loads with the download panel, not the ledger. */
+export async function ledgerCsv(events: readonly ContentEvent[]): Promise<string> {
+  const { writeDelimited } = await import('@dajiaohuang/orbcraft/data/points')
   const header = ['event_id', 'kind', 'title_en', 'title_zh', 'older_ma', 'younger_ma', 'age_basis', 'metric', 'value', 'low', 'high', 'unit', 'scope_en', 'method', 'claim_id']
   const rows = events.flatMap(event => {
     const base = [event.id, event.kind, event.title.en, event.title.zh, event.time.older / 1e6, event.time.younger / 1e6, event.time.basis]
