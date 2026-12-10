@@ -1124,6 +1124,14 @@ differ by 0–43 pixels where two loads of one build differ by 0–4,468 (one ou
 console errors. Home with the scale bar on, phone and desktop at four views: the same labels as B plus 180° on the
 right edge at zoom 1 (and the desktop's zoom 2).
 
+Live, after deploying `173ae6c` (2026-12-10 19:13–19:17 UTC, `perf:pages` mobile profile, home): six runs
+alternating with the local build D gave 2,678 ms (2,532–3,360) against D's 2,334 locally; six more once the CDN
+had the new files gave 2,584 ms (2,404–2,844), TBT 144 ms, TTI 6,933 ms, 52 requests. FCP is about 2,000 ms live
+against 1,350 locally in every run, and the assets transfer 217,576 bytes live against 198,490 locally (the CDN
+compresses the scripts less than `perf:serve`'s Brotli level); the first screen's files are the same as in the
+eleventh round to within a byte, so the 2.5 s target is missed by the live network and CDN, not by this round. The
+previous deployment is behind Vercel Authentication and could not be measured alongside.
+
 ### Remaining
 
 * Library: `graticuleLabels` has no way to give the site's order (parallels before meridians); with a priority
