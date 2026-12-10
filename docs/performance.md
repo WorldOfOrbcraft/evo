@@ -35,6 +35,12 @@ The ninth (Orbcraft 0.15.2) sets it to 24.6 KiB: the worker grew again with the 
 lines, runs of eight stretches and ten-degree groups before stretches (+860 bytes in Orbcraft's
 `docs/entry-sizes.md`); 0.15.2's tree-shaking fix saves nothing here, since the worker creates
 projections and so needs the registry. The new limit is that size plus 2 %.
+The ninth round's features then set it to 25.6 KiB (24,700 → 25,690 bytes: registering
+Mollweide and the azimuthal equal-area projection when a reader picks one needs the
+registry's write path, about 1 kB, although the definitions themselves load lazily), and
+all scripts to 1090 KiB (1,057,321 → 1,093,366 bytes: the lazily loaded projection
+catalogue, about 7 kB for the page and for each of the two map workers, and the guides),
+each its measured size plus 2 %.
 A route budget is the gzip size of the scripts a lazily loaded entry adds to the
 first screen plus the application documents those scripts read.
 
@@ -43,13 +49,13 @@ first screen plus the application documents those scripts read.
 | First-screen requests | 18 | 17 |
 | First-screen gzip | 125 KiB | 119.1 KiB |
 | Largest script (DuckDB SQL worker, data lab only) | 330 KiB | 316.5 KiB |
-| Largest other chunk | 110 KiB | 101.9 KiB |
-| All scripts (without the ledger's evidence chunks) | 1060 KiB | 1032.5 KiB |
-| Map vector worker | 24.6 KiB | 24.1 KiB |
+| Largest other chunk (Chinese interface text) | 110 KiB | 103.1 KiB |
+| All scripts (without the ledger's evidence chunks) | 1090 KiB | 1067.7 KiB |
+| Map vector worker | 25.6 KiB | 25.1 KiB |
 | Content packs | 120 KiB | 112.8 KiB |
 | Application data read at start (map and tree) | 88 KiB | 82.9 KiB |
-| Map route (map, timeline and tree behind every page) | 120 KiB | 114.9 KiB |
-| Events route (directory and headings) | 115 KiB | 109.0 KiB |
+| Map route (map, timeline and tree behind every page) | 120 KiB | 116.5 KiB |
+| Events route (directory and headings) | 115 KiB | 109.1 KiB |
 | Research route | 14 KiB | 12.9 KiB |
 | Event evidence document (loaded when an event opens) | 255 KiB | 234.0 KiB |
 | Extinction ledger route (cards without their evidence) | 68 KiB | 64.2 KiB |
@@ -700,4 +706,93 @@ or the machine at the time, not the page.
   are the library's next step); culling of point geometry.
 * The 65 Ma coastline (649 kB gzip) is still the end of the map's first loading on a
   phone; a lighter first coastline would be a change to the data release.
+* The database stays as it is (Neon quota); the API answers from the snapshot.
+
+## Ninth round, 2026-12-10 (Orbcraft 0.15.2, projections, guides, fossil records)
+
+Measured locally with `perf:serve` (application data from the build's snapshot; the
+database was not touched), alternating the build of the upgrade alone (`1da49dd`,
+before) and of this round (after). Raw runs, still-frame differences, the interaction
+checks and the drag frames: `docs/perf/round9-pages.json`; bundles:
+`docs/perf/round9-before-bundle.json`, `docs/perf/round9-after-bundle.json`. What the
+features are and how they are used: `docs/map-projections.md`.
+
+### What changed
+
+* **Orbcraft 0.15.2** (own commit, `1da49dd`): see Budgets. The content packs keep their
+  SHA-256 and still frames of five routes on desktop and mobile equal 0.15.0's.
+* **Six projections**, Equal Earth still the default: Mollweide and azimuthal equal-area
+  (equal-area, for comparing the area of past continents and of fossil distributions; the
+  azimuthal view centred on a pole for the polar continents of the Palaeozoic) come from
+  `@dajiaohuang/orbcraft/projections`, loaded only when chosen, in the page and in each
+  map worker. The choice is written to the URL (`projection=`) and read back from it.
+* **Guides** (off by default; the layer panel's "Scale bar and graticule labels"): a scale
+  bar at the view's centre on a sphere of WGS84's mean radius (6,371,008.8 m), noting
+  "east–west" where the projection's scale differs by direction, and labels for the
+  map's 30° graticule (10° when zoomed in) at its edges. The lines are the map's own.
+* **Distance between reconstructed positions** (off by default; "Measure distance"):
+  click, tap or add the view's centre with the keyboard, up to 20 positions; geodesic
+  lengths on the WGS84 ellipsoid (Karney, `/geodesy`). The panel names the
+  reconstruction (CAO2024 v2.4, Cao et al. 2024) and its frame, and says that PBDB's
+  palaeocoordinates may come from another model.
+* **The interval's fossil records as CSV**: PBDB occurrences (CC0) with modern and PBDB
+  palaeocoordinates, ages, collection and reference identifiers, from the records the map
+  already loaded. `readPointTable` of `/data/points` reads every row of the file back
+  (800 of 800 in the Cretaceous, both coordinate pairs). PALEOMAP terrain and the
+  reconstruction's coastlines are not exported (they are CC BY with their own citation,
+  and the site has no per-point data of them).
+* **Chunks**: the guides and the projection entry share Orbcraft's core with the map
+  route, which split two of its chunks into four and made home's first map two requests
+  longer. `vite.config.ts` now names those two chunks itself, so the map route keeps its
+  chunks (tree 13, map 7, explorer 12); the workbench gains one (`fossilCsv`, 957 bytes),
+  shared with the map's download.
+
+### Sizes
+
+| | before | after |
+| --- | --- | --- |
+| First screen | 17 requests, 121,915 B | 17 requests, 121,934 B |
+| Map route | 114.9 KiB | 116.5 KiB |
+| Map page chunk (`PaleoMap`) | 21,608 B | 22,869 B |
+| Map vector worker | 24,700 B | 25,690 B |
+| Terrain worker | 14,590 B | 15,593 B |
+| Chinese interface text | 104,340 B | 105,594 B |
+| All scripts | 1,057,321 B | 1,093,366 B |
+| Loaded on demand | — | projections 6,967 B + 6,942 B (page), about 7 kB per worker; guides 2,797 + 6,165 + 2,676 B |
+
+### Pages, before → after
+
+| Route | Profile | LCP | TBT | FCP | Transferred | Runs |
+| --- | --- | --- | --- | --- | --- | --- |
+| home | mobile | 2346 → 2362 ms | 122 → 132 ms | 1358 → 1410 ms | 288.7 → 291.2 KB | 12 |
+| home | desktop | 456 → 468 ms | 0 → 0 | 312 → 284 ms | 293.7 → 296.3 KB | 12 |
+| info | mobile | 1996 → 1980 ms | 146 → 174 ms | 1296 → 1344 ms | 307.0 → 309.5 KB | 5 |
+| info | desktop | 376 → 376 ms | 0 → 0 | 100 → 96 ms | 307.0 → 309.5 KB | 5 |
+
+Medians. The first screen grows by 19 bytes and the requests are the same; the transfer
+grows by the map route's 2.5 KB after the first screen. Home's mobile LCP ranged
+2256–2672 ms before and 2256–2624 after (five rounds: 2568 → 2352, seven more: 2328 →
+2380), so these differences are within the noise. Before the chunk fix home's mobile LCP
+was 2408 → 2508 ms in all three rounds, with the two extra requests.
+
+Dragging home's map with the guides on (scale bar, labels and two measured positions;
+desktop, page at 4× CPU, four alternating rounds): median frame 16.7 ms, p90 16.8 ms, as
+with them off.
+
+Still frames of five routes on desktop and mobile, two loads each: 0 pixels differ from the
+upgrade alone. The interaction checks (desktop in English, a phone in Chinese) pass: six
+projections, the URL, the extended chunks fetched only on choice, terrain under Mollweide,
+scale bar and labels, measuring by pointer and keyboard, the line following a drag,
+clearing, the source lines, the CSV of 800 records; no console errors.
+
+### Remaining
+
+* Library requests: per-projection definitions instead of the whole catalogue (about
+  7 kB gzip in each realm to use two projections); a registry write path that costs a
+  realm nothing until it registers (about 1 kB now in every worker that may); a writer in
+  `/data/points` (CSV, GeoJSON) to pair with `readPointTable`.
+* Not adopted: illustrative climate and biomes (they would sit with fossil data);
+  insolation (the orbital parameters of deep time are not established); the editor;
+  `mvt`, `topojson` and terrain tiles (the site's data are packed geometry and its own
+  grids); label keep-out (the site places no map labels); `drawPlaneRegions`.
 * The database stays as it is (Neon quota); the API answers from the snapshot.
