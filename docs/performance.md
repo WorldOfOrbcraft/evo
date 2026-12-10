@@ -30,6 +30,11 @@ the worker grew 20,904 → 23,932 bytes gzip with the library alone (`viewGeomet
 knowing thirteen maps and polygons round a pole, about 2.5 kB, and the projection
 registry in `createProjection`, about 0.7 kB, as Orbcraft's `docs/entry-sizes.md`
 measures them), and the new limit is that size plus 2 %.
+The ninth (Orbcraft 0.15.2) sets it to 24.6 KiB: the worker grew again with the library alone,
+23,786 → 24,700 bytes gzip, because it uses `viewGeometry`, which 0.15.1 taught to judge whole
+lines, runs of eight stretches and ten-degree groups before stretches (+860 bytes in Orbcraft's
+`docs/entry-sizes.md`); 0.15.2's tree-shaking fix saves nothing here, since the worker creates
+projections and so needs the registry. The new limit is that size plus 2 %.
 A route budget is the gzip size of the scripts a lazily loaded entry adds to the
 first screen plus the application documents those scripts read.
 
@@ -39,11 +44,11 @@ first screen plus the application documents those scripts read.
 | First-screen gzip | 125 KiB | 119.1 KiB |
 | Largest script (DuckDB SQL worker, data lab only) | 330 KiB | 316.5 KiB |
 | Largest other chunk | 110 KiB | 101.9 KiB |
-| All scripts (without the ledger's evidence chunks) | 1060 KiB | 1031.6 KiB |
-| Map vector worker | 23.8 KiB | 23.2 KiB |
+| All scripts (without the ledger's evidence chunks) | 1060 KiB | 1032.5 KiB |
+| Map vector worker | 24.6 KiB | 24.1 KiB |
 | Content packs | 120 KiB | 112.8 KiB |
 | Application data read at start (map and tree) | 88 KiB | 82.9 KiB |
-| Map route (map, timeline and tree behind every page) | 120 KiB | 114.8 KiB |
+| Map route (map, timeline and tree behind every page) | 120 KiB | 114.9 KiB |
 | Events route (directory and headings) | 115 KiB | 109.0 KiB |
 | Research route | 14 KiB | 12.9 KiB |
 | Event evidence document (loaded when an event opens) | 255 KiB | 234.0 KiB |
