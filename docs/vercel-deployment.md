@@ -25,6 +25,12 @@ after `npm run check` passes on the commit you push. Vercel installs with
   Every snapshot document has a Brotli copy beside it (`<path>.br`, quality 11),
   which the API sends as it is to clients that accept Brotli; the CDN's own
   compression is about a third larger on the larger documents.
+- `/evo/map-start.json`: the release map manifest's frame entries for the
+  timeline's start age, made from the manifest that the data origin's `current.json`
+  names and checked against its SHA-256 (`scripts/map-start.mjs`), so the home map
+  requests its first layers without waiting for the whole manifest. When the origin
+  serves another release than `hosted-data.json`, the build writes no start document
+  and the page reads the manifest first, as before.
 
 `DEPLOYMENT_COMMIT_SHA` names the source commit (the upload has no `.git`) and
 `BUILD_TIMESTAMP` keeps `release.json` identical to a local build of that commit.
@@ -33,7 +39,8 @@ of the upload. The remaining paths (`/evo/data/*`, `/evo/node-map/*` and similar
 are rewrites to the release data origin.
 
 After deploying, check `/evo/deployment.json` (source commit, content-pack
-SHA-256, snapshot index), `/evo/release.json`, `/api/v1/health` and the main
+SHA-256, snapshot index, `mapStart` with the manifest SHA-256 that `/evo/data/current.json`
+names), `/evo/release.json`, `/api/v1/health` and the main
 routes; a successful upload alone is not acceptance. Performance is re-measured
 with `npm run perf:pages` and `npm run perf:data` (see [performance](performance.md)).
 

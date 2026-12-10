@@ -1,9 +1,9 @@
 import { BOOTSTRAP_CACHE } from '../config/cacheNames'
 import { ByteCache, CacheGroup, type ByteCacheKey } from '@dajiaohuang/orbcraft/data/cache'
-import { linkSignals } from '@dajiaohuang/orbcraft/data/concurrency'
+import { lazyOnce, linkSignals } from '@dajiaohuang/orbcraft/data/concurrency'
 import { networkFirst } from '@dajiaohuang/orbcraft/data/persistent'
 import { compareCodeUnits, findRangeShard, hashShardPrefix, nearestIndex, prefixShardKey } from '@dajiaohuang/orbcraft/data/shards'
-import { fetchVerifiedJson, parseVerifiedJson, verifyResponse } from '@dajiaohuang/orbcraft/data/verified'
+import { fetchJson, fetchVerifiedJson, parseVerifiedJson, verifyResponse } from '@dajiaohuang/orbcraft/data/verified'
 import { WorkerRpc } from '@dajiaohuang/orbcraft/render/worker'
 import { compareCatalogueRecords, createRuntimeRowIndex, RUNTIME_FILE_MAX_BYTES, runtimeDataError, type RuntimeRowQuery, type RuntimeRowResult } from './runtimeQueries'
 import { unpackReply } from '../utils/packedGeometry'
@@ -541,6 +541,32 @@ export async function loadMapManifest(): Promise<RuntimeMapManifest> {
     throw new Error(`Map manifest does not belong to dataset ${current.datasetVersion}`)
   }
   return manifest
+}
+
+/**
+ * The map's start document (scripts/map-start.mjs): the map manifest's frame entries that
+ * resolve the timeline's start age, built at deploy time from the release manifest whose
+ * SHA-256 it carries. Usable only while the release's current.json names that manifest.
+ */
+export interface RuntimeMapStart extends Pick<RuntimeMapManifest, 'schemaVersion' | 'version' | 'source' | 'ageRangeMa' | 'selectionPolicy' | 'layers'> {
+  manifestSha256: string
+  ageMa: number
+}
+const MAP_START_MAX_BYTES = 256 * 1024
+export const loadMapStart = lazyOnce(async (): Promise<RuntimeMapStart> => {
+  const [current, start] = await Promise.all([loadCurrentManifest(), fetchJson<RuntimeMapStart>(`${import.meta.env.BASE_URL}map-start.json`, { maximumBytes: MAP_START_MAX_BYTES })])
+  if (start.schemaVersion !== 9 || start.version !== current.datasetVersion || !current.maps.manifest.sha256 || start.manifestSha256 !== current.maps.manifest.sha256) {
+    throw new Error('The map start document does not belong to the current map manifest')
+  }
+  return start
+})
+
+/** Loads the frame a selection names (checked against its SHA-256 like every map file). */
+export async function loadPaleogeographyFrame(selection: RuntimeMapFrameSelection): Promise<{
+  selection: RuntimeMapFrameSelection
+  collection: import('../types').PaleogeographyFeatureCollection
+}> {
+  return { selection, collection: await loadMapRuntimeFile<import('../types').PaleogeographyFeatureCollection>(selection.frame) }
 }
 
 export async function loadCaoObservationDataset(
@@ -1307,7 +1333,7 @@ export function resolvePaleotopographyFrame(
 }
 
 export function resolvePaleogeographyFrame(
-  manifest: RuntimeMapManifest,
+  manifest: Pick<RuntimeMapManifest, 'ageRangeMa' | 'layers'>,
   requestedAgeMa: number,
   layerId: import('../types').PaleogeographyLayerId,
 ): RuntimeMapFrameSelection | null {
@@ -1324,21 +1350,6 @@ export function resolvePaleogeographyFrame(
     deltaMa: Math.abs(frame.ageMa - requestedAgeMa),
     frame,
   }
-}
-
-export async function loadPaleogeographyLayerAtAge(
-  requestedAgeMa: number,
-  layerId: import('../types').PaleogeographyLayerId,
-): Promise<{
-  manifest: RuntimeMapManifest
-  selection: RuntimeMapFrameSelection
-  collection: import('../types').PaleogeographyFeatureCollection
-} | null> {
-  const manifest = await loadMapManifest()
-  const selection = resolvePaleogeographyFrame(manifest, requestedAgeMa, layerId)
-  if (!selection) return null
-  const collection = await loadMapRuntimeFile<import('../types').PaleogeographyFeatureCollection>(selection.frame)
-  return { manifest, selection, collection }
 }
 
 export async function searchStaticData(query: string, limit = 16, signal?: AbortSignal): Promise<RuntimeSearchEntry[]> {

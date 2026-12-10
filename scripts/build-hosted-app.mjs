@@ -5,6 +5,7 @@ import release from '../hosted-data.json' with { type: 'json' }
 import metadata from '../package.json' with { type: 'json' }
 import { writeEvoContentPacks } from './content-packs.mjs'
 import { writeApplicationDataSnapshot } from './application-data-snapshot.mjs'
+import { writeMapStart } from './map-start.mjs'
 
 // The hosted site reads the full catalogue tree from the same-origin Neon-backed API.
 process.env.VITE_EVO_API_BASE_URL ??= '/api'
@@ -26,8 +27,9 @@ const builtAt = process.env.BUILD_TIMESTAMP || (process.env.SOURCE_DATE_EPOCH ? 
 await writeFile(output + '/release.json', JSON.stringify({ appVersion: metadata.version, datasetVersion: release.datasetVersion, deploymentCommitSha: commit, builtAt, workflowRunId: null }))
 const contentPacks = await writeEvoContentPacks(output + '/packs')
 const snapshot = await writeApplicationDataSnapshot({ output: output + '/application-data-snapshot', release })
+const mapStart = await writeMapStart({ output: output + '/map-start.json', release })
 await writeFile(output + '/deployment.json', JSON.stringify({ sourceCommit: commit, datasetVersion: release.datasetVersion, edition: 'full-web', dataRelease: release, contentPacks,
-  applicationDataSnapshot: { url: '/evo/application-data-snapshot/index.json', documents: Object.keys(snapshot.documents).length } }))
+  applicationDataSnapshot: { url: '/evo/application-data-snapshot/index.json', documents: Object.keys(snapshot.documents).length }, mapStart }))
 
 await cp('public/node-supplements', output + '/node-supplements', { recursive: true })
 await cp('public/catalogue-wikipedia', output + '/catalogue-wikipedia', { recursive: true })
