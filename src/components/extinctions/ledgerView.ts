@@ -1,4 +1,5 @@
 import { createScanSearch, ledgerComparisons, localized, measureKey, measureValue } from '@dajiaohuang/orbcraft/content'
+import { writeDelimited } from '@dajiaohuang/orbcraft/data/points'
 import type { ContentEvent, LedgerSort, Measure, ScanSearch, SearchDocument } from '@dajiaohuang/orbcraft/content'
 
 // View state of the ledger, kept in the route hash so every view is a deep link:
@@ -100,11 +101,6 @@ export function formatMeasure(measure: Measure, language: 'en' | 'zh'): string {
   return `${number} ${measure.unit} · ${localized(measure.scope, language)}`
 }
 
-const csvCell = (value: unknown) => {
-  const text = value === undefined || value === null ? '' : String(value)
-  return /[",\n]/.test(text) ? `"${text.replaceAll('"', '""')}"` : text
-}
-
 /** One row per measure of the listed events; ages in Ma. */
 export function ledgerCsv(events: readonly ContentEvent[]): string {
   const header = ['event_id', 'kind', 'title_en', 'title_zh', 'older_ma', 'younger_ma', 'age_basis', 'metric', 'value', 'low', 'high', 'unit', 'scope_en', 'method', 'claim_id']
@@ -115,7 +111,7 @@ export function ledgerCsv(events: readonly ContentEvent[]): string {
       ? measures.map(measure => [...base, measure.metric, measure.value, measure.low, measure.high, measure.unit, measure.scope.en, measure.method, measure.claimId])
       : [[...base, '', '', '', '', '', '', '', '']]
   })
-  return [header, ...rows].map(row => row.map(csvCell).join(',')).join('\n') + '\n'
+  return writeDelimited([header, ...rows], { newline: '\n' })
 }
 
 export { measureKey }
