@@ -3,7 +3,7 @@
 //
 //   node scripts/perf/check.mjs [--dir site/evo]
 //
-// Budgets record the results of the fifth round, 2026-12-09 (Orbcraft 0.14.3),
+// Budgets record the results of the fifth round, 2026-12-09 (Orbcraft 0.14.3), kept in the sixth (0.14.4),
 // with about 3–10% headroom (15% on the 2.6 KiB evidence chunk); raise one only with a measured reason written into
 // docs/performance.md.
 import { readFile, readdir, stat } from 'node:fs/promises'
