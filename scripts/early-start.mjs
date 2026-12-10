@@ -12,7 +12,8 @@
 // when that request failed, so the snapshot fallback is unchanged.
 //
 // The map's requests start once the entry's own files (its modulepreload links and
-// stylesheet) have loaded or failed (4 s at most). Over HTTP/2 every request shares
+// stylesheet, as index.html lists them when the first of them loads: the links the
+// application adds later are not waited for) have loaded or failed (4 s at most). Over HTTP/2 every request shares
 // one connection, so sent together with the entry's files they took the bandwidth
 // the first screen needed: on a throttled phone the entry's largest chunk arrived
 // 0.8 s later and FCP moved from 1.2 to 1.9 s, as on the live CDN (round 13 in
@@ -53,11 +54,11 @@ export function earlyStart() {
         }
         const script = `(function(p){var e=window.__evoEarly={},r=location.hash.replace(/^#\\/?/,'').split(/[?/]/)[0];
 function g(d){e[d]=fetch('/evo/application-data/'+d,{credentials:'same-origin'}).then(function(s){if(!s.ok)throw new Error(s.status);return s.arrayBuffer()});e[d].catch(function(){})}
-p.first.forEach(g);if(r===''||r==='home'||r==='explore'){var d=document,s=[],q='link[rel=modulepreload]:not([data-e]),link[rel=stylesheet]';
+p.first.forEach(g);if(r===''||r==='home'||r==='explore'){var d=document,s=[],t=null,q='link[rel=modulepreload]:not([data-e]),link[rel=stylesheet]';
 function l(h,k,a){var n=d.createElement('link');n.rel=k;n.href=h;if(a)n.as=a;n.crossOrigin='';n.dataset.e=1;d.head.appendChild(n)}
 function o(){if(!s)return;s=null;d.removeEventListener('load',w,true);d.removeEventListener('error',w,true);p.map.forEach(g);
 p.scripts.forEach(function(h){l(h,'modulepreload')});p.styles.forEach(function(h){l(h,'preload','style')})}
-function w(v){if(!s||!v.target.matches||!v.target.matches(q))return;s.push(v.target);if([].every.call(d.querySelectorAll(q),function(n){return s.indexOf(n)>=0}))o()}
+function w(v){if(!s||!v.target.matches||!v.target.matches(q))return;t=t||[].slice.call(d.querySelectorAll(q));if(t.indexOf(v.target)<0)return;s.push(v.target);if(t.every(function(n){return s.indexOf(n)>=0}))o()}
 d.addEventListener('load',w,true);d.addEventListener('error',w,true);setTimeout(o,4000)}})(${JSON.stringify(plan)})`
         return html.replace('</title>', `</title>\n    <script>${script}</script>`)
       },
