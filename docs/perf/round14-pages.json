@@ -4,7 +4,10 @@
  "profile": "mobile (412x823, DPR 2, 4x CPU, 150 ms, 1.6 Mbps), home, perf:serve behind a local HTTP/2 front",
  "variants": {
   "B": "7cfc070 (Orbcraft 0.15.6 alone)",
-  "D": "this round: guides, copySharedChunks, firstScreenGuard, navigation tree read after the first render"
+  "D": "this round: guides, copySharedChunks, firstScreenGuard, navigation tree read after the first render",
+  "F": "2f84989 (final: D without copySharedChunks)",
+  "live_before": "production a4429eb",
+  "live_after": "production 2f84989"
  },
  "note": "Application data from each build snapshot; the database was not touched.",
  "runs": [
@@ -2014,5 +2017,2887 @@
     ]
    }
   }
- }
+ },
+ "live": [
+  {
+   "phase": "pre",
+   "variant": "live",
+   "round": 1,
+   "result": {
+    "base": "https://evo-lovat.vercel.app",
+    "measuredAt": "2026-12-10T23:27:21.907Z",
+    "runs": 1,
+    "results": {
+     "home/mobile": {
+      "fcp": 2804,
+      "lcp": 3804,
+      "cls": 0,
+      "tbt": 326,
+      "longTasks": 3,
+      "tti": 8275,
+      "settledMs": 11457,
+      "requests": 52,
+      "transferBytes": 257301,
+      "jsHeapMB": 18.5,
+      "byKind": {
+       "other": {
+        "requests": 4,
+        "bytes": 6369,
+        "failed": 0,
+        "slowestMs": 248
+       },
+       "assets": {
+        "requests": 40,
+        "bytes": 180051,
+        "failed": 0,
+        "slowestMs": 734
+       },
+       "applicationData": {
+        "requests": 7,
+        "bytes": 66819,
+        "failed": 0,
+        "slowestMs": 2328
+       },
+       "releaseData": {
+        "requests": 1,
+        "bytes": 4062,
+        "failed": 0,
+        "slowestMs": 199
+       }
+      },
+      "applicationData": [
+       {
+        "path": "pages-preview.json",
+        "bytes": 2105,
+        "ms": 2328,
+        "status": 200
+       },
+       {
+        "path": "period-map-metadata.json",
+        "bytes": 1322,
+        "ms": 2281,
+        "status": 200
+       },
+       {
+        "path": "events~timeline.json",
+        "bytes": 13056,
+        "ms": 1902,
+        "status": 200
+       },
+       {
+        "path": "manifest-summary.json",
+        "bytes": 2109,
+        "ms": 1650,
+        "status": 200
+       },
+       {
+        "path": "navigation/atlas-ontology.json",
+        "bytes": 34743,
+        "ms": 2044,
+        "status": 200
+       },
+       {
+        "path": "registry/package-registry.json",
+        "bytes": 6057,
+        "ms": 1685,
+        "status": 200
+       },
+       {
+        "path": "registry/taxon-profiles~names.json",
+        "bytes": 7427,
+        "ms": 1618,
+        "status": 200
+       }
+      ],
+      "interaction": {},
+      "samples": 1
+     }
+    }
+   }
+  },
+  {
+   "phase": "pre",
+   "variant": "D",
+   "round": 1,
+   "result": {
+    "base": "https://127.0.0.1:4412",
+    "measuredAt": "2026-12-10T23:27:31.875Z",
+    "runs": 1,
+    "results": {
+     "home/mobile": {
+      "fcp": 1128,
+      "lcp": 2012,
+      "cls": 0,
+      "tbt": 134,
+      "longTasks": 3,
+      "tti": 6331,
+      "settledMs": 9405,
+      "requests": 50,
+      "transferBytes": 264191,
+      "jsHeapMB": 18.6,
+      "byKind": {
+       "other": {
+        "requests": 4,
+        "bytes": 5215,
+        "failed": 0,
+        "slowestMs": 273
+       },
+       "assets": {
+        "requests": 38,
+        "bytes": 174566,
+        "failed": 0,
+        "slowestMs": 826
+       },
+       "applicationData": {
+        "requests": 7,
+        "bytes": 80634,
+        "failed": 0,
+        "slowestMs": 864
+       },
+       "releaseData": {
+        "requests": 1,
+        "bytes": 3776,
+        "failed": 0,
+        "slowestMs": 208
+       }
+      },
+      "applicationData": [
+       {
+        "path": "pages-preview.json",
+        "bytes": 2193,
+        "ms": 368,
+        "status": 200
+       },
+       {
+        "path": "period-map-metadata.json",
+        "bytes": 1341,
+        "ms": 288,
+        "status": 200
+       },
+       {
+        "path": "events~timeline.json",
+        "bytes": 14394,
+        "ms": 754,
+        "status": 200
+       },
+       {
+        "path": "manifest-summary.json",
+        "bytes": 2397,
+        "ms": 295,
+        "status": 200
+       },
+       {
+        "path": "registry/package-registry.json",
+        "bytes": 7081,
+        "ms": 580,
+        "status": 200
+       },
+       {
+        "path": "registry/taxon-profiles~names.json",
+        "bytes": 8557,
+        "ms": 643,
+        "status": 200
+       },
+       {
+        "path": "navigation/atlas-ontology.json",
+        "bytes": 44671,
+        "ms": 864,
+        "status": 200
+       }
+      ],
+      "interaction": {},
+      "samples": 1
+     }
+    }
+   }
+  },
+  {
+   "phase": "pre",
+   "variant": "live",
+   "round": 2,
+   "result": {
+    "base": "https://evo-lovat.vercel.app",
+    "measuredAt": "2026-12-10T23:27:41.902Z",
+    "runs": 1,
+    "results": {
+     "home/mobile": {
+      "fcp": 1144,
+      "lcp": 2176,
+      "cls": 0,
+      "tbt": 94,
+      "longTasks": 3,
+      "tti": 6363,
+      "settledMs": 9459,
+      "requests": 52,
+      "transferBytes": 257324,
+      "jsHeapMB": 30.2,
+      "byKind": {
+       "other": {
+        "requests": 4,
+        "bytes": 6330,
+        "failed": 0,
+        "slowestMs": 297
+       },
+       "assets": {
+        "requests": 40,
+        "bytes": 179945,
+        "failed": 0,
+        "slowestMs": 842
+       },
+       "applicationData": {
+        "requests": 7,
+        "bytes": 66955,
+        "failed": 0,
+        "slowestMs": 911
+       },
+       "releaseData": {
+        "requests": 1,
+        "bytes": 4094,
+        "failed": 0,
+        "slowestMs": 172
+       }
+      },
+      "applicationData": [
+       {
+        "path": "pages-preview.json",
+        "bytes": 2221,
+        "ms": 362,
+        "status": 200
+       },
+       {
+        "path": "period-map-metadata.json",
+        "bytes": 1221,
+        "ms": 284,
+        "status": 200
+       },
+       {
+        "path": "events~timeline.json",
+        "bytes": 13065,
+        "ms": 769,
+        "status": 200
+       },
+       {
+        "path": "manifest-summary.json",
+        "bytes": 2213,
+        "ms": 341,
+        "status": 200
+       },
+       {
+        "path": "navigation/atlas-ontology.json",
+        "bytes": 34733,
+        "ms": 911,
+        "status": 200
+       },
+       {
+        "path": "registry/package-registry.json",
+        "bytes": 6065,
+        "ms": 626,
+        "status": 200
+       },
+       {
+        "path": "registry/taxon-profiles~names.json",
+        "bytes": 7437,
+        "ms": 625,
+        "status": 200
+       }
+      ],
+      "interaction": {},
+      "samples": 1
+     }
+    }
+   }
+  },
+  {
+   "phase": "pre",
+   "variant": "D",
+   "round": 2,
+   "result": {
+    "base": "https://127.0.0.1:4412",
+    "measuredAt": "2026-12-10T23:27:51.987Z",
+    "runs": 1,
+    "results": {
+     "home/mobile": {
+      "fcp": 1084,
+      "lcp": 1968,
+      "cls": 0,
+      "tbt": 113,
+      "longTasks": 3,
+      "tti": 6307,
+      "settledMs": 9397,
+      "requests": 50,
+      "transferBytes": 264191,
+      "jsHeapMB": 18.6,
+      "byKind": {
+       "other": {
+        "requests": 4,
+        "bytes": 5215,
+        "failed": 0,
+        "slowestMs": 271
+       },
+       "assets": {
+        "requests": 38,
+        "bytes": 174566,
+        "failed": 0,
+        "slowestMs": 811
+       },
+       "applicationData": {
+        "requests": 7,
+        "bytes": 80634,
+        "failed": 0,
+        "slowestMs": 873
+       },
+       "releaseData": {
+        "requests": 1,
+        "bytes": 3776,
+        "failed": 0,
+        "slowestMs": 223
+       }
+      },
+      "applicationData": [
+       {
+        "path": "pages-preview.json",
+        "bytes": 2193,
+        "ms": 348,
+        "status": 200
+       },
+       {
+        "path": "period-map-metadata.json",
+        "bytes": 1341,
+        "ms": 270,
+        "status": 200
+       },
+       {
+        "path": "events~timeline.json",
+        "bytes": 14394,
+        "ms": 737,
+        "status": 200
+       },
+       {
+        "path": "manifest-summary.json",
+        "bytes": 2397,
+        "ms": 297,
+        "status": 200
+       },
+       {
+        "path": "registry/package-registry.json",
+        "bytes": 7081,
+        "ms": 579,
+        "status": 200
+       },
+       {
+        "path": "registry/taxon-profiles~names.json",
+        "bytes": 8557,
+        "ms": 626,
+        "status": 200
+       },
+       {
+        "path": "navigation/atlas-ontology.json",
+        "bytes": 44671,
+        "ms": 873,
+        "status": 200
+       }
+      ],
+      "interaction": {},
+      "samples": 1
+     }
+    }
+   }
+  },
+  {
+   "phase": "pre",
+   "variant": "live",
+   "round": 3,
+   "result": {
+    "base": "https://evo-lovat.vercel.app",
+    "measuredAt": "2026-12-10T23:28:02.135Z",
+    "runs": 1,
+    "results": {
+     "home/mobile": {
+      "fcp": 1112,
+      "lcp": 2180,
+      "cls": 0,
+      "tbt": 41,
+      "longTasks": 2,
+      "tti": 6497,
+      "settledMs": 9639,
+      "requests": 52,
+      "transferBytes": 257456,
+      "jsHeapMB": 30.2,
+      "byKind": {
+       "other": {
+        "requests": 4,
+        "bytes": 6284,
+        "failed": 0,
+        "slowestMs": 281
+       },
+       "assets": {
+        "requests": 40,
+        "bytes": 180039,
+        "failed": 0,
+        "slowestMs": 843
+       },
+       "applicationData": {
+        "requests": 7,
+        "bytes": 67048,
+        "failed": 0,
+        "slowestMs": 927
+       },
+       "releaseData": {
+        "requests": 1,
+        "bytes": 4085,
+        "failed": 0,
+        "slowestMs": 198
+       }
+      },
+      "applicationData": [
+       {
+        "path": "pages-preview.json",
+        "bytes": 2210,
+        "ms": 366,
+        "status": 200
+       },
+       {
+        "path": "period-map-metadata.json",
+        "bytes": 1221,
+        "ms": 270,
+        "status": 200
+       },
+       {
+        "path": "events~timeline.json",
+        "bytes": 13069,
+        "ms": 769,
+        "status": 200
+       },
+       {
+        "path": "manifest-summary.json",
+        "bytes": 2213,
+        "ms": 359,
+        "status": 200
+       },
+       {
+        "path": "navigation/atlas-ontology.json",
+        "bytes": 34733,
+        "ms": 927,
+        "status": 200
+       },
+       {
+        "path": "registry/package-registry.json",
+        "bytes": 6065,
+        "ms": 627,
+        "status": 200
+       },
+       {
+        "path": "registry/taxon-profiles~names.json",
+        "bytes": 7537,
+        "ms": 706,
+        "status": 200
+       }
+      ],
+      "interaction": {},
+      "samples": 1
+     }
+    }
+   }
+  },
+  {
+   "phase": "pre",
+   "variant": "D",
+   "round": 3,
+   "result": {
+    "base": "https://127.0.0.1:4412",
+    "measuredAt": "2026-12-10T23:28:12.202Z",
+    "runs": 1,
+    "results": {
+     "home/mobile": {
+      "fcp": 1092,
+      "lcp": 1976,
+      "cls": 0,
+      "tbt": 117,
+      "longTasks": 3,
+      "tti": 6330,
+      "settledMs": 9442,
+      "requests": 50,
+      "transferBytes": 264191,
+      "jsHeapMB": 18.6,
+      "byKind": {
+       "other": {
+        "requests": 4,
+        "bytes": 5215,
+        "failed": 0,
+        "slowestMs": 262
+       },
+       "assets": {
+        "requests": 38,
+        "bytes": 174566,
+        "failed": 0,
+        "slowestMs": 815
+       },
+       "applicationData": {
+        "requests": 7,
+        "bytes": 80634,
+        "failed": 0,
+        "slowestMs": 876
+       },
+       "releaseData": {
+        "requests": 1,
+        "bytes": 3776,
+        "failed": 0,
+        "slowestMs": 220
+       }
+      },
+      "applicationData": [
+       {
+        "path": "pages-preview.json",
+        "bytes": 2193,
+        "ms": 365,
+        "status": 200
+       },
+       {
+        "path": "period-map-metadata.json",
+        "bytes": 1341,
+        "ms": 286,
+        "status": 200
+       },
+       {
+        "path": "events~timeline.json",
+        "bytes": 14394,
+        "ms": 757,
+        "status": 200
+       },
+       {
+        "path": "manifest-summary.json",
+        "bytes": 2397,
+        "ms": 298,
+        "status": 200
+       },
+       {
+        "path": "registry/package-registry.json",
+        "bytes": 7081,
+        "ms": 583,
+        "status": 200
+       },
+       {
+        "path": "registry/taxon-profiles~names.json",
+        "bytes": 8557,
+        "ms": 646,
+        "status": 200
+       },
+       {
+        "path": "navigation/atlas-ontology.json",
+        "bytes": 44671,
+        "ms": 876,
+        "status": 200
+       }
+      ],
+      "interaction": {},
+      "samples": 1
+     }
+    }
+   }
+  },
+  {
+   "phase": "pre",
+   "variant": "live",
+   "round": 4,
+   "result": {
+    "base": "https://evo-lovat.vercel.app",
+    "measuredAt": "2026-12-10T23:28:22.563Z",
+    "runs": 1,
+    "results": {
+     "home/mobile": {
+      "fcp": 1188,
+      "lcp": 2304,
+      "cls": 0,
+      "tbt": 244,
+      "longTasks": 4,
+      "tti": 6580,
+      "settledMs": 9653,
+      "requests": 52,
+      "transferBytes": 257445,
+      "jsHeapMB": 18.4,
+      "byKind": {
+       "other": {
+        "requests": 4,
+        "bytes": 6277,
+        "failed": 0,
+        "slowestMs": 273
+       },
+       "assets": {
+        "requests": 40,
+        "bytes": 180036,
+        "failed": 0,
+        "slowestMs": 854
+       },
+       "applicationData": {
+        "requests": 7,
+        "bytes": 67048,
+        "failed": 0,
+        "slowestMs": 921
+       },
+       "releaseData": {
+        "requests": 1,
+        "bytes": 4084,
+        "failed": 0,
+        "slowestMs": 179
+       }
+      },
+      "applicationData": [
+       {
+        "path": "pages-preview.json",
+        "bytes": 2209,
+        "ms": 361,
+        "status": 200
+       },
+       {
+        "path": "period-map-metadata.json",
+        "bytes": 1221,
+        "ms": 284,
+        "status": 200
+       },
+       {
+        "path": "events~timeline.json",
+        "bytes": 13169,
+        "ms": 783,
+        "status": 200
+       },
+       {
+        "path": "manifest-summary.json",
+        "bytes": 2109,
+        "ms": 350,
+        "status": 200
+       },
+       {
+        "path": "navigation/atlas-ontology.json",
+        "bytes": 34737,
+        "ms": 921,
+        "status": 200
+       },
+       {
+        "path": "registry/package-registry.json",
+        "bytes": 6167,
+        "ms": 643,
+        "status": 200
+       },
+       {
+        "path": "registry/taxon-profiles~names.json",
+        "bytes": 7436,
+        "ms": 627,
+        "status": 200
+       }
+      ],
+      "interaction": {},
+      "samples": 1
+     }
+    }
+   }
+  },
+  {
+   "phase": "pre",
+   "variant": "D",
+   "round": 4,
+   "result": {
+    "base": "https://127.0.0.1:4412",
+    "measuredAt": "2026-12-10T23:28:32.862Z",
+    "runs": 1,
+    "results": {
+     "home/mobile": {
+      "fcp": 1208,
+      "lcp": 2108,
+      "cls": 0,
+      "tbt": 208,
+      "longTasks": 5,
+      "tti": 6509,
+      "settledMs": 9692,
+      "requests": 50,
+      "transferBytes": 264191,
+      "jsHeapMB": 18.6,
+      "byKind": {
+       "other": {
+        "requests": 4,
+        "bytes": 5215,
+        "failed": 0,
+        "slowestMs": 254
+       },
+       "assets": {
+        "requests": 38,
+        "bytes": 174566,
+        "failed": 0,
+        "slowestMs": 823
+       },
+       "applicationData": {
+        "requests": 7,
+        "bytes": 80634,
+        "failed": 0,
+        "slowestMs": 824
+       },
+       "releaseData": {
+        "requests": 1,
+        "bytes": 3776,
+        "failed": 0,
+        "slowestMs": 212
+       }
+      },
+      "applicationData": [
+       {
+        "path": "pages-preview.json",
+        "bytes": 2193,
+        "ms": 360,
+        "status": 200
+       },
+       {
+        "path": "period-map-metadata.json",
+        "bytes": 1341,
+        "ms": 282,
+        "status": 200
+       },
+       {
+        "path": "events~timeline.json",
+        "bytes": 14394,
+        "ms": 756,
+        "status": 200
+       },
+       {
+        "path": "manifest-summary.json",
+        "bytes": 2397,
+        "ms": 308,
+        "status": 200
+       },
+       {
+        "path": "registry/package-registry.json",
+        "bytes": 7081,
+        "ms": 583,
+        "status": 200
+       },
+       {
+        "path": "registry/taxon-profiles~names.json",
+        "bytes": 8557,
+        "ms": 644,
+        "status": 200
+       },
+       {
+        "path": "navigation/atlas-ontology.json",
+        "bytes": 44671,
+        "ms": 824,
+        "status": 200
+       }
+      ],
+      "interaction": {},
+      "samples": 1
+     }
+    }
+   }
+  },
+  {
+   "phase": "pre",
+   "variant": "live",
+   "round": 5,
+   "result": {
+    "base": "https://evo-lovat.vercel.app",
+    "measuredAt": "2026-12-10T23:28:43.164Z",
+    "runs": 1,
+    "results": {
+     "home/mobile": {
+      "fcp": 1216,
+      "lcp": 2316,
+      "cls": 0,
+      "tbt": 219,
+      "longTasks": 4,
+      "tti": 6574,
+      "settledMs": 9638,
+      "requests": 52,
+      "transferBytes": 257475,
+      "jsHeapMB": 18.4,
+      "byKind": {
+       "other": {
+        "requests": 4,
+        "bytes": 6290,
+        "failed": 0,
+        "slowestMs": 273
+       },
+       "assets": {
+        "requests": 40,
+        "bytes": 180047,
+        "failed": 0,
+        "slowestMs": 852
+       },
+       "applicationData": {
+        "requests": 7,
+        "bytes": 67053,
+        "failed": 0,
+        "slowestMs": 921
+       },
+       "releaseData": {
+        "requests": 1,
+        "bytes": 4085,
+        "failed": 0,
+        "slowestMs": 171
+       }
+      },
+      "applicationData": [
+       {
+        "path": "pages-preview.json",
+        "bytes": 2209,
+        "ms": 365,
+        "status": 200
+       },
+       {
+        "path": "period-map-metadata.json",
+        "bytes": 1227,
+        "ms": 287,
+        "status": 200
+       },
+       {
+        "path": "events~timeline.json",
+        "bytes": 13065,
+        "ms": 767,
+        "status": 200
+       },
+       {
+        "path": "manifest-summary.json",
+        "bytes": 2213,
+        "ms": 440,
+        "status": 200
+       },
+       {
+        "path": "navigation/atlas-ontology.json",
+        "bytes": 34734,
+        "ms": 921,
+        "status": 200
+       },
+       {
+        "path": "registry/package-registry.json",
+        "bytes": 6169,
+        "ms": 642,
+        "status": 200
+       },
+       {
+        "path": "registry/taxon-profiles~names.json",
+        "bytes": 7436,
+        "ms": 673,
+        "status": 200
+       }
+      ],
+      "interaction": {},
+      "samples": 1
+     }
+    }
+   }
+  },
+  {
+   "phase": "pre",
+   "variant": "D",
+   "round": 5,
+   "result": {
+    "base": "https://127.0.0.1:4412",
+    "measuredAt": "2026-12-10T23:28:53.457Z",
+    "runs": 1,
+    "results": {
+     "home/mobile": {
+      "fcp": 1156,
+      "lcp": 2072,
+      "cls": 0,
+      "tbt": 235,
+      "longTasks": 3,
+      "tti": 6489,
+      "settledMs": 9648,
+      "requests": 50,
+      "transferBytes": 264191,
+      "jsHeapMB": 18.6,
+      "byKind": {
+       "other": {
+        "requests": 4,
+        "bytes": 5215,
+        "failed": 0,
+        "slowestMs": 259
+       },
+       "assets": {
+        "requests": 38,
+        "bytes": 174566,
+        "failed": 0,
+        "slowestMs": 827
+       },
+       "applicationData": {
+        "requests": 7,
+        "bytes": 80634,
+        "failed": 0,
+        "slowestMs": 860
+       },
+       "releaseData": {
+        "requests": 1,
+        "bytes": 3776,
+        "failed": 0,
+        "slowestMs": 217
+       }
+      },
+      "applicationData": [
+       {
+        "path": "pages-preview.json",
+        "bytes": 2193,
+        "ms": 360,
+        "status": 200
+       },
+       {
+        "path": "period-map-metadata.json",
+        "bytes": 1341,
+        "ms": 282,
+        "status": 200
+       },
+       {
+        "path": "events~timeline.json",
+        "bytes": 14394,
+        "ms": 770,
+        "status": 200
+       },
+       {
+        "path": "manifest-summary.json",
+        "bytes": 2397,
+        "ms": 303,
+        "status": 200
+       },
+       {
+        "path": "registry/package-registry.json",
+        "bytes": 7081,
+        "ms": 598,
+        "status": 200
+       },
+       {
+        "path": "registry/taxon-profiles~names.json",
+        "bytes": 8557,
+        "ms": 643,
+        "status": 200
+       },
+       {
+        "path": "navigation/atlas-ontology.json",
+        "bytes": 44671,
+        "ms": 860,
+        "status": 200
+       }
+      ],
+      "interaction": {},
+      "samples": 1
+     }
+    }
+   }
+  },
+  {
+   "phase": "pre",
+   "variant": "live",
+   "round": 6,
+   "result": {
+    "base": "https://evo-lovat.vercel.app",
+    "measuredAt": "2026-12-10T23:29:03.737Z",
+    "runs": 1,
+    "results": {
+     "home/mobile": {
+      "fcp": 1220,
+      "lcp": 2204,
+      "cls": 0,
+      "tbt": 48,
+      "longTasks": 4,
+      "tti": 6465,
+      "settledMs": 9657,
+      "requests": 52,
+      "transferBytes": 257349,
+      "jsHeapMB": 30,
+      "byKind": {
+       "other": {
+        "requests": 4,
+        "bytes": 6284,
+        "failed": 0,
+        "slowestMs": 248
+       },
+       "assets": {
+        "requests": 40,
+        "bytes": 180015,
+        "failed": 0,
+        "slowestMs": 848
+       },
+       "applicationData": {
+        "requests": 7,
+        "bytes": 66956,
+        "failed": 0,
+        "slowestMs": 933
+       },
+       "releaseData": {
+        "requests": 1,
+        "bytes": 4094,
+        "failed": 0,
+        "slowestMs": 192
+       }
+      },
+      "applicationData": [
+       {
+        "path": "pages-preview.json",
+        "bytes": 2210,
+        "ms": 357,
+        "status": 200
+       },
+       {
+        "path": "period-map-metadata.json",
+        "bytes": 1221,
+        "ms": 280,
+        "status": 200
+       },
+       {
+        "path": "events~timeline.json",
+        "bytes": 13074,
+        "ms": 779,
+        "status": 200
+       },
+       {
+        "path": "manifest-summary.json",
+        "bytes": 2110,
+        "ms": 346,
+        "status": 200
+       },
+       {
+        "path": "navigation/atlas-ontology.json",
+        "bytes": 34734,
+        "ms": 933,
+        "status": 200
+       },
+       {
+        "path": "registry/package-registry.json",
+        "bytes": 6066,
+        "ms": 623,
+        "status": 200
+       },
+       {
+        "path": "registry/taxon-profiles~names.json",
+        "bytes": 7541,
+        "ms": 714,
+        "status": 200
+       }
+      ],
+      "interaction": {},
+      "samples": 1
+     }
+    }
+   }
+  },
+  {
+   "phase": "pre",
+   "variant": "D",
+   "round": 6,
+   "result": {
+    "base": "https://127.0.0.1:4412",
+    "measuredAt": "2026-12-10T23:29:13.695Z",
+    "runs": 1,
+    "results": {
+     "home/mobile": {
+      "fcp": 1096,
+      "lcp": 1980,
+      "cls": 0,
+      "tbt": 109,
+      "longTasks": 3,
+      "tti": 6291,
+      "settledMs": 9399,
+      "requests": 50,
+      "transferBytes": 264191,
+      "jsHeapMB": 18.6,
+      "byKind": {
+       "other": {
+        "requests": 4,
+        "bytes": 5215,
+        "failed": 0,
+        "slowestMs": 269
+       },
+       "assets": {
+        "requests": 38,
+        "bytes": 174566,
+        "failed": 0,
+        "slowestMs": 830
+       },
+       "applicationData": {
+        "requests": 7,
+        "bytes": 80634,
+        "failed": 0,
+        "slowestMs": 884
+       },
+       "releaseData": {
+        "requests": 1,
+        "bytes": 3776,
+        "failed": 0,
+        "slowestMs": 204
+       }
+      },
+      "applicationData": [
+       {
+        "path": "pages-preview.json",
+        "bytes": 2193,
+        "ms": 348,
+        "status": 200
+       },
+       {
+        "path": "period-map-metadata.json",
+        "bytes": 1341,
+        "ms": 270,
+        "status": 200
+       },
+       {
+        "path": "events~timeline.json",
+        "bytes": 14394,
+        "ms": 756,
+        "status": 200
+       },
+       {
+        "path": "manifest-summary.json",
+        "bytes": 2397,
+        "ms": 295,
+        "status": 200
+       },
+       {
+        "path": "registry/package-registry.json",
+        "bytes": 7081,
+        "ms": 582,
+        "status": 200
+       },
+       {
+        "path": "registry/taxon-profiles~names.json",
+        "bytes": 8557,
+        "ms": 644,
+        "status": 200
+       },
+       {
+        "path": "navigation/atlas-ontology.json",
+        "bytes": 44671,
+        "ms": 884,
+        "status": 200
+       }
+      ],
+      "interaction": {},
+      "samples": 1
+     }
+    }
+   }
+  },
+  {
+   "phase": "post",
+   "variant": "live",
+   "round": 1,
+   "result": {
+    "base": "https://evo-lovat.vercel.app",
+    "measuredAt": "2026-12-10T23:35:22.885Z",
+    "runs": 1,
+    "results": {
+     "home/mobile": {
+      "fcp": 1520,
+      "lcp": 2472,
+      "cls": 0,
+      "tbt": 153,
+      "longTasks": 3,
+      "tti": 6722,
+      "settledMs": 9792,
+      "requests": 53,
+      "transferBytes": 257790,
+      "jsHeapMB": 18.6,
+      "byKind": {
+       "other": {
+        "requests": 4,
+        "bytes": 6422,
+        "failed": 0,
+        "slowestMs": 450
+       },
+       "assets": {
+        "requests": 41,
+        "bytes": 180331,
+        "failed": 0,
+        "slowestMs": 721
+       },
+       "applicationData": {
+        "requests": 7,
+        "bytes": 66975,
+        "failed": 0,
+        "slowestMs": 1181
+       },
+       "releaseData": {
+        "requests": 1,
+        "bytes": 4062,
+        "failed": 0,
+        "slowestMs": 205
+       }
+      },
+      "applicationData": [
+       {
+        "path": "pages-preview.json",
+        "bytes": 2204,
+        "ms": 1130,
+        "status": 200
+       },
+       {
+        "path": "period-map-metadata.json",
+        "bytes": 1222,
+        "ms": 1120,
+        "status": 200
+       },
+       {
+        "path": "events~timeline.json",
+        "bytes": 13056,
+        "ms": 1181,
+        "status": 200
+       },
+       {
+        "path": "manifest-summary.json",
+        "bytes": 2217,
+        "ms": 962,
+        "status": 200
+       },
+       {
+        "path": "registry/package-registry.json",
+        "bytes": 6057,
+        "ms": 547,
+        "status": 200
+       },
+       {
+        "path": "registry/taxon-profiles~names.json",
+        "bytes": 7427,
+        "ms": 1087,
+        "status": 200
+       },
+       {
+        "path": "navigation/atlas-ontology.json",
+        "bytes": 34792,
+        "ms": 793,
+        "status": 200
+       }
+      ],
+      "interaction": {},
+      "samples": 1
+     }
+    }
+   }
+  },
+  {
+   "phase": "post",
+   "variant": "F",
+   "round": 1,
+   "result": {
+    "base": "https://127.0.0.1:4413",
+    "measuredAt": "2026-12-10T23:35:32.917Z",
+    "runs": 1,
+    "results": {
+     "home/mobile": {
+      "fcp": 1100,
+      "lcp": 2000,
+      "cls": 0,
+      "tbt": 114,
+      "longTasks": 3,
+      "tti": 6330,
+      "settledMs": 9399,
+      "requests": 53,
+      "transferBytes": 264722,
+      "jsHeapMB": 18.6,
+      "byKind": {
+       "other": {
+        "requests": 4,
+        "bytes": 5265,
+        "failed": 0,
+        "slowestMs": 267
+       },
+       "assets": {
+        "requests": 41,
+        "bytes": 175070,
+        "failed": 0,
+        "slowestMs": 832
+       },
+       "applicationData": {
+        "requests": 7,
+        "bytes": 80611,
+        "failed": 0,
+        "slowestMs": 895
+       },
+       "releaseData": {
+        "requests": 1,
+        "bytes": 3776,
+        "failed": 0,
+        "slowestMs": 221
+       }
+      },
+      "applicationData": [
+       {
+        "path": "pages-preview.json",
+        "bytes": 2193,
+        "ms": 361,
+        "status": 200
+       },
+       {
+        "path": "period-map-metadata.json",
+        "bytes": 1341,
+        "ms": 472,
+        "status": 200
+       },
+       {
+        "path": "events~timeline.json",
+        "bytes": 14371,
+        "ms": 775,
+        "status": 200
+       },
+       {
+        "path": "manifest-summary.json",
+        "bytes": 2397,
+        "ms": 281,
+        "status": 200
+       },
+       {
+        "path": "registry/package-registry.json",
+        "bytes": 7081,
+        "ms": 599,
+        "status": 200
+       },
+       {
+        "path": "registry/taxon-profiles~names.json",
+        "bytes": 8557,
+        "ms": 662,
+        "status": 200
+       },
+       {
+        "path": "navigation/atlas-ontology.json",
+        "bytes": 44671,
+        "ms": 895,
+        "status": 200
+       }
+      ],
+      "interaction": {},
+      "samples": 1
+     }
+    }
+   }
+  },
+  {
+   "phase": "post",
+   "variant": "B",
+   "round": 1,
+   "result": {
+    "base": "https://127.0.0.1:4411",
+    "measuredAt": "2026-12-10T23:35:43.074Z",
+    "runs": 1,
+    "results": {
+     "home/mobile": {
+      "fcp": 1116,
+      "lcp": 2168,
+      "cls": 0,
+      "tbt": 58,
+      "longTasks": 2,
+      "tti": 6442,
+      "settledMs": 9592,
+      "requests": 52,
+      "transferBytes": 264576,
+      "jsHeapMB": 18.3,
+      "byKind": {
+       "other": {
+        "requests": 4,
+        "bytes": 5290,
+        "failed": 0,
+        "slowestMs": 272
+       },
+       "assets": {
+        "requests": 40,
+        "bytes": 174853,
+        "failed": 0,
+        "slowestMs": 856
+       },
+       "applicationData": {
+        "requests": 7,
+        "bytes": 80634,
+        "failed": 0,
+        "slowestMs": 972
+       },
+       "releaseData": {
+        "requests": 1,
+        "bytes": 3799,
+        "failed": 0,
+        "slowestMs": 177
+       }
+      },
+      "applicationData": [
+       {
+        "path": "pages-preview.json",
+        "bytes": 2193,
+        "ms": 351,
+        "status": 200
+       },
+       {
+        "path": "period-map-metadata.json",
+        "bytes": 1341,
+        "ms": 286,
+        "status": 200
+       },
+       {
+        "path": "events~timeline.json",
+        "bytes": 14394,
+        "ms": 785,
+        "status": 200
+       },
+       {
+        "path": "manifest-summary.json",
+        "bytes": 2397,
+        "ms": 327,
+        "status": 200
+       },
+       {
+        "path": "navigation/atlas-ontology.json",
+        "bytes": 44671,
+        "ms": 972,
+        "status": 200
+       },
+       {
+        "path": "registry/package-registry.json",
+        "bytes": 7081,
+        "ms": 628,
+        "status": 200
+       },
+       {
+        "path": "registry/taxon-profiles~names.json",
+        "bytes": 8557,
+        "ms": 676,
+        "status": 200
+       }
+      ],
+      "interaction": {},
+      "samples": 1
+     }
+    }
+   }
+  },
+  {
+   "phase": "post",
+   "variant": "live",
+   "round": 2,
+   "result": {
+    "base": "https://evo-lovat.vercel.app",
+    "measuredAt": "2026-12-10T23:35:53.136Z",
+    "runs": 1,
+    "results": {
+     "home/mobile": {
+      "fcp": 1160,
+      "lcp": 2044,
+      "cls": 0,
+      "tbt": 109,
+      "longTasks": 3,
+      "tti": 6363,
+      "settledMs": 9449,
+      "requests": 53,
+      "transferBytes": 257834,
+      "jsHeapMB": 18.6,
+      "byKind": {
+       "other": {
+        "requests": 4,
+        "bytes": 6280,
+        "failed": 0,
+        "slowestMs": 267
+       },
+       "assets": {
+        "requests": 41,
+        "bytes": 180223,
+        "failed": 0,
+        "slowestMs": 825
+       },
+       "applicationData": {
+        "requests": 7,
+        "bytes": 67263,
+        "failed": 0,
+        "slowestMs": 821
+       },
+       "releaseData": {
+        "requests": 1,
+        "bytes": 4068,
+        "failed": 0,
+        "slowestMs": 203
+       }
+      },
+      "applicationData": [
+       {
+        "path": "pages-preview.json",
+        "bytes": 2111,
+        "ms": 365,
+        "status": 200
+       },
+       {
+        "path": "period-map-metadata.json",
+        "bytes": 1323,
+        "ms": 255,
+        "status": 200
+       },
+       {
+        "path": "events~timeline.json",
+        "bytes": 13220,
+        "ms": 737,
+        "status": 200
+       },
+       {
+        "path": "manifest-summary.json",
+        "bytes": 2225,
+        "ms": 343,
+        "status": 200
+       },
+       {
+        "path": "registry/package-registry.json",
+        "bytes": 6092,
+        "ms": 596,
+        "status": 200
+       },
+       {
+        "path": "registry/taxon-profiles~names.json",
+        "bytes": 7442,
+        "ms": 611,
+        "status": 200
+       },
+       {
+        "path": "navigation/atlas-ontology.json",
+        "bytes": 34850,
+        "ms": 821,
+        "status": 200
+       }
+      ],
+      "interaction": {},
+      "samples": 1
+     }
+    }
+   }
+  },
+  {
+   "phase": "post",
+   "variant": "F",
+   "round": 2,
+   "result": {
+    "base": "https://127.0.0.1:4413",
+    "measuredAt": "2026-12-10T23:36:03.307Z",
+    "runs": 1,
+    "results": {
+     "home/mobile": {
+      "fcp": 1176,
+      "lcp": 2024,
+      "cls": 0,
+      "tbt": 134,
+      "longTasks": 4,
+      "tti": 6383,
+      "settledMs": 9615,
+      "requests": 53,
+      "transferBytes": 264722,
+      "jsHeapMB": 18.6,
+      "byKind": {
+       "other": {
+        "requests": 4,
+        "bytes": 5265,
+        "failed": 0,
+        "slowestMs": 263
+       },
+       "assets": {
+        "requests": 41,
+        "bytes": 175047,
+        "failed": 0,
+        "slowestMs": 834
+       },
+       "applicationData": {
+        "requests": 7,
+        "bytes": 80634,
+        "failed": 0,
+        "slowestMs": 862
+       },
+       "releaseData": {
+        "requests": 1,
+        "bytes": 3776,
+        "failed": 0,
+        "slowestMs": 210
+       }
+      },
+      "applicationData": [
+       {
+        "path": "pages-preview.json",
+        "bytes": 2193,
+        "ms": 359,
+        "status": 200
+       },
+       {
+        "path": "period-map-metadata.json",
+        "bytes": 1341,
+        "ms": 279,
+        "status": 200
+       },
+       {
+        "path": "events~timeline.json",
+        "bytes": 14394,
+        "ms": 766,
+        "status": 200
+       },
+       {
+        "path": "manifest-summary.json",
+        "bytes": 2397,
+        "ms": 309,
+        "status": 200
+       },
+       {
+        "path": "registry/package-registry.json",
+        "bytes": 7081,
+        "ms": 592,
+        "status": 200
+       },
+       {
+        "path": "registry/taxon-profiles~names.json",
+        "bytes": 8557,
+        "ms": 654,
+        "status": 200
+       },
+       {
+        "path": "navigation/atlas-ontology.json",
+        "bytes": 44671,
+        "ms": 862,
+        "status": 200
+       }
+      ],
+      "interaction": {},
+      "samples": 1
+     }
+    }
+   }
+  },
+  {
+   "phase": "post",
+   "variant": "B",
+   "round": 2,
+   "result": {
+    "base": "https://127.0.0.1:4411",
+    "measuredAt": "2026-12-10T23:36:13.472Z",
+    "runs": 1,
+    "results": {
+     "home/mobile": {
+      "fcp": 1096,
+      "lcp": 2260,
+      "cls": 0,
+      "tbt": 144,
+      "longTasks": 3,
+      "tti": 6457,
+      "settledMs": 9585,
+      "requests": 52,
+      "transferBytes": 264599,
+      "jsHeapMB": 29.6,
+      "byKind": {
+       "other": {
+        "requests": 4,
+        "bytes": 5313,
+        "failed": 0,
+        "slowestMs": 288
+       },
+       "assets": {
+        "requests": 40,
+        "bytes": 174853,
+        "failed": 0,
+        "slowestMs": 858
+       },
+       "applicationData": {
+        "requests": 7,
+        "bytes": 80634,
+        "failed": 0,
+        "slowestMs": 975
+       },
+       "releaseData": {
+        "requests": 1,
+        "bytes": 3799,
+        "failed": 0,
+        "slowestMs": 177
+       }
+      },
+      "applicationData": [
+       {
+        "path": "pages-preview.json",
+        "bytes": 2193,
+        "ms": 368,
+        "status": 200
+       },
+       {
+        "path": "period-map-metadata.json",
+        "bytes": 1341,
+        "ms": 288,
+        "status": 200
+       },
+       {
+        "path": "events~timeline.json",
+        "bytes": 14394,
+        "ms": 786,
+        "status": 200
+       },
+       {
+        "path": "manifest-summary.json",
+        "bytes": 2397,
+        "ms": 327,
+        "status": 200
+       },
+       {
+        "path": "navigation/atlas-ontology.json",
+        "bytes": 44671,
+        "ms": 975,
+        "status": 200
+       },
+       {
+        "path": "registry/package-registry.json",
+        "bytes": 7081,
+        "ms": 627,
+        "status": 200
+       },
+       {
+        "path": "registry/taxon-profiles~names.json",
+        "bytes": 8557,
+        "ms": 673,
+        "status": 200
+       }
+      ],
+      "interaction": {},
+      "samples": 1
+     }
+    }
+   }
+  },
+  {
+   "phase": "post",
+   "variant": "live",
+   "round": 3,
+   "result": {
+    "base": "https://evo-lovat.vercel.app",
+    "measuredAt": "2026-12-10T23:36:23.510Z",
+    "runs": 1,
+    "results": {
+     "home/mobile": {
+      "fcp": 1192,
+      "lcp": 2040,
+      "cls": 0,
+      "tbt": 114,
+      "longTasks": 3,
+      "tti": 6377,
+      "settledMs": 9439,
+      "requests": 53,
+      "transferBytes": 257743,
+      "jsHeapMB": 18.6,
+      "byKind": {
+       "other": {
+        "requests": 4,
+        "bytes": 6274,
+        "failed": 0,
+        "slowestMs": 278
+       },
+       "assets": {
+        "requests": 41,
+        "bytes": 180233,
+        "failed": 0,
+        "slowestMs": 826
+       },
+       "applicationData": {
+        "requests": 7,
+        "bytes": 67166,
+        "failed": 0,
+        "slowestMs": 827
+       },
+       "releaseData": {
+        "requests": 1,
+        "bytes": 4070,
+        "failed": 0,
+        "slowestMs": 203
+       }
+      },
+      "applicationData": [
+       {
+        "path": "pages-preview.json",
+        "bytes": 2207,
+        "ms": 358,
+        "status": 200
+       },
+       {
+        "path": "period-map-metadata.json",
+        "bytes": 1222,
+        "ms": 278,
+        "status": 200
+       },
+       {
+        "path": "events~timeline.json",
+        "bytes": 13065,
+        "ms": 752,
+        "status": 200
+       },
+       {
+        "path": "manifest-summary.json",
+        "bytes": 2214,
+        "ms": 375,
+        "status": 200
+       },
+       {
+        "path": "registry/package-registry.json",
+        "bytes": 6081,
+        "ms": 610,
+        "status": 200
+       },
+       {
+        "path": "registry/taxon-profiles~names.json",
+        "bytes": 7488,
+        "ms": 641,
+        "status": 200
+       },
+       {
+        "path": "navigation/atlas-ontology.json",
+        "bytes": 34889,
+        "ms": 827,
+        "status": 200
+       }
+      ],
+      "interaction": {},
+      "samples": 1
+     }
+    }
+   }
+  },
+  {
+   "phase": "post",
+   "variant": "F",
+   "round": 3,
+   "result": {
+    "base": "https://127.0.0.1:4413",
+    "measuredAt": "2026-12-10T23:36:33.679Z",
+    "runs": 1,
+    "results": {
+     "home/mobile": {
+      "fcp": 1144,
+      "lcp": 2060,
+      "cls": 0,
+      "tbt": 149,
+      "longTasks": 4,
+      "tti": 6396,
+      "settledMs": 9635,
+      "requests": 53,
+      "transferBytes": 264768,
+      "jsHeapMB": 18.6,
+      "byKind": {
+       "other": {
+        "requests": 4,
+        "bytes": 5288,
+        "failed": 0,
+        "slowestMs": 264
+       },
+       "assets": {
+        "requests": 41,
+        "bytes": 175070,
+        "failed": 0,
+        "slowestMs": 840
+       },
+       "applicationData": {
+        "requests": 7,
+        "bytes": 80611,
+        "failed": 0,
+        "slowestMs": 880
+       },
+       "releaseData": {
+        "requests": 1,
+        "bytes": 3799,
+        "failed": 0,
+        "slowestMs": 214
+       }
+      },
+      "applicationData": [
+       {
+        "path": "pages-preview.json",
+        "bytes": 2193,
+        "ms": 346,
+        "status": 200
+       },
+       {
+        "path": "period-map-metadata.json",
+        "bytes": 1341,
+        "ms": 282,
+        "status": 200
+       },
+       {
+        "path": "events~timeline.json",
+        "bytes": 14371,
+        "ms": 769,
+        "status": 200
+       },
+       {
+        "path": "manifest-summary.json",
+        "bytes": 2397,
+        "ms": 311,
+        "status": 200
+       },
+       {
+        "path": "registry/package-registry.json",
+        "bytes": 7081,
+        "ms": 610,
+        "status": 200
+       },
+       {
+        "path": "registry/taxon-profiles~names.json",
+        "bytes": 8557,
+        "ms": 657,
+        "status": 200
+       },
+       {
+        "path": "navigation/atlas-ontology.json",
+        "bytes": 44671,
+        "ms": 880,
+        "status": 200
+       }
+      ],
+      "interaction": {},
+      "samples": 1
+     }
+    }
+   }
+  },
+  {
+   "phase": "post",
+   "variant": "B",
+   "round": 3,
+   "result": {
+    "base": "https://127.0.0.1:4411",
+    "measuredAt": "2026-12-10T23:36:43.829Z",
+    "runs": 1,
+    "results": {
+     "home/mobile": {
+      "fcp": 1084,
+      "lcp": 2284,
+      "cls": 0,
+      "tbt": 136,
+      "longTasks": 3,
+      "tti": 6443,
+      "settledMs": 9599,
+      "requests": 52,
+      "transferBytes": 264576,
+      "jsHeapMB": 30.1,
+      "byKind": {
+       "other": {
+        "requests": 4,
+        "bytes": 5290,
+        "failed": 0,
+        "slowestMs": 296
+       },
+       "assets": {
+        "requests": 40,
+        "bytes": 174853,
+        "failed": 0,
+        "slowestMs": 860
+       },
+       "applicationData": {
+        "requests": 7,
+        "bytes": 80634,
+        "failed": 0,
+        "slowestMs": 992
+       },
+       "releaseData": {
+        "requests": 1,
+        "bytes": 3799,
+        "failed": 0,
+        "slowestMs": 182
+       }
+      },
+      "applicationData": [
+       {
+        "path": "pages-preview.json",
+        "bytes": 2193,
+        "ms": 350,
+        "status": 200
+       },
+       {
+        "path": "period-map-metadata.json",
+        "bytes": 1341,
+        "ms": 271,
+        "status": 200
+       },
+       {
+        "path": "events~timeline.json",
+        "bytes": 14394,
+        "ms": 787,
+        "status": 200
+       },
+       {
+        "path": "manifest-summary.json",
+        "bytes": 2397,
+        "ms": 328,
+        "status": 200
+       },
+       {
+        "path": "navigation/atlas-ontology.json",
+        "bytes": 44671,
+        "ms": 992,
+        "status": 200
+       },
+       {
+        "path": "registry/package-registry.json",
+        "bytes": 7081,
+        "ms": 628,
+        "status": 200
+       },
+       {
+        "path": "registry/taxon-profiles~names.json",
+        "bytes": 8557,
+        "ms": 676,
+        "status": 200
+       }
+      ],
+      "interaction": {},
+      "samples": 1
+     }
+    }
+   }
+  },
+  {
+   "phase": "post",
+   "variant": "live",
+   "round": 4,
+   "result": {
+    "base": "https://evo-lovat.vercel.app",
+    "measuredAt": "2026-12-10T23:36:53.831Z",
+    "runs": 1,
+    "results": {
+     "home/mobile": {
+      "fcp": 1108,
+      "lcp": 2024,
+      "cls": 0,
+      "tbt": 84,
+      "longTasks": 3,
+      "tti": 6345,
+      "settledMs": 9407,
+      "requests": 53,
+      "transferBytes": 257807,
+      "jsHeapMB": 18.6,
+      "byKind": {
+       "other": {
+        "requests": 4,
+        "bytes": 6305,
+        "failed": 0,
+        "slowestMs": 279
+       },
+       "assets": {
+        "requests": 41,
+        "bytes": 180439,
+        "failed": 0,
+        "slowestMs": 844
+       },
+       "applicationData": {
+        "requests": 7,
+        "bytes": 66996,
+        "failed": 0,
+        "slowestMs": 860
+       },
+       "releaseData": {
+        "requests": 1,
+        "bytes": 4067,
+        "failed": 0,
+        "slowestMs": 217
+       }
+      },
+      "applicationData": [
+       {
+        "path": "pages-preview.json",
+        "bytes": 2108,
+        "ms": 367,
+        "status": 200
+       },
+       {
+        "path": "period-map-metadata.json",
+        "bytes": 1323,
+        "ms": 271,
+        "status": 200
+       },
+       {
+        "path": "events~timeline.json",
+        "bytes": 13092,
+        "ms": 754,
+        "status": 200
+       },
+       {
+        "path": "manifest-summary.json",
+        "bytes": 2109,
+        "ms": 310,
+        "status": 200
+       },
+       {
+        "path": "registry/package-registry.json",
+        "bytes": 6091,
+        "ms": 596,
+        "status": 200
+       },
+       {
+        "path": "registry/taxon-profiles~names.json",
+        "bytes": 7540,
+        "ms": 658,
+        "status": 200
+       },
+       {
+        "path": "navigation/atlas-ontology.json",
+        "bytes": 34733,
+        "ms": 860,
+        "status": 200
+       }
+      ],
+      "interaction": {},
+      "samples": 1
+     }
+    }
+   }
+  },
+  {
+   "phase": "post",
+   "variant": "F",
+   "round": 4,
+   "result": {
+    "base": "https://127.0.0.1:4413",
+    "measuredAt": "2026-12-10T23:37:03.975Z",
+    "runs": 1,
+    "results": {
+     "home/mobile": {
+      "fcp": 1092,
+      "lcp": 2044,
+      "cls": 0,
+      "tbt": 135,
+      "longTasks": 3,
+      "tti": 6350,
+      "settledMs": 9596,
+      "requests": 53,
+      "transferBytes": 264722,
+      "jsHeapMB": 18.6,
+      "byKind": {
+       "other": {
+        "requests": 4,
+        "bytes": 5265,
+        "failed": 0,
+        "slowestMs": 273
+       },
+       "assets": {
+        "requests": 41,
+        "bytes": 175047,
+        "failed": 0,
+        "slowestMs": 840
+       },
+       "applicationData": {
+        "requests": 7,
+        "bytes": 80634,
+        "failed": 0,
+        "slowestMs": 887
+       },
+       "releaseData": {
+        "requests": 1,
+        "bytes": 3776,
+        "failed": 0,
+        "slowestMs": 217
+       }
+      },
+      "applicationData": [
+       {
+        "path": "pages-preview.json",
+        "bytes": 2193,
+        "ms": 363,
+        "status": 200
+       },
+       {
+        "path": "period-map-metadata.json",
+        "bytes": 1341,
+        "ms": 283,
+        "status": 200
+       },
+       {
+        "path": "events~timeline.json",
+        "bytes": 14394,
+        "ms": 767,
+        "status": 200
+       },
+       {
+        "path": "manifest-summary.json",
+        "bytes": 2397,
+        "ms": 311,
+        "status": 200
+       },
+       {
+        "path": "registry/package-registry.json",
+        "bytes": 7081,
+        "ms": 594,
+        "status": 200
+       },
+       {
+        "path": "registry/taxon-profiles~names.json",
+        "bytes": 8557,
+        "ms": 656,
+        "status": 200
+       },
+       {
+        "path": "navigation/atlas-ontology.json",
+        "bytes": 44671,
+        "ms": 887,
+        "status": 200
+       }
+      ],
+      "interaction": {},
+      "samples": 1
+     }
+    }
+   }
+  },
+  {
+   "phase": "post",
+   "variant": "B",
+   "round": 4,
+   "result": {
+    "base": "https://127.0.0.1:4411",
+    "measuredAt": "2026-12-10T23:37:14.142Z",
+    "runs": 1,
+    "results": {
+     "home/mobile": {
+      "fcp": 1080,
+      "lcp": 2160,
+      "cls": 0,
+      "tbt": 34,
+      "longTasks": 2,
+      "tti": 6439,
+      "settledMs": 9597,
+      "requests": 52,
+      "transferBytes": 264553,
+      "jsHeapMB": 30.3,
+      "byKind": {
+       "other": {
+        "requests": 4,
+        "bytes": 5290,
+        "failed": 0,
+        "slowestMs": 281
+       },
+       "assets": {
+        "requests": 40,
+        "bytes": 174853,
+        "failed": 0,
+        "slowestMs": 842
+       },
+       "applicationData": {
+        "requests": 7,
+        "bytes": 80634,
+        "failed": 0,
+        "slowestMs": 974
+       },
+       "releaseData": {
+        "requests": 1,
+        "bytes": 3776,
+        "failed": 0,
+        "slowestMs": 192
+       }
+      },
+      "applicationData": [
+       {
+        "path": "pages-preview.json",
+        "bytes": 2193,
+        "ms": 346,
+        "status": 200
+       },
+       {
+        "path": "period-map-metadata.json",
+        "bytes": 1341,
+        "ms": 267,
+        "status": 200
+       },
+       {
+        "path": "events~timeline.json",
+        "bytes": 14394,
+        "ms": 786,
+        "status": 200
+       },
+       {
+        "path": "manifest-summary.json",
+        "bytes": 2397,
+        "ms": 328,
+        "status": 200
+       },
+       {
+        "path": "navigation/atlas-ontology.json",
+        "bytes": 44671,
+        "ms": 974,
+        "status": 200
+       },
+       {
+        "path": "registry/package-registry.json",
+        "bytes": 7081,
+        "ms": 611,
+        "status": 200
+       },
+       {
+        "path": "registry/taxon-profiles~names.json",
+        "bytes": 8557,
+        "ms": 672,
+        "status": 200
+       }
+      ],
+      "interaction": {},
+      "samples": 1
+     }
+    }
+   }
+  },
+  {
+   "phase": "post",
+   "variant": "live",
+   "round": 5,
+   "result": {
+    "base": "https://evo-lovat.vercel.app",
+    "measuredAt": "2026-12-10T23:37:24.165Z",
+    "runs": 1,
+    "results": {
+     "home/mobile": {
+      "fcp": 1200,
+      "lcp": 2052,
+      "cls": 0,
+      "tbt": 96,
+      "longTasks": 4,
+      "tti": 6384,
+      "settledMs": 9462,
+      "requests": 53,
+      "transferBytes": 257718,
+      "jsHeapMB": 18.6,
+      "byKind": {
+       "other": {
+        "requests": 4,
+        "bytes": 6278,
+        "failed": 0,
+        "slowestMs": 249
+       },
+       "assets": {
+        "requests": 41,
+        "bytes": 180314,
+        "failed": 0,
+        "slowestMs": 838
+       },
+       "applicationData": {
+        "requests": 7,
+        "bytes": 67066,
+        "failed": 0,
+        "slowestMs": 808
+       },
+       "releaseData": {
+        "requests": 1,
+        "bytes": 4060,
+        "failed": 0,
+        "slowestMs": 212
+       }
+      },
+      "applicationData": [
+       {
+        "path": "pages-preview.json",
+        "bytes": 2207,
+        "ms": 363,
+        "status": 200
+       },
+       {
+        "path": "period-map-metadata.json",
+        "bytes": 1224,
+        "ms": 270,
+        "status": 200
+       },
+       {
+        "path": "events~timeline.json",
+        "bytes": 13077,
+        "ms": 751,
+        "status": 200
+       },
+       {
+        "path": "manifest-summary.json",
+        "bytes": 2112,
+        "ms": 325,
+        "status": 200
+       },
+       {
+        "path": "registry/package-registry.json",
+        "bytes": 6069,
+        "ms": 591,
+        "status": 200
+       },
+       {
+        "path": "registry/taxon-profiles~names.json",
+        "bytes": 7537,
+        "ms": 654,
+        "status": 200
+       },
+       {
+        "path": "navigation/atlas-ontology.json",
+        "bytes": 34840,
+        "ms": 808,
+        "status": 200
+       }
+      ],
+      "interaction": {},
+      "samples": 1
+     }
+    }
+   }
+  },
+  {
+   "phase": "post",
+   "variant": "F",
+   "round": 5,
+   "result": {
+    "base": "https://127.0.0.1:4413",
+    "measuredAt": "2026-12-10T23:37:34.155Z",
+    "runs": 1,
+    "results": {
+     "home/mobile": {
+      "fcp": 1100,
+      "lcp": 2000,
+      "cls": 0,
+      "tbt": 105,
+      "longTasks": 3,
+      "tti": 6315,
+      "settledMs": 9396,
+      "requests": 53,
+      "transferBytes": 264722,
+      "jsHeapMB": 18.6,
+      "byKind": {
+       "other": {
+        "requests": 4,
+        "bytes": 5265,
+        "failed": 0,
+        "slowestMs": 272
+       },
+       "assets": {
+        "requests": 41,
+        "bytes": 175047,
+        "failed": 0,
+        "slowestMs": 845
+       },
+       "applicationData": {
+        "requests": 7,
+        "bytes": 80634,
+        "failed": 0,
+        "slowestMs": 879
+       },
+       "releaseData": {
+        "requests": 1,
+        "bytes": 3776,
+        "failed": 0,
+        "slowestMs": 205
+       }
+      },
+      "applicationData": [
+       {
+        "path": "pages-preview.json",
+        "bytes": 2193,
+        "ms": 347,
+        "status": 200
+       },
+       {
+        "path": "period-map-metadata.json",
+        "bytes": 1341,
+        "ms": 269,
+        "status": 200
+       },
+       {
+        "path": "events~timeline.json",
+        "bytes": 14394,
+        "ms": 773,
+        "status": 200
+       },
+       {
+        "path": "manifest-summary.json",
+        "bytes": 2397,
+        "ms": 311,
+        "status": 200
+       },
+       {
+        "path": "registry/package-registry.json",
+        "bytes": 7081,
+        "ms": 597,
+        "status": 200
+       },
+       {
+        "path": "registry/taxon-profiles~names.json",
+        "bytes": 8557,
+        "ms": 661,
+        "status": 200
+       },
+       {
+        "path": "navigation/atlas-ontology.json",
+        "bytes": 44671,
+        "ms": 879,
+        "status": 200
+       }
+      ],
+      "interaction": {},
+      "samples": 1
+     }
+    }
+   }
+  },
+  {
+   "phase": "post",
+   "variant": "B",
+   "round": 5,
+   "result": {
+    "base": "https://127.0.0.1:4411",
+    "measuredAt": "2026-12-10T23:37:44.324Z",
+    "runs": 1,
+    "results": {
+     "home/mobile": {
+      "fcp": 1088,
+      "lcp": 2188,
+      "cls": 0,
+      "tbt": 63,
+      "longTasks": 2,
+      "tti": 6473,
+      "settledMs": 9579,
+      "requests": 52,
+      "transferBytes": 264576,
+      "jsHeapMB": 30.2,
+      "byKind": {
+       "other": {
+        "requests": 4,
+        "bytes": 5290,
+        "failed": 0,
+        "slowestMs": 282
+       },
+       "assets": {
+        "requests": 40,
+        "bytes": 174853,
+        "failed": 0,
+        "slowestMs": 856
+       },
+       "applicationData": {
+        "requests": 7,
+        "bytes": 80634,
+        "failed": 0,
+        "slowestMs": 988
+       },
+       "releaseData": {
+        "requests": 1,
+        "bytes": 3799,
+        "failed": 0,
+        "slowestMs": 190
+       }
+      },
+      "applicationData": [
+       {
+        "path": "pages-preview.json",
+        "bytes": 2193,
+        "ms": 358,
+        "status": 200
+       },
+       {
+        "path": "period-map-metadata.json",
+        "bytes": 1341,
+        "ms": 278,
+        "status": 200
+       },
+       {
+        "path": "events~timeline.json",
+        "bytes": 14394,
+        "ms": 784,
+        "status": 200
+       },
+       {
+        "path": "manifest-summary.json",
+        "bytes": 2397,
+        "ms": 327,
+        "status": 200
+       },
+       {
+        "path": "navigation/atlas-ontology.json",
+        "bytes": 44671,
+        "ms": 988,
+        "status": 200
+       },
+       {
+        "path": "registry/package-registry.json",
+        "bytes": 7081,
+        "ms": 626,
+        "status": 200
+       },
+       {
+        "path": "registry/taxon-profiles~names.json",
+        "bytes": 8557,
+        "ms": 690,
+        "status": 200
+       }
+      ],
+      "interaction": {},
+      "samples": 1
+     }
+    }
+   }
+  },
+  {
+   "phase": "post",
+   "variant": "live",
+   "round": 6,
+   "result": {
+    "base": "https://evo-lovat.vercel.app",
+    "measuredAt": "2026-12-10T23:37:54.317Z",
+    "runs": 1,
+    "results": {
+     "home/mobile": {
+      "fcp": 1176,
+      "lcp": 2028,
+      "cls": 0,
+      "tbt": 94,
+      "longTasks": 3,
+      "tti": 6386,
+      "settledMs": 9484,
+      "requests": 53,
+      "transferBytes": 257859,
+      "jsHeapMB": 18.6,
+      "byKind": {
+       "other": {
+        "requests": 4,
+        "bytes": 6303,
+        "failed": 0,
+        "slowestMs": 277
+       },
+       "assets": {
+        "requests": 41,
+        "bytes": 180360,
+        "failed": 0,
+        "slowestMs": 812
+       },
+       "applicationData": {
+        "requests": 7,
+        "bytes": 67129,
+        "failed": 0,
+        "slowestMs": 831
+       },
+       "releaseData": {
+        "requests": 1,
+        "bytes": 4067,
+        "failed": 0,
+        "slowestMs": 219
+       }
+      },
+      "applicationData": [
+       {
+        "path": "pages-preview.json",
+        "bytes": 2105,
+        "ms": 347,
+        "status": 200
+       },
+       {
+        "path": "period-map-metadata.json",
+        "bytes": 1331,
+        "ms": 236,
+        "status": 200
+       },
+       {
+        "path": "events~timeline.json",
+        "bytes": 13169,
+        "ms": 739,
+        "status": 200
+       },
+       {
+        "path": "manifest-summary.json",
+        "bytes": 2213,
+        "ms": 327,
+        "status": 200
+       },
+       {
+        "path": "registry/package-registry.json",
+        "bytes": 6142,
+        "ms": 594,
+        "status": 200
+       },
+       {
+        "path": "registry/taxon-profiles~names.json",
+        "bytes": 7436,
+        "ms": 641,
+        "status": 200
+       },
+       {
+        "path": "navigation/atlas-ontology.json",
+        "bytes": 34733,
+        "ms": 831,
+        "status": 200
+       }
+      ],
+      "interaction": {},
+      "samples": 1
+     }
+    }
+   }
+  },
+  {
+   "phase": "post",
+   "variant": "F",
+   "round": 6,
+   "result": {
+    "base": "https://127.0.0.1:4413",
+    "measuredAt": "2026-12-10T23:38:04.481Z",
+    "runs": 1,
+    "results": {
+     "home/mobile": {
+      "fcp": 1116,
+      "lcp": 2016,
+      "cls": 0,
+      "tbt": 146,
+      "longTasks": 3,
+      "tti": 6406,
+      "settledMs": 9613,
+      "requests": 53,
+      "transferBytes": 264722,
+      "jsHeapMB": 18.6,
+      "byKind": {
+       "other": {
+        "requests": 4,
+        "bytes": 5265,
+        "failed": 0,
+        "slowestMs": 270
+       },
+       "assets": {
+        "requests": 41,
+        "bytes": 175047,
+        "failed": 0,
+        "slowestMs": 841
+       },
+       "applicationData": {
+        "requests": 7,
+        "bytes": 80634,
+        "failed": 0,
+        "slowestMs": 886
+       },
+       "releaseData": {
+        "requests": 1,
+        "bytes": 3776,
+        "failed": 0,
+        "slowestMs": 228
+       }
+      },
+      "applicationData": [
+       {
+        "path": "pages-preview.json",
+        "bytes": 2193,
+        "ms": 342,
+        "status": 200
+       },
+       {
+        "path": "period-map-metadata.json",
+        "bytes": 1341,
+        "ms": 262,
+        "status": 200
+       },
+       {
+        "path": "events~timeline.json",
+        "bytes": 14394,
+        "ms": 768,
+        "status": 200
+       },
+       {
+        "path": "manifest-summary.json",
+        "bytes": 2397,
+        "ms": 311,
+        "status": 200
+       },
+       {
+        "path": "registry/package-registry.json",
+        "bytes": 7081,
+        "ms": 611,
+        "status": 200
+       },
+       {
+        "path": "registry/taxon-profiles~names.json",
+        "bytes": 8557,
+        "ms": 656,
+        "status": 200
+       },
+       {
+        "path": "navigation/atlas-ontology.json",
+        "bytes": 44671,
+        "ms": 886,
+        "status": 200
+       }
+      ],
+      "interaction": {},
+      "samples": 1
+     }
+    }
+   }
+  },
+  {
+   "phase": "post",
+   "variant": "B",
+   "round": 6,
+   "result": {
+    "base": "https://127.0.0.1:4411",
+    "measuredAt": "2026-12-10T23:38:14.646Z",
+    "runs": 1,
+    "results": {
+     "home/mobile": {
+      "fcp": 1124,
+      "lcp": 2204,
+      "cls": 0,
+      "tbt": 50,
+      "longTasks": 3,
+      "tti": 6481,
+      "settledMs": 9609,
+      "requests": 52,
+      "transferBytes": 264576,
+      "jsHeapMB": 29.8,
+      "byKind": {
+       "other": {
+        "requests": 4,
+        "bytes": 5313,
+        "failed": 0,
+        "slowestMs": 271
+       },
+       "assets": {
+        "requests": 40,
+        "bytes": 174876,
+        "failed": 0,
+        "slowestMs": 843
+       },
+       "applicationData": {
+        "requests": 7,
+        "bytes": 80611,
+        "failed": 0,
+        "slowestMs": 977
+       },
+       "releaseData": {
+        "requests": 1,
+        "bytes": 3776,
+        "failed": 0,
+        "slowestMs": 194
+       }
+      },
+      "applicationData": [
+       {
+        "path": "pages-preview.json",
+        "bytes": 2193,
+        "ms": 344,
+        "status": 200
+       },
+       {
+        "path": "period-map-metadata.json",
+        "bytes": 1341,
+        "ms": 265,
+        "status": 200
+       },
+       {
+        "path": "events~timeline.json",
+        "bytes": 14371,
+        "ms": 787,
+        "status": 200
+       },
+       {
+        "path": "manifest-summary.json",
+        "bytes": 2397,
+        "ms": 326,
+        "status": 200
+       },
+       {
+        "path": "navigation/atlas-ontology.json",
+        "bytes": 44671,
+        "ms": 977,
+        "status": 200
+       },
+       {
+        "path": "registry/package-registry.json",
+        "bytes": 7081,
+        "ms": 626,
+        "status": 200
+       },
+       {
+        "path": "registry/taxon-profiles~names.json",
+        "bytes": 8557,
+        "ms": 673,
+        "status": 200
+       }
+      ],
+      "interaction": {},
+      "samples": 1
+     }
+    }
+   }
+  }
+ ]
 }
