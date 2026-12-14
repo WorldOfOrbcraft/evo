@@ -1,4 +1,5 @@
 import { unzipSync } from 'fflate'
+import { pointInRing, ringArea } from '@dajiaohuang/orbcraft/geometry/planar'
 
 const textDecoder = new TextDecoder('utf-8')
 
@@ -63,26 +64,6 @@ export function decodeDbf(bytes) {
   return records
 }
 
-function ringArea(ring) {
-  let area = 0
-  for (let index = 0; index < ring.length; index += 1) {
-    const current = ring[index]
-    const next = ring[(index + 1) % ring.length]
-    area += current[0] * next[1] - next[0] * current[1]
-  }
-  return area / 2
-}
-
-function containsPoint(ring, point) {
-  let inside = false
-  for (let current = 0, previous = ring.length - 1; current < ring.length; previous = current, current += 1) {
-    const [cx, cy] = ring[current]
-    const [px, py] = ring[previous]
-    if ((cy > point[1]) !== (py > point[1]) && point[0] < ((px - cx) * (point[1] - cy)) / (py - cy) + cx) inside = !inside
-  }
-  return inside
-}
-
 export function polygonGeometry(rings) {
   const ordered = rings
     .filter((ring) => ring.length >= 3 && Math.abs(ringArea(ring)) > 0)
@@ -92,7 +73,7 @@ export function polygonGeometry(rings) {
     const candidate = ordered[index]
     for (let parentIndex = index - 1; parentIndex >= 0; parentIndex -= 1) {
       const possibleParent = ordered[parentIndex]
-      if (containsPoint(possibleParent.ring, candidate.ring[0])) {
+      if (pointInRing(possibleParent.ring, candidate.ring[0][0], candidate.ring[0][1])) {
         candidate.parent = possibleParent
         candidate.depth = possibleParent.depth + 1
         break

@@ -1,3 +1,4 @@
+import { DEG } from '@dajiaohuang/orbcraft'
 import type { NodeMapDataset, NodeMapResult } from '../../types/nodeMap'
 import type { MapPoint, MapShape } from './mapScene'
 
@@ -23,8 +24,8 @@ export function nodeMapScene(result: NodeMapResult | null, dataset: NodeMapDatas
   const shapes = result.bubbles.flatMap((bubble, index): MapShape[] => {
     const [columns, x, y] = bubble.id.split(':').map(Number)
     const rows = columns / 2
-    const south = Math.asin(y / rows * 2 - 1) * 180 / Math.PI
-    const north = Math.asin((y + 1) / rows * 2 - 1) * 180 / Math.PI
+    const south = Math.asin(y / rows * 2 - 1) * DEG
+    const north = Math.asin((y + 1) / rows * 2 - 1) * DEG
     const west = (x - .5) / columns * 360 - 180
     const east = (x + .5) / columns * 360 - 180
     const ranges = west < -180 ? [[west + 360, 180], [-180, east]] : [[west, east]]
