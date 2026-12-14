@@ -1,6 +1,6 @@
 import { useEffect, useEffectEvent, useLayoutEffect, useRef, useState } from 'react'
 import { qualityPresets, type QualitySettings } from '@dajiaohuang/orbcraft'
-import { LatestFrameScheduler, LatestRequestGate, WorkerRpc, type WorkerRpcReply } from '@dajiaohuang/orbcraft/render/worker'
+import { LatestFrameScheduler, LatestRequestGate, WorkerRpc, type RpcEndpoint, type WorkerRpcReply } from '@dajiaohuang/orbcraft/render/worker'
 import type { ElevationGridView } from '@dajiaohuang/orbcraft/terrain'
 import { runtimeDataUrl } from '../../data-client/staticDataClient'
 import type { RuntimePaleotopographyCollection, RuntimePaleotopographyFrame } from '../../data-client/types'
@@ -23,7 +23,7 @@ interface Props {
 type RenderReply = PaleotopographyReply
 
 interface Engine {
-  worker: Pick<Worker, 'postMessage'>
+  worker: Pick<RpcEndpoint, 'postMessage'>
   /** Initialize calls answered with the verified grid. */
   grids: WorkerRpc<PaleotopographyInitializeMessage, ElevationGridView>
   /** Only the newest slice's initialize call is current. */

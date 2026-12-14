@@ -1,6 +1,6 @@
 import { useEffect, useEffectEvent, useRef, useState } from 'react'
 import { memoWeak } from '@dajiaohuang/orbcraft/data/cache'
-import { LatestFrameScheduler, WorkerRpc, WorkerSceneEncoder, type WorkerRpcReply } from '@dajiaohuang/orbcraft/render/worker'
+import { LatestFrameScheduler, WorkerRpc, WorkerSceneEncoder, type RpcEndpoint, type WorkerRpcReply } from '@dajiaohuang/orbcraft/render/worker'
 import type { MapShape, MapPoint } from '../components/map/mapScene'
 import type { MapViewState } from '../types'
 import type { MapProjectionId, MapViewport } from '../utils/mapProjection'
@@ -90,7 +90,7 @@ export function useMapVectorWorker(enabled: boolean, onFrame: (frame: VectorFram
         return new Error('Map vector worker failed')
       },
     })
-    let worker: Pick<Worker, 'postMessage'>
+    let worker: Pick<RpcEndpoint, 'postMessage'>
     try {
       const created = hits.worker
       if (!created) throw new Error('Workers are unavailable')

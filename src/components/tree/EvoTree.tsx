@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useEffectEvent, useMemo, useRef, useState } from 'react'
 import * as d3 from 'd3'
+import { DEG } from '@dajiaohuang/orbcraft'
 import { useAppStore } from '../../store'
 import { useNodeMapStore } from '../../store/nodeMapStore'
 import type { TreeNode } from '../../types'
@@ -288,7 +289,7 @@ export function EvoTree({ scopeNodeId, selectionId, onSelectNode, displayMode, o
         .attr('class', 'node')
         .attr('transform', (node) => {
           const point = node as d3.HierarchyPointNode<TreeNode>
-          return `rotate(${point.x * 180 / Math.PI - 90}) translate(${point.y},0)`
+          return `rotate(${point.x * DEG - 90}) translate(${point.y},0)`
         })
         .attr('role', 'treeitem').attr('tabindex', 0)
         
