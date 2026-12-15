@@ -1,7 +1,7 @@
 import { lazy, Suspense, useCallback, useEffectEvent, useLayoutEffect, useRef, useState } from 'react'
 import { qualityPresets, type QualityPreset } from '@dajiaohuang/orbcraft'
 import { fromLegacyView, toLegacyView } from '@dajiaohuang/orbcraft/adapters'
-import { pickMapPath, pickScreenPoint } from '@dajiaohuang/orbcraft/overlays'
+import { pickMapPath } from '@dajiaohuang/orbcraft/overlays'
 import { MapPopup } from '@dajiaohuang/orbcraft/react/popup'
 import { mountMapView, resizeViewportCanvas, type MapViewFrame } from '@dajiaohuang/orbcraft/view'
 import { Generation } from '@dajiaohuang/orbcraft/render/worker'
@@ -16,7 +16,7 @@ import type { MapPoint, MapShape } from './mapScene'
 import './ProjectedMap.css'
 import { MapGeometryPathCache } from '@dajiaohuang/orbcraft/canvas'
 import { paintMapGeometry } from '../../utils/mapVectorRendering'
-import { paintMapPoints, type ScreenPoint } from '../../utils/mapCanvasPoints'
+import { NO_POINT_HITS, paintMapPoints, type PointHits } from '../../utils/mapCanvasPoints'
 import { useMapVectorWorker } from '../../hooks/useMapVectorWorker'
 
 // The scale bar, graticule labels and distance measurement load when a reader turns one on.
@@ -89,7 +89,7 @@ export function ProjectedMap({ timeInteracting = false, projectionId, view, onVi
   const mapViewRef = useRef<ReturnType<typeof mountMapView> | null>(null)
   const cameraRef = useRef(view)
   const [tooltip, setTooltip] = useState<{ x: number; y: number; label: string } | null>(null)
-  const hitsRef = useRef<{ points: ScreenPoint[]; shapes: ShapeHit[] }>({ points: [], shapes: [] })
+  const hitsRef = useRef<{ points: PointHits; shapes: ShapeHit[] }>({ points: NO_POINT_HITS, shapes: [] })
   const mainVectors = useRef<MainVectors | null>(null)
   const hoverSequence = useRef(new Generation())
   const hasTerrain = Boolean(terrain)
@@ -109,7 +109,7 @@ export function ProjectedMap({ timeInteracting = false, projectionId, view, onVi
     context.drawImage(frame.bitmap, 0, 0); frame.bitmap.close()
     context.setTransform(snapshot.ratio, 0, 0, snapshot.ratio, 0, 0)
     const projection = createMapProjection(snapshot.projectionId, snapshot.camera, snapshot.size)
-    const points = paintMapPoints(context, projection, snapshot.observations, snapshot.nodePoints)
+    const points = paintMapPoints(context, projection, snapshot.size, snapshot.observations, snapshot.nodePoints)
     hitsRef.current = { points, shapes: [] }
     return true
   })
@@ -153,7 +153,7 @@ export function ProjectedMap({ timeInteracting = false, projectionId, view, onVi
     }
     const { projection } = vectors
     const geometry = paintMapGeometry(context, shapes, projection, size, ratio, preview ? Math.ceil(camera.zoom) : null, hasTerrain, vectors.cache)
-    const points = paintMapPoints(context, projection, observations, nodePoints)
+    const points = paintMapPoints(context, projection, size, observations, nodePoints)
     hitsRef.current = { points, shapes: geometry.hits.map(hit => {
       const shape = shapes[hit.index]
       return { path: hit.path, shape, line: true, fill: Boolean(shape.fill), width: shape.width }
@@ -161,7 +161,7 @@ export function ProjectedMap({ timeInteracting = false, projectionId, view, onVi
   })
 
   function hitAt(x: number, y: number): { point?: MapPoint; label: string } | null {
-    const point = pickScreenPoint(hitsRef.current.points, [x, y])
+    const point = hitsRef.current.points.pick([x, y])
     if (point) return { point, label: point.label }
     const context = canvasRef.current?.getContext('2d')
     if (!context) return null
