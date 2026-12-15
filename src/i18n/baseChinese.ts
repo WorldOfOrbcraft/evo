@@ -56,6 +56,8 @@ export const zh: Record<string, string> = {
   'Mollweide (equal-area)': '摩尔威德（等面积）',
   'Lambert azimuthal equal-area (poles, hemispheres)': '兰伯特方位等积（极区、半球）',
   'Stereographic (conformal, poles)': '球面投影（等角，极区）',
+  'Interrupted Mollweide (equal-area, lobes over the continents)': '断裂摩尔维德投影（等积，按大陆分瓣）',
+  'The interrupted Mollweide map preserves relative areas and cuts the oceans into lobes so that today\'s continents are less sheared; past continents and oceans that cross a cut are split at it.': '断裂摩尔维德投影保持相对面积，把海洋切成若干瓣，使今天的大陆变形较小；跨越切口的古大陆和古海洋会在切口处断开。',
   'The stereographic map keeps local shapes and angles but enlarges areas away from its centre; drag a pole or region to the centre to view it.': '球面投影保持局部形状和角度，但离中心越远面积放大越多；把极点或区域拖到中心查看。',
   'Orthographic globe': '正射（地球仪）',
   'Natural Earth (compromise)': '自然地球（折中）',

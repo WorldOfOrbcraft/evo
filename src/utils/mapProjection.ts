@@ -9,13 +9,15 @@ import type { MapViewState } from '../types'
 /** The map's projections, default first: three equal-area maps (one azimuthal, for polar and hemispheric views of
  *  past continents), a conformal polar map (stereographic, e.g. Gondwana seen over the South Pole), a globe, a
  *  compromise map and Mercator. Mollweide, the azimuthal equal-area map and the stereographic map come from
- *  Orbcraft's catalogue, each from its own entry (`/projections/<id>`), loaded only when that map is chosen. */
-export const MAP_PROJECTIONS = ['equal-earth', 'mollweide', 'azimuthal-equal-area', 'stereographic', 'orthographic', 'natural-earth', 'mercator'] as const
+ *  Orbcraft's catalogue, each from its own entry (the interrupted Mollweide, equal-area in lobes over the continents
+ *  for the world's past oceans, since Orbcraft 0.25 fills regions that cross a lobe's seam at a pole correctly) (`/projections/<id>`), loaded only when that map is chosen. */
+export const MAP_PROJECTIONS = ['equal-earth', 'mollweide', 'interrupted-mollweide', 'azimuthal-equal-area', 'stereographic', 'orthographic', 'natural-earth', 'mercator'] as const
 export type MapProjectionId = Extract<ProjectionId, typeof MAP_PROJECTIONS[number]>
 const EXTENDED_PROJECTIONS: Partial<Record<MapProjectionId, () => Promise<{ register(): void }>>> = {
   mollweide: () => import('@dajiaohuang/orbcraft/projections/mollweide'),
   'azimuthal-equal-area': () => import('@dajiaohuang/orbcraft/projections/azimuthal-equal-area'),
   stereographic: () => import('@dajiaohuang/orbcraft/projections/stereographic'),
+  'interrupted-mollweide': () => import('@dajiaohuang/orbcraft/projections/interrupted-mollweide'),
 }
 
 export function isMapProjectionId(value: unknown): value is MapProjectionId {
