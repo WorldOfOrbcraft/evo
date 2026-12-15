@@ -7,13 +7,15 @@ import type { GeoProjection } from 'd3'
 import type { MapViewState } from '../types'
 
 /** The map's projections, default first: three equal-area maps (one azimuthal, for polar and hemispheric views of
- *  past continents), a globe, a compromise map and Mercator. Mollweide and the azimuthal equal-area map come from
+ *  past continents), a conformal polar map (stereographic, e.g. Gondwana seen over the South Pole), a globe, a
+ *  compromise map and Mercator. Mollweide, the azimuthal equal-area map and the stereographic map come from
  *  Orbcraft's catalogue, each from its own entry (`/projections/<id>`), loaded only when that map is chosen. */
-export const MAP_PROJECTIONS = ['equal-earth', 'mollweide', 'azimuthal-equal-area', 'orthographic', 'natural-earth', 'mercator'] as const
+export const MAP_PROJECTIONS = ['equal-earth', 'mollweide', 'azimuthal-equal-area', 'stereographic', 'orthographic', 'natural-earth', 'mercator'] as const
 export type MapProjectionId = Extract<ProjectionId, typeof MAP_PROJECTIONS[number]>
 const EXTENDED_PROJECTIONS: Partial<Record<MapProjectionId, () => Promise<{ register(): void }>>> = {
   mollweide: () => import('@dajiaohuang/orbcraft/projections/mollweide'),
   'azimuthal-equal-area': () => import('@dajiaohuang/orbcraft/projections/azimuthal-equal-area'),
+  stereographic: () => import('@dajiaohuang/orbcraft/projections/stereographic'),
 }
 
 export function isMapProjectionId(value: unknown): value is MapProjectionId {

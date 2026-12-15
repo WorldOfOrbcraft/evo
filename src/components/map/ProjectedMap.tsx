@@ -26,6 +26,7 @@ const PROJECTION_LABELS: Record<MapProjectionId, string> = {
   'equal-earth': 'Equal Earth (equal-area)',
   mollweide: 'Mollweide (equal-area)',
   'azimuthal-equal-area': 'Lambert azimuthal equal-area (poles, hemispheres)',
+  stereographic: 'Stereographic (conformal, poles)',
   orthographic: 'Orthographic globe',
   'natural-earth': 'Natural Earth (compromise)',
   mercator: 'Mercator',
