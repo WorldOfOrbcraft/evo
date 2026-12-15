@@ -4,7 +4,7 @@
 //   scripts       node --check over server, config and build scripts
 //   content-packs Orbcraft content-pack validation and Evo evidence rules
 //   build         the hosted build (site/evo), content packs and snapshot
-//   perf          performance budgets over the build (scripts/perf/check.mjs)
+//   perf          size report of the build (scripts/perf/check.mjs; prints, no budgets)
 //
 //   node scripts/check.mjs [--skip build,perf]
 import { execFileSync } from 'node:child_process'

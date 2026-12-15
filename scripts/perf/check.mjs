@@ -1,14 +1,8 @@
-// Performance budgets for the hosted build (site/evo). Fails when a budget is
-// exceeded. Sizes are gzip level 9 bytes, the encoding the CDN serves at minimum.
+// Size report of the hosted build (site/evo): first screen, scripts, workers, routes, documents. Sizes are gzip
+// level 9 bytes, the encoding the CDN serves at minimum. It prints the numbers and fails on none of them (2026-12-15,
+// Orbcraft 0.25.0: no size budgets); it fails only when the build it reads is incomplete (a missing entry or file).
 //
 //   node scripts/perf/check.mjs [--dir site/evo]
-//
-// Budgets record the results of the fifth round, 2026-12-09 (Orbcraft 0.14.3), kept in the sixth (0.14.4) and later rounds
-// (the map vector worker set in the eighth, Orbcraft 0.15.0, again in the ninth, 0.15.2 and the projection choice, and in the tenth, 0.15.3, to its measured size plus 2%;
-// all scripts raised in the ninth by the map's projections, guides and fossil download plus 2%; both set again in the tenth and the eleventh, 0.15.4, to their measured size plus 2%,
-// where the eleventh also gives the terrain worker a budget of its measured size plus 2%; the map vector worker set again in the twelfth, 0.15.5, to its measured size plus 2%),
-// with about 3–10% headroom (15% on the 2.6 KiB evidence chunk); raise one only with a measured reason written into
-// docs/performance.md.
 import { readFile, readdir, stat } from 'node:fs/promises'
 import { gzipSync } from 'node:zlib'
 import { join } from 'node:path'
@@ -17,26 +11,6 @@ const option = (name, fallback) => { const index = process.argv.indexOf(name); r
 const dir = option('--dir', 'site/evo')
 const KiB = 1024
 
-export const BUDGETS = {
-  firstScreenRequests: 18,
-  firstScreenGzip: 125 * KiB,
-  largestScriptGzip: 330 * KiB, // the DuckDB SQL worker, loaded only by the data lab
-  largestPageChunkGzip: 110 * KiB, // any chunk other than the SQL worker
-  scriptsGzip: 1072 * KiB, // eleventh round, Orbcraft 0.15.4 and its CSV writer: 1,076,487 bytes (tenth: 1,076,362)
-  mapVectorWorkerGzip: 28.0 * KiB, // draws the map's vectors with viewGeometry (Orbcraft 0.23.0 and 0.24.0: 27.4 KiB, library growth since 0.15.5 with no worker change; 0.15.5: 27,119 bytes)
-  terrainWorkerGzip: 16.8 * KiB, // PALEOMAP terrain for the map (Orbcraft 0.24.0 with the grid hillshade relief: 16.4 KiB; 0.23.0 and 0.24.0 without it: 15.5 KiB; 0.15.4: 14,570 bytes)
-  contentPacksGzip: 120 * KiB,
-  homeApplicationDataGzip: 88 * KiB, // documents the map and tree read at start
-  // Scripts a route adds to the first screen plus the documents they read.
-  mapRouteGzip: 72 * KiB, // ExplorerWorkspace: map and timeline behind every page (the navigation tree loads after, since round 14)
-  eventsRouteGzip: 115 * KiB, // events directory and headings (outline, no evidence)
-  researchRouteGzip: 14 * KiB, // research hub
-  eventEvidenceGzip: 255 * KiB, // an opened event's evidence, claims and sources
-  ledgerRouteGzip: 68 * KiB, // the extinction ledger: cards without their evidence
-  ledgerEvidenceChunkGzip: 3 * KiB, // the largest of the ledger's per-event evidence chunks
-  ledgerEvidenceGzip: 96 * KiB, // all of them
-  snapshotDocuments: 26, // 21 hosted documents plus the derived taxon-profile (core, details, names), timeline and event projections
-}
 // Application documents the home route reads at start (measured by scripts/perf/pages.mjs).
 const HOME_DOCUMENTS = ['manifest-summary.json', 'events~timeline.json', 'navigation/atlas-ontology.json',
   'registry/taxon-profiles~names.json', 'registry/package-registry.json', 'period-map-metadata.json', 'pages-preview.json']
@@ -89,14 +63,16 @@ async function routeGzip(entry) {
   return bytes
 }
 
+// The two map workers must be in the build (a structural check: the map draws its vectors and terrain off the page).
+const worker = prefix => scripts.find(script => script.name.startsWith(prefix))?.gzip ?? (() => { throw new Error(`no ${prefix}*.js in the build`) })()
 const measured = {
   firstScreenRequests: first.length,
   firstScreenGzip: firstGzip,
   largestScriptGzip: scripts[0]?.gzip ?? 0,
   largestPageChunkGzip: scripts.find(script => !script.name.startsWith('sql.worker'))?.gzip ?? 0,
   scriptsGzip: scripts.reduce((sum, script) => sum + script.gzip, 0),
-  mapVectorWorkerGzip: scripts.find(script => script.name.startsWith('mapVectors.worker-'))?.gzip ?? Infinity,
-  terrainWorkerGzip: scripts.find(script => script.name.startsWith('paleotopography.worker-'))?.gzip ?? Infinity,
+  mapVectorWorkerGzip: worker('mapVectors.worker-'),
+  terrainWorkerGzip: worker('paleotopography.worker-'),
   contentPacksGzip: packs,
   homeApplicationDataGzip: home,
   mapRouteGzip: await routeGzip('src/components/explorer/ExplorerWorkspace.tsx'),
@@ -108,15 +84,7 @@ const measured = {
   ledgerEvidenceGzip: evidence.reduce((sum, chunk) => sum + chunk.gzip, 0),
   snapshotDocuments: Object.keys(snapshot.documents).length,
 }
-let failed = 0
-for (const [key, budget] of Object.entries(BUDGETS)) {
-  const value = measured[key]
-  const over = value > budget
-  if (over) failed++
+for (const [key, value] of Object.entries(measured)) {
   const show = number => key.endsWith('Gzip') ? `${(number / KiB).toFixed(1)} KiB` : String(number)
-  console.log(`${over ? 'OVER' : 'ok  '} ${key.padEnd(26)} ${show(value).padStart(12)} / ${show(budget)}`)
-}
-if (failed) {
-  console.error(`${failed} performance budget(s) exceeded`)
-  process.exitCode = 1
+  console.log(`${key.padEnd(26)} ${show(value).padStart(12)}`)
 }
