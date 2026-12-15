@@ -23,6 +23,7 @@ const PROJECTION_NOTES: Record<MapProjectionId, string> = {
   'equal-earth': 'Equal Earth preserves relative areas and includes the poles. Dragging changes the projection centre; shapes and directions are distorted.',
   mollweide: 'Mollweide preserves relative areas and includes the poles. Dragging changes the projection centre; shapes and directions are distorted.',
   'azimuthal-equal-area': 'The Lambert azimuthal equal-area map preserves relative areas; shapes are distorted more the farther they lie from the centre, so drag a region or pole to the centre to view it.',
+  stereographic: 'The stereographic map keeps local shapes and angles but enlarges areas away from its centre; drag a pole or region to the centre to view it.',
   orthographic: 'The orthographic globe shows one hemisphere as seen from far away; areas and shapes shrink towards its edge.',
   'natural-earth': 'Natural Earth is a compromise: neither areas nor shapes are exact. Dragging changes the projection centre.',
 }

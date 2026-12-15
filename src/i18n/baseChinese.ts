@@ -55,6 +55,8 @@ export const zh: Record<string, string> = {
   'Equal Earth (equal-area)': 'Equal Earth（等面积）',
   'Mollweide (equal-area)': '摩尔威德（等面积）',
   'Lambert azimuthal equal-area (poles, hemispheres)': '兰伯特方位等积（极区、半球）',
+  'Stereographic (conformal, poles)': '球面投影（等角，极区）',
+  'The stereographic map keeps local shapes and angles but enlarges areas away from its centre; drag a pole or region to the centre to view it.': '球面投影保持局部形状和角度，但离中心越远面积放大越多；把极点或区域拖到中心查看。',
   'Orthographic globe': '正射（地球仪）',
   'Natural Earth (compromise)': '自然地球（折中）',
   'Loading projection…': '正在加载投影…',
