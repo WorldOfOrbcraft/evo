@@ -22,6 +22,7 @@ const PROJECTION_NOTES: Record<MapProjectionId, string> = {
   mercator: 'Web Mercator display ends at ±85.051° latitude; the source and native grids retain both polar rows.',
   'equal-earth': 'Equal Earth preserves relative areas and includes the poles. Dragging changes the projection centre; shapes and directions are distorted.',
   mollweide: 'Mollweide preserves relative areas and includes the poles. Dragging changes the projection centre; shapes and directions are distorted.',
+  'interrupted-mollweide': 'The interrupted Mollweide map preserves relative areas and cuts the oceans into lobes so that today\'s continents are less sheared; past continents and oceans that cross a cut are split at it.',
   'azimuthal-equal-area': 'The Lambert azimuthal equal-area map preserves relative areas; shapes are distorted more the farther they lie from the centre, so drag a region or pole to the centre to view it.',
   stereographic: 'The stereographic map keeps local shapes and angles but enlarges areas away from its centre; drag a pole or region to the centre to view it.',
   orthographic: 'The orthographic globe shows one hemisphere as seen from far away; areas and shapes shrink towards its edge.',

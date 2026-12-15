@@ -25,6 +25,7 @@ const MapGuides = lazy(() => import('./MapGuides'))
 const PROJECTION_LABELS: Record<MapProjectionId, string> = {
   'equal-earth': 'Equal Earth (equal-area)',
   mollweide: 'Mollweide (equal-area)',
+  'interrupted-mollweide': 'Interrupted Mollweide (equal-area, lobes over the continents)',
   'azimuthal-equal-area': 'Lambert azimuthal equal-area (poles, hemispheres)',
   stereographic: 'Stereographic (conformal, poles)',
   orthographic: 'Orthographic globe',
