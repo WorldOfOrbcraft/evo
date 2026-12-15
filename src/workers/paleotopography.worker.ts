@@ -1,8 +1,8 @@
 import { ByteCache } from '@dajiaohuang/orbcraft/data/cache'
 import { serveWorkerRpc } from '@dajiaohuang/orbcraft/render/worker'
 import { fetchVerified } from '@dajiaohuang/orbcraft/data/verified'
-import { decodeInt16Grid, type ElevationGridView } from '@dajiaohuang/orbcraft/terrain'
-import { renderProjectedGrid, type ProjectedGridRequest } from '../utils/paleotopographyRendering'
+import { decodeInt16Grid, hillshadeGridInto, resolveHillshadeGrid, type ElevationGridView } from '@dajiaohuang/orbcraft/terrain'
+import { SHADE_SCALE, renderProjectedGrid, type ProjectedGridRequest, type ShadedElevationGrid } from '../utils/paleotopographyRendering'
 import { loadMapProjection, mapProjectionLoaded } from '../utils/mapProjection'
 
 /** A WorkerRpc call (`{id, ...message}`) answered `{id, data: grid}` or `{id, error}`. */
@@ -25,15 +25,38 @@ export type PaleotopographyReply =
   | { type: 'stale'; slice: string; id: number }
   | { type: 'render-error'; slice: string; id: number; error: string }
 
+/** Mean Earth radius (IUGG): the PaleoDEM grid is a sphere in degrees. */
+const EARTH_RADIUS_M = 6_371_008.8
+/** Vertical exaggeration of the display relief only; elevations and colours are not changed. */
+const RELIEF_EXAGGERATION = 8
+
+/**
+ * The display relief of a decoded PaleoDEM grid: Orbcraft's grid hillshade (default relief light, slopes in metres on
+ * the sphere, cos(latitude) per row, wrapped at the antimeridian), on land only, quantised to a byte. A derived display
+ * layer: the verified grid values are not changed.
+ */
+function paleotopographyRelief(grid: ElevationGridView): Uint8Array {
+  const { width, height, bounds, values } = grid
+  const shades = new Float32Array(width * height)
+  hillshadeGridInto(values, width, height, bounds, grid.noData, EARTH_RADIUS_M,
+    resolveHillshadeGrid(grid, { radiusM: EARTH_RADIUS_M, exaggeration: RELIEF_EXAGGERATION }), shades)
+  const shade = new Uint8Array(width * height)
+  for (let index = 0; index < shade.length; index++) {
+    const value = shades[index]
+    shade[index] = values[index] >= 0 && Number.isFinite(value) ? Math.round(value * SHADE_SCALE) : SHADE_SCALE
+  }
+  return shade
+}
+
 type RequestMessage = (PaleotopographyInitializeMessage & { id: number }) | PaleotopographyRenderMessage | { id: number; cancel: true }
 
 // Verified grids of recently shown slices, least recently used first. Returning
 // to one of them skips the download, both checksums and decompression.
 const GRID_CACHE_LIMIT = 4
 // Keyed by the checksum-addressed slice identity.
-const grids = ByteCache.count<ElevationGridView, string>(GRID_CACHE_LIMIT)
+const grids = ByteCache.count<ShadedElevationGrid, string>(GRID_CACHE_LIMIT)
 
-async function initialize(message: PaleotopographyInitializeMessage, signal: AbortSignal): Promise<ElevationGridView> {
+async function initialize(message: PaleotopographyInitializeMessage, signal: AbortSignal): Promise<ShadedElevationGrid> {
   // Some static hosts advertise .gz files with Content-Encoding: gzip, so
   // fetch() exposes the decoded body. Other hosts expose the stored gzip
   // bytes. Both transports must resolve to the same verified integer grid.
@@ -47,7 +70,10 @@ async function initialize(message: PaleotopographyInitializeMessage, signal: Abo
   signal.throwIfAborted()
   if (decoded.byteLength !== message.width * message.height * 2) throw new Error('PaleoDEM decoded grid dimensions mismatch')
   const values = decodeInt16Grid(decoded, message.width, message.height)
-  return { values, width: message.width, height: message.height, bounds: [-180, -90, 180, 90] }
+  const grid: ShadedElevationGrid = { values, width: message.width, height: message.height, bounds: [-180, -90, 180, 90] }
+  // Display relief, computed once per verified slice and cached with it (and cloned to the page for previews).
+  grid.shade = paleotopographyRelief(grid)
+  return grid
 }
 
 function reply(message: PaleotopographyReply, transfer: Transferable[] = []) {
@@ -58,7 +84,7 @@ function reply(message: PaleotopographyReply, transfer: Transferable[] = []) {
 // unless a newer call for the same slice already shares it. The grid is cloned,
 // not transferred: the page needs a copy for synchronous current-camera previews,
 // and this worker keeps its own for refinement and for the slice cache above.
-serveWorkerRpc<PaleotopographyInitializeMessage, ElevationGridView>((message, { signal }) =>
+serveWorkerRpc<PaleotopographyInitializeMessage, ShadedElevationGrid>((message, { signal }) =>
   grids.get(message.slice, (loadSignal) => initialize(message, loadSignal), { signal }), {
   decode(data) {
     const message = data as RequestMessage
