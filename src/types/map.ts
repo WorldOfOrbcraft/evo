@@ -105,6 +105,8 @@ export type ContinentFeatureCollection = PaleogeographyFeatureCollection
 export interface MapViewState {
   center: [number, number]
   zoom: number
+  /** The map's turn, degrees clockwise from north of the direction that is up; absent or 0: north up. */
+  bearing?: number
 }
 
 export interface FossilMarkerStyle {

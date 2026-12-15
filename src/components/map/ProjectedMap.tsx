@@ -1,14 +1,13 @@
 import { lazy, Suspense, useCallback, useEffectEvent, useLayoutEffect, useRef, useState } from 'react'
 import { qualityPresets, type QualityPreset } from '@dajiaohuang/orbcraft'
-import { fromLegacyView, toLegacyView } from '@dajiaohuang/orbcraft/adapters'
 import { pickMapPath } from '@dajiaohuang/orbcraft/overlays'
 import { MapPopup } from '@dajiaohuang/orbcraft/react/popup'
 import { mountMapView, resizeViewportCanvas, type MapViewFrame } from '@dajiaohuang/orbcraft/view'
-import { doubleTapZoom } from '@dajiaohuang/orbcraft/view/interact'
+import { doubleTapZoom, rotateGesture } from '@dajiaohuang/orbcraft/view/interact'
 import { Generation } from '@dajiaohuang/orbcraft/render/worker'
 import type { MapViewState } from '../../types'
 import type { RuntimePaleotopographyCollection, RuntimePaleotopographyFrame } from '../../data-client/types'
-import { ATLAS_ZOOM_LIMITS, MAP_PROJECTIONS, createMapProjection, normalizeMapView, type MapProjectionId } from '../../utils/mapProjection'
+import { ATLAS_ZOOM_LIMITS, MAP_PROJECTIONS, createMapProjection, mapCameraModel, normalizeMapView, toMapCamera, toMapView, type MapProjectionId } from '../../utils/mapProjection'
 import type { CoordinateMode } from '../../utils/spatial'
 import type { MapGuidesHandle } from './MapGuides'
 import { useI18n } from '../../i18n'
@@ -61,6 +60,7 @@ const INITIAL_SIZE = { width: 1, height: 1 }
 
 function sameView(left: MapViewState, right: MapViewState) {
   return left.zoom === right.zoom && left.center[0] === right.center[0] && left.center[1] === right.center[1]
+    && (left.bearing ?? 0) === (right.bearing ?? 0)
 }
 
 /** Whether two cameras produce the same controls: the centre readout and the zoom-limit buttons. */
@@ -118,7 +118,7 @@ export function ProjectedMap({ timeInteracting = false, projectionId, view, onVi
 
   function updateView(next: MapViewState) {
     cameraRef.current = normalizeMapView(next, projectionId)
-    mapViewRef.current?.setCamera(fromLegacyView(cameraRef.current))
+    mapViewRef.current?.setCamera(toMapCamera(cameraRef.current))
     onViewChange(cameraRef.current)
   }
 
@@ -128,7 +128,7 @@ export function ProjectedMap({ timeInteracting = false, projectionId, view, onVi
     if (!canvas || size.width < 2 || size.height < 2) return
     lastFrame.current = frame
     guidesRef.current?.draw(frame)
-    const camera = toLegacyView(frame.camera)
+    const camera = toMapView(frame.camera)
     const last = displayRef.current
     // The terrain layer repaints from the exact camera. Without it React only
     // renders the controls, which change far less often than the camera does.
@@ -172,8 +172,9 @@ export function ProjectedMap({ timeInteracting = false, projectionId, view, onVi
   }
 
   const mapState = useEffectEvent(() => ({
-    camera: fromLegacyView(cameraRef.current),
+    camera: toMapCamera(cameraRef.current),
     projection: projectionId,
+    cameras: mapCameraModel(projectionId),
     zoomLimits: ATLAS_ZOOM_LIMITS,
     precision: 0.7,
     pixelRatio: quality.pixelRatio,
@@ -187,7 +188,7 @@ export function ProjectedMap({ timeInteracting = false, projectionId, view, onVi
     keyboardRefineDelayMs: 0,
   }))
   const commitCamera = useEffectEvent((next: MapViewFrame['camera']) => {
-    cameraRef.current = toLegacyView(next)
+    cameraRef.current = toMapView(next)
     onViewChange(cameraRef.current)
   })
   const measuring = useEffectEvent(() => guides.measure)
@@ -225,12 +226,14 @@ export function ProjectedMap({ timeInteracting = false, projectionId, view, onVi
     const controller = mountMapView(host, {
       input,
       getState: () => mapState(),
-      gestures: [{ ...doubleTap, up: (event, context) => measuring() ? undefined : doubleTap.up?.(event, context) }],
+      // Asked before mountMapView's own: the map turns with two fingers that twist, Alt + drag, or Shift + left/right
+      // (Shift + up: north up), and a double tap zooms.
+      gestures: [rotateGesture(), { ...doubleTap, up: (event, context) => measuring() ? undefined : doubleTap.up?.(event, context) }],
       inertia: reducedMotion() ? false : {},
       reducedMotion,
       render: (frame) => drawFrame(frame),
       onCameraChange(next) {
-        cameraRef.current = toLegacyView(next)
+        cameraRef.current = toMapView(next)
       },
       onCameraCommit: next => commitCamera(next),
       onInteractionChange: active => { if (active) hover(null) },
@@ -248,7 +251,7 @@ export function ProjectedMap({ timeInteracting = false, projectionId, view, onVi
     const next = normalizeMapView(view, projectionId)
     if (!sameView(next, cameraRef.current)) {
       cameraRef.current = next
-      mapViewRef.current?.setCamera(fromLegacyView(next))
+      mapViewRef.current?.setCamera(toMapCamera(next))
     }
   }, [view, projectionId])
   useLayoutEffect(() => {
@@ -269,7 +272,7 @@ export function ProjectedMap({ timeInteracting = false, projectionId, view, onVi
     />}
     <canvas
       ref={canvasRef} className="projected-map__vectors" tabIndex={0} role="application"
-      aria-label={t('Interactive map: drag to change the view centre; arrow keys pan, plus/minus zoom, Home resets.')}
+      aria-label={t('Interactive map: drag to change the view centre; twist two fingers or Alt-drag to turn it; arrow keys pan, plus/minus zoom, Shift with left/right turns, Shift with up turns north up, Home resets.')}
     />
     {(guides.scale || guides.measure) && <Suspense fallback={null}><MapGuides scale={guides.scale} measure={guides.measure} projectionId={projectionId}
       frameAgeMa={reconstruction.frameAgeMa} requestedAgeMa={reconstruction.requestedAgeMa} coordinateMode={reconstruction.coordinateMode}
@@ -303,7 +306,7 @@ export function ProjectedMap({ timeInteracting = false, projectionId, view, onVi
       <div className="projected-map__zoom">
         <button type="button" aria-label={t('Zoom in')} disabled={camera.zoom >= ATLAS_ZOOM_LIMITS.max} onClick={() => updateView({ ...cameraRef.current, zoom: cameraRef.current.zoom + .5 })}>+</button>
         <button type="button" aria-label={t('Zoom out')} disabled={camera.zoom <= ATLAS_ZOOM_LIMITS.min} onClick={() => updateView({ ...cameraRef.current, zoom: cameraRef.current.zoom - .5 })}>−</button>
-        <button type="button" onClick={() => updateView(toLegacyView(HOME_CAMERA))}>{t('Reset view')}</button>
+        <button type="button" onClick={() => updateView(toMapView(HOME_CAMERA))}>{t('Reset view')}</button>
         <button type="button" aria-pressed={panelsVisible} onClick={onTogglePanels}>{t(panelsVisible ? 'Hide map panels' : 'Show map panels')}</button>
       </div>
       <output data-testid="map-view-centre">{t('View centre')}: {number(Number(camera.center[0].toFixed(2)))}°, {number(Number(camera.center[1].toFixed(2)))}°</output>
