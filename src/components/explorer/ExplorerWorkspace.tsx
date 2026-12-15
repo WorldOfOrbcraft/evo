@@ -258,6 +258,8 @@ export function ExplorerWorkspace({ params, syncRoute = true }: ExplorerWorkspac
       setViewState({ center: [lat, lng] })
     }
     if (zoom !== null && zoom >= MIN_MAP_ZOOM && zoom <= MAX_MAP_ZOOM) setViewState({ zoom })
+    const bearing = getFiniteRouteNumber(params, 'bearing')
+    if (bearing !== null && bearing >= -180 && bearing <= 180) setViewState({ bearing: bearing || undefined })
 
     const requestedMarkerMode = params.get('markers') as FossilMarkerMode | null
     if (requestedMarkerMode && MARKER_MODES.has(requestedMarkerMode)) setMarkerMode(requestedMarkerMode)
@@ -326,6 +328,8 @@ export function ExplorerWorkspace({ params, syncRoute = true }: ExplorerWorkspac
       lat: viewState.center[0].toFixed(3),
       lng: viewState.center[1].toFixed(3),
       zoom: viewState.zoom.toFixed(2),
+      // The map's turn, only while it is turned.
+      bearing: viewState.bearing ? viewState.bearing.toFixed(1) : undefined,
       projection: mapProjection,
       markers: markerMode,
       coords: coordinateMode,

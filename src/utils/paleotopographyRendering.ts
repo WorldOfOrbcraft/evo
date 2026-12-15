@@ -40,7 +40,7 @@ const projectionCache = new RasterProjectionCache()
 export function renderProjectedGrid(grid: ShadedElevationGrid, request: ProjectedGridRequest): Uint8ClampedArray {
   const { width, height, viewport, camera, projectionId } = request
   const projection = createMapProjection(projectionId, camera, viewport)
-  const key = `${camera.center[0]},${camera.center[1]},${camera.zoom}`
+  const key = `${camera.center[0]},${camera.center[1]},${camera.zoom},${camera.bearing ?? 0}`
   const { shade } = grid
   const [west, south, east, north] = grid.bounds, columns = grid.width - 1, rows = grid.height - 1
   // The nearest node's relief (nodes span the bounds inclusively); 0 (never written) reads as flat.

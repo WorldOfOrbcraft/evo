@@ -85,7 +85,7 @@ export const zh: Record<string, string> = {
   'View centre': '视中心',
   'Live view projection; no live tectonic reconstruction': '实时视图投影；不实时重建板块运动',
   'Drag the map to change its centre.': '拖动地图可改变视中心。',
-  'Interactive map: drag to change the view centre; arrow keys pan, plus/minus zoom, Home resets.': '交互地图：拖动改变视中心；方向键平移，加减键缩放，Home 键重置。',
+  'Interactive map: drag to change the view centre; twist two fingers or Alt-drag to turn it; arrow keys pan, plus/minus zoom, Shift with left/right turns, Shift with up turns north up, Home resets.': '交互地图：拖动改变视中心；双指扭转或按住 Alt 拖动可旋转；方向键平移，加减键缩放，Shift 加左右键旋转，Shift 加上键正北朝上，Home 键重置。',
   'Equal Earth preserves relative areas and includes the poles. Dragging changes the projection centre; shapes and directions are distorted.': 'Equal Earth 保持相对面积并包含两极。拖动会改变投影中心；形状和方向存在畸变。',
   'Terrain is reprojected from the same grid during dragging, with a coarse display preview refined when the drag ends.': '拖动时从同一网格重新投影地形，先显示粗略预览，结束拖动后细化显示。',
   'Nearest nominal frame {selected} Ma for requested {requested} Ma; no temporal interpolation. A worker loads only this independent {resolution}° integer-metre grid and reprojects it into the current map view.': '请求 {requested} Ma 时采用最近的标称 {selected} Ma 帧，不进行时间插值。后台工作线程只加载这一幅独立的 {resolution}° 整数米网格，并重新投影到当前地图视图。',
