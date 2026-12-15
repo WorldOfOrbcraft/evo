@@ -1,4 +1,4 @@
-import { gunzipSync } from './inflate.mjs'
+import { inflateBytes, isGzip } from './data-bytes.mjs'
 import { readerInlineParts, paragraphParts } from './node-reading.mjs'
 
 const main = document.querySelector('main')
@@ -61,11 +61,11 @@ async function data(path) {
     const bytes = new Uint8Array(await response.arrayBuffer())
     // Some static hosts set Content-Encoding:gzip, so fetch has already decoded
     // the body. Verify that representation against its own recorded hash.
-    const compressed = bytes[0] === 0x1f && bytes[1] === 0x8b
+    const compressed = isGzip(bytes)
     const expectedBytes = compressed ? descriptor.bytes : descriptor.decodedBytes
     const expectedHash = compressed ? descriptor.sha256 : descriptor.decodedSha256
     if (bytes.length !== expectedBytes || await digest(bytes) !== expectedHash) throw Error('Reading data integrity check failed')
-    return JSON.parse(new TextDecoder().decode(compressed ? gunzipSync(bytes) : bytes))
+    return JSON.parse(new TextDecoder().decode(compressed ? await inflateBytes(bytes) : bytes))
   })()
   cache.set(path, promise)
   if (cache.size > 6) cache.delete(cache.keys().next().value)
