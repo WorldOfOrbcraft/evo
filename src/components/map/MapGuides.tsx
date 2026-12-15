@@ -5,7 +5,8 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { geoPath } from 'd3'
 import { invertPoint, visiblePointProjector, type LonLat } from '@dajiaohuang/orbcraft'
-import { graticule, graticuleLabels, scaleBar, type GraticuleLabel } from '@dajiaohuang/orbcraft/guides'
+import { graticule, scaleBar } from '@dajiaohuang/orbcraft/guides'
+import { createMapLabels } from '@dajiaohuang/orbcraft/labels'
 import { Ellipsoid, WGS84 } from '@dajiaohuang/orbcraft/geodesy'
 import type { MapViewFrame } from '@dajiaohuang/orbcraft/view'
 import type { MapProjectionId } from '../../utils/mapProjection'
@@ -99,31 +100,34 @@ export default function MapGuides({ scale, measure, projectionId, frameAgeMa, re
         }
         return centre
       }
-      const bottom = firstOnMap(width / 2, height - 16, 0, -1)
+      // In the immersive shell the timeline lies over the bottom of the map: labels stay above it.
+      const covered = svg.closest('.app-shell--immersive') ? (parseFloat(getComputedStyle(svg).getPropertyValue('--timeline-height')) || 0) + 30 : 0
+      const free = Math.max(height / 2, height - covered)
+      const bottom = firstOnMap(width / 2, free - 16, 0, -1)
       const left = firstOnMap(12, height / 2, 1, 0)
       if (bottom && left) {
-        // Parallels first, then meridians, each in the order of the lines; a label whose box (about 6 px a character)
-        // meets one already kept is left out (Orbcraft's order 'parallels-first' with measure). The canvas test is in the
-        // projection the library sees. seamLabels: the meridian on the map's seam is labelled on both edges where both
-        // show (zoom 1–1.5); each of the two carries its edge as side and its text runs inwards from there.
-        const onCanvas = (position: LonLat) => { const pixel = visible(position); return inside(pixel) ? pixel : null }
-        const edgeOf = (label: GraticuleLabel) => label.side === 'left' ? 'start' : label.side === 'right' ? 'end' : null
-        const kept = graticuleLabels(lines, {
-          meridianLatitude: Math.max(-60, Math.min(60, bottom[1])), parallelLongitude: left[0], projection: onCanvas,
-          seamLabels: 'both', order: 'parallels-first',
-          measure: (text, label) => {
-            const w = text.length * 6 + 4, edge = edgeOf(label)
-            return label.kind === 'parallel' ? [w, 14, w / 2, 0] : [w, 14, edge === 'start' ? w / 2 : edge === 'end' ? -w / 2 : 0, -5]
-          },
+        // Orbcraft's label set (./labels, createMapLabels): the graticule's requests (graticuleLabelRequests) with the
+        // label rules the old placement lacked: meridians at the bottom and top edges and parallels at the left and right
+        // (edges 'split'), none where the meridians converge towards a pole or on a globe's limb, the seam's meridian on
+        // both edges; each kept clear of the measured positions (markers) and of the others in one layout. Candidates
+        // nearest the parallel at the bottom of the view and the meridian at its left come first, as before (lineCost 0:
+        // the edges are only a fallback).
+        const set = createMapLabels()
+        for (const point of measure ? pointsRef.current : []) { const pixel = visible(point); if (inside(pixel)) set.marker(pixel[0], pixel[1], 6) }
+        set.graticule(lines, frame.projection, {
+          measure: text => [text.length * 6 + 4, 14], extent: [[0, 0], [width, free]],
+          meridianLatitude: Math.max(-60, Math.min(60, bottom[1])), parallelLongitude: left[0],
+          seamLabels: 'both', edges: 'split', inset: 4, lineCost: 0,
         })
-        for (const label of kept) {
-          const pixel = visible(label.position)!
-          const edge = edgeOf(label)
+        // The guides' own panel (scale bar, measurement) covers the bottom middle of the map.
+        const panel = svg.nextElementSibling?.getBoundingClientRect(), origin = svg.getBoundingClientRect()
+        const keepOut = panel && panel.width ? [[panel.left - origin.left, panel.top - origin.top, panel.right - origin.left, panel.bottom - origin.top] as const] : []
+        for (const label of set.layout({ width, height: free, keepOut })) {
           const text = document.createElementNS('http://www.w3.org/2000/svg', 'text')
-          text.setAttribute('x', pixel[0].toFixed(1))
-          text.setAttribute('y', pixel[1].toFixed(1))
-          text.setAttribute('class', `map-guides__label map-guides__label--${label.kind}${edge ? ` map-guides__label--${edge}` : ''}`)
-          text.textContent = label.text
+          text.setAttribute('x', label.x.toFixed(1))
+          text.setAttribute('y', label.y.toFixed(1))
+          text.setAttribute('class', 'map-guides__label map-guides__label--placed')
+          text.textContent = label.request.data!.text
           labels.append(text)
         }
       }
