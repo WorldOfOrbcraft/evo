@@ -4,6 +4,7 @@ import { fromLegacyView, toLegacyView } from '@dajiaohuang/orbcraft/adapters'
 import { pickMapPath } from '@dajiaohuang/orbcraft/overlays'
 import { MapPopup } from '@dajiaohuang/orbcraft/react/popup'
 import { mountMapView, resizeViewportCanvas, type MapViewFrame } from '@dajiaohuang/orbcraft/view'
+import { doubleTapZoom } from '@dajiaohuang/orbcraft/view/interact'
 import { Generation } from '@dajiaohuang/orbcraft/render/worker'
 import type { MapViewState } from '../../types'
 import type { RuntimePaleotopographyCollection, RuntimePaleotopographyFrame } from '../../data-client/types'
@@ -189,6 +190,7 @@ export function ProjectedMap({ timeInteracting = false, projectionId, view, onVi
     cameraRef.current = toLegacyView(next)
     onViewChange(cameraRef.current)
   })
+  const measuring = useEffectEvent(() => guides.measure)
   const pick = useEffectEvent(([x, y]: [number, number]) => {
     if (guides.measure && guidesRef.current?.pick([x, y])) return
     const point = hitAt(x, y)?.point
@@ -215,9 +217,17 @@ export function ProjectedMap({ timeInteracting = false, projectionId, view, onVi
     const input = canvasRef.current
     if (!host || !input) return
     const sequence = hoverSequence.current
+    // mountMapView's gestures (drag, pinch, wheel, keys, tap) plus, since 0.26, a double tap or double click that zooms in
+    // one level about the pointer (Shift: out), and inertia after a flick; prefers-reduced-motion turns the animated
+    // zoom and the inertia off. Not while the measuring tool takes clicks: two quick clicks there are two positions.
+    const doubleTap = doubleTapZoom()
+    const reducedMotion = () => typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches
     const controller = mountMapView(host, {
       input,
       getState: () => mapState(),
+      gestures: [{ ...doubleTap, up: (event, context) => measuring() ? undefined : doubleTap.up?.(event, context) }],
+      inertia: reducedMotion() ? false : {},
+      reducedMotion,
       render: (frame) => drawFrame(frame),
       onCameraChange(next) {
         cameraRef.current = toLegacyView(next)

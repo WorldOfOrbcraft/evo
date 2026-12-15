@@ -23,3 +23,17 @@
 - Resolved: the 0.25 lobe-clip fix let `interrupted-mollweide` join the map.
 - Not adopted: `mountCameraView` gestures (double tap, rotation). `ProjectedMap` relies on `mountMapView`'s per-frame `onCameraChange` publishing and its state-read wheel/keyboard options; moving to `mountCameraView` means re-implementing that. A `gestures` list (extra gestures such as `doubleTapZoom`) on `mountMapView` would let the site add them without leaving it. Rotation also needs a bearing in `fromLegacyView`/`toLegacyView`.
 - Not adopted: `cloudClusters` for the PBDB node points — the node map already arrives aggregated (`nodeMap.count`) from the data build.
+
+## Orbcraft 0.26.0 (2026-12-15)
+- Resolved: `mountMapView` takes `gestures`, `inertia` and `reducedMotion` (0.26.0), so `ProjectedMap` keeps its per-frame `onCameraChange` publishing and state-read wheel and keyboard options and adds `doubleTapZoom()` (not while the distance tool takes clicks) and inertia after a flick, both off under `prefers-reduced-motion`. No move to `mountCameraView` was needed.
+- Open, library: the map of every past age is one flat green since Orbcraft 0.23.0 (the screenshots of 0.24 and 0.25 show it as well). Cause: `sphericalMapCollection` (`./`), which colours the `coastlines` layer, winds a thin polygon at high latitude the wrong way, and d3 then fills its complement, the whole globe. 0.23.0 replaced the site's own rule (turn each ring to the side with `geoArea ≤ 2π`) by `windPolygonForD3` (`geodesy/sphereWinding`), whose `windingOf` takes the sign of the ring's planar (longitude, latitude) area; for a few-point sliver whose edges span several degrees of longitude at −80° the great-circle edges bulge past the sliver and the spherical orientation is the opposite of the planar one. Reproduce (needs `d3-geo`):
+  ```js
+  import {geoArea} from 'd3-geo'
+  import {sphericalMapCollection} from '@dajiaohuang/orbcraft'
+  const ring = [[-147.4009,-80.4936],[-149.6864,-80.4203],[-150.7962,-80.3802],[-147.4009,-80.4936]]
+  const wound = sphericalMapCollection({type: 'FeatureCollection', features: [{type: 'Feature', properties: {}, geometry: {type: 'Polygon', coordinates: [ring]}}]}).features[0]
+  geoArea(wound) / (4 * Math.PI)                                                   // 0.99999999: the complement
+  geoArea({type: 'Polygon', coordinates: [ring.slice().reverse()]}) / (4 * Math.PI) // 6e-9: what it should be
+  ```
+  The ring is feature 95 (`cao2024-65-000ma-coastlines-0095`) of `maps/coastlines/ma-0065.000.json.gz`: of its 2,547 polygons 16 are read as complements raw and 15 are corrected, this one is not, and the union fill of the layer (`mapScene.ts`, `#3c815e`) covers the sea: the map at 66 Ma, the default screen, is one flat green. A fix belongs in `windingOf` (decide a small ring by its spherical area, or by `geoArea` as before) and should keep the 0.23 polar-band result. The site adds no workaround for it.
+- Not adopted: `cloudClusters` for the PBDB node points (the node map arrives aggregated from the data build; clustering it again would count counts as points). Rotation (`rotateGesture`) still needs a bearing in `fromLegacyView`/`toLegacyView` (0.26 leaves it to `src/adapters`).
