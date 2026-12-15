@@ -23,8 +23,8 @@ export const BUDGETS = {
   largestScriptGzip: 330 * KiB, // the DuckDB SQL worker, loaded only by the data lab
   largestPageChunkGzip: 110 * KiB, // any chunk other than the SQL worker
   scriptsGzip: 1072 * KiB, // eleventh round, Orbcraft 0.15.4 and its CSV writer: 1,076,487 bytes (tenth: 1,076,362)
-  mapVectorWorkerGzip: 27.0 * KiB, // draws the map's vectors with viewGeometry (Orbcraft 0.15.5: 27,119 bytes, +808 for viewGeometry's own growth; 0.15.4: 26,311)
-  terrainWorkerGzip: 14.5 * KiB, // PALEOMAP terrain for the map (Orbcraft 0.15.4: 14,570 bytes; 0.15.3: 14,601)
+  mapVectorWorkerGzip: 28.0 * KiB, // draws the map's vectors with viewGeometry (Orbcraft 0.23.0 and 0.24.0: 27.4 KiB, library growth since 0.15.5 with no worker change; 0.15.5: 27,119 bytes)
+  terrainWorkerGzip: 16.8 * KiB, // PALEOMAP terrain for the map (Orbcraft 0.24.0 with the grid hillshade relief: 16.4 KiB; 0.23.0 and 0.24.0 without it: 15.5 KiB; 0.15.4: 14,570 bytes)
   contentPacksGzip: 120 * KiB,
   homeApplicationDataGzip: 88 * KiB, // documents the map and tree read at start
   // Scripts a route adds to the first screen plus the documents they read.
