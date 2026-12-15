@@ -14,8 +14,7 @@
 .map-guides__buttons button:disabled{opacity:.4;cursor:default}
 .map-guides__buttons button:focus-visible{outline:2px solid #b9d8bd;outline-offset:1px}
 .map-guides__scale{display:grid;justify-items:end;gap:3px;padding:5px 8px;background:rgba(8,17,21,.8);border-radius:3px;pointer-events:none}
-.map-guides__scale[hidden]{display:none}
-.map-guides__scale i{display:block;width:var(--bar,0);height:6px;border:2px solid #dce7df;border-top:0}
+.map-guides__scale .oc-scale{background:none;padding:0;align-items:flex-end}
 .map-guides__measure{max-height:40vh;overflow:auto;pointer-events:auto}
 @media(max-width:700px){.map-guides__buttons button{min-height:44px}}
 .map-guides__measure details summary{cursor:pointer;font-size:10px;color:#c9dad3;min-height:24px}

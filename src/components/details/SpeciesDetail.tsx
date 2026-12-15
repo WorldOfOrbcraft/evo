@@ -79,17 +79,17 @@ export function SpeciesDetail({ onOpenFullTree }: { onOpenFullTree?: OpenFullTre
         <button
           onClick={() => selectFossilOccurrence(null)}
           style={{
-            background: 'none', border: 'none', color: 'var(--color-accent)',
+            background: 'none', border: 'none', color: 'var(--oc-accent)',
             cursor: 'pointer', fontSize: 12, marginBottom: 8, padding: 0,
           }}
         >
           ← {t('Back')}
         </button>
-        <h3 style={{ fontSize: 16, fontWeight: 700, color: 'var(--color-accent)', marginBottom: 4 }}>
+        <h3 style={{ fontSize: 16, fontWeight: 700, color: 'var(--oc-accent)', marginBottom: 4 }}>
           {selectedOccurrence.tna || selectedOccurrence.idn || t('Unresolved identification')}
         </h3>
         {selectedOccurrence.idn && (
-          <p style={{ fontSize: 12, color: 'var(--color-text-muted)', marginBottom: 12 }}>
+          <p style={{ fontSize: 12, color: 'var(--oc-muted)', marginBottom: 12 }}>
             {selectedOccurrence.idn}
           </p>
         )}
@@ -101,40 +101,40 @@ export function SpeciesDetail({ onOpenFullTree }: { onOpenFullTree?: OpenFullTre
         <details className="node-preview-data"><summary>{language === 'zh' ? '年代、地点与原始记录' : 'Age, place and original record'}</summary>
         <div style={{ display: 'flex', flexDirection: 'column', gap: 8, fontSize: 12 }}>
           <div style={{ padding: 10, background: 'var(--color-surface-alt)', borderRadius: 6 }}>
-            <div style={{ color: 'var(--color-text-muted)' }}>{t('Identification')}</div>
+            <div style={{ color: 'var(--oc-muted)' }}>{t('Identification')}</div>
             <div><strong>{selectedOccurrence.tna || t('Accepted name unresolved')}</strong></div>
-            <div style={{ marginTop: 3, color: 'var(--color-text-muted)', fontSize: 10 }}>{t('Original: {name} · rank code {rank}', { name: selectedOccurrence.idn || t('not retained'), rank: selectedOccurrence.rnk ?? t('Unknown') })}</div>
+            <div style={{ marginTop: 3, color: 'var(--oc-muted)', fontSize: 10 }}>{t('Original: {name} · rank code {rank}', { name: selectedOccurrence.idn || t('not retained'), rank: selectedOccurrence.rnk ?? t('Unknown') })}</div>
           </div>
           <div style={{ padding: 10, background: 'var(--color-surface-alt)', borderRadius: 6 }}>
-            <div style={{ color: 'var(--color-text-muted)' }}>{t('Age Range')}</div>
-            <div style={{ fontFamily: 'var(--font-mono)' }}>
+            <div style={{ color: 'var(--oc-muted)' }}>{t('Age Range')}</div>
+            <div style={{ fontFamily: 'var(--oc-font-mono)' }}>
               {selectedOccurrence.eag?.toFixed(1)} – {selectedOccurrence.lag?.toFixed(1)} Ma
             </div>
-            <div style={{ marginTop: 3, color: 'var(--color-text-muted)', fontSize: 10 }}>{t('Displayed midpoint: {age} Ma', { age: ((selectedOccurrence.eag + selectedOccurrence.lag) / 2).toFixed(1) })}</div>
+            <div style={{ marginTop: 3, color: 'var(--oc-muted)', fontSize: 10 }}>{t('Displayed midpoint: {age} Ma', { age: ((selectedOccurrence.eag + selectedOccurrence.lag) / 2).toFixed(1) })}</div>
           </div>
           {paleoPosition.mode === 'paleo' && (
             <div style={{ padding: 10, background: 'var(--color-surface-alt)', borderRadius: 6 }}>
-              <div style={{ color: 'var(--color-text-muted)' }}>{t('Reconstructed Coordinates')}</div>
-              <div style={{ fontFamily: 'var(--font-mono)' }}>{paleoPosition.lat.toFixed(2)}°, {paleoPosition.lng.toFixed(2)}°</div>
-              <div style={{ marginTop: 3, color: 'var(--color-text-muted)', fontSize: 10 }}>{t('Model: {model} · reconstruction age {age} Ma.', { model: paleoPosition.modelId, age: paleoPosition.reconstructionAgeMa.toFixed(2) })}</div>
+              <div style={{ color: 'var(--oc-muted)' }}>{t('Reconstructed Coordinates')}</div>
+              <div style={{ fontFamily: 'var(--oc-font-mono)' }}>{paleoPosition.lat.toFixed(2)}°, {paleoPosition.lng.toFixed(2)}°</div>
+              <div style={{ marginTop: 3, color: 'var(--oc-muted)', fontSize: 10 }}>{t('Model: {model} · reconstruction age {age} Ma.', { model: paleoPosition.modelId, age: paleoPosition.reconstructionAgeMa.toFixed(2) })}</div>
             </div>
           )}
           {modernPosition.mode === 'modern' && <div style={{ padding: 10, background: 'var(--color-surface-alt)', borderRadius: 6 }}>
-            <div style={{ color: 'var(--color-text-muted)' }}>{t('Modern Coordinates')}</div>
-            <div style={{ fontFamily: 'var(--font-mono)' }}>
+            <div style={{ color: 'var(--oc-muted)' }}>{t('Modern Coordinates')}</div>
+            <div style={{ fontFamily: 'var(--oc-font-mono)' }}>
               {modernPosition.lat.toFixed(2)}°, {modernPosition.lng.toFixed(2)}°
             </div>
-            {modernPosition.coordinatePrecision && <div style={{ marginTop: 3, color: 'var(--color-text-muted)', fontSize: 10 }}>{t('Precision: {precision}', { precision: modernPosition.coordinatePrecision })}</div>}
+            {modernPosition.coordinatePrecision && <div style={{ marginTop: 3, color: 'var(--oc-muted)', fontSize: 10 }}>{t('Precision: {precision}', { precision: modernPosition.coordinatePrecision })}</div>}
           </div>}
           {selectedOccurrence.cc2 && (
             <div style={{ padding: 10, background: 'var(--color-surface-alt)', borderRadius: 6 }}>
-              <div style={{ color: 'var(--color-text-muted)' }}>{t('Country')}</div>
+              <div style={{ color: 'var(--oc-muted)' }}>{t('Country')}</div>
               <div>{selectedOccurrence.cc2}</div>
             </div>
           )}
           <div style={{ padding: 10, background: 'var(--color-surface-alt)', borderRadius: 6 }}>
-            <div style={{ color: 'var(--color-text-muted)' }}>{t('Collection ID')}</div>
-            <div style={{ fontFamily: 'var(--font-mono)', fontSize: 10 }}>{selectedOccurrence.cid}</div>
+            <div style={{ color: 'var(--oc-muted)' }}>{t('Collection ID')}</div>
+            <div style={{ fontFamily: 'var(--oc-font-mono)', fontSize: 10 }}>{selectedOccurrence.cid}</div>
           </div>
           {selectedOccurrence.tid && (
             <button
@@ -147,8 +147,8 @@ export function SpeciesDetail({ onOpenFullTree }: { onOpenFullTree?: OpenFullTre
                 }
               }}
               style={{
-                background: 'var(--color-surface-alt)', border: '1px solid var(--color-border)',
-                color: 'var(--color-accent)', cursor: 'pointer', fontSize: 12,
+                background: 'var(--color-surface-alt)', border: '1px solid var(--oc-line)',
+                color: 'var(--oc-accent)', cursor: 'pointer', fontSize: 12,
                 padding: '8px 12px', borderRadius: 6, textAlign: 'left',
               }}
             >
@@ -168,16 +168,16 @@ export function SpeciesDetail({ onOpenFullTree }: { onOpenFullTree?: OpenFullTre
 
   return (
     <div style={{ padding: 16 }}>
-      <div style={{ fontSize: 13, fontWeight: 600, marginBottom: 8, color: 'var(--color-text)' }}>
+      <div style={{ fontSize: 13, fontWeight: 600, marginBottom: 8, color: 'var(--oc-text)' }}>
         {t('Species Detail')}
       </div>
 
       {node ? (
         <>
-          <h2 style={{ fontSize: 18, fontWeight: 700, marginBottom: 2, color: 'var(--color-accent)' }}>
+          <h2 style={{ fontSize: 18, fontWeight: 700, marginBottom: 2, color: 'var(--oc-accent)' }}>
             {language === 'zh' ? (profile?.commonNameZh ?? node.commonNameZh ?? node.commonName ?? node.name) : (node.commonName || node.name)}
           </h2>
-          <p style={{ fontSize: 12, color: 'var(--color-text-muted)', marginBottom: 12 }}>
+          <p style={{ fontSize: 12, color: 'var(--oc-muted)', marginBottom: 12 }}>
             {node.name}{node.rank ? ` · ${t(node.rank)}` : ''}
           </p>
           <div className="node-preview-reading">
@@ -188,21 +188,21 @@ export function SpeciesDetail({ onOpenFullTree }: { onOpenFullTree?: OpenFullTre
           <div style={{ display: 'flex', flexDirection: 'column', gap: 8, fontSize: 12 }}>
             {entity && (
               <div style={{ padding: 10, background: 'var(--color-surface-alt)', borderRadius: 6 }}>
-                <div style={{ color: 'var(--color-text-muted)', marginBottom: 4 }}>{language === 'zh' ? '导航摘要' : 'Navigation summary'}</div>
+                <div style={{ color: 'var(--oc-muted)', marginBottom: 4 }}>{language === 'zh' ? '导航摘要' : 'Navigation summary'}</div>
                 <p style={{ margin: 0, lineHeight: 1.55 }}>{language === 'zh' ? entity.definition.zh : entity.definition.en}</p>
               </div>
             )}
 
             <div style={{ padding: 10, background: 'var(--color-surface-alt)', borderRadius: 6 }}>
-              <div style={{ color: 'var(--color-text-muted)', marginBottom: 2 }}>{t('Temporal Range')}</div>
+              <div style={{ color: 'var(--oc-muted)', marginBottom: 2 }}>{t('Temporal Range')}</div>
               {rangeAvailable ? <>
-                <div style={{ fontFamily: 'var(--font-mono)' }}>
+                <div style={{ fontFamily: 'var(--oc-font-mono)' }}>
                   {node.firstAppearance.toFixed(1)} – {node.lastAppearance === 0 ? t('Present') : node.lastAppearance.toFixed(1)} Ma
                 </div>
-                <div style={{ marginTop: 6, height: 6, background: 'var(--color-border)', borderRadius: 3, overflow: 'hidden', position: 'relative' }}>
+                <div style={{ marginTop: 6, height: 6, background: 'var(--oc-line)', borderRadius: 3, overflow: 'hidden', position: 'relative' }}>
                   <div style={{
                     position: 'absolute', left: 0, top: 0, bottom: 0,
-                    background: 'var(--color-accent)', opacity: 0.6,
+                    background: 'var(--oc-accent)', opacity: 0.6,
                     width: `${Math.max(2, ((node.firstAppearance - node.lastAppearance) / 4567) * 100)}%`,
                   }} />
                 </div>
@@ -210,16 +210,16 @@ export function SpeciesDetail({ onOpenFullTree }: { onOpenFullTree?: OpenFullTre
             </div>
 
             <div style={{ padding: 10, background: 'var(--color-surface-alt)', borderRadius: 6 }}>
-              <div style={{ color: 'var(--color-text-muted)', marginBottom: 2 }}>{t('Status')}</div>
-              <div style={{ color: node.extinct ? 'var(--color-danger)' : 'var(--color-success)', fontWeight: 600 }}>
+              <div style={{ color: 'var(--oc-muted)', marginBottom: 2 }}>{t('Status')}</div>
+              <div style={{ color: node.extinct ? 'var(--oc-danger)' : 'var(--oc-ok)', fontWeight: 600 }}>
                 {t(node.extinct ? 'Extinct †' : 'Extant')}
               </div>
             </div>
 
             {node.taxonId && (
               <div style={{ padding: 10, background: 'var(--color-surface-alt)', borderRadius: 6 }}>
-                <div style={{ color: 'var(--color-text-muted)', marginBottom: 2 }}>{t('PBDB Taxon ID')}</div>
-                <div style={{ fontFamily: 'var(--font-mono)', fontSize: 11 }}>{node.taxonId}</div>
+                <div style={{ color: 'var(--oc-muted)', marginBottom: 2 }}>{t('PBDB Taxon ID')}</div>
+                <div style={{ fontFamily: 'var(--oc-font-mono)', fontSize: 11 }}>{node.taxonId}</div>
               </div>
             )}
 
@@ -244,15 +244,15 @@ export function SpeciesDetail({ onOpenFullTree }: { onOpenFullTree?: OpenFullTre
 
             {node.taxonId && (
               <div style={{ padding: 10, background: 'var(--color-surface-alt)', borderRadius: 6 }}>
-                <div style={{ color: 'var(--color-text-muted)', marginBottom: 4 }}>
+                <div style={{ color: 'var(--oc-muted)', marginBottom: 4 }}>
                   {t('Fossil Records ({count})', { count: number(taxonOccurrences.length) })}
                 </div>
                 {taxonStatus === 'loading' || taxonStatus === 'idle' ? (
-                  <div style={{ color: 'var(--color-text-muted)', fontSize: 11 }}>{t('Loading represented descendants…')}</div>
+                  <div style={{ color: 'var(--oc-muted)', fontSize: 11 }}>{t('Loading represented descendants…')}</div>
                 ) : taxonStatus === 'error' ? (
-                  <div style={{ color: 'var(--color-danger)', fontSize: 11 }}>{t('Query failed: {error}', { error: taxonError ?? t('Unknown') })}</div>
+                  <div style={{ color: 'var(--oc-danger)', fontSize: 11 }}>{t('Query failed: {error}', { error: taxonError ?? t('Unknown') })}</div>
                 ) : taxonStatus === 'empty' ? (
-                  <div style={{ color: 'var(--color-text-muted)', fontSize: 11 }}>{t('No matching row in the bounded local sample.')}</div>
+                  <div style={{ color: 'var(--oc-muted)', fontSize: 11 }}>{t('No matching row in the bounded local sample.')}</div>
                 ) : (
                   <div style={{ maxHeight: 200, overflowY: 'auto', display: 'flex', flexDirection: 'column', gap: 4 }}>
                     {taxonOccurrences.slice(0, 30).map((occ) => (
@@ -265,14 +265,14 @@ export function SpeciesDetail({ onOpenFullTree }: { onOpenFullTree?: OpenFullTre
                           padding: '4px 8px', borderRadius: 4, textAlign: 'left',
                         }}
                       >
-                        <span style={{ fontFamily: 'var(--font-mono)' }}>
+                        <span style={{ fontFamily: 'var(--oc-font-mono)' }}>
                           {occ.eag?.toFixed(0)} Ma
                         </span>
                         {' — '}
                         {occ.cc2 ?? t('Unknown')}
                       </button>
                     ))}
-                    {taxonOccurrences.length > 30 && <small style={{ color: 'var(--color-text-muted)' }}>{t('Showing 30 of {count} matched rows.', { count: number(taxonOccurrences.length) })}</small>}
+                    {taxonOccurrences.length > 30 && <small style={{ color: 'var(--oc-muted)' }}>{t('Showing 30 of {count} matched rows.', { count: number(taxonOccurrences.length) })}</small>}
                   </div>
                 )}
               </div>
@@ -281,19 +281,19 @@ export function SpeciesDetail({ onOpenFullTree }: { onOpenFullTree?: OpenFullTre
         </>
       ) : (
         <>
-          <p style={{ fontSize: 12, lineHeight: 1.6, color: 'var(--color-text-muted)', marginBottom: 16 }}>
+          <p style={{ fontSize: 12, lineHeight: 1.6, color: 'var(--oc-muted)', marginBottom: 16 }}>
             {t('Click a node in the evolutionary tree or a fossil marker on the map to view details.')}
           </p>
 
           <div style={{ marginTop: 8, padding: 10, background: 'var(--color-surface-alt)', borderRadius: 6, fontSize: 11 }}>
-            <div style={{ fontWeight: 600, marginBottom: 4, color: 'var(--color-text)' }}>{t('Current Time')}</div>
-            <div style={{ fontFamily: 'var(--font-mono)' }}>{currentAge.toFixed(1)} Ma</div>
-            <div style={{ color: 'var(--color-text-muted)', marginTop: 2 }}>{t(currentPeriod ?? 'Unknown')}</div>
+            <div style={{ fontWeight: 600, marginBottom: 4, color: 'var(--oc-text)' }}>{t('Current Time')}</div>
+            <div style={{ fontFamily: 'var(--oc-font-mono)' }}>{currentAge.toFixed(1)} Ma</div>
+            <div style={{ color: 'var(--oc-muted)', marginTop: 2 }}>{t(currentPeriod ?? 'Unknown')}</div>
           </div>
 
           {periodFossils.length > 0 && (
             <div style={{ marginTop: 12 }}>
-              <div style={{ fontSize: 12, fontWeight: 600, marginBottom: 8, color: 'var(--color-text)' }}>
+              <div style={{ fontSize: 12, fontWeight: 600, marginBottom: 8, color: 'var(--oc-text)' }}>
                 {t('{period} Fossils ({count})', { period: t(currentPeriod ?? 'Unknown'), count: periodCache?.length != null ? number(periodCache.length) : '?' })}
               </div>
               <div style={{ display: 'flex', flexDirection: 'column', gap: 4, maxHeight: 300, overflowY: 'auto' }}>
@@ -312,7 +312,7 @@ export function SpeciesDetail({ onOpenFullTree }: { onOpenFullTree?: OpenFullTre
                     }}
                   >
                     <span>{occ.tna || occ.idn || t('Unresolved identification')}</span>
-                    <span style={{ fontFamily: 'var(--font-mono)', color: 'var(--color-text-muted)', fontSize: 10 }}>
+                    <span style={{ fontFamily: 'var(--oc-font-mono)', color: 'var(--oc-muted)', fontSize: 10 }}>
                       {occ.eag?.toFixed(0)} Ma
                     </span>
                   </button>

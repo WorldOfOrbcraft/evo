@@ -1,4 +1,5 @@
 import { useMemo } from 'react'
+import { StateMessage } from '@dajiaohuang/orbcraft/react/ui'
 import { useAppStore } from '../../store'
 import { buildDiversityBins, summarizeSampling, topObservedTaxa } from '../../services/diversity'
 import type { FossilOccurrence } from '../../types'
@@ -23,7 +24,7 @@ export function DiversityView() {
   const maxTaxon = Math.max(1, ...topTaxa.map((taxon) => taxon.count))
 
   if (!currentPeriod) {
-    return <div className="diversity-empty">{t('Choose a Phanerozoic period to inspect its bundled occurrence sample.')}</div>
+    return <StateMessage kind="empty" className="diversity-empty">{t('Choose a Phanerozoic period to inspect its bundled occurrence sample.')}</StateMessage>
   }
 
   return (
@@ -57,7 +58,7 @@ export function DiversityView() {
               </div>
             ))}
           </div>
-          <table className="visually-hidden">
+          <table className="oc-sr-only">
             <caption>{t('Observed taxon names by age bin')}</caption>
             <thead><tr><th>{t('Age Range')}</th><th>{t('Observed names')}</th><th>{t('occurrences')}</th></tr></thead>
             <tbody>

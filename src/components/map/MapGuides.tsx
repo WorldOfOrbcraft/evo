@@ -11,6 +11,7 @@ import { Ellipsoid, WGS84 } from '@dajiaohuang/orbcraft/geodesy'
 import type { MapViewFrame } from '@dajiaohuang/orbcraft/view'
 import type { MapProjectionId } from '../../utils/mapProjection'
 import type { CoordinateMode } from '../../utils/spatial'
+import { ScaleBar } from '@dajiaohuang/orbcraft/react/map-ui'
 import { useI18n } from '../../i18n'
 import './MapGuides.css'
 
@@ -63,8 +64,7 @@ export default function MapGuides({ scale, measure, projectionId, frameAgeMa, re
   const lineRef = useRef<SVGPathElement>(null)
   const markersRef = useRef<SVGGElement>(null)
   const labelsRef = useRef<SVGGElement>(null)
-  const barRef = useRef<HTMLDivElement>(null)
-  const barTextRef = useRef<HTMLSpanElement>(null)
+  const [bar, setBar] = useState<{ metres: number; pixels: number; isotropic: boolean } | null>(null)
   const kind = projectionId
 
   function draw(frame: MapViewFrame) {
@@ -83,15 +83,12 @@ export default function MapGuides({ scale, measure, projectionId, frameAgeMa, re
     // towards a pole), parallels along the meridian there.
     const labels = labelsRef.current!
     labels.replaceChildren()
-    if (scale && barRef.current && barTextRef.current) {
+    if (scale) {
       const centre = at(width / 2, height / 2)
       const bar = centre && scaleBar(frame.projection, centre, EARTH_MEAN_RADIUS_M, { maxPixels: Math.min(140, width / 3) })
-      barRef.current.hidden = !bar
-      if (bar) {
-        barRef.current.style.setProperty('--bar', `${bar.pixels.toFixed(1)}px`)
-        barTextRef.current.textContent = formatDistance(bar.metres, number)
-          + (bar.isotropic ? '' : ` · ${t('east–west at the view centre')}`)
-      }
+      // Orbcraft's ScaleBar draws it; the state changes only when the bar does (a tenth of a pixel, the distance, the direction).
+      const next = bar ? { metres: bar.metres, pixels: Math.round(bar.pixels * 10) / 10, isotropic: bar.isotropic } : null
+      setBar(current => current?.metres === next?.metres && current?.pixels === next?.pixels && current?.isotropic === next?.isotropic ? current : next)
       const lines = frame.camera.zoom < 3 ? LINES_30 : LINES_10
       const firstOnMap = (x: number, y: number, dx: number, dy: number) => {
         for (let step = 0; step * 8 < Math.max(width, height) / 2; step += 1) {
@@ -131,7 +128,7 @@ export default function MapGuides({ scale, measure, projectionId, frameAgeMa, re
           labels.append(text)
         }
       }
-    } else if (barRef.current) barRef.current.hidden = true
+    }
 
     // The measured positions, joined along great circles as d3 draws them.
     const markers = markersRef.current!
@@ -203,8 +200,9 @@ export default function MapGuides({ scale, measure, projectionId, frameAgeMa, re
             : 'Fossil points now show modern collection coordinates, which are not aligned to this reconstruction.')}</small>
         </details>
       </section>}
-      {scale && <div ref={barRef} className="map-guides__scale" hidden>
-        <span ref={barTextRef} /><i />
+      {scale && bar && <div className="map-guides__scale">
+        <ScaleBar bar={bar} language={language} label={language === 'zh' ? '比例尺' : 'Scale'}
+          format={metres => formatDistance(metres, number) + (bar.isotropic ? '' : ` · ${t('east–west at the view centre')}`)} />
         <small>{zh ? '比例尺：WGS84 平均半径 6,371 km 的球面' : 'Scale: a sphere of WGS84’s mean radius, 6,371 km'}</small>
       </div>}
     </div>

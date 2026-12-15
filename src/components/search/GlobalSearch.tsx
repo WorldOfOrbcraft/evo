@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { StateMessage } from '@dajiaohuang/orbcraft/react/ui'
 import { frameCoalesce } from '@dajiaohuang/orbcraft/data/concurrency'
 import { useDebouncedValue } from '@dajiaohuang/orbcraft/react/hooks'
 import { searchCatalogue, searchStaticData } from '../../data-client/staticDataClient'
@@ -358,7 +359,7 @@ export function GlobalSearch({ onNavigate }: GlobalSearchProps) {
                 <div className="catalogue-search-note">{language === 'zh' ? '输入至少 3 个字符以搜索完整物种登记册。' : 'Type at least 3 characters to search the complete species registry.'}</div>
               )}
               {staticResults !== null && !staticError && results.length === 0 && (catalogueResults?.length ?? backendCatalogueResults?.length ?? 0) === 0 && !catalogueLoading && !catalogueError && query.trim().length >= 3 && (
-                <div className="global-search-empty">{t('No catalog entry matches “{query}”.', { query })}</div>
+                <StateMessage kind="empty" className="global-search-empty">{t('No catalog entry matches “{query}”.', { query })}</StateMessage>
               )}
             </div>
           </section>

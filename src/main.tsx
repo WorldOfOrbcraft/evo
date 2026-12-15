@@ -1,5 +1,13 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
+// Orbcraft's tokens, page base and component looks (0.27, all in @layer oc.*), the dark-scientific preset, then Evo's
+// own --oc-* values and rules, which win without !important.
+import './reset.css'
+import '@dajiaohuang/orbcraft/styles/tokens.css'
+import '@dajiaohuang/orbcraft/styles/base.css'
+import '@dajiaohuang/orbcraft/styles/components.css'
+import '@dajiaohuang/orbcraft/styles/ui.css'
+import '@dajiaohuang/orbcraft/styles/themes/dark-scientific.css'
 import './index.css'
 import App from './App'
 import { I18nProvider } from './i18n'
