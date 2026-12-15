@@ -128,7 +128,8 @@ try {
   for (const [prefix, lookup] of lookups) await writeGzip(`lookup/${prefix}.json.gz`, lookup)
   const revisionCoverage = await writeGzip('coverage.json.gz', coverage)
   for (const name of ['index.html', 'reader.mjs', 'reader.css']) await copyFile(join(root, 'scripts/full-node-reader', name), join(output, name))
-  await copyFile(join(root, 'node_modules/fflate/esm/browser.js'), join(output, 'inflate.mjs'))
+  // Orbcraft's standalone ./data/bytes (no imports): the gzip test and inflate of the no-build reader.
+  await copyFile(join(root, 'node_modules/@dajiaohuang/orbcraft/dist/standalone/data-bytes.js'), join(output, 'data-bytes.mjs'))
   await copyFile(join(root, 'src/utils/nodeReading.mjs'), join(output, 'node-reading.mjs'))
   const manifest = { ...summary, baselineCommit: baseline, directory, revisionCoverage, files,
     selection: 'One current workspace draft per node, otherwise its imported baseline revision; historical superseded revisions are not duplicated.',
