@@ -247,9 +247,9 @@ export function GeoTimeline() {
           return <g key={unit.id} data-rank={unit.rank}>
             <title>{name}</title>
             <rect x={x} y={y} width={bandWidth} height={TRACK_HEIGHT}
-              fill={unit.color ?? 'var(--color-surface)'} stroke="var(--color-surface)" strokeWidth={0.5} />
+              fill={unit.color ?? 'var(--oc-surface)'} stroke="var(--oc-surface)" strokeWidth={0.5} />
             {bandWidth >= 20 && <text x={x + bandWidth / 2} y={y + 8} textAnchor="middle"
-              fill="#13211d" stroke="#fff" strokeWidth={0.45} paintOrder="stroke" fontSize={9} fontFamily="var(--font-sans)">
+              fill="#13211d" stroke="#fff" strokeWidth={0.45} paintOrder="stroke" fontSize={9} fontFamily="var(--oc-font-sans)">
               {bandWidth >= name.length * (language === 'zh' ? 10 : 5) + 6
                 ? name : unit.abbreviation?.slice(0, 4)}
             </text>}
@@ -263,7 +263,7 @@ export function GeoTimeline() {
             href={buildRouteHash('extinctions', { id: event.id })} onPointerDown={event => event.stopPropagation()}>
             <title>{label}</title>
             <circle cx={x} cy={y} r={6} fill="transparent" />
-            <circle cx={x} cy={y} r={3.3} fill="var(--color-danger)" stroke="var(--color-surface)" strokeWidth={1} />
+            <circle cx={x} cy={y} r={3.3} fill="var(--oc-danger)" stroke="var(--oc-surface)" strokeWidth={1} />
           </a>
         })}
         {cursorVisible && <>
@@ -272,7 +272,7 @@ export function GeoTimeline() {
           y1={TRACK_TOP - 3}
           x2={handleX}
           y2={TIMELINE_HEIGHT - 10}
-          stroke="var(--color-accent)"
+          stroke="var(--oc-accent)"
           strokeWidth={2}
           style={{ pointerEvents: 'none' }}
         />
@@ -280,8 +280,8 @@ export function GeoTimeline() {
           cx={handleX}
           cy={TIMELINE_HEIGHT - 10}
           r={5}
-          fill="var(--color-accent)"
-          stroke="var(--color-text)"
+          fill="var(--oc-accent)"
+          stroke="var(--oc-text)"
           strokeWidth={2}
           style={{ cursor: 'ew-resize' }}
         />
@@ -289,10 +289,10 @@ export function GeoTimeline() {
           x={Math.min(width - 52, Math.max(52, handleX))}
           y={33}
           textAnchor="middle"
-          fill="var(--color-text)"
+          fill="var(--oc-text)"
           fontSize={12}
           fontWeight={600}
-          fontFamily="var(--font-mono)"
+          fontFamily="var(--oc-font-mono)"
           style={{ pointerEvents: 'none' }}
         >
           {ageLabel}

@@ -1,0 +1,12 @@
+/* Evo's reset, in a cascade layer ordered before Orbcraft's (index.html states the order before any sheet loads), so that the library's
+   component looks (padding of a ledger card, margins of a state message) win over it, while every unlayered rule of
+   the site still wins over both, as before. */
+@layer evo-reset, oc.tokens, oc.base, oc.components;
+
+@layer evo-reset {
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+}

@@ -22,10 +22,10 @@ export class ErrorBoundary extends Component<Props, State> {
         <div style={{
           display: 'flex', alignItems: 'center', justifyContent: 'center',
           flexDirection: 'column', gap: 8, padding: 24,
-          color: 'var(--color-danger)', fontSize: 13,
+          color: 'var(--oc-danger)', fontSize: 13,
         }}>
           <div>{document.documentElement.lang.startsWith('zh') ? '出现错误' : 'Something went wrong'}</div>
-          <div style={{ fontSize: 11, color: 'var(--color-text-muted)', maxWidth: 400, textAlign: 'center' }}>
+          <div style={{ fontSize: 11, color: 'var(--oc-muted)', maxWidth: 400, textAlign: 'center' }}>
             {this.state.error.message}
           </div>
         </div>

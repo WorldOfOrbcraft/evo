@@ -2,7 +2,10 @@ import { lazy, Suspense, useEffect, useState, type ReactNode } from 'react'
 import type { AppRoute } from '../../utils/routing'
 import { useI18n } from '../../i18n'
 import { frontendContract } from '../../platform/frontendContract'
+import { LanguageToggle } from '@dajiaohuang/orbcraft/react/shell'
 import './AppShell.css'
+
+const LANGUAGES = [{ id: 'en', label: 'EN', name: 'English', lang: 'en' }, { id: 'zh', label: '中文', name: '中文', lang: 'zh-CN' }] as const
 
 const GlobalSearch = lazy(() => import('../search/GlobalSearch').then((module) => ({ default: module.GlobalSearch })))
 
@@ -62,7 +65,7 @@ export function AppShell({ route, onNavigate, children, immersive = false, focus
       data-frontend-edition={frontendContract.edition}
       data-content-scope={frontendContract.content.scope}
     >
-      <button className="skip-link" type="button" onClick={skipToContent}>{language === 'zh' ? '跳到正文' : 'Skip to atlas content'}</button>
+      <button className="oc-skip-link" type="button" onClick={skipToContent}>{language === 'zh' ? '跳到正文' : 'Skip to atlas content'}</button>
       <button type="button" className="atlas-menu-toggle" aria-expanded={navigationOpen} aria-controls="atlas-navigation" onClick={() => setNavigationOpen(open => !open)}>{navigationOpen ? (language === 'zh' ? '关闭菜单' : 'Close menu') : 'EVO ☰'}</button>
       <header id="atlas-navigation" className={`topbar${navigationOpen ? ' is-open' : ''}`}>
         <button className="brand" onClick={() => onNavigate('home')} aria-label={language === 'zh' ? 'Evo 古地图看板' : 'Evo paleomap dashboard'}>
@@ -111,10 +114,8 @@ export function AppShell({ route, onNavigate, children, immersive = false, focus
           <span className={`connectivity-status${online ? '' : ' is-offline'}`} title={t(online ? offlineReady ? 'Online · offline cache ready' : 'Online' : 'Offline · using cached atlas')}>
             <i />{t(online ? offlineReady ? 'cached' : 'online' : 'offline')}
           </span>
-          <div className="language-switch" role="group" aria-label={t('Switch language')}>
-            <button className={language === 'en' ? 'is-active' : ''} onClick={() => setLanguage('en')} aria-pressed={language === 'en'} lang="en">EN</button>
-            <button className={language === 'zh' ? 'is-active' : ''} onClick={() => setLanguage('zh')} aria-pressed={language === 'zh'} lang="zh-CN">中文</button>
-          </div>
+          <LanguageToggle className="language-switch" languages={LANGUAGES} value={language} onChange={setLanguage}
+            labels={{ switchTo: option => `${t('Switch language')}: ${option.name}` }} />
           <Suspense fallback={null}><GlobalSearch onNavigate={onNavigate} /></Suspense>
         </div>
       </header>

@@ -1,4 +1,5 @@
 import { lazy, Suspense, useCallback, useEffect, useState } from 'react'
+import { StateMessage } from '@dajiaohuang/orbcraft/react/ui'
 import { useAppStore } from './store'
 import { ErrorBoundary } from './components/common/ErrorBoundary'
 import { AppShell } from './components/shell/AppShell'
@@ -41,9 +42,7 @@ function PageCommitted({ onCommit }: { onCommit: () => void }) {
 function RouteLoading() {
   const { t } = useI18n()
   return (
-    <div style={{ minHeight: 'calc(100vh - var(--topbar-height))', display: 'grid', placeItems: 'center' }}>
-      <span style={{ color: 'var(--color-text-faint)', font: '10px var(--font-mono)' }}>{t('Loading atlas module…').toUpperCase()}</span>
-    </div>
+    <StateMessage kind="loading" className="route-loading">{t('Loading atlas module…').toUpperCase()}</StateMessage>
   )
 }
 

@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type ChangeEvent, type FormEvent } from 'react'
+import { StateMessage } from '@dajiaohuang/orbcraft/react/ui'
 // The compare page needs an event's time window and the taxon profiles, not the
 // catalogue's claims, references and stories.
 import { getTaxonProfile, taxonProfiles } from '../../services/catalogProfiles'
@@ -362,8 +363,8 @@ export function LabPage({ params }: WorkbenchProps) {
           </div>
 
           {exportStatus === 'ready' && <div className="lab-export-status" role="status">{t('Export ready')}</div>}
-          {exportStatus === 'failed' && <div className="lab-error" role="alert">{t('Export failed')}</div>}
-          {error && <div className="lab-error" role="alert">{error}</div>}
+          {exportStatus === 'failed' && <StateMessage kind="error" className="lab-error">{t('Export failed')}</StateMessage>}
+          {error && <StateMessage kind="error" className="lab-error">{error}</StateMessage>}
           {!result && !error && <div className="lab-empty"><span>{t('SQL-like filtering without a server')}</span><h2>{t('Define a query, then inspect the evidence.')}</h2><p>{t('Results can be explored as rows, period counts or reconstructed-coordinate points.')}</p></div>}
           {result && (
             <>
@@ -394,7 +395,7 @@ type CompareMode = 'taxa' | 'time' | 'geography' | 'hypotheses'
 
 function CompareStats({ left, right, leftLabel, rightLabel }: { left: LabResult | null; right: LabResult | null; leftLabel: string; rightLabel: string }) {
   const { number, t } = useI18n()
-  if (!left || !right) return <div className="compare-empty">{t('Run the comparison to load both bounded result sets.')}</div>
+  if (!left || !right) return <StateMessage kind="empty" className="compare-empty">{t('Run the comparison to load both bounded result sets.')}</StateMessage>
   const rows = [
     ['Bundled rows matching filters', number(left.stats.totalMatched), number(right.stats.totalMatched)],
     ['Observed taxon concepts', number(left.stats.uniqueTaxa), number(right.stats.uniqueTaxa)],

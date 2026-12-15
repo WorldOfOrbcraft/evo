@@ -1,52 +1,52 @@
 .evo-tree { position: relative; width: 100%; height: 100%; overflow: hidden; background: radial-gradient(circle at 50% 45%, rgba(88, 166, 255, .055), transparent 50%); }
 .evo-tree--fossil-range { overflow: auto; }
 .evo-tree > svg { display: block; width: 100%; height: 100%; min-height: 100%; }
-.tree-mode-control { position: absolute; top: 8px; left: 12px; z-index: 20; max-width: calc(100% - 24px); display: flex; flex-wrap: wrap; gap: 2px; padding: 3px; border: 1px solid var(--color-border); background: rgba(8, 17, 21, .93); }
+.tree-mode-control { position: absolute; top: 8px; left: 12px; z-index: 20; max-width: calc(100% - 24px); display: flex; flex-wrap: wrap; gap: 2px; padding: 3px; border: 1px solid var(--oc-line); background: rgba(8, 17, 21, .93); }
 .evo-tree--fossil-range .tree-mode-control, .evo-tree--fossil-range .tree-model-note { position: sticky; width: max-content; }
-.tree-backend-control { position: absolute; top: 8px; right: 12px; z-index: 31; padding: 6px 9px; border: 1px solid var(--color-accent-dim); background: rgba(8, 17, 21, .93); color: var(--color-accent-soft); font: 7px var(--font-mono); cursor: pointer; }
-.tree-backend-control:hover, .tree-backend-control:focus-visible { color: var(--color-accent); border-color: var(--color-accent); }
-.tree-mode-control span { padding: 5px 7px; color: var(--color-text-faint); font: 7px var(--font-mono); text-transform: uppercase; letter-spacing: .08em; }
-.tree-mode-control button { padding: 5px 8px; border: 0; background: transparent; color: var(--color-text-muted); font-size: 8px; cursor: pointer; }
-.tree-mode-control button.is-active { background: var(--color-surface-raised); color: var(--color-accent); }
-.tree-preview-note { position: absolute; top: 43px; left: 12px; z-index: 20; max-width: min(430px, calc(100% - 24px)); margin: 0; padding: 5px 8px; border-left: 2px solid var(--color-accent-dim); background: rgba(8, 17, 21, .88); color: var(--color-text-muted); font: 7px/1.45 var(--font-mono); }
+.tree-backend-control { position: absolute; top: 8px; right: 12px; z-index: 31; padding: 6px 9px; border: 1px solid var(--color-accent-dim); background: rgba(8, 17, 21, .93); color: var(--color-accent-soft); font: 7px var(--oc-font-mono); cursor: pointer; }
+.tree-backend-control:hover, .tree-backend-control:focus-visible { color: var(--oc-accent); border-color: var(--oc-accent); }
+.tree-mode-control span { padding: 5px 7px; color: var(--color-text-faint); font: 7px var(--oc-font-mono); text-transform: uppercase; letter-spacing: .08em; }
+.tree-mode-control button { padding: 5px 8px; border: 0; background: transparent; color: var(--oc-muted); font-size: 8px; cursor: pointer; }
+.tree-mode-control button.is-active { background: var(--oc-surface-raised); color: var(--oc-accent); }
+.tree-preview-note { position: absolute; top: 43px; left: 12px; z-index: 20; max-width: min(430px, calc(100% - 24px)); margin: 0; padding: 5px 8px; border-left: 2px solid var(--color-accent-dim); background: rgba(8, 17, 21, .88); color: var(--oc-muted); font: 7px/1.45 var(--oc-font-mono); }
 .tree-export-control { position: absolute; z-index: 25; right: 12px; top: 42px; display: flex; gap: 4px; }
-.tree-export-control button { padding: 5px 8px; border: 1px solid var(--color-border-subtle); background: rgba(8, 17, 21, .93); color: var(--color-text-faint); cursor: pointer; font: 7px var(--font-mono); text-transform: uppercase; }
-.tree-export-control button:hover { border-color: var(--color-accent-dim); color: var(--color-accent); }
+.tree-export-control button { padding: 5px 8px; border: 1px solid var(--oc-line-subtle); background: rgba(8, 17, 21, .93); color: var(--color-text-faint); cursor: pointer; font: 7px var(--oc-font-mono); text-transform: uppercase; }
+.tree-export-control button:hover { border-color: var(--color-accent-dim); color: var(--oc-accent); }
 .tree-overlay-control { position: absolute; z-index: 24; top: 42px; left: 12px; max-width: calc(100% - 150px); display: flex; flex-wrap: wrap; gap: 4px; }
-.tree-overlay-control button, .tree-overlay-control label { min-height: 27px; border: 1px solid var(--color-border-subtle); background: rgba(8, 17, 21, .93); color: var(--color-text-faint); font: 7px var(--font-mono); }
-.tree-overlay-control button { padding: 5px 8px; cursor: pointer; }.tree-overlay-control button:hover, .tree-overlay-control button.is-active { border-color: var(--color-accent-dim); color: var(--color-accent); }.tree-overlay-control button:disabled { opacity: .38; cursor: not-allowed; }
-.tree-overlay-control label { display: flex; align-items: center; gap: 5px; padding-left: 7px; }.tree-overlay-control label span { text-transform: uppercase; }.tree-overlay-control select { width: 140px; min-height: 25px; border: 0; border-left: 1px solid var(--color-border-subtle); background: var(--color-bg); color: var(--color-text-muted); font: 7px var(--font-mono); }
+.tree-overlay-control button, .tree-overlay-control label { min-height: 27px; border: 1px solid var(--oc-line-subtle); background: rgba(8, 17, 21, .93); color: var(--color-text-faint); font: 7px var(--oc-font-mono); }
+.tree-overlay-control button { padding: 5px 8px; cursor: pointer; }.tree-overlay-control button:hover, .tree-overlay-control button.is-active { border-color: var(--color-accent-dim); color: var(--oc-accent); }.tree-overlay-control button:disabled { opacity: .38; cursor: not-allowed; }
+.tree-overlay-control label { display: flex; align-items: center; gap: 5px; padding-left: 7px; }.tree-overlay-control label span { text-transform: uppercase; }.tree-overlay-control select { width: 140px; min-height: 25px; border: 0; border-left: 1px solid var(--oc-line-subtle); background: var(--oc-bg); color: var(--oc-muted); font: 7px var(--oc-font-mono); }
 .evo-tree--fossil-range .tree-overlay-control { position: sticky; width: max-content; }
-.tree-model-note { position: absolute; bottom: 8px; left: 12px; z-index: 20; width: max-content; max-width: calc(100% - 24px); padding: 6px 9px; border-left: 2px solid var(--color-accent-dim); background: rgba(8, 17, 21, .9); color: var(--color-text-muted); font: 7px var(--font-mono); }
-.tree-data-alternative { position: absolute; top: 8px; right: 12px; z-index: 30; max-width: min(520px, calc(100% - 24px)); border: 1px solid var(--color-border); background: rgba(8, 17, 21, .96); color: var(--color-text-muted); }
-.tree-data-alternative summary { padding: 7px 9px; color: var(--color-accent-soft); font: 700 7px var(--font-mono); text-transform: uppercase; cursor: pointer; }
-.tree-data-alternative > div { width: min(500px, calc(100vw - 50px)); max-height: min(440px, 70vh); padding: 10px; overflow: auto; border-top: 1px solid var(--color-border-subtle); }
+.tree-model-note { position: absolute; bottom: 8px; left: 12px; z-index: 20; width: max-content; max-width: calc(100% - 24px); padding: 6px 9px; border-left: 2px solid var(--color-accent-dim); background: rgba(8, 17, 21, .9); color: var(--oc-muted); font: 7px var(--oc-font-mono); }
+.tree-data-alternative { position: absolute; top: 8px; right: 12px; z-index: 30; max-width: min(520px, calc(100% - 24px)); border: 1px solid var(--oc-line); background: rgba(8, 17, 21, .96); color: var(--oc-muted); }
+.tree-data-alternative summary { padding: 7px 9px; color: var(--color-accent-soft); font: 700 7px var(--oc-font-mono); text-transform: uppercase; cursor: pointer; }
+.tree-data-alternative > div { width: min(500px, calc(100vw - 50px)); max-height: min(440px, 70vh); padding: 10px; overflow: auto; border-top: 1px solid var(--oc-line-subtle); }
 .tree-data-alternative p { margin-bottom: 8px; font-size: 9px; line-height: 1.5; }
 .tree-data-alternative table { width: 100%; border-collapse: collapse; font-size: 8px; }
 .tree-data-alternative caption { padding: 6px 0; color: var(--color-text-secondary); text-align: left; }
-.tree-data-alternative th, .tree-data-alternative td { padding: 6px; border-bottom: 1px solid var(--color-border-subtle); text-align: left; }
-.tree-data-alternative th { color: var(--color-text-faint); font: 7px var(--font-mono); text-transform: uppercase; }
-.tree-hypothesis-status { position: absolute; right: 12px; bottom: 8px; z-index: 25; max-width: min(430px, calc(100% - 24px)); border: 1px solid var(--color-border-subtle); background: rgba(8, 17, 21, .96); color: var(--color-text-muted); }
-.tree-hypothesis-status summary { padding: 6px 9px; color: var(--color-text-faint); font: 7px var(--font-mono); text-transform: uppercase; cursor: pointer; }.tree-hypothesis-status p, .tree-hypothesis-status code { display: block; margin: 0; padding: 0 10px 8px; font-size: 8px; line-height: 1.45; }.tree-hypothesis-status code { color: var(--color-accent-soft); overflow-wrap: anywhere; }
+.tree-data-alternative th, .tree-data-alternative td { padding: 6px; border-bottom: 1px solid var(--oc-line-subtle); text-align: left; }
+.tree-data-alternative th { color: var(--color-text-faint); font: 7px var(--oc-font-mono); text-transform: uppercase; }
+.tree-hypothesis-status { position: absolute; right: 12px; bottom: 8px; z-index: 25; max-width: min(430px, calc(100% - 24px)); border: 1px solid var(--oc-line-subtle); background: rgba(8, 17, 21, .96); color: var(--oc-muted); }
+.tree-hypothesis-status summary { padding: 6px 9px; color: var(--color-text-faint); font: 7px var(--oc-font-mono); text-transform: uppercase; cursor: pointer; }.tree-hypothesis-status p, .tree-hypothesis-status code { display: block; margin: 0; padding: 0 10px 8px; font-size: 8px; line-height: 1.45; }.tree-hypothesis-status code { color: var(--color-accent-soft); overflow-wrap: anywhere; }
 .tree-link { fill: none; stroke: #303b43; stroke-width: 1.2; }
 .tree-camera-control { position: absolute; right: 12px; bottom: 44px; z-index: 26; display: flex; flex-wrap: wrap; gap: 4px; }
-.tree-camera-control button { min-width: 32px; min-height: 32px; padding: 5px 8px; border: 1px solid var(--color-border); border-radius: 4px; background: var(--color-surface); color: var(--color-text); font-size: 12px; cursor: pointer; }
+.tree-camera-control button { min-width: 32px; min-height: 32px; padding: 5px 8px; border: 1px solid var(--oc-line); border-radius: 4px; background: var(--oc-surface); color: var(--oc-text); font-size: 12px; cursor: pointer; }
 .tree-camera-control button:disabled { opacity: .4; cursor: default; }
-.tree-camera-control button:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }
+.tree-camera-control button:focus-visible { outline: 2px solid var(--oc-accent); outline-offset: 2px; }
 .evo-tree:not(.evo-tree--local) .tree-model-note { bottom: 70px; }
 @media (max-width: 720px) {
   .evo-tree:not(.evo-tree--local) .tree-hypothesis-status { max-width: calc(100% - 84px); }
   .tree-camera-control { bottom: 112px; }
   .tree-camera-control button { min-width: 44px; min-height: 44px; }
 }
-.tree-node-label { fill: var(--color-text-secondary); font: 8px var(--font-sans); }
-.tree-calibration-label { fill: #d8aa68; font: 7px var(--font-mono); }
-.tree-time-axis path, .tree-time-axis line { stroke: var(--color-border); }
-.tree-time-axis text { fill: var(--color-text-faint); font: 7px var(--font-mono); }
+.tree-node-label { fill: var(--color-text-secondary); font: 8px var(--oc-font-sans); }
+.tree-calibration-label { fill: #d8aa68; font: 7px var(--oc-font-mono); }
+.tree-time-axis path, .tree-time-axis line { stroke: var(--oc-line); }
+.tree-time-axis text { fill: var(--color-text-faint); font: 7px var(--oc-font-mono); }
 .tree-current-line { stroke: #ffd700; stroke-width: 1; stroke-dasharray: 3 4; opacity: .65; pointer-events: none; }
-.range-track { stroke: var(--color-border-subtle); stroke-width: 1; }
+.range-track { stroke: var(--oc-line-subtle); stroke-width: 1; }
 .range-bar { stroke: var(--color-text-faint); stroke-width: 4; stroke-linecap: round; }
-.range-bar[data-active='true'] { stroke: var(--color-accent); }
-.range-label { fill: var(--color-text-muted); font: 8px var(--font-sans); }
+.range-bar[data-active='true'] { stroke: var(--oc-accent); }
+.range-label { fill: var(--oc-muted); font: 8px var(--oc-font-sans); }
 .range-row.is-selected .range-label { fill: #ffd700; font-weight: 700; }
 .range-row.is-selected .range-bar { stroke: #ffd700; stroke-width: 6; }

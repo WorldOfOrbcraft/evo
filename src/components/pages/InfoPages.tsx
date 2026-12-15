@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { StateMessage } from '@dajiaohuang/orbcraft/react/ui'
 import manifest from '../../../data/manifest.json'
 import { periods } from '../../services/geology'
 import { loadReleaseMetadata, localReleaseMetadata } from '../../services/release'
@@ -234,8 +235,8 @@ export function DataPage({ onNavigate }: PageProps) {
           <span>03</span>
           <div><small>{language === 'zh' ? '全量物种归属' : 'Complete species ownership'}</small><h2>{language === 'zh' ? '一个物种，一个资源分区' : 'One species, one resource partition'}</h2></div>
         </div>
-        {speciesOwnershipError && <p className="platform-error">{language === 'zh' ? '物种归属数据暂不可用：' : 'Species ownership data is unavailable: '}{speciesOwnershipError}</p>}
-        {!speciesOwnership && !speciesOwnershipError && <p className="ownership-loading">{language === 'zh' ? '正在加载全量物种归属…' : 'Loading complete species ownership…'}</p>}
+        {speciesOwnershipError && <StateMessage kind="error" className="platform-error">{language === 'zh' ? '物种归属数据暂不可用：' : 'Species ownership data is unavailable: '}{speciesOwnershipError}</StateMessage>}
+        {!speciesOwnership && !speciesOwnershipError && <StateMessage kind="loading" className="ownership-loading">{language === 'zh' ? '正在加载全量物种归属…' : 'Loading complete species ownership…'}</StateMessage>}
         {speciesOwnership && <>
           <div className="ownership-summary" aria-label={language === 'zh' ? 'Catalogue of Life 物种归属摘要' : 'Catalogue of Life species ownership summary'}>
             <article><strong>{number(speciesOwnership.proof.assignedSpecies)}</strong><span>{language === 'zh' ? '严格 accepted 已归属' : 'strict accepted assigned'}</span></article>

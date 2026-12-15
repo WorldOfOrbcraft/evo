@@ -4,6 +4,7 @@ import type { ClaimIndex, ContentEvent, Measure } from '@dajiaohuang/orbcraft/co
 import type { EventLedgerState } from '@dajiaohuang/orbcraft/react/content'
 import { evoWorld } from '../../../config/evo-world.mjs'
 import { EventLedger, EvidenceList } from '@dajiaohuang/orbcraft/react/content'
+import { StateMessage } from '@dajiaohuang/orbcraft/react/ui'
 import { useI18n } from '../../i18n'
 import { eventOfClaim, extinctionCatalogue, extinctionScene, extinctionTimeUnit, ledgerCatalogue, ledgerRelations, loadEventEvidence } from '../../services/extinctions'
 import { LedgerCompare, LedgerData, LedgerToolbar, CompareToggle } from './LedgerControls'
@@ -189,15 +190,16 @@ export function ExtinctionLedgerPage({ params }: { params: URLSearchParams }) {
         <RelatedEvents event={selected} view={view} zh={zh} />
         <h3>{zh ? '证据与出处' : 'Evidence and sources'}</h3>
         {selectedEvidence?.index ? <EvidenceList claimIds={claimOrder} index={selectedEvidence.index} language={language} />
-          : selectedEvidence?.failed ? <p className="extinction-evidence-status" role="alert">
-            {zh ? '证据与出处未能载入。' : 'The evidence and sources could not be loaded.'}{' '}
-            <button type="button" className="ledger-link" onClick={() => setAttempt(value => value + 1)}>{zh ? '重试' : 'Try again'}</button>
-          </p>
-          : <p className="extinction-evidence-status" role="status" aria-busy="true">{zh ? '正在载入证据与出处…' : 'Loading the evidence and sources…'}</p>}
+          : selectedEvidence?.failed ? <StateMessage kind="error" className="extinction-evidence-status"
+            action={<button type="button" className="ledger-link" onClick={() => setAttempt(value => value + 1)}>{zh ? '重试' : 'Try again'}</button>}>
+            {zh ? '证据与出处未能载入。' : 'The evidence and sources could not be loaded.'}
+          </StateMessage>
+          : <StateMessage kind="loading" className="extinction-evidence-status">{zh ? '正在载入证据与出处…' : 'Loading the evidence and sources…'}</StateMessage>}
       </section>}
 
       {events.length ? <EventLedger events={events} language={language} progressive={LEDGER_ROWS_PER_FRAME}
         sort={view.sort} view={view.view} comparison={shownComparison} onStateChange={onLedgerChange} selected={selected?.id}
+        controls={false}
         labels={{ sortDuration: zh ? '时间窗跨度' : 'Time window span' }}
         onSelect={event => route({ id: event.id, claim: null }, true)}
         renderClaim={claimLink}
@@ -206,7 +208,7 @@ export function ExtinctionLedgerPage({ params }: { params: URLSearchParams }) {
           <CompareToggle event={event} view={view} language={language} onChange={changes => route(changes)} />
           <EventLimits event={event} zh={zh} />
         </>}
-      /> : <p className="extinction-empty" role="status">{zh ? '没有符合筛选条件的事件。' : 'No events match these filters.'}</p>}
+      /> : <StateMessage kind="empty" className="extinction-empty">{zh ? '没有符合筛选条件的事件。' : 'No events match these filters.'}</StateMessage>}
       <LedgerData events={visible} language={language} />
     </div>
   </main>

@@ -14,6 +14,7 @@ import { useNodeMap } from '../../hooks/useNodeMap'
 import { useNodeMapStore } from '../../store/nodeMapStore'
 import type { NodeMapResult } from '../../types/nodeMap'
 import { vectorShapes, observationPoints, type MapShape, type MapPoint } from './mapScene'
+import { Legend } from '@dajiaohuang/orbcraft/react/map-ui'
 import { useI18n } from '../../i18n'
 import { CAO_OBSERVATION_DATASET_IDS, type CaoObservationDatasetId, type CaoObservationRecord, type FossilOccurrence, type PaleogeographyLayerId } from '../../types'
 import type { RuntimeMapObservationDataset } from '../../data-client/types'
@@ -323,12 +324,13 @@ export function PaleoMap() {
         <label>
           <input type="checkbox" checked={showPlateBoundaries && landLayerAvailable} disabled={!landLayerAvailable || landLayerLoading} onChange={(event) => setShowPlateBoundaries(event.target.checked)} /> {t('typed plate boundaries')}
         </label>
-        {showPlateBoundaries && <div className="tectonic-legend" aria-label={t('Tectonic boundary legend')}>
-          <span><i className="ridge" />{t('ridge')}</span>
-          <span><i className="subduction" />{t('subduction')}</span>
-          <span><i className="transform" />{t('transform')}</span>
-          <span><i className="other" />{t('other')}</span>
-        </div>}
+        {showPlateBoundaries && <Legend className="tectonic-legend" label={t('Tectonic boundary legend')} items={[
+          // The strokes of the typed plate boundaries (mapScene.ts).
+          { kind: 'line', color: '#efb65a', dash: '5 3', label: t('ridge') },
+          { kind: 'line', color: '#e27a73', label: t('subduction') },
+          { kind: 'line', color: '#79b9c6', dash: '2 3', label: t('transform') },
+          { kind: 'line', color: '#83969e', dash: '3 4', label: t('other') },
+        ]} />}
         <span>{t('Detailed CAO2024 layers')}</span>
         <label title={t('Modelled continental-crust extent; it is not exposed land, coastline, elevation or water depth.')}>
           <input type="checkbox" checked={showContinentalCrust} disabled={!landLayerAvailable || landLayerLoading || !mapManifest?.layers?.continentalPolygons?.frames.length} onChange={(event) => setShowContinentalCrust(event.target.checked)} /> {t('continental-crust extent')}
