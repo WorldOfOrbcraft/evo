@@ -97,11 +97,17 @@ export function NodeMapPanel({ model, requestedAge, gridColumns, setGridColumns,
             <button type="button" disabled={!model.result.counts.plotted} onClick={download}>{zh ? '导出当前古坐标 GeoJSON' : 'Export current paleocoordinates'}</button>
           </>}
           <details open={Boolean(picked)} className="node-map-records"><summary>{picked ? (zh ? '所选位置的证据' : 'Evidence at selected location') : (zh ? '当前证据列表' : 'Current evidence list')} ({records.length})</summary>
+            {records.length > 0 && <p className="node-map-note">{zh ? '以下为模型重建的古坐标。现代采集地见原始记录。' : 'These are modelled paleocoordinates. See the original record for the modern collection locality.'}</p>}
             <ul>{records.slice(0, recordLimit).map(record => <li key={record.id}>
               <button type="button" onClick={() => choose(record.nodeId, nodeById.get(record.nodeId)?.name ?? record.nodeId)}>{nodeById.get(record.nodeId)?.name ?? record.nodeId}</button>
               <span>{record.age?.olderMa ?? '?'}–{record.age?.youngerMa ?? '?'} Ma</span>
               <a href={`https://paleobiodb.org/data1.2/occs/single.json?id=${encodeURIComponent(record.id.replace(/^occ:/, ''))}`} target="_blank" rel="noreferrer">{record.id} ↗</a>
               {record.referenceId && <small>{record.referenceId}</small>}
+              {record.reconstruction && <small className="node-map-reconstruction">
+                {zh ? '重建经度、纬度' : 'Reconstructed longitude, latitude'}{' '}
+                {record.reconstruction.longitude.toFixed(2)}°, {record.reconstruction.latitude.toFixed(2)}°
+                {' · '}{record.reconstruction.ageMa} Ma{' · '}{record.reconstruction.modelRevision}
+              </small>}
             </li>)}</ul>
             {records.length > recordLimit && <button type="button" onClick={() => setRecordLimit(value => value + 20)}>{zh ? '再显示 20 条' : 'Show 20 more'}</button>}
           </details>
