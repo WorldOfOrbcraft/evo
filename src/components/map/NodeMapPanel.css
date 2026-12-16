@@ -24,6 +24,7 @@
 .node-map-records li { display: grid; gap: 4px; padding: 8px 0; border-bottom: 1px solid var(--oc-line); }
 .node-map-records li button { text-align: left; }
 .node-map-records a { color: #ffc56b; }
+.node-map-reconstruction { color: var(--oc-muted); overflow-wrap: anywhere; }
 .node-map-panel footer { margin-top: 14px; }
 .node-map-source-tree li { margin: 4px 0; }
 @media (max-width: 720px) { .node-map-panel { max-height: calc(100dvh - 260px); } .node-map-panel button { min-height: 40px; } }
