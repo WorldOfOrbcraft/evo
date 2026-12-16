@@ -19,7 +19,7 @@ after `npm run check` passes on the commit you push. Vercel installs with
 - the content packs under `/evo/packs/` with their SHA-256 in `/evo/deployment.json`;
 - `/evo/application-data-snapshot/`: the application documents of the pinned data
   release (`hosted-data.json`), checked against the release manifest checksums,
-  with the start-up projections applied. `/api/evo` serves the same documents from
+  with the start-up projections applied. The page and its early loader read these files first. `/api/evo` serves the same documents from
   Neon and falls back to this snapshot when the database is unavailable
   (`X-Evo-Source: snapshot`); `npm run data:snapshot:verify` compares the two.
   Every snapshot document has a Brotli copy beside it (`<path>.br`, quality 11),
@@ -52,3 +52,12 @@ Current Turso drafts remain local. See [project scope](project-scope.md).
 URL, bytes and SHA-256). Change that descriptor only together with a new release
 asset; never replace an existing asset with different bytes. `deployment-artifact.json`
 is the descriptor of the former prebuilt-archive deployment and is kept as history.
+
+## External reading
+
+The hosted build verifies both digests of every COL shard, then stores reversible
+source IDs and recomputes the compressed and decoded hashes. The atlas uses
+the same codec. Keep the original inputs for rebuilds. The site contains only
+links to the attributed Wikipedia revisions and redirect pages for old bookmarks.
+An English source for a translated page keeps its English revision ID. Related
+taxa, candidate status and Evo-authored supplements remain independent.

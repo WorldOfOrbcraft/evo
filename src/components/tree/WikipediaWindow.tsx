@@ -7,8 +7,7 @@ import { loadCatalogueWikipedia, loadWikipediaMapping } from '../../services/wik
 import { isRelatedWikipediaContext, wikipediaArticle, wikipediaContext, wikipediaLanguage } from '../../services/wikipediaPresentation'
 import { NodeReadingSections } from '../reading/NodeReadingSections'
 import { loadAtlasSupplement, type AtlasSupplement } from '../../services/atlasSupplement'
-import { loadWikipediaReadingManifest } from '../../services/wikipediaReading'
-import { wikipediaReadingPath } from '../../utils/wikipediaReadingPath.mjs'
+import { loadWikipediaReadingManifest, revisionLinks, type RevisionLink } from '../../services/wikipediaReading'
 
 interface ArticleLink {
   item: string
@@ -50,7 +49,7 @@ function WikipediaLinkWindow({ name, catalogueId, atlasId, onClose, onRetry }: {
   const [genusArticle, setGenusArticle] = useState(false)
   const [errorKind, setErrorKind] = useState<'network' | 'timeout'>('network')
   const [supplement, setSupplement] = useState<AtlasSupplement | null>(null)
-  const [readingLanguages, setReadingLanguages] = useState<('en' | 'zh')[]>([])
+  const [readingLanguages, setReadingLanguages] = useState<RevisionLink[]>([])
   const [relatedReading, setRelatedReading] = useState<RelatedReading[] | null>(atlasId && !catalogueId ? null : [])
   useEffect(() => {
     const kind = catalogueId ? 'catalogue' : 'atlas'
@@ -62,7 +61,7 @@ function WikipediaLinkWindow({ name, catalogueId, atlasId, onClose, onRetry }: {
         if (!active || manifest?.formatVersion !== 1) return
         const entries = manifest.entries?.[kind]
         const entry = entries && Object.hasOwn(entries, id) ? entries[id] : null
-        setReadingLanguages((['en', 'zh'] as const).filter(code => entry?.[code] === true))
+        setReadingLanguages(revisionLinks(entry))
         const related = manifest.relatedAtlas
         if (kind === 'atlas' && related && Object.hasOwn(related, id) && Array.isArray(related[id])) {
           setRelatedReading(related[id].filter((item: RelatedReading | null) =>
@@ -146,9 +145,9 @@ function WikipediaLinkWindow({ name, catalogueId, atlasId, onClose, onRetry }: {
         <h3>Evo 补充阅读</h3>
         <NodeReadingSections sections={supplement.sections} sources={supplement.sources} language="zh" />
       </section>}
-      {readingLanguages.length > 0 && <section className="wikipedia-reading-links" aria-label={zh ? '站内完整阅读' : 'Read on this site'}>
-        <h3>{zh ? '站内完整阅读' : 'Read on this site'}</h3>
-        {readingLanguages.map(code => <a key={code} href={`${import.meta.env.BASE_URL}wikipedia-reading/${catalogueId ? 'catalogue' : 'atlas'}/${wikipediaReadingPath((catalogueId || atlasId)!)}/${code}/index.html`} lang={code}>{code === 'zh' ? '中文全文' : 'Read in English'}</a>)}
+      {readingLanguages.length > 0 && <section className="wikipedia-reading-links" aria-label={zh ? '维基百科原文' : 'Wikipedia sources'}>
+        <h3>{zh ? '维基百科原文' : 'Wikipedia sources'}</h3>
+        {readingLanguages.map(({code, url}) => <a key={url} href={url} target="_blank" rel="noopener noreferrer" lang={code}>{code === 'zh' ? '中文原文' : 'English original'}</a>)}
       </section>}
       {!!relatedReading?.length && <section className="wikipedia-reading-links" aria-label={zh ? '相关维基资料' : 'Related Wikipedia sources'}>
         <h3>{zh ? '相关维基资料' : 'Related Wikipedia sources'}</h3>

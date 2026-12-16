@@ -14,3 +14,17 @@ export const loadWikipediaReadingManifest = lazyOnce((): Promise<WikipediaReadin
   { maximumBytes: 16 * 1024 * 1024, timeoutMs: 10_000,
     createError: failure => new Error(failure.kind === 'status' ? `Wikipedia reading manifest unavailable (${failure.status})` : 'Wikipedia reading manifest is not valid JSON or exceeds its size limit') },
 ))
+
+export type RevisionLink = { code: 'en' | 'zh'; url: string }
+
+export function revisionLinks(entry: { en?: unknown; zh?: unknown } | null | undefined): RevisionLink[] {
+  const links = new Map<string, RevisionLink>()
+  for (const source of [entry?.en, entry?.zh]) {
+    if (!source || typeof source !== 'object' || !('language' in source) || !('revision' in source)) continue
+    const { language, revision } = source
+    if ((language !== 'en' && language !== 'zh') || typeof revision !== 'string' || !/^[1-9]\d*$/.test(revision)) continue
+    const url = 'https://' + language + '.wikipedia.org/w/index.php?oldid=' + revision
+    links.set(url, { code: language, url })
+  }
+  return [...links.values()]
+}

@@ -3,10 +3,7 @@ import { dirname, relative, resolve, sep } from 'node:path'
 // Keep synchronous module consumers and lazy import boundaries intact while
 // loading their scientific payloads from the separately published data site.
 //
-// Each document is read from /evo/application-data/ (the Neon-backed API).
-// When that request fails — the database is asleep, over quota or unreachable —
-// the page reads the identical static copy the build wrote to
-// /evo/application-data-snapshot/ (scripts/application-data-snapshot.mjs).
+// Prefer release files. Keep the API as a fallback for missing static documents.
 export function hostedApplicationData(root) {
   const prefix = '\0evo-hosted-data:'
   const loader = prefix + 'loader.js'
@@ -36,9 +33,9 @@ async function load(path) {
     try { return await early } catch {}
   }
   try {
-    return await read('/evo/application-data/' + path)
+    return await read('/evo/application-data-snapshot/' + path)
   } catch (error) {
-    try { return await read('/evo/application-data-snapshot/' + path) } catch { throw error }
+    try { return await read('/evo/application-data/' + path) } catch { throw error }
   }
 }
 // One request per document: a prefetch and the module that reads it share it.
