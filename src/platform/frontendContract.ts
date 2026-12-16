@@ -98,5 +98,5 @@ export const frontendContract = resolveFrontendContract({
   pagesPreview: import.meta.env.VITE_PAGES_PREVIEW,
   nativeApp: import.meta.env.VITE_NATIVE_APP,
   nativePlatform: import.meta.env.VITE_NATIVE_PLATFORM ?? Capacitor.getPlatform(),
-  backendBaseUrl: import.meta.env.VITE_EVO_API_BASE_URL,
+  backendBaseUrl: import.meta.env.MODE === 'hosted' ? undefined : import.meta.env.VITE_EVO_API_BASE_URL,
 })

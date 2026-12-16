@@ -9,7 +9,7 @@
 // (ExplorerWorkspace and PaleoMap) and requests the documents they read. The
 // application-data loader (scripts/hosted-application-data.mjs) takes a started
 // request from `window.__evoEarly` instead of sending its own, and sends its own
-// when that request failed, with the API available if the static document fails.
+// when that request failed, retrying only the pinned static file.
 //
 // The map's requests start once the entry's own files (its modulepreload links and
 // stylesheet, as index.html lists them when the first of them loads: the links the

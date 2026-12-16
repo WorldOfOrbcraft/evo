@@ -19,7 +19,10 @@ after `npm run check` passes on the commit you push. Vercel installs with
 - the content packs under `/evo/packs/` with their SHA-256 in `/evo/deployment.json`;
 - `/evo/application-data-snapshot/`: the application documents of the pinned data
   release (`hosted-data.json`), checked against the release manifest checksums,
-  with the start-up projections applied. The page and its early loader read these files first. `/api/evo` serves the same documents from
+  with the start-up projections applied. The page and its early loader use these files exclusively.
+  Full-web taxonomy browsing, name search, ancestors and taxon pages use the
+  pinned COL shards from the static data origin. A failed static request does
+  not trigger a database retry. The native client and legacy API are separate. `/api/evo` serves the same documents from
   Neon and falls back to this snapshot when the database is unavailable
   (`X-Evo-Source: snapshot`); `npm run data:snapshot:verify` compares the two.
   Every snapshot document has a Brotli copy beside it (`<path>.br`, quality 11),
