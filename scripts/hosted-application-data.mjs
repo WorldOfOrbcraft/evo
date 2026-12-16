@@ -3,7 +3,7 @@ import { dirname, relative, resolve, sep } from 'node:path'
 // Keep synchronous module consumers and lazy import boundaries intact while
 // loading their scientific payloads from the separately published data site.
 //
-// Prefer release files. Keep the API as a fallback for missing static documents.
+// A missing release file must not silently wake the authoring database.
 export function hostedApplicationData(root) {
   const prefix = '\0evo-hosted-data:'
   const loader = prefix + 'loader.js'
@@ -32,11 +32,7 @@ async function load(path) {
     delete globalThis.__evoEarly[path]
     try { return await early } catch {}
   }
-  try {
-    return await read('/evo/application-data-snapshot/' + path)
-  } catch (error) {
-    try { return await read('/evo/application-data/' + path) } catch { throw error }
-  }
+  return read('/evo/application-data-snapshot/' + path)
 }
 // One request per document: a prefetch and the module that reads it share it.
 const requests = new Map()

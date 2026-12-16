@@ -1,6 +1,6 @@
 // Static snapshot of the application-data documents, written into the hosted
 // build at /evo/application-data-snapshot/. Neon stays the primary source of
-// /evo/application-data/; the page prefers these files and uses the API on failure.
+// /evo/application-data/; the web page reads only these files.
 //
 // Sources are the published release documents on the data origin, the same
 // bytes database/load-application-data.mjs loads into Neon. Each is checked
