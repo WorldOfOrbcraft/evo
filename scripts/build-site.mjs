@@ -1,4 +1,6 @@
 import './require-local-data.mjs'
+import { writeExternalLinks } from './external-links.mjs'
+import { rm } from 'node:fs/promises'
 import { spawnSync } from 'node:child_process'
 import { rootDir } from './data-lib.mjs'
 import { writeEvoContentPacks } from './content-packs.mjs'
@@ -22,6 +24,10 @@ run(['run', 'release:metadata'])
 run(['run', 'data:stage'])
 run(['run', 'typecheck'])
 run(['exec', '--', 'vite', 'build'])
+// Vite copied the legacy public files. Keep only the generated links in this build.
+await rm('dist/catalogue-wikipedia', { recursive: true, force: true })
+await rm('dist/wikipedia-reading', { recursive: true, force: true })
+await writeExternalLinks('dist')
 await writeEvoContentPacks('dist/packs')
 {
   const result = spawnSync(process.execPath, ['scripts/build-col-higher-search.mjs', '--out', 'dist/higher-search'], { cwd: rootDir, stdio: 'inherit' })

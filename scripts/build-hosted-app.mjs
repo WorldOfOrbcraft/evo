@@ -1,3 +1,4 @@
+import { writeExternalLinks } from './external-links.mjs'
 import { access, mkdir, copyFile, readFile, writeFile, cp } from 'node:fs/promises'
 import { execFileSync } from 'node:child_process'
 import { build } from 'vite'
@@ -32,6 +33,4 @@ await writeFile(output + '/deployment.json', JSON.stringify({ sourceCommit: comm
   applicationDataSnapshot: { url: '/evo/application-data-snapshot/index.json', documents: Object.keys(snapshot.documents).length }, mapStart }))
 
 await cp('public/node-supplements', output + '/node-supplements', { recursive: true })
-await cp('public/catalogue-wikipedia', output + '/catalogue-wikipedia', { recursive: true })
-
-await cp('public/wikipedia-reading', output + '/wikipedia-reading', { recursive: true })
+await writeExternalLinks(output)

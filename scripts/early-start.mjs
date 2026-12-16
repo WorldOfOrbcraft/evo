@@ -9,7 +9,7 @@
 // (ExplorerWorkspace and PaleoMap) and requests the documents they read. The
 // application-data loader (scripts/hosted-application-data.mjs) takes a started
 // request from `window.__evoEarly` instead of sending its own, and sends its own
-// when that request failed, so the snapshot fallback is unchanged.
+// when that request failed, with the API available if the static document fails.
 //
 // The map's requests start once the entry's own files (its modulepreload links and
 // stylesheet, as index.html lists them when the first of them loads: the links the
@@ -53,7 +53,7 @@ export function earlyStart() {
           styles: css.map(file => '/evo/' + file),
         }
         const script = `(function(p){var e=window.__evoEarly={},r=location.hash.replace(/^#\\/?/,'').split(/[?/]/)[0];
-function g(d){e[d]=fetch('/evo/application-data/'+d,{credentials:'same-origin'}).then(function(s){if(!s.ok)throw new Error(s.status);return s.arrayBuffer()});e[d].catch(function(){})}
+function g(d){e[d]=fetch('/evo/application-data-snapshot/'+d,{credentials:'same-origin'}).then(function(s){if(!s.ok)throw new Error(s.status);return s.arrayBuffer()});e[d].catch(function(){})}
 p.first.forEach(g);if(r===''||r==='home'||r==='explore'){var d=document,s=[],t=null,q='link[rel=modulepreload]:not([data-e]),link[rel=stylesheet]';
 function l(h,k,a){var n=d.createElement('link');n.rel=k;n.href=h;if(a)n.as=a;n.crossOrigin='';n.dataset.e=1;d.head.appendChild(n)}
 function o(){if(!s)return;s=null;d.removeEventListener('load',w,true);d.removeEventListener('error',w,true);p.map.forEach(g);

@@ -1,6 +1,5 @@
 import { useEffect, useState } from 'react'
-import { wikipediaReadingPath } from '../../utils/wikipediaReadingPath.mjs'
-import { loadWikipediaReadingManifest } from '../../services/wikipediaReading'
+import { loadWikipediaReadingManifest, revisionLinks, type RevisionLink } from '../../services/wikipediaReading'
 
 // These identities were individually checked against the pinned PBDB snapshot.
 const bindings: Record<string, string> = {
@@ -36,7 +35,7 @@ const bindings: Record<string, string> = {
 
 export function PbdbWikipediaLinks({ id, zh }: { id: string; zh: boolean }) {
   const atlasId = Object.hasOwn(bindings, id) ? bindings[id] : undefined
-  const [result, setResult] = useState<{ id: string; languages: ('en' | 'zh')[] } | null>(null)
+  const [result, setResult] = useState<{ id: string; languages: RevisionLink[] } | null>(null)
   useEffect(() => {
     if (!atlasId) return
     let active = true
@@ -45,21 +44,20 @@ export function PbdbWikipediaLinks({ id, zh }: { id: string; zh: boolean }) {
         if (!active || manifest?.formatVersion !== 1) return
         const entries = manifest.entries?.atlas
         const entry = entries && Object.hasOwn(entries, atlasId) ? entries[atlasId] : null
-        setResult({ id: atlasId, languages: (['en', 'zh'] as const).filter(code => entry?.[code] === true) })
+        setResult({ id: atlasId, languages: revisionLinks(entry) })
       }).catch(() => {})
     return () => { active = false }
   }, [atlasId])
   if (!atlasId || result?.id !== atlasId || !result.languages.length) return null
-  const path = wikipediaReadingPath(atlasId)
-  return <section aria-label={zh ? '站内完整阅读' : 'Read on this site'}>
-    <h2>{zh ? '站内完整阅读' : 'Read on this site'}</h2>
-    {result.languages.map(code => {
+  return <section aria-label={zh ? '维基百科原文' : 'Wikipedia sources'}>
+    <h2>{zh ? '维基百科原文' : 'Wikipedia sources'}</h2>
+    {result.languages.map(({code, url}) => {
       const pageLanguage = code === 'zh' ? 'zh-Hans' : 'en'
-      return <p key={code}><a
-        href={`${import.meta.env.BASE_URL}wikipedia-reading/atlas/${path}/${code}/index.html`}
+      return <p key={url}><a
+        href={url} target="_blank" rel="noopener noreferrer"
         lang={pageLanguage}
         hrefLang={pageLanguage}
-      >{code === 'zh' ? '中文全文' : 'Read in English'}</a></p>
+      >{code === 'zh' ? '中文原文' : 'English original'}</a></p>
     })}
   </section>
 }

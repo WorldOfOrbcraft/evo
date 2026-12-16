@@ -14,7 +14,8 @@
 /public/data/
 /public/node-map/
 /public/nodes/
-/public/wikipedia/
+/public/wikipedia/*
+!/public/wikipedia/mapping.json
 /.github/
 .env*
 /content-drafts/
