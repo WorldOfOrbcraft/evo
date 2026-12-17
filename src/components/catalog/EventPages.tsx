@@ -6,6 +6,9 @@ import type { ReferenceRecord } from '../../types'
 import { useI18n } from '../../i18n'
 import './CatalogPages.css'
 import { NodeReadingSections } from '../reading/NodeReadingSections'
+import readings from '../../services/eventReadings.json'
+
+const supplementaryReadings = new Map(Object.entries(readings))
 
 // The events directory and an event's heading come from the event outlines
 // (events~outline.json); an event's observations, uncertainty and sources wait
@@ -110,6 +113,7 @@ function EventRecord({ outline: event, onNavigate }: { outline: EventOutline; on
 function EventEvidenceSections({ evidence: { event, claims, references: getReferences, claimStatementZh } }: { evidence: EventEvidence }) {
   const { language, t } = useI18n()
   const references = getReferences(event.referenceIds)
+  const reading = supplementaryReadings.get(event.id)
   return <>
     <section className="catalog-section">
       <span className="section-label">{t('01 / Observations')}</span>
@@ -119,6 +123,10 @@ function EventEvidenceSections({ evidence: { event, claims, references: getRefer
       </div>}
       <NodeReadingSections sections={event.readerSections?.length ? event.readerSections : claims.filter(claim => claim.claimKind === 'scientific').map(claim => ({id: claim.id, topic: claim.claimType, text: {en: claim.statement, zh: claimStatementZh(claim.statement) ?? t(claim.statement)}, sourceIds: claim.referenceLinks.map(link => link.referenceId), context: [language === 'zh' ? claim.confidenceRationaleZh : claim.confidenceRationale].filter(Boolean), contextLanguage: language}))} sources={event.readerSources?.length ? event.readerSources : getReferences([...event.referenceIds, ...claims.flatMap(claim => claim.referenceLinks.map(link => link.referenceId))])} language={language} />
     </section>
+    {reading && <section className="catalog-section">
+      <h2>{language === 'zh' ? '证据细读' : 'A closer look at the evidence'}</h2>
+      <NodeReadingSections sections={reading.sections} sources={reading.sources} language={language} />
+    </section>}
     <section className="catalog-section">
       <span className="section-label">{t('02 / Uncertainty')}</span>
       <h2>{language === 'zh' ? '这些变化怎样解释' : 'How are these changes explained?'}</h2>

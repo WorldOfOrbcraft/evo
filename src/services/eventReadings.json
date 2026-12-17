@@ -1,0 +1,1203 @@
+{
+  "anchiornis-plumage-melanosomes": {
+    "sections": [
+      {
+        "id": "sampling-part-and-counterpart",
+        "sourceIds": [
+          "li-2010-anchiornis-plumage"
+        ],
+        "text": {
+          "en": "BMNHC PH828 comes from Daxishan in Jianchang County, Liaoning. The paper estimates a Late Jurassic age for the fossil-bearing beds and reports no independent date for the specimen. Figure 1B maps sample positions on the part and counterpart, and Fig. 2D maps the head samples. The team used scanning electron microscopy to examine melanosomes and their impressions, comparing traits such as aspect ratio and density with those in living bird feathers. The reference set used melanin-based colours, leaving any contribution from other pigments, such as carotenoids, unresolved.",
+          "zh": "这件近鸟龙来自辽宁建昌大西山，论文将含化石地层估为晚侏罗世，并未报告对 BMNHC PH828 单独定年。图 1B 标出石板劈开后两面的取样位置，图 2D 另标出头部采样点。研究者用扫描电镜观察化石羽毛中的黑素体及其印痕，将长宽比、密度等指标与现生鸟羽相比。参照样本采用由黑色素产生的羽色，因而模型无法判断这件化石是否曾有类胡萝卜素等其他色素的贡献。"
+        },
+        "title": {
+          "en": "Estimating feather colours from both faces of the split slab",
+          "zh": "从两面石板的采样点推断羽色"
+        }
+      },
+      {
+        "id": "feather-tips-and-crown-samples",
+        "sourceIds": [
+          "li-2010-anchiornis-plumage"
+        ],
+        "text": {
+          "en": "Sample 25, from the long feathers in the centre of the crest, grouped with rufous feathers from living birds. Samples from the front and sides of the crest pointed to grey. Several long limb feathers had sparse melanosomes at their bases and samples classified as black near their tips, producing dark spots on a pale background in the reconstruction. Preservation prevented a colour assignment for sample 17, and the tail in Fig. 4 was drawn from a different specimen of Anchiornis.\n",
+          "zh": "冠中央长羽的 25 号样本与现生鸟的红褐色羽毛聚在一起，冠前侧及两旁的样本则更接近灰色。若干前后肢长羽的基部黑素体稀少，末端样本则多被归为黑色，形成复原图上的浅底深斑。17 号样本的微观结构保存太差，原研究未给出羽色；图 4 的尾部也借用了另一件近鸟龙标本，因此整幅复原图的各部位有不同的证据基础。\n"
+        },
+        "title": {
+          "en": "Tracing crest and feather-tip colours to specific samples",
+          "zh": "把冠羽和羽尖的颜色放回取样图"
+        }
+      }
+    ],
+    "sources": [
+      {
+        "id": "li-2010-anchiornis-plumage",
+        "referenceId": "li-2010-anchiornis-plumage",
+        "title": {
+          "en": "Plumage color patterns of an extinct dinosaur",
+          "zh": "Plumage color patterns of an extinct dinosaur"
+        },
+        "locator": "pp. 1369–1371, specimen provenance, sampling and modern reference set; Figs. 1B, 2D, 3",
+        "url": "https://doi.org/10.1126/science.1186290",
+        "doi": "10.1126/science.1186290"
+      }
+    ]
+  },
+  "archaeopteryx-thermopolis-skeleton": {
+    "sections": [
+      {
+        "id": "palatine-through-skull-opening",
+        "sourceIds": [
+          "mayr-2005-thermopolis-archaeopteryx"
+        ],
+        "text": {
+          "en": "Part of the right palatine in the Thermopolis specimen, WDC CSG 100, is visible through an opening in front of the eye socket. The short process directed toward the jugal, visible in Fig. 2D, helped the authors identify a four-branched palatine. The isolated palatine in the Munich specimen lacks that projection, but a possible break led the authors to suggest that its edge had been damaged. The comparison hinges on tracing the original bone margin.",
+          "zh": "瑟莫波利斯标本 WDC CSG 100 的右腭骨有一部分可从眼眶前方的开口看到。图 2D 可辨认出一条短小的颧突，这是作者判断腭骨呈四射状的关键。慕尼黑标本的孤立腭骨缺少这一突起，作者根据骨面上的疑似断线提出，差异可能来自破损。两件标本的比较说明，鉴定骨突时要先区分骨骼原有的边缘和断面。"
+        },
+        "title": {
+          "en": "A view of the palate through the antorbital opening",
+          "zh": "从眶前孔看见腭骨"
+        }
+      },
+      {
+        "id": "toe-joint-and-provenance",
+        "sourceIds": [
+          "mayr-2005-thermopolis-archaeopteryx"
+        ],
+        "text": {
+          "en": "The pulley-shaped joint surface on the first phalanx of toe II extends upward, leading the authors to infer that the toe could hyperextend. Its claw is larger than the other claws on the foot, though less enlarged than in most deinonychosaurs. The same joint feature appears to be absent in the London specimen, where preservation may account for the difference. Thermopolis is the collection location. The fossil comes from the Late Jurassic Solnhofen area of Germany, where the exact findspot is unknown, so the age assignment is regional.\n",
+          "zh": "第二趾近端趾骨的滑车状关节面向背侧扩展，作者据此推断脚趾能向上过伸。它的趾爪大于同足其他趾爪，但增大程度低于多数恐爪龙类。伦敦标本似乎缺少同样的关节形态，论文保留了两种可能：标本间存在差异，或保存状况掩盖了相关结构。瑟莫波利斯是馆藏地点；这件晚侏罗世化石来自德国索尔恩霍芬地区，具体出土地未知，因此只能作区域性的年代归属。\n"
+        },
+        "title": {
+          "en": "The second toe joint and the specimen’s provenance",
+          "zh": "第二趾的关节与标本产地"
+        }
+      }
+    ],
+    "sources": [
+      {
+        "id": "mayr-2005-thermopolis-archaeopteryx",
+        "referenceId": "mayr-2005-thermopolis-archaeopteryx",
+        "title": {
+          "en": "A well-preserved Archaeopteryx specimen with theropod features",
+          "zh": "A well-preserved Archaeopteryx specimen with theropod features"
+        },
+        "locator": "p. 1484, Fig. 2C–D and comparison with the Munich palatine",
+        "url": "https://doi.org/10.1126/science.1120331",
+        "doi": "10.1126/science.1120331"
+      }
+    ]
+  },
+  "c4-grassland-expansion": {
+    "sections": [
+      {
+        "id": "siwalik-enamel-and-soils",
+        "sourceIds": [
+          "cerling-1997-c4"
+        ],
+        "text": {
+          "en": "In Pakistan’s Siwalik sequence, carbon isotope ratios in fossil equid and proboscidean enamel show that C₄ plants made up a substantial part of their diets between about eight and seven million years ago. A rise in carbon isotope ratios in ancient soil carbonates gives a second line of evidence for local vegetation change. Using two geomagnetic timescales, Cerling and colleagues placed the start of the dietary shift at about 7.8 or 7.3 million years ago. That difference limits how precisely the shift can be aligned with changes elsewhere.",
+          "zh": "在巴基斯坦西瓦利克地层中，马科和长鼻目化石的牙釉质碳同位素比值显示，距今约800万至700万年间，C₄ 植物已占这些动物食物的显著比例。古土壤碳酸盐也记录到碳同位素比值上升，为当地植被变化提供了另一类证据。Cerling 等人用两套古地磁时间标尺估算食性转变的起点，分别得到约780万年和730万年。这个差距限制了它与其他地区记录对时的精度。"
+        },
+        "title": {
+          "en": "Enamel and ancient soils in the Siwaliks",
+          "zh": "西瓦利克的牙釉质与古土壤"
+        }
+      },
+      {
+        "id": "east-africa-dietary-divergence",
+        "sourceIds": [
+          "cerling-1997-c4"
+        ],
+        "text": {
+          "en": "Equid enamel from the Samburu Hills in East Africa records a mixed diet around eight million years ago. By the oldest sampled Lothagam deposits, estimated at about 7.5 million years old, equid diets were largely C₄-based. Deinothere enamel from the same East African deposits as the other fossil mammals consistently records C₃ feeding. Animals select their food, so the contrast reveals how herbivores used the vegetation, while any one animal’s diet provides only an indirect guide to local grassland cover.\n",
+          "zh": "东非马科牙釉质在桑布鲁丘陵约800万年前已记录到混合食性，到洛塔加姆约750万年前的最早沉积层，所测马科动物的食物已主要来自 C₄ 植物。同一批东非沉积物中的恐象类牙釉质则持续显示以 C₃ 植物为主的食性。动物取食有选择，同一地点的牙釉质记录可以揭示不同动物如何利用植被，单种动物的食物比例只能间接约束当地草地覆盖率。\n"
+        },
+        "title": {
+          "en": "Different diets in the same East African deposits",
+          "zh": "东非同地层动物的食性分化"
+        }
+      }
+    ],
+    "sources": [
+      {
+        "id": "cerling-1997-c4",
+        "referenceId": "cerling-1997-c4",
+        "title": {
+          "en": "Global vegetation change through the Miocene/Pliocene boundary",
+          "zh": "Global vegetation change through the Miocene/Pliocene boundary"
+        },
+        "locator": "pp. 154–155, “C₄ ecosystem development in Neogene times,” fig. 2",
+        "url": "https://doi.org/10.1038/38229",
+        "doi": "10.1038/38229"
+      }
+    ]
+  },
+  "cambrian-radiation": {
+    "sections": [
+      {
+        "id": "divergence-visibility",
+        "sourceIds": [
+          "erwin-2011-cambrian"
+        ],
+        "text": {
+          "en": "Comparing molecular estimates with first fossil occurrences places the divergence of many major animal groups tens of millions of years before their recognizable remains. Early members may have lacked features used to identify their later relatives. Which structures could survive burial and how the animals fed both matter when interpreting that gap.\n",
+          "zh": "把分子分化估计与化石记录放到同一时间轴上，许多动物大类群的分支点比可辨认的化石早数千万年。分支初期的个体未必已具有后世用来鉴别这一类群的结构。要解释这段间隔，还需考察能够保存的部位和当时的取食方式。\n"
+        },
+        "title": {
+          "en": "When does a lineage become recognizable in rock?",
+          "zh": "谱系分开后，何时才在岩层中可辨？"
+        }
+      }
+    ],
+    "sources": [
+      {
+        "id": "erwin-2011-cambrian",
+        "referenceId": "erwin-2011-cambrian",
+        "title": {
+          "en": "The Cambrian conundrum: early divergence and later ecological success in the early history of animals",
+          "zh": "The Cambrian conundrum: early divergence and later ecological success in the early history of animals"
+        },
+        "locator": "Abstract",
+        "url": "https://doi.org/10.1126/science.1206375",
+        "doi": "10.1126/science.1206375"
+      }
+    ]
+  },
+  "chaohusaurus-maternal-specimen": {
+    "sections": [
+      {
+        "id": "embryos-and-birth-position",
+        "sourceIds": [
+          "motani-2014-chaohusaurus-viviparity"
+        ],
+        "text": {
+          "en": "Specimen AGM I-1 from South Majiashan near Chaohu, Anhui, preserves a partial maternal skeleton associated with young. The authors interpreted one young animal near the pelvis as being in a head-first birth position. That interpretation rests on the spatial arrangement of the fossil, rather than direct observation of birth.",
+          "zh": "安徽巢湖南马家山的标本 AGM I-1 是一具不完整的巢湖龙母体骨骼，伴有幼体遗骸。研究者根据其中一具幼体在骨盆附近的姿态，解释它可能处于头先露出的分娩位置；这是一种根据化石空间关系作出的判断，而不是对分娩过程的直接观察。"
+        },
+        "title": {
+          "en": "Embryos and birth position",
+          "zh": "母体与幼体的相对位置"
+        }
+      },
+      {
+        "id": "early-triassic-context",
+        "sourceIds": [
+          "motani-2014-chaohusaurus-viviparity"
+        ],
+        "text": {
+          "en": "The paper places the early stratigraphic record of Chaohusaurus in the early–middle Spathian Procolumbites Zone, about 248 million years ago. This is a geological context, not a direct date of the skeleton. The authors argued that head-first orientation supports an origin of ichthyopterygian viviparity in terrestrial ancestors, while acknowledging that the specimen cannot establish birth on land.\n",
+          "zh": "论文将巢湖龙的早期地层记录置于早—中斯帕斯期的 Procolumbites 带，约 2.48 亿年前；这一年龄来自地层背景，并非对单具骨骼直接测年。作者认为头先的姿态支持鱼龙鳍类胎生起源于陆生祖先，但也明确指出，不能据此证明这只巢湖龙在陆地上分娩。\n"
+        },
+        "title": {
+          "en": "Viviparity in the Early Triassic",
+          "zh": "早三叠世的胎生线索"
+        }
+      }
+    ],
+    "sources": [
+      {
+        "id": "motani-2014-chaohusaurus-viviparity",
+        "referenceId": "motani-2014-chaohusaurus-viviparity",
+        "title": {
+          "en": "Terrestrial origin of viviparity in Mesozoic marine reptiles indicated by Early Triassic embryonic fossils",
+          "zh": "Terrestrial origin of viviparity in Mesozoic marine reptiles indicated by Early Triassic embryonic fossils"
+        },
+        "locator": "Figure 2; Results",
+        "url": "https://doi.org/10.1371/journal.pone.0088640",
+        "doi": "10.1371/journal.pone.0088640"
+      }
+    ]
+  },
+  "ediacaran-biota": {
+    "sections": [
+      {
+        "id": "trinity-duration",
+        "sourceIds": [
+          "pu-2016-gaskiers-ediacara"
+        ],
+        "text": {
+          "en": "If deglaciation was roughly synchronous across the Newfoundland sections, deposition of the Trinity diamictite took at most about 340,000 years. That limit depends on correlation between sections. Measuring the lag until large organisms left recognizable fossils locally also requires independent age control on the fossil beds.\n",
+          "zh": "若纽芬兰两处冰川记录大致同时结束，特里尼蒂杂砾岩的沉积时间上限约为34万年。这个推算依赖剖面间的对比。要检验冰期之后大型生物经过多久才在当地留下化石，还要另行测定含化石层的位置和年龄。\n"
+        },
+        "title": {
+          "en": "What does the 340,000-year limit cover?",
+          "zh": "三十四万年约束了哪一段？"
+        }
+      }
+    ],
+    "sources": [
+      {
+        "id": "pu-2016-gaskiers-ediacara",
+        "referenceId": "pu-2016-gaskiers-ediacara",
+        "title": {
+          "en": "Dodging snowballs: Geochronology of the Gaskiers glaciation and the first appearance of the Ediacaran biota",
+          "zh": "Dodging snowballs: Geochronology of the Gaskiers glaciation and the first appearance of the Ediacaran biota"
+        },
+        "locator": "Abstract",
+        "url": "https://doi.org/10.1130/G38284.1",
+        "doi": "10.1130/G38284.1"
+      }
+    ]
+  },
+  "end-permian-extinction": {
+    "sections": [
+      {
+        "id": "meishan-ash-and-fossils",
+        "sourceIds": [
+          "burgess-2014-end-permian"
+        ],
+        "text": {
+          "en": "At Meishan in Zhejiang, researchers dated zircons from five volcanic ash beds by the uranium–lead method and compared those ages with fossil ranges and the order of strata. Beds 25 and 28 yielded 251.941 ± 0.037 and 251.880 ± 0.031 million years ago, bracketing the main extinction interval at approximately 61 ± 48 thousand years. This interval depends on the local placement of fossil last appearances; it is not a direct measurement of how long every group took to disappear worldwide.",
+          "zh": "浙江梅山二叠纪—三叠纪界线剖面中，研究者对五层火山灰的锆石进行铀铅测年，再将年龄与化石和岩层顺序对照。第25层与第28层分别得到251.941 ± 0.037和251.880 ± 0.031百万年前，夹定的主要灭绝区间约为61 ± 48千年。这个区间取决于当地化石末次出现与层位的对应，不能直接当作全球每个类群消失的时长。"
+        },
+        "title": {
+          "en": "Ash beds bracket fossil losses at Meishan",
+          "zh": "火山灰如何约束化石消失的时间"
+        }
+      },
+      {
+        "id": "carbon-cycle-aftershock",
+        "sourceIds": [
+          "burgess-2014-end-permian"
+        ],
+        "text": {
+          "en": "At Meishan, the carbon-isotope composition of carbonate drops sharply near the top of bed 24e, rebounds, and then oscillates. Using ash-bed ages and interpolated sediment accumulation rates, the authors estimated that the oscillation lasted about 427 ± 79 thousand years, longer than the main interval of fossil losses. The isotope curve records carbon-cycle change but does not identify a killing mechanism on its own. Because the section is highly condensed, the precise order of warming and extinction remains uncertain.\n",
+          "zh": "梅山碳酸盐的碳同位素记录在第24e层顶部急剧下降，随后反弹并继续波动。研究者用火山灰年龄及层间沉积速率插值，估计这段波动持续约427 ± 79千年，长于主要化石损失区间。碳同位素曲线记录的是碳循环变化，并不能单独确定致死机制；梅山地层高度凝缩，温度上升与灭绝的先后仍难以精确判定。\n"
+        },
+        "title": {
+          "en": "Carbon-cycle disturbance outlasted the extinction interval",
+          "zh": "碳循环变化比灭绝层位持续更久"
+        }
+      }
+    ],
+    "sources": [
+      {
+        "id": "burgess-2014-end-permian",
+        "referenceId": "burgess-2014-end-permian",
+        "title": {
+          "en": "High-precision timeline for Earth's most severe extinction",
+          "zh": "High-precision timeline for Earth's most severe extinction"
+        },
+        "locator": "pp. 3316–3318, Figs. 1–2",
+        "url": "https://doi.org/10.1073/pnas.1317692111",
+        "doi": "10.1073/pnas.1317692111"
+      }
+    ]
+  },
+  "eocene-oligocene-transition": {
+    "sections": [
+      {
+        "id": "pacific-core-two-steps",
+        "sourceIds": [
+          "coxall-2005-eot"
+        ],
+        "text": {
+          "en": "Around 34 million years ago, carbonate accumulation increased in two steps at equatorial Pacific ODP Site 1218, alongside increases in oxygen isotope ratios in benthic foraminiferal shells. The site was then about 3,800 metres deep, and the improved carbonate preservation is consistent with a deepening of the regional calcite compensation depth. Each step lasted about 40,000 years in Coxall and colleagues’ orbital age model. That model constrains the tempo of the sedimentary changes, while the oxygen isotope rise reflects both deep-water temperature and land ice volume.",
+          "zh": "约3400万年前，赤道太平洋 ODP 1218 站的沉积物在两次跃升中积累了更多碳酸钙，底栖有孔虫外壳的氧同位素比值也随之升高。这个站点当时约有3800米深，碳酸盐保存改善与区域方解石补偿深度下移相符。按 Coxall 等人的轨道年代模型，每次跃升约持续4万年。年代模型约束的是沉积记录的变化节奏，氧同位素升幅还同时受深海温度与陆地冰量影响。"
+        },
+        "title": {
+          "en": "Two steps in an equatorial Pacific core",
+          "zh": "赤道太平洋岩芯中的两次跃升"
+        }
+      },
+      {
+        "id": "ice-volume-isotope-assumptions",
+        "sourceIds": [
+          "coxall-2005-eot"
+        ],
+        "text": {
+          "en": "Coxall and colleagues compared earliest Oligocene benthic oxygen isotope values at Site 1218 with the mean for the preceding 400,000 years. They tested what would happen if the full rise were assigned to ice growth, using ice isotope compositions of −50‰ and −30‰. The −30‰ assumption requires more ice for the same shift in seawater and implies more ice than the authors considered feasible for Antarctica alone. They inferred a contribution from cooling, with the partition between cooling and ice growth sensitive to the assumed composition of ice and the interpretation of temperature proxies.\n",
+          "zh": "Coxall 等人把 ODP 1218 站最早渐新世的底栖有孔虫氧同位素值与此前40万年的平均值比较，检验把全部增幅归于冰量增长会得到什么结果。图3用 −50‰ 和 −30‰ 两种冰体同位素组成计算冰量与海平面变化。设定为 −30‰ 时，同一海水同位素变化需要更多冰，估算量超出作者认为南极单独可容纳的范围。作者据此判断降温也有贡献，降温与冰量增长各占多少仍取决于冰体组成和温度代理指标的解释。\n"
+        },
+        "title": {
+          "en": "What oxygen isotopes reveal about ice volume",
+          "zh": "氧同位素如何约束冰量"
+        }
+      }
+    ],
+    "sources": [
+      {
+        "id": "coxall-2005-eot",
+        "referenceId": "coxall-2005-eot",
+        "title": {
+          "en": "Rapid stepwise onset of Antarctic glaciation and deeper calcite compensation in the Pacific Ocean",
+          "zh": "Rapid stepwise onset of Antarctic glaciation and deeper calcite compensation in the Pacific Ocean"
+        },
+        "locator": "pp. 53–55, figs. 1 and 3a",
+        "url": "https://doi.org/10.1038/nature03135",
+        "doi": "10.1038/nature03135"
+      }
+    ]
+  },
+  "great-oxidation": {
+    "sections": [
+      {
+        "id": "ongeluk-clock",
+        "sourceIds": [
+          "gumsley-2017-goe"
+        ],
+        "text": {
+          "en": "Magmatism in the Ongeluk Formation of South Africa dates to 2,426 ± 3 million years ago. The researchers placed that event in a sequence of glacial deposits and volcanic rocks, then compared the sequence with evidence for oxidation elsewhere. The laboratory age dates mineral crystallization. Correlating oxygen records across basins adds another step to the inference.\n",
+          "zh": "南非翁格鲁克组岩浆活动的年龄为 2426 ± 3 百万年前。研究者先将这次岩浆活动放回冰川沉积与火山岩的地层顺序，再对照其他地区的氧化证据。实验室测量的是矿物结晶的时间，大气变化的时间还取决于各地岩层如何对比。\n"
+        },
+        "title": {
+          "en": "How can an igneous rock constrain oxygenation?",
+          "zh": "岩浆岩如何给氧气变化定年？"
+        }
+      }
+    ],
+    "sources": [
+      {
+        "id": "gumsley-2017-goe",
+        "referenceId": "gumsley-2017-goe",
+        "title": {
+          "en": "Timing and tempo of the Great Oxidation Event",
+          "zh": "Timing and tempo of the Great Oxidation Event"
+        },
+        "locator": "Abstract",
+        "url": "https://doi.org/10.1073/pnas.1608824114",
+        "doi": "10.1073/pnas.1608824114"
+      }
+    ]
+  },
+  "k-pg-extinction": {
+    "sections": [
+      {
+        "id": "chicxulub-first-day",
+        "sourceIds": [
+          "gulick-2019-first-day-cenozoic"
+        ],
+        "text": {
+          "en": "At Site M0077 on the Chicxulub peak ring, drilling recovered roughly 130 metres of impact melt rock and breccia. From clast roundness, sorting and bedding, the authors reconstructed melt deposition followed by returning seawater and a reflected tsunami within the first day; charcoal near the top provides evidence of fire. This sequence and its timing are interpretations of the core, and the proposed minute-by-minute timing depends on models rather than direct measurements of elapsed time.",
+          "zh": "希克苏鲁伯撞击坑峰环上的M0077钻孔取得约130米撞击熔融岩和角砾岩。研究者根据碎屑的圆度、分选与层理，解释为熔融物沉积之后海水回涌，并在首日内出现反射海啸沉积；顶部附近的炭屑提供了火灾证据。这是对岩芯中沉积顺序和时间的重建，具体分钟数依赖模型，而非逐分钟直接测量。"
+        },
+        "title": {
+          "en": "A crater core records the first day",
+          "zh": "撞击坑岩芯记录最初一天"
+        }
+      },
+      {
+        "id": "moroccan-pterosaur-record",
+        "sourceIds": [
+          "longrich-2018-morocco-pterosaurs"
+        ],
+        "text": {
+          "en": "Late Maastrichtian marine phosphates of Morocco's Ouled Abdoun Basin preserve pterosaur bones representing several groups and body sizes. Longrich and colleagues argued from these fossils that pterosaurs were not reduced to only a few giant forms before the end of the Cretaceous. Most specimens are incomplete and preservation and collection in the phosphates are selective. The assemblage therefore demonstrates late diversity in this region, but cannot by itself reconstruct the global rate of extinction.\n",
+          "zh": "摩洛哥乌莱德阿卜杜恩盆地的晚马斯特里赫特期海相磷矿保存了翼龙骨骼，包括不同体型和类群的材料。Longrich及同事据此认为，在白垩纪结束之前，翼龙并非只剩少数巨型成员。多数标本不完整，磷矿保存和采集也存在偏差，因此这组材料说明局部晚期多样性，却不能独自还原全球灭绝速率。\n"
+        },
+        "title": {
+          "en": "Late pterosaurs in Moroccan phosphates",
+          "zh": "摩洛哥磷矿中的末期翼龙"
+        }
+      }
+    ],
+    "sources": [
+      {
+        "id": "gulick-2019-first-day-cenozoic",
+        "referenceId": "gulick-2019-first-day-cenozoic",
+        "title": {
+          "en": "The first day of the Cenozoic",
+          "zh": "The first day of the Cenozoic"
+        },
+        "locator": "pp. 19342–19343, Fig. 1; pp. 19347–19348, Broader Implications",
+        "url": "https://doi.org/10.1073/pnas.1909479116",
+        "doi": "10.1073/pnas.1909479116"
+      },
+      {
+        "id": "longrich-2018-morocco-pterosaurs",
+        "referenceId": "longrich-2018-morocco-pterosaurs",
+        "title": {
+          "en": "Late Maastrichtian pterosaurs from North Africa and mass extinction of Pterosauria at the Cretaceous-Paleogene boundary",
+          "zh": "Late Maastrichtian pterosaurs from North Africa and mass extinction of Pterosauria at the Cretaceous-Paleogene boundary"
+        },
+        "locator": "Abstract; Geological context, Fig. 1; Discussion",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5849296/",
+        "doi": "10.1371/journal.pbio.2001663"
+      }
+    ]
+  },
+  "microraptor-four-winged-holotype": {
+    "sections": [
+      {
+        "id": "feathers-along-the-metatarsus",
+        "sourceIds": [
+          "xu-2003-microraptor-four-wings"
+        ],
+        "text": {
+          "en": "The holotype IVPP V13352 comes from the Early Cretaceous Jiufotang Formation at Dapingfang near Chaoyang in western Liaoning. The paper places it by its host strata and gives no numerical age for the individual. Figures 2G and 2J relate the long feathers to the metatarsus. Those nearer the toes have vanes of unequal width, feathers nearer the ankle are shorter and more symmetrical, and shorter vaned feathers also occur along the tibia. The forelimb primaries and the long metatarsal feathers share vane asymmetry, though the paper describes different angles of attachment.",
+          "zh": "小盗龙正模 IVPP V13352 来自辽宁西部朝阳大平房的早白垩世九佛堂组。论文根据产层交代年代背景，未对正模给出单独的数值年龄。图 2G、2J 可对照长羽和跖骨的位置：接近足趾的长羽两侧羽片宽度不同，靠近踝部的羽毛较短、羽片较对称，胫骨上也有较短的正羽。前肢初级长羽和后肢跖骨羽都具有不对称羽片，但论文描述的排列角度不同。"
+        },
+        "title": {
+          "en": "Vane shape along the metatarsus",
+          "zh": "跖骨近端和远端的羽片形态"
+        }
+      },
+      {
+        "id": "slab-preparation-and-gliding",
+        "sourceIds": [
+          "xu-2003-microraptor-four-wings"
+        ],
+        "text": {
+          "en": "Preparation exposed hindlimb feathers that had been covered by the rock matrix. The researchers examined the holotype with microscopy and high-resolution X-ray CT and excluded questionable joins from the analysis. They also found the long metatarsal feather arrangement in several other specimens, making an explanation based on the flattening of a single fossil less likely. The authors proposed gliding. Testing the arrangement of the four feather surfaces in flight and the forces they generated requires reconstructing joint mobility and feather geometry.\n",
+          "zh": "清修时，研究者从正模的岩石基质下露出了部分后肢羽毛，并用显微镜和高分辨率 X 射线 CT 检查标本，将可疑的拼接部分排除在分析之外。论文还在另外几件标本上记录了相同的跖骨长羽布局，降低了这种排列仅由单件压扁化石造成的可能性。作者据此提出滑翔假说；四翼在空中如何摆放、各自承担多少气动力，仍取决于对肢体活动范围和羽面形状的复原。\n"
+        },
+        "title": {
+          "en": "From slab preparation to the gliding hypothesis",
+          "zh": "从清修石板到滑翔假说"
+        }
+      }
+    ],
+    "sources": [
+      {
+        "id": "xu-2003-microraptor-four-wings",
+        "referenceId": "xu-2003-microraptor-four-wings",
+        "title": {
+          "en": "Four-winged dinosaurs from China",
+          "zh": "Four-winged dinosaurs from China"
+        },
+        "locator": "pp. 336–339, locality and integument description; Fig. 2G, J and Table 1",
+        "url": "https://doi.org/10.1038/nature01342",
+        "doi": "10.1038/nature01342"
+      }
+    ]
+  },
+  "petm": {
+    "sections": [
+      {
+        "id": "walvis-ridge-dissolution",
+        "sourceIds": [
+          "zachos-2005-petm-acidification"
+        ],
+        "text": {
+          "en": "Around 56 million years ago, a thin red clay bed interrupted carbonate-rich ooze in cores from Walvis Ridge in the South Atlantic. Carbonate generally made up less than 1% of the clay, and the bed was thicker at deeper sites. The depth transect indicates that the calcite compensation depth, where carbonate supply balances dissolution, rose by over two kilometres in under 10,000 years. Correlation uses carbon isotopes, microfossils and core properties, with the greatest timing uncertainty at the base where dissolution removed carbonate.",
+          "zh": "约5600万年前，南大西洋鲸湾海岭多个钻孔的富碳酸盐软泥中出现薄层红黏土，黏土中的碳酸盐通常低于1%。沿古水深梯度，深站的黏土层更厚。研究据此推断，方解石补偿深度（碳酸盐沉积与溶解相抵的深度）在不到一万年内上移逾两公里。研究用碳同位素、微化石和岩芯物性对齐层位，但溶解最强的底部损失了碳酸盐，事件起始阶段的对时误差也最大。"
+        },
+        "title": {
+          "en": "Carbonate dissolution on Walvis Ridge",
+          "zh": "鲸湾海岭的碳酸盐溶解"
+        }
+      },
+      {
+        "id": "early-perissodactyl-dispersal",
+        "sourceIds": [
+          "pnas-2026-perissodactyls"
+        ],
+        "text": {
+          "en": "Tissier and Smith reexamined early Eocene skulls and teeth of Cardiolophus from Wyoming’s Bighorn Basin and compared them with Asian and European fossils previously assigned to Chowliia. Shared features, including prominent parastyles on the upper molars, group those fossils together in their morphological analysis. The revised classification extends the known range of Cardiolophus and supports rapid dispersal around the warming event 56 million years ago. Fossil horizons and morphology give less precise constraints on the direction and sequence of those movements.\n",
+          "zh": "Tissier 和 Smith 复查了怀俄明州比格霍恩盆地早始新世的 Cardiolophus 颅齿材料，并比较了原归入 Chowliia 的亚洲和欧洲化石。几组材料共享第一至第三枚上臼齿上十分发达的前附尖等特征，在形态分析中聚为一支。重新归类扩大了 Cardiolophus 的已知分布，支持该属在约5600万年前的暖期前后快速扩散。现有层位和形态资料对迁徙方向及先后顺序的约束较弱。\n"
+        },
+        "title": {
+          "en": "Tracking early odd-toed ungulates across continents",
+          "zh": "早期奇蹄类的跨洲分布"
+        }
+      }
+    ],
+    "sources": [
+      {
+        "id": "zachos-2005-petm-acidification",
+        "referenceId": "zachos-2005-petm-acidification",
+        "title": {
+          "en": "Rapid Acidification of the Ocean During the Paleocene-Eocene Thermal Maximum",
+          "zh": "Rapid Acidification of the Ocean During the Paleocene-Eocene Thermal Maximum"
+        },
+        "locator": "pp. 1611–1613, figs. 1–3 and table S4",
+        "url": "https://doi.org/10.1126/science.1109004",
+        "doi": "10.1126/science.1109004"
+      },
+      {
+        "id": "pnas-2026-perissodactyls",
+        "referenceId": "pnas-2026-perissodactyls",
+        "title": {
+          "en": "Earliest perissodactyls reveal large-scale dispersals during the PETM",
+          "zh": "Earliest perissodactyls reveal large-scale dispersals during the PETM"
+        },
+        "locator": "Fig. 2 and Results and Discussion, “Synonymy of Chowliia and Cardiolophus”",
+        "url": "https://doi.org/10.1073/pnas.2519690122",
+        "doi": "10.1073/pnas.2519690122"
+      }
+    ]
+  },
+  "plants-on-land": {
+    "sections": [
+      {
+        "id": "calibrating-the-crown",
+        "sourceIds": [
+          "morris-2018-land-plants"
+        ],
+        "text": {
+          "en": "Morris and colleagues combined 37 fossil calibration constraints with genetic data in a Bayesian relaxed-clock analysis of plant divergences. A crown group comprises the most recent common ancestor of living members and its descendants, so its estimated age is not a direct date on the first land-plant fossil. The authors compared alternative relationships, dataset sizes and calibration strategies; clock and calibration choices, especially the constraint on crown embryophytes, affect the result.",
+          "zh": "Morris 等人将 37 个化石校准约束与遗传数据结合，以贝叶斯松弛分子钟估计植物谱系分化。冠群指现存成员的最近共同祖先及其后代，因此这一估计不是某件最早陆生植物化石的直接测年。研究比较了不同亲缘关系、数据规模和校准方案；所选时钟模型与校准，尤其胚胎植物冠群的约束，会影响结果。"
+        },
+        "title": {
+          "en": "How fossils calibrate the land-plant clock",
+          "zh": "化石怎样校准陆生植物的分化时间"
+        }
+      },
+      {
+        "id": "spores-and-competing-clocks",
+        "sourceIds": [
+          "hooper-2026-spore-evolution",
+          "morris-2018-land-plants"
+        ],
+        "text": {
+          "en": "In 2026 Hooper and colleagues reconstructed spore-character evolution and inferred that the ancestral crown embryophyte produced spores with a trilete mark. Reinterpreting fossil calibrations on that basis, their relaxed clock placed the crown in the Late Ordovician, about 457–450 million years ago, later than the middle Cambrian to Early Ordovician estimate of Morris and colleagues in 2018. These are results under different assumptions: the identity and evolutionary placement of fossil spore producers affect calibration, and neither estimate directly dates the expansion of land vegetation.\n",
+          "zh": "2026 年 Hooper 等人重建孢子性状的演化，提出具有三射线裂缝的孢子已由胚胎植物冠群的祖先产生，并据此重新解释化石校准。其松弛钟给出冠群约 4.57 亿至 4.50 亿年前的晚奥陶世估计，晚于 Morris 等人 2018 年的中寒武世至早奥陶世估计。两者是不同假设下的模型结果；孢子的生产者及其在谱系中的位置仍影响校准，不能把任一数字当作陆地植被扩张的直接日期。\n"
+        },
+        "title": {
+          "en": "Spore interpretations change the clock",
+          "zh": "孢子解释改变年代估计"
+        }
+      }
+    ],
+    "sources": [
+      {
+        "id": "morris-2018-land-plants",
+        "referenceId": "morris-2018-land-plants",
+        "title": {
+          "en": "The timescale of early land plant evolution",
+          "zh": "The timescale of early land plant evolution"
+        },
+        "locator": "Results, Table 1; Discussion, Effects of Calibration Strategy",
+        "url": "https://doi.org/10.1073/pnas.1719588115",
+        "doi": "10.1073/pnas.1719588115"
+      },
+      {
+        "id": "hooper-2026-spore-evolution",
+        "referenceId": "hooper-2026-spore-evolution",
+        "title": {
+          "en": "Reconstructing spore evolution recalibrates the timescale of land plant diversification",
+          "zh": "Reconstructing spore evolution recalibrates the timescale of land plant diversification"
+        },
+        "locator": "Results, The timescale of land plant evolution; Figure 5; Discussion",
+        "url": "https://doi.org/10.1038/s41477-026-02432-3",
+        "doi": "10.1038/s41477-026-02432-3"
+      }
+    ]
+  },
+  "polycotylus-gravid-specimen": {
+    "sections": [
+      {
+        "id": "adult-and-fetus",
+        "sourceIds": [
+          "okeefe-2011-polycotylus-viviparity"
+        ],
+        "text": {
+          "en": "The Late Cretaceous specimen LACM 129639 from Kansas preserves an adult Polycotylus latipinnus with an unborn young animal. Its position within the adult and its developmental state provide direct evidence of viviparity in a plesiosaur, rather than an inference from adult anatomy alone.",
+          "zh": "堪萨斯州发现的晚白垩世标本 LACM 129639 将成年 Polycotylus latipinnus 与一具未出生幼体保存在一起。幼体位于成年个体身体区域内，其发育状态和关联为蛇颈龙胎生提供了直接证据；它不是单凭成年骨骼形态推测出的繁殖方式。"
+        },
+        "title": {
+          "en": "A large fetus within an adult",
+          "zh": "成年骨骼内的大型胎儿"
+        }
+      },
+      {
+        "id": "offspring-size-and-limits",
+        "sourceIds": [
+          "okeefe-2011-polycotylus-viviparity"
+        ],
+        "text": {
+          "en": "From the fetus's size and developmental state, the authors inferred that Polycotylus probably produced a single large offspring and discussed a slower life history. One gravid specimen cannot directly document care after birth or establish the number of young in every pregnancy.\n",
+          "zh": "研究者根据这具胎儿的大小和发育状态，推断 Polycotylus 可能一次产下一只体型较大的幼体，并将这种模式与较慢的生活史联系起来。不过，单件怀胎标本不能直接记录出生后的照料行为，也不能确定每次繁殖的幼体数量。\n"
+        },
+        "title": {
+          "en": "What one pregnancy can tell us",
+          "zh": "一次繁殖能说明什么"
+        }
+      }
+    ],
+    "sources": [
+      {
+        "id": "okeefe-2011-polycotylus-viviparity",
+        "referenceId": "okeefe-2011-polycotylus-viviparity",
+        "title": {
+          "en": "Viviparity and K-selected life history in a Mesozoic marine plesiosaur (Reptilia, Sauropterygia)",
+          "zh": "Viviparity and K-selected life history in a Mesozoic marine plesiosaur (Reptilia, Sauropterygia)"
+        },
+        "locator": "Figure 1; abstract",
+        "url": "https://doi.org/10.1126/science.1205689",
+        "doi": "10.1126/science.1205689"
+      }
+    ]
+  },
+  "stenopterygius-soft-tissues": {
+    "sections": [
+      {
+        "id": "skin-and-pigment",
+        "sourceIds": [
+          "lindgren-2018-stenopterygius-soft-tissues"
+        ],
+        "text": {
+          "en": "The Early Jurassic ichthyosaur MH 432 from Holzmaden, Germany, preserves soft-tissue outlines around its skeleton. Microscopy and chemical analyses identified structures and substances associated with melanin. Their distribution suggests different shading on the back and underside, but the surviving traces cannot fully reconstruct the animal's living colours or appearance.",
+          "zh": "德国霍尔茨马登的早侏罗世鱼龙标本 MH 432 保存了骨骼周围的软组织轮廓。研究团队结合显微结构和化学分析，报告了与黑色素相关的结构与物质；色素分布提示背腹颜色可能不同，但活体颜色与外观不能由这些残留物完整还原。"
+        },
+        "title": {
+          "en": "Traces of skin and pigment",
+          "zh": "皮肤与色素的痕迹"
+        }
+      },
+      {
+        "id": "insulating-layer",
+        "sourceIds": [
+          "lindgren-2018-stenopterygius-soft-tissues"
+        ],
+        "text": {
+          "en": "The authors also reported evidence of a fatty layer associated with the skin. By comparison with insulating tissues in living marine amniotes, they argued that it supports homeothermy. The tissue and chemical signals are observations from the specimen; its actual body temperature and means of regulation remain indirect inferences.\n",
+          "zh": "作者还报告了与皮肤相连的脂肪层证据，并将其与现生海洋羊膜动物的隔热组织比较，认为它支持恒温能力的解释。脂肪层的组织和化学信号是材料观察；实际体温及其调节方式则是间接推断，不能由这件标本单独测得。\n"
+        },
+        "title": {
+          "en": "An insulating layer and body temperature",
+          "zh": "脂肪层与体温解释"
+        }
+      }
+    ],
+    "sources": [
+      {
+        "id": "lindgren-2018-stenopterygius-soft-tissues",
+        "referenceId": "lindgren-2018-stenopterygius-soft-tissues",
+        "title": {
+          "en": "Soft-tissue evidence for homeothermy and crypsis in a Jurassic ichthyosaur",
+          "zh": "Soft-tissue evidence for homeothermy and crypsis in a Jurassic ichthyosaur"
+        },
+        "locator": "Figures 1–4; abstract",
+        "url": "https://doi.org/10.1038/s41586-018-0775-x",
+        "doi": "10.1038/s41586-018-0775-x"
+      }
+    ]
+  },
+  "tetrapods-on-land": {
+    "sections": [
+      {
+        "id": "tiktaalik-pectoral-fin",
+        "sourceIds": [
+          "shubin-2006-tiktaalik-pectoral-fin",
+          "fin-ray-patterns-2020"
+        ],
+        "text": {
+          "en": "The Late Devonian fish Tiktaalik had pectoral fins with rays as well as an internal skeleton. Shubin and colleagues reconstructed the fin from preserved specimens and discussed postures in which the shoulder, elbow and distal joints could support the body. Their Figure 2 distinguishes elements reconstructed from another specimen and notes uncertainty about the number of distal bones. A joint's possible posture does not directly demonstrate that the animal walked on land.",
+          "zh": "晚泥盆世提塔利克鱼的胸鳍兼有鳍条和一组内部骨骼。Shubin 等人的研究以保存的胸鳍为基础重建其骨骼，讨论肩、肘及远端关节可能采取的支撑姿势；图 2 同时标出了依据其他标本补绘的部分，以及远端骨骼数量的不确定性。关节可以支持某种姿势，并不直接证明动物曾在陆地行走。"
+        },
+        "title": {
+          "en": "Tiktaalik's still-rayed pectoral fin",
+          "zh": "提塔利克鱼仍带鳍条的胸鳍"
+        }
+      },
+      {
+        "id": "mobility-is-not-a-gait",
+        "sourceIds": [
+          "pierce-2012-ichthyostega-mobility"
+        ],
+        "text": {
+          "en": "Three-dimensional models provide another way to investigate the possible range of motion in digit-bearing limbs. Pierce and colleagues reconstructed limb joints of the Devonian tetrapod Ichthyostega, using bone shape to constrain possible movements. This is a functional inference about particular material: the bones do not directly preserve muscle action or an actual gait, and the result cannot stand for the terrestrial abilities of every early tetrapod.\n",
+          "zh": "研究者也可以通过三维模型检查具趾动物关节可能的活动范围。Pierce 等人对泥盆纪鱼石螈的肢体关节作了这样的重建，用骨骼形状约束可能的运动；这是一种针对特定材料的功能推断。骨骼模型不能直接保存肌肉作用或实际步态，也不能代表所有早期四足动物的陆生能力。\n"
+        },
+        "title": {
+          "en": "Joint mobility is not a recorded gait",
+          "zh": "关节活动范围与实际步态"
+        }
+      }
+    ],
+    "sources": [
+      {
+        "id": "shubin-2006-tiktaalik-pectoral-fin",
+        "referenceId": "shubin-2006-tiktaalik-pectoral-fin",
+        "title": {
+          "en": "The pectoral fin of Tiktaalik roseae and the origin of the tetrapod limb",
+          "zh": "The pectoral fin of Tiktaalik roseae and the origin of the tetrapod limb"
+        },
+        "locator": "pp. 764–766, Figure 2; Figure 7 and abstract",
+        "url": "https://doi.org/10.1038/nature04637",
+        "doi": "10.1038/nature04637"
+      },
+      {
+        "id": "fin-ray-patterns-2020",
+        "referenceId": "fin-ray-patterns-2020",
+        "title": {
+          "en": "Fin ray patterns at the fin-to-limb transition",
+          "zh": "Fin ray patterns at the fin-to-limb transition"
+        },
+        "locator": "Results, Tiktaalik roseae; Figure 3",
+        "url": "https://doi.org/10.1073/pnas.1915983117",
+        "doi": "10.1073/pnas.1915983117"
+      },
+      {
+        "id": "pierce-2012-ichthyostega-mobility",
+        "referenceId": "pierce-2012-ichthyostega-mobility",
+        "title": {
+          "en": "Three-dimensional limb joint mobility in the early tetrapod Ichthyostega",
+          "zh": "Three-dimensional limb joint mobility in the early tetrapod Ichthyostega"
+        },
+        "locator": "Abstract; three-dimensional joint mobility analysis",
+        "url": "https://doi.org/10.1038/nature11124",
+        "doi": "10.1038/nature11124"
+      }
+    ]
+  },
+  "zachelmie-digit-trackways": {
+    "sections": [
+      {
+        "id": "tracks-on-bedding-surfaces",
+        "sourceIds": [
+          "niedzwiedzki-2010-zachelmie-trackways"
+        ],
+        "text": {
+          "en": "Devonian bedding surfaces at Zachełmie Quarry in Poland's Holy Cross Mountains preserve trackways and isolated impressions. In 2010 the researchers interpreted digit-like impressions and a quadrupedal track pattern as evidence of a digit-bearing tetrapod. A footprint records contact between an appendage and sediment, not a complete skeleton: it cannot by itself identify the trackmaker's species or establish direct ancestry to a known body fossil.",
+          "zh": "波兰圣十字山区 Zachełmie 采石场的泥盆纪岩层保存了连续行迹和孤立印痕；2010 年的研究把部分印痕中的趾状痕迹及四足步态解释为具趾四足动物活动的证据。足迹保留的是肢体与沉积物的接触，而不是完整骨骼：它不能单独确定造迹者的物种，也不能证明它是任何已知身体化石的直系祖先。"
+        },
+        "title": {
+          "en": "Footprints and trackways on bedding surfaces",
+          "zh": "层面上的足迹与行迹"
+        }
+      },
+      {
+        "id": "changing-environmental-interpretations",
+        "sourceIds": [
+          "niedzwiedzki-2010-zachelmie-trackways",
+          "evo-wiki-gap-48-qvarnstrom-2018"
+        ],
+        "text": {
+          "en": "The 2010 description interpreted the track-bearing deposits as a tidal-flat setting. A 2018 re-examination of sedimentary structures and associated fossils instead proposed ephemeral non-marine lakes. The later authors interpreted the tracks as made underwater and inferred terrestrial locomotion from the lakes' ecology and landscape setting. That ability is an environmental inference, not a footprint directly recording a walk on dry land; the two reconstructions should be read as competing interpretations.\n",
+          "zh": "2010 年原始研究将含迹地层解释为潮坪环境；2018 年对沉积结构和伴生化石的重新研究则提出短暂存在的非海相湖泊。后者认为足迹是在水下形成，并据湖泊生态系统及其地貌环境推测造迹者能够在陆地移动；这种陆行能力是环境解释，而非足迹直接记录了一次陆上行走。两种环境重建应并列理解。\n"
+        },
+        "title": {
+          "en": "The watery setting of the tracks",
+          "zh": "足迹形成的水域环境"
+        }
+      }
+    ],
+    "sources": [
+      {
+        "id": "niedzwiedzki-2010-zachelmie-trackways",
+        "referenceId": "niedzwiedzki-2010-zachelmie-trackways",
+        "title": {
+          "en": "Tetrapod trackways from the early Middle Devonian period of Poland",
+          "zh": "Tetrapod trackways from the early Middle Devonian period of Poland"
+        },
+        "locator": "Abstract; Figures 2–4 and track descriptions",
+        "url": "https://doi.org/10.1038/nature08623",
+        "doi": "10.1038/nature08623"
+      },
+      {
+        "id": "evo-wiki-gap-48-qvarnstrom-2018",
+        "referenceId": "evo-wiki-gap-48-qvarnstrom-2018",
+        "title": {
+          "en": "Non-marine palaeoenvironment associated to the earliest tetrapod tracks",
+          "zh": "Non-marine palaeoenvironment associated to the earliest tetrapod tracks"
+        },
+        "locator": "Results; Discussion, The depositional environment; Conclusions",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5773519/",
+        "doi": "10.1038/s41598-018-19220-5"
+      }
+    ]
+  },
+  "acanthostega-eight-digit-limb": {
+    "sections": [
+      {
+        "id": "forelimb-count",
+        "sourceIds": [
+          "coates-1990-polydactyly"
+        ],
+        "text": {
+          "en": "The Upper Devonian material from East Greenland reported by Coates and Clack preserves eight digits in the forelimb of Acanthostega. The same paper reports seven digits in a hind limb of Ichthyostega. These counts belong to different appendages and specimens. Together they establish that digit numbers varied among documented Devonian limbs, while the count of their last common ancestor remains unresolved by these specimens alone.",
+          "zh": "Coates 与 Clack 报告的东格陵兰晚泥盆世材料显示，棘螈前肢保存了八个指。同一论文记录鱼石螈一件后肢有七个趾。两个数字分别来自不同动物和不同部位，共同揭示已知泥盆世四足类肢端的指趾数存在差异。仅凭这些标本仍无法确定两者最近共同祖先的指趾数。"
+        },
+        "title": {
+          "en": "Eight digits in the forelimb",
+          "zh": "前肢保存了八指"
+        }
+      },
+      {
+        "id": "branchial-skeleton",
+        "sourceIds": [
+          "coates-clack-1991-acanthostega-gills"
+        ],
+        "text": {
+          "en": "In a separate study, six or seven ceratobranchial elements were described in association with Acanthostega specimen MGUH 1227. These bones formed part of the support for the gill arches. Their grooves, together with the anatomy of the shoulder girdle, led the authors to infer functioning internal gills. The fossil preserves the bony supports, so the soft gill tissues and the animals’ use of other modes of breathing remain unresolved by this material.",
+          "zh": "另一项研究在棘螈标本 MGUH 1227 旁辨认出六或七块角鳃骨元，这些骨元是鳃弓支架的一部分。研究者根据骨面沟槽及肩带形态，推断棘螈具有可工作的内鳃。化石保存的是骨质支架，鳃的软组织和动物是否也使用其他呼吸方式，均无法由这些材料确定。"
+        },
+        "title": {
+          "en": "Limb digits alongside a fish-like gill skeleton",
+          "zh": "指与鱼样鳃骨同时存在"
+        }
+      },
+      {
+        "id": "reading-the-stage",
+        "sourceIds": [
+          "coates-1990-polydactyly",
+          "ics-2026-06"
+        ],
+        "text": {
+          "en": "The atlas places the forelimb in the Famennian, bounded at about 372.15 and 358.86 million years ago. Eight digits can be counted in the preserved limb. Dating the origin of five requires limbs from other lineages, each placed in its own stratigraphic and evolutionary context. A single specimen cannot establish that eight digits persisted throughout the stage.\n",
+          "zh": "图集把这件前肢放在法门期，时间轴两端约为 372.15 和 358.86 百万年前。八指可以从保存下来的骨骼中数出。要推断五指何时出现，还需要把其他支系的肢骨放进各自的地层和亲缘关系中。把整段法门期当作八指持续存在的时间，会把一件标本的证据延伸得太远。\n"
+        },
+        "title": {
+          "en": "Can eight digits date the origin of five?",
+          "zh": "八指能给五指的出现定年吗？"
+        }
+      }
+    ],
+    "sources": [
+      {
+        "id": "coates-1990-polydactyly",
+        "referenceId": "coates-1990-polydactyly",
+        "title": {
+          "en": "Polydactyly in the earliest known tetrapod limbs",
+          "zh": "Polydactyly in the earliest known tetrapod limbs"
+        },
+        "url": "https://doi.org/10.1038/347066a0",
+        "doi": "10.1038/347066a0",
+        "locator": "Abstract, p. 66"
+      },
+      {
+        "id": "coates-clack-1991-acanthostega-gills",
+        "referenceId": "coates-clack-1991-acanthostega-gills",
+        "title": {
+          "en": "Fish-like gills and breathing in the earliest known tetrapod",
+          "zh": "Fish-like gills and breathing in the earliest known tetrapod"
+        },
+        "url": "https://doi.org/10.1038/352234a0",
+        "doi": "10.1038/352234a0",
+        "locator": "Figs. 1–2; pp. 234–235"
+      },
+      {
+        "id": "ics-2026-06",
+        "referenceId": "ics-2026-06",
+        "title": {
+          "en": "International Chronostratigraphic Chart v2026/06",
+          "zh": "International Chronostratigraphic Chart v2026/06"
+        },
+        "url": "https://stratigraphy.org/ICSchart/ChronostratChart2026-06.pdf",
+        "doi": "10.18814/epiiugs/2025/025001",
+        "locator": "International Chronostratigraphic Chart v2026/06, Upper Devonian, Frasnian and Famennian"
+      }
+    ]
+  },
+  "elpistostege-digit-bearing-fin": {
+    "sections": [
+      {
+        "id": "distal-bone-chains",
+        "sourceIds": [
+          "cloutier-2020-elpistostege-hand"
+        ],
+        "text": {
+          "en": "The CT reconstruction of MHNM 06-2067 traces the pectoral skeleton from the humerus to the radius and ulna and into the distal radials, the small bones farther from the body. In two distal chains, one unbranched element meets the next end to end. Cloutier and colleagues interpret these chains as digits. They also identify three possible additional digits, each represented by only one preserved element. The segmented fin rays surround this internal skeleton, and compression affects the spacing of the bones in the fossil.",
+          "zh": "MHNM 06-2067 的 CT 重建可以从肱骨沿桡骨、尺骨一直追踪到远离身体的细小辐骨。其中两列远端骨各有两块不分叉的骨元沿近远端首尾相接。Cloutier 等人将这两列解释为指，并提出另外三个候选指，但每个仅保存一块骨元。内骨之外仍有分节鳍条，化石受到压扁，骨元之间的原始间距需要复原。"
+        },
+        "title": {
+          "en": "Two distal chains inside a fin",
+          "zh": "鳍内部的两列远端骨"
+        }
+      },
+      {
+        "id": "fin-comparison",
+        "sourceIds": [
+          "boisvert-2008-panderichthys-pectoral-fin",
+          "cloutier-2020-elpistostege-hand"
+        ],
+        "text": {
+          "en": "A CT study of Panderichthys had already revealed discrete distal radials that were obscured in earlier preparations. Comparing those radials with the end-to-end chains in Elpistostege shows why the arrangement of the bones matters as much as their presence. The 2020 paper also recovers Elpistostege close to limbed tetrapods in its phylogenetic analyses. The placement depends on the characters and analyses used, and the fossil cannot identify which particular bones gave rise to the digits of a later species.",
+          "zh": "此前对潘氏鱼的 CT 研究已显示，早期制备未能辨认的胸鳍远端辐骨其实是分立骨元。将这些辐骨与 Elpistostege 标本中首尾相接的骨列对照，可以看出骨元的排列与是否存在同样重要。2020 年研究的系统发育分析也把 Elpistostege 放在有肢四足动物近旁。该位置取决于所用性状和分析方法，化石无法确定哪些骨元最终演化成某个后继物种的手指。"
+        },
+        "title": {
+          "en": "What the fin comparisons resolve",
+          "zh": "比较胸鳍能解决什么问题"
+        }
+      },
+      {
+        "id": "lode-fin-evidence",
+        "sourceIds": [
+          "boisvert-2008-panderichthys-pectoral-fin"
+        ],
+        "text": {
+          "en": "The right pectoral fin of Panderichthys rhombolepis specimen GIT434-1 remained articulated beneath the body. CT slices revealed four small radial bones in a curved row beyond the ulnare and intermedium. The fossil came from Lode in present-day Latvia. The study assigned it an age of about 385 million years. That locality identifies where the specimen was recovered, while a paleomap position would require a separately sourced plate reconstruction.",
+          "zh": "潘氏鱼 Panderichthys rhombolepis 的 GIT434-1 标本，右胸鳍在躯干下方仍保持关节相连。CT 切片显示，尺侧腕骨和中间骨之外还有四块小辐骨，排成浅弧。标本出自今天拉脱维亚的洛德，论文将其归入约 3.85 亿年前。洛德是标本的发现地，若要在古地图上标点，还需要另有出处的板块重建。"
+        },
+        "title": {
+          "en": "Four small bones in the fin from Lode",
+          "zh": "拉脱维亚洛德标本胸鳍里的四块小骨"
+        }
+      },
+      {
+        "id": "livoniana-baltic-jaws",
+        "sourceIds": [
+          "ahlberg-2000-livoniana"
+        ],
+        "text": {
+          "en": "Livoniana multidentata is known from lower-jaw fragments from late Givetian rocks in present-day Latvia and Estonia. Its dentary carries several tooth rows. The study compared jaw characters with early tetrapods, but the small overlap with the known material of Elpistostege left their relative branching order unresolved in that analysis. These country-level localities document the sampled rocks. The jaw fragments cannot answer how the distal fin skeleton was arranged.",
+          "zh": "利沃尼亚鱼 Livoniana multidentata 的已知材料是下颌碎片，来自今天拉脱维亚和爱沙尼亚的吉维特期晚期地层。其齿骨带有多排牙齿。论文把颌部性状与早期四足动物比较，但与 Elpistostege 可直接对照的性状太少，两者在该分析中的分支先后仍未解开。这里的国名说明取样地层今天的位置。仅凭颌骨碎片无法恢复远端鳍骨的排列。"
+        },
+        "title": {
+          "en": "What the Baltic jaw fragments preserve",
+          "zh": "波罗的海地区的颌骨碎片能说明什么"
+        }
+      },
+      {
+        "id": "reading-the-stage",
+        "sourceIds": [
+          "cloutier-2020-elpistostege-hand",
+          "ics-2026-06"
+        ],
+        "text": {
+          "en": "The atlas brackets this record with the Frasnian boundaries at approximately 382.31 and 372.15 million years ago. Specimen MHNM 06-2067 brings the distal bone rows and fin rays together in a single pectoral fin. Their coexistence can be examined directly. Establishing when either feature first appeared or disappeared requires comparable fins from earlier and later horizons.\n",
+          "zh": "图集使用弗拉期的两个界线年龄，约 382.31 和 372.15 百万年前，框定这条记录。标本 MHNM 06-2067 的价值在于同一枚胸鳍里既看得到远端骨列，也看得到鳍条。这种共存可以直接比较。若要知道两种结构各自何时出现或消失，还得寻找上下层位中可供比较的胸鳍。\n"
+        },
+        "title": {
+          "en": "How much time does one fin record?",
+          "zh": "一枚胸鳍记录了多长时间？"
+        }
+      }
+    ],
+    "sources": [
+      {
+        "id": "cloutier-2020-elpistostege-hand",
+        "referenceId": "cloutier-2020-elpistostege-hand",
+        "title": {
+          "en": "Elpistostege and the origin of the vertebrate hand",
+          "zh": "Elpistostege and the origin of the vertebrate hand"
+        },
+        "url": "https://doi.org/10.1038/s41586-020-2100-8",
+        "doi": "10.1038/s41586-020-2100-8",
+        "scope": {
+          "en": "The observations and interpretive limits recorded in this event.",
+          "zh": "本事件中记录的观察与解释范围。"
+        },
+        "locator": "pages: 549–554; figure: Figures 1–5; Extended Data Figures 1–2; figure: Figures 3–5; Abstract; comparative anatomy and phylogenetic analyses; Specimen and geological context"
+      },
+      {
+        "id": "boisvert-2008-panderichthys-pectoral-fin",
+        "referenceId": "boisvert-2008-panderichthys-pectoral-fin",
+        "title": {
+          "en": "The pectoral fin of Panderichthys and the origin of digits",
+          "zh": "The pectoral fin of Panderichthys and the origin of digits"
+        },
+        "url": "https://doi.org/10.1038/nature07339",
+        "doi": "10.1038/nature07339",
+        "locator": "Fig. 2; abstract and CT description"
+      },
+      {
+        "id": "ahlberg-2000-livoniana",
+        "referenceId": "ahlberg-2000-livoniana",
+        "title": {
+          "en": "A near-tetrapod from the Baltic Middle Devonian",
+          "zh": "A near-tetrapod from the Baltic Middle Devonian"
+        },
+        "url": "https://doi.org/10.1111/j.0031-0239.2000.00138.x",
+        "doi": "10.1111/j.0031-0239.2000.00138.x",
+        "locator": "Abstract; pp. 533–548, lower-jaw description and phylogenetic analysis"
+      },
+      {
+        "id": "ics-2026-06",
+        "referenceId": "ics-2026-06",
+        "title": {
+          "en": "International Chronostratigraphic Chart v2026/06",
+          "zh": "International Chronostratigraphic Chart v2026/06"
+        },
+        "url": "https://stratigraphy.org/ICSchart/ChronostratChart2026-06.pdf",
+        "doi": "10.18814/epiiugs/2025/025001",
+        "locator": "International Chronostratigraphic Chart v2026/06, Upper Devonian, Frasnian and Famennian"
+      }
+    ]
+  },
+  "ichthyostega-joint-mobility": {
+    "sections": [
+      {
+        "id": "seven-hind-digits",
+        "sourceIds": [
+          "coates-1990-polydactyly"
+        ],
+        "text": {
+          "en": "Upper Devonian material from East Greenland preserves seven toes on an Ichthyostega hind limb. The count applies to that foot. The eight digits of Acanthostega come from a forelimb, so the comparison illustrates diversity in early digit-bearing appendages and leaves the corresponding forelimb count in Ichthyostega open.",
+          "zh": "东格陵兰的晚泥盆世材料显示，鱼石螈一件后肢保存了七个趾。这一数字对应化石中的后足。棘螈的八指来自前肢，因此两件材料展示了早期具指趾附肢的多样性，而鱼石螈的前肢指数仍未由这项比较确定。"
+        },
+        "title": {
+          "en": "Seven toes on the hind limb",
+          "zh": "后肢保存了七趾"
+        }
+      },
+      {
+        "id": "rotation-and-gait",
+        "sourceIds": [
+          "pierce-2012-ichthyostega-mobility"
+        ],
+        "text": {
+          "en": "Pierce and colleagues digitally reconstructed the limb bones and tested their possible motion at joints such as the shoulder and hip. The modeled limbs had restricted long-axis rotation, the twisting needed to reorient a limb around its length. The authors concluded that the reconstructed joints lacked the rotations required for the usual alternating, body-raising gait of extant tetrapods. Joint geometry tests the feasibility of a movement. A particular gait, or whether all early tetrapods shared the restriction, remains unresolved.",
+          "zh": "Pierce 等人数字重建肢骨，测试肩、髋等关节允许的活动。模型显示肢体的长轴旋转受限，这种转动能让肢体绕自身长度方向改变朝向。作者据此认为，重建关节缺少现生四足动物常见的交替迈步并抬起身体所需的旋转。关节几何可以检验某种动作是否可行，但具体步态以及其他早期四足动物是否都有这种限制，仍有待确定。"
+        },
+        "title": {
+          "en": "How far could the shoulder and hip rotate?",
+          "zh": "肩与髋能沿长轴转动多少？"
+        }
+      },
+      {
+        "id": "reading-the-stage",
+        "sourceIds": [
+          "pierce-2012-ichthyostega-mobility",
+          "ics-2026-06"
+        ],
+        "text": {
+          "en": "The joint model tests how the shoulder and hip of Ichthyostega could rotate. The atlas places this record in the Famennian, about 372.15 to 358.86 million years ago. Two limbs assigned to this stage could still come from different horizons. Ordering changes in movement would require finer stratigraphic correlation and a test of whether separate lineages evolved similar motions independently.\n",
+          "zh": "鱼石螈的关节模型检验肩和髋允许怎样转动。图集把这项记录放在法门期，约 372.15 至 358.86 百万年前。即使另一件肢骨也归入法门期，两者仍可能来自不同层位。要排列运动能力变化的先后，需要更细的层位对比，还要检验不同支系是否独立演化出相似动作。\n"
+        },
+        "title": {
+          "en": "Can one stage order the changes in gait?",
+          "zh": "同在法门期，能排出步态的先后吗？"
+        }
+      }
+    ],
+    "sources": [
+      {
+        "id": "coates-1990-polydactyly",
+        "referenceId": "coates-1990-polydactyly",
+        "title": {
+          "en": "Polydactyly in the earliest known tetrapod limbs",
+          "zh": "Polydactyly in the earliest known tetrapod limbs"
+        },
+        "url": "https://doi.org/10.1038/347066a0",
+        "doi": "10.1038/347066a0",
+        "locator": "Abstract, p. 66"
+      },
+      {
+        "id": "pierce-2012-ichthyostega-mobility",
+        "referenceId": "pierce-2012-ichthyostega-mobility",
+        "title": {
+          "en": "Three-dimensional limb joint mobility in the early tetrapod Ichthyostega",
+          "zh": "Three-dimensional limb joint mobility in the early tetrapod Ichthyostega"
+        },
+        "url": "https://doi.org/10.1038/nature11124",
+        "doi": "10.1038/nature11124",
+        "locator": "Abstract; Figs. 2–3; Supplementary Movies 2–3"
+      },
+      {
+        "id": "ics-2026-06",
+        "referenceId": "ics-2026-06",
+        "title": {
+          "en": "International Chronostratigraphic Chart v2026/06",
+          "zh": "International Chronostratigraphic Chart v2026/06"
+        },
+        "url": "https://stratigraphy.org/ICSchart/ChronostratChart2026-06.pdf",
+        "doi": "10.18814/epiiugs/2025/025001",
+        "locator": "International Chronostratigraphic Chart v2026/06, Upper Devonian, Frasnian and Famennian"
+      }
+    ]
+  },
+  "tiktaalik-body-plan-mosaic": {
+    "sections": [
+      {
+        "id": "pelvic-girdle",
+        "sourceIds": [
+          "evo-wiki-gap-96-shubin-2014"
+        ],
+        "text": {
+          "en": "The holotype NUFV 108 preserves the right half of the pelvic girdle and an incomplete pelvic fin with internal bones and fin rays. Pelvic material described in 2014 shows a broad iliac blade and a deep acetabulum, the socket where the appendage meets the girdle. In the same study the pelvic girdle is nearly as long as the shoulder girdle. These proportions and joint surfaces support the possibility that the hind fin generated substantial forces. The incomplete fin leaves its full internal skeleton and movement unresolved.",
+          "zh": "正模 NUFV 108 保存了骨盆带右半侧，以及带有内骨和鳍条的不完整后鳍。2014 年描述的骨盆材料显示宽大的髂骨板，以及容纳后鳍关节的深髋臼。同一研究比较发现，骨盆带的长度接近肩带。这样的比例与关节形态支持后鳍能够施加显著力量的解释。由于后鳍保存不全，其完整内骨排列和活动方式仍未确定。"
+        },
+        "title": {
+          "en": "A large pelvis beneath a fin",
+          "zh": "大骨盆仍连接着后鳍"
+        }
+      },
+      {
+        "id": "sacral-ribs",
+        "sourceIds": [
+          "stewart-2024-tiktaalik-axial-skeleton"
+        ],
+        "text": {
+          "en": "Micro-CT of NUFV 108 exposed posterior ribs within the rock. In the 2024 reconstruction, ribs 31 and 32 approach the broad iliac blade. The authors propose a ligamentous link from the shape and placement of the bones. The ligament itself is inferred and the reconstruction mirrors elements across the midline. The inferred link could brace the hind fin against an underwater substrate. The rear-facing socket and limited capacity to draw the fin backwards constrain interpretations of terrestrial propulsion.",
+          "zh": "微型 CT 揭示了 NUFV 108 岩石基质中的后部肋骨。2024 年的重建把第 31、32 根肋骨放在宽大的髂骨板附近，作者据骨面形态及两者的位置推测它们曾由韧带相连。韧带本身来自推断，重建还使用了左右镜像补全。这种连接可能帮助后鳍撑住水底基质。髋臼朝后，后鳍向后收拉的幅度有限，因此对陆上推进能力的推断也受到限制。"
+        },
+        "title": {
+          "en": "Ribs that approached the pelvis",
+          "zh": "靠近骨盆的特化肋骨"
+        }
+      },
+      {
+        "id": "gogonasus-gogo-mosaic",
+        "sourceIds": [
+          "long-2006-gogonasus",
+          "long-trinajstic-2010-gogo-formation"
+        ],
+        "text": {
+          "en": "Gogonasus andrewsae specimen NMV P221807 preserves a broad spiracle, an opening behind the eye, and a pectoral fin whose internal bones share several features with Tiktaalik. The same specimen retains a more generalized braincase and skull roof. Its fossil comes from the Frasnian Gogo Formation in the Canning Basin of present-day Western Australia. Regional geology places the fossil-bearing deposits within a Devonian marine reef system. That depositional setting provides environmental context for the fossil, while a plate model would be needed to locate the basin on an ancient globe.",
+          "zh": "Gogonasus andrewsae 的 NMV P221807 标本保留了宽大的喷水孔，也就是眼后开口。它的胸鳍内骨骼有多处与提塔利克鱼相似，脑颅和颅顶则保留较一般化的形态。化石来自今天西澳大利亚坎宁盆地的弗拉斯期戈戈地层。区域地质研究将含化石沉积置于泥盆纪海相礁系中。这个沉积背景说明化石所在的古环境，盆地在古地球上的位置还需要板块模型重建。"
+        },
+        "title": {
+          "en": "A different combination of fin and skull traits at Gogo",
+          "zh": "戈戈地层标本中胸鳍与头骨的另一种组合"
+        }
+      },
+      {
+        "id": "reading-the-stage",
+        "sourceIds": [
+          "evo-wiki-gap-96-shubin-2014",
+          "ics-2026-06"
+        ],
+        "text": {
+          "en": "The atlas plots Tiktaalik at about 375 million years ago, within the Frasnian. The point helps place the pelvic material alongside other records of that age. The younger boundary of the Frasnian is estimated at 372.15 ± 0.46 million years ago. That uncertainty belongs to the boundary. It cannot be transferred to the pelvis, and a single point cannot measure the lifetime of the species.\n",
+          "zh": "提塔利克鱼在图集中的年龄约为 375 百万年前，落在弗拉期。这个点方便把骨盆材料与同期记录放在一起比较。弗拉期的年轻界线估计为 372.15 ± 0.46 百万年前，其中的误差属于地层界线。不能把它移到骨盆标本上，也不能从单个时间点推算这个物种延续了多久。\n"
+        },
+        "title": {
+          "en": "Why does the timeline show one point?",
+          "zh": "时间轴上为什么只有一个点？"
+        }
+      }
+    ],
+    "sources": [
+      {
+        "id": "evo-wiki-gap-96-shubin-2014",
+        "referenceId": "evo-wiki-gap-96-shubin-2014",
+        "title": {
+          "en": "Pelvic girdle and fin of Tiktaalik roseae",
+          "zh": "Pelvic girdle and fin of Tiktaalik roseae"
+        },
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3903263/",
+        "doi": "10.1073/pnas.1322559111",
+        "locator": "Figs. 2–3; Results and Discussion"
+      },
+      {
+        "id": "stewart-2024-tiktaalik-axial-skeleton",
+        "referenceId": "stewart-2024-tiktaalik-axial-skeleton",
+        "title": {
+          "en": "The axial skeleton of Tiktaalik roseae",
+          "zh": "The axial skeleton of Tiktaalik roseae"
+        },
+        "url": "https://doi.org/10.1073/pnas.2316106121",
+        "doi": "10.1073/pnas.2316106121",
+        "locator": "Fig. 5 and Discussion, pp. 6–7 of the article"
+      },
+      {
+        "id": "long-2006-gogonasus",
+        "referenceId": "long-2006-gogonasus",
+        "title": {
+          "en": "An exceptional Devonian fish from Australia sheds light on tetrapod origins",
+          "zh": "An exceptional Devonian fish from Australia sheds light on tetrapod origins"
+        },
+        "url": "https://doi.org/10.1038/nature05243",
+        "doi": "10.1038/nature05243",
+        "locator": "pp. 199–202, Figs. 1–2 (NMV P221807)"
+      },
+      {
+        "id": "long-trinajstic-2010-gogo-formation",
+        "referenceId": "long-trinajstic-2010-gogo-formation",
+        "title": {
+          "en": "The Late Devonian Gogo Formation Lägerstatte of Western Australia: Exceptional Early Vertebrate Preservation and Diversity",
+          "zh": "The Late Devonian Gogo Formation Lägerstatte of Western Australia: Exceptional Early Vertebrate Preservation and Diversity"
+        },
+        "url": "https://doi.org/10.1146/annurev-earth-040809-152416",
+        "doi": "10.1146/annurev-earth-040809-152416",
+        "locator": "Abstract and discussion of the regional reef system"
+      },
+      {
+        "id": "ics-2026-06",
+        "referenceId": "ics-2026-06",
+        "title": {
+          "en": "International Chronostratigraphic Chart v2026/06",
+          "zh": "International Chronostratigraphic Chart v2026/06"
+        },
+        "url": "https://stratigraphy.org/ICSchart/ChronostratChart2026-06.pdf",
+        "doi": "10.18814/epiiugs/2025/025001",
+        "locator": "International Chronostratigraphic Chart v2026/06, Upper Devonian, Frasnian and Famennian"
+      }
+    ]
+  }
+}
