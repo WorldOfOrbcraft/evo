@@ -1,7 +1,7 @@
 import {
   RasterProjectionCache, registerElevationPalette, renderElevationPalette, type ElevationGridView,
 } from "@dajiaohuang/orbcraft/terrain"
-import { createRasterProjection, type MapProjectionId, type MapViewport } from "./mapProjection"
+import { createMapProjection, type MapProjectionId, type MapViewport } from "./mapProjection"
 import type { MapViewState } from "../types"
 
 export interface ProjectedGridRequest {
@@ -39,7 +39,7 @@ const projectionCache = new RasterProjectionCache()
 // the relief of the nearest node, the same pixels as the loop over RasterProjectionCache.visit it replaces.
 export function renderProjectedGrid(grid: ShadedElevationGrid, request: ProjectedGridRequest): Uint8ClampedArray {
   const { width, height, viewport, camera, projectionId } = request
-  const projection = createRasterProjection(projectionId, camera, viewport)
+  const projection = createMapProjection(projectionId, camera, viewport)
   const key = `${camera.center[0]},${camera.center[1]},${camera.zoom},${camera.bearing ?? 0}`
   const { shade } = grid
   const [west, south, east, north] = grid.bounds, columns = grid.width - 1, rows = grid.height - 1
