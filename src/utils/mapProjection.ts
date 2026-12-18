@@ -73,6 +73,16 @@ export function createMapProjection(kind: MapProjectionId, view: MapViewState, v
   return mapCameraModel(kind).project(fromLegacyView(normalizeMapView(view, kind)), viewport) as GeoProjection
 }
 
+// The same camera models at d3's default resampling precision, for rasters. Precision only resamples projected lines,
+// never a point or its inverse, so the pixels are the same; an unturned projection with unchanged settings is the one
+// Orbcraft 0.30 recognises as built in (mapCameras), and its raster painters then invert row by row.
+const rasterModels = new Map<MapProjectionId, CameraModel>()
+export function createRasterProjection(kind: MapProjectionId, view: MapViewState, viewport: MapViewport): GeoProjection {
+  let model = rasterModels.get(kind)
+  if (!model) rasterModels.set(kind, model = rotatingCameras(mapCameras(kind)))
+  return model.project(fromLegacyView(normalizeMapView(view, kind)), viewport) as GeoProjection
+}
+
 export function projectVisiblePoint(projection: GeoProjection, point: [number, number]): [number, number] | null {
   return visiblePointProjector(projection)(point)
 }
