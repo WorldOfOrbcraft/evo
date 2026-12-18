@@ -26,7 +26,7 @@ PostgreSQL 保存身份、分类、修订、书目、依赖索引和发布事务
 要求 Node 22、仓库根目录已安装的应用依赖与已链接的 Vercel 项目。页面索引工具复用仓库规范内容 codec，不能只复制 database 子目录运行。先检查现有资源，不重复创建数据库。
 
 ```powershell
-rtk proxy npm ci --prefix database --ignore-scripts --no-audit --no-fund
+rtk proxy bun install --cwd database --frozen-lockfile --ignore-scripts
 rtk proxy vercel project inspect --non-interactive
 rtk proxy vercel env pull .env.local --yes --environment=development --non-interactive
 rtk proxy node --env-file=.env.local database/migrate.mjs

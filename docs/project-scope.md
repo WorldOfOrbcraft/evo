@@ -35,4 +35,4 @@ GitHub Pages 只介绍应用并提供 Vercel 入口，不发布应用副本、�
 
 ## 验证
 
-`rtk npm run typecheck` 检查应用类型，`rtk npm run build` 从冻结输入构建应用。数据变更按各来源契约核对。
+`rtk bun run typecheck` 检查应用类型，`rtk bun run build` 从冻结输入构建应用。数据变更按各来源契约核对。

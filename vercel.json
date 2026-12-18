@@ -4,8 +4,8 @@
     "deploymentEnabled": false
   },
   "framework": null,
-  "installCommand": "npm ci --no-fund --no-audit",
-  "buildCommand": "node scripts/build-hosted-app.mjs && node scripts/precompress-assets.mjs",
+  "installCommand": "bun install --frozen-lockfile",
+  "buildCommand": "bun scripts/build-hosted-app.mjs && bun scripts/precompress-assets.mjs",
   "outputDirectory": "site",
   "redirects": [
     {

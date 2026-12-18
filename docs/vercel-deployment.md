@@ -7,13 +7,13 @@ is paused. GitHub Pages is a separate introduction only.
 
 ```sh
 rtk proxy vercel link --project evo --scope dajiaohuangdjh
-rtk npm run check
+rtk bun run check
 rtk proxy vercel deploy --prod --scope dajiaohuangdjh --build-env DEPLOYMENT_COMMIT_SHA=$(git rev-parse HEAD) --build-env BUILD_TIMESTAMP=$(git show -s --format=%cI HEAD)
 ```
 
 Git-triggered deployments are disabled in `vercel.json`; deploy explicitly
-after `npm run check` passes on the commit you push. Vercel installs with
-`npm ci` and runs `node scripts/build-hosted-app.mjs`, which writes `site/evo`:
+after `bun run check` passes on the commit you push. Vercel installs with
+`bun install --frozen-lockfile` and runs `bun scripts/build-hosted-app.mjs`, which writes `site/evo`:
 
 - the application build (`vite build --mode hosted`);
 - the content packs under `/evo/packs/` with their SHA-256 in `/evo/deployment.json`;
@@ -24,7 +24,7 @@ after `npm run check` passes on the commit you push. Vercel installs with
   pinned COL shards from the static data origin. A failed static request does
   not trigger a database retry. The native client and legacy API are separate. `/api/evo` serves the same documents from
   Neon and falls back to this snapshot when the database is unavailable
-  (`X-Evo-Source: snapshot`); `npm run data:snapshot:verify` compares the two.
+  (`X-Evo-Source: snapshot`); `bun run data:snapshot:verify` compares the two.
   Every snapshot document has a Brotli copy beside it (`<path>.br`, quality 11),
   which the API sends as it is to clients that accept Brotli; the CDN's own
   compression is about a third larger on the larger documents.
@@ -45,7 +45,7 @@ After deploying, check `/evo/deployment.json` (source commit, content-pack
 SHA-256, snapshot index, `mapStart` with the manifest SHA-256 that `/evo/data/current.json`
 names), `/evo/release.json`, `/api/v1/health` and the main
 routes; a successful upload alone is not acceptance. Performance is re-measured
-with `npm run perf:pages` and `npm run perf:data` (see [performance](performance.md)).
+with `bun run perf:pages` and `bun run perf:data` (see [performance](performance.md)).
 
 The former [full reading publication](../archive/docs/full-reading-publication.md)
 procedure is archived and does not authorize republishing the local corpus.

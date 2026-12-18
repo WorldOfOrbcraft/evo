@@ -6,8 +6,9 @@ import { rootDir } from './data-lib.mjs'
 export async function stageNativeSql(outputRoot) {
   const packageRoot = join(rootDir, 'node_modules/@duckdb/duckdb-wasm')
   const metadata = JSON.parse(readFileSync(join(packageRoot, 'package.json'), 'utf8'))
-  const lock = JSON.parse(readFileSync(join(rootDir, 'package-lock.json'), 'utf8'))
-  if (metadata.version !== lock.packages['node_modules/@duckdb/duckdb-wasm'].version) throw new Error('DuckDB package differs from lockfile')
+  // bun.lock is JSON with trailing commas; each package entry starts with "name@version".
+  const lock = JSON.parse(readFileSync(join(rootDir, 'bun.lock'), 'utf8').replace(/,(\s*[}\]])/g, '$1'))
+  if (`${metadata.name}@${metadata.version}` !== lock.packages['@duckdb/duckdb-wasm']?.[0]) throw new Error('DuckDB package differs from lockfile')
   mkdirSync(join(outputRoot, 'sql'), { recursive: true })
   const files = ['dist/duckdb-mvp.wasm', 'LICENSE'].map((path) => {
     const name = path.split('/').at(-1)

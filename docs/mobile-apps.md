@@ -161,11 +161,11 @@ Viruses 命名包同样通过资源包扩展发布固定 ICTV `MSL41.v1` / `VMR_
 
 ## 准备环境
 
-所有平台都需要 Node.js 22+：
+所有平台都需要 Bun 1.4 和 Node.js 22+（Capacitor CLI 在 Node.js 上运行）：
 
 ```bash
-npm ci
-npm run mobile:doctor
+bun install --frozen-lockfile
+bun run mobile:doctor
 ```
 
 Android 命令行构建需要 JDK 21、Android SDK 36 和工程自带的 Gradle Wrapper；Android Studio 2025.2.1+ 可用于交互开发，但不是命令行构建的前提。iOS 构建必须在 macOS 上使用 Xcode 26+；真机与发布构建才需要相应签名配置。
@@ -183,25 +183,25 @@ Windows 使用 `gradlew.bat`。
 生成完整移动应用资源：
 
 ```bash
-npm run mobile:build
+bun run mobile:build
 ```
 
 构建后同时同步 Android 与 iOS 原生工程：
 
 ```bash
-npm run mobile:sync
+bun run mobile:sync
 ```
 
 打开 Android Studio：
 
 ```bash
-npm run mobile:android
+bun run mobile:android
 ```
 
 在 macOS 上打开 Xcode：
 
 ```bash
-npm run mobile:ios
+bun run mobile:ios
 ```
 
 每次修改共享前端、Capacitor 配置或插件依赖后都要重新运行 `mobile:sync`。该命令会在 Capacitor 同步后自动把 Windows 生成的 Swift Package 本地路径规范化为 macOS 可读格式。不要手改 `android/app/src/main/assets/public/` 或 `ios/App/App/public/`；这些目录是同步生成物并已被忽略。
@@ -228,14 +228,14 @@ evoatlas://open/explore?age=375&taxon=tiktaalik
 源图位于 `assets/logo.svg`。需要重做平台资源时，使用固定版本的生成器：
 
 ```bash
-npx @capacitor/assets@3.0.5 generate --android --ios --assetPath assets
+bunx @capacitor/assets@3.0.5 generate --android --ios --assetPath assets
 ```
 
 生成后检查 Android `res/`、iOS `Assets.xcassets/` 和启动图；不要提交生成器额外创建、但项目不使用的顶层输出。
 
 ## 发布前检查
 
-1. 运行 `npm run mobile:sync`，确认 Capacitor 插件和原生依赖同步成功。
+1. 运行 `bun run mobile:sync`，确认 Capacitor 插件和原生依赖同步成功。
 2. Android 分别在 API 24 与当前目标 API 的模拟器/真机检查首次教程、综合看板、返回键、深链和外链；关闭网络、杀进程后重开地图、名录、故事、化石、富内容包和七个命名资源包。
 3. iOS 分别在 iPhone、带刘海设备和 iPad 检查安全区、旋转、深链和外链；关闭网络、杀进程后重开同一组完整数据视图，并抽查命名包记录数与来源入口。
 4. 检查应用版本、Android `versionCode`、iOS `CURRENT_PROJECT_VERSION`、隐私说明、商店截图和签名配置。

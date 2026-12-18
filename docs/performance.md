@@ -9,11 +9,11 @@ before/after figures of the 2026-12-08 round. All raw measurements are in
 
 | Command | What it does |
 | --- | --- |
-| `npm run perf:bundle` | Raw, gzip and brotli size of every file in `site/evo`, the first-screen request set and the largest files |
-| `npm run perf:data` | Cold and repeated requests for every application-data document on the live site: wire and decoded bytes, TTFB, total time, JSON parse time, cache headers and CDN state |
-| `npm run perf:pages` | LCP, FCP, CLS, TBT, long tasks, time to interactive, requests and bytes by kind, JS heap, and frame times while dragging and zooming, using the locally installed Chrome; mobile uses Lighthouse's slow-4G throttling and 4× CPU slowdown |
-| `npm run perf:serve` | Serves `site/evo` locally with the production rewrites, for measuring a build before it is deployed |
-| `npm run perf:check` | Fails when the build in `site/evo` exceeds a budget; part of `npm run check` |
+| `bun run perf:bundle` | Raw, gzip and brotli size of every file in `site/evo`, the first-screen request set and the largest files |
+| `bun run perf:data` | Cold and repeated requests for every application-data document on the live site: wire and decoded bytes, TTFB, total time, JSON parse time, cache headers and CDN state |
+| `bun run perf:pages` | LCP, FCP, CLS, TBT, long tasks, time to interactive, requests and bytes by kind, JS heap, and frame times while dragging and zooming, using the locally installed Chrome; mobile uses Lighthouse's slow-4G throttling and 4× CPU slowdown |
+| `bun run perf:serve` | Serves `site/evo` locally with the production rewrites, for measuring a build before it is deployed |
+| `bun run perf:check` | Fails when the build in `site/evo` exceeds a budget; part of `bun run check` |
 
 `perf:pages` reports the median of its runs. Put a cheap route first (for
 example `--routes info,home`): the first page a fresh browser opens pays the
@@ -77,7 +77,7 @@ first screen plus the application documents those scripts read.
 | All ledger evidence chunks | 96 KiB | 89.6 KiB |
 | Snapshot documents | 26 | 26 |
 
-`npm run perf:bundle` also lists, for every lazily loaded entry, the chunks it adds
+`bun run perf:bundle` also lists, for every lazily loaded entry, the chunks it adds
 to the first screen, their gzip size and the documents they read.
 
 ## What changed

@@ -2,15 +2,16 @@
   "name": "@evo/data-platform",
   "private": true,
   "type": "module",
+  "packageManager": "bun@1.4.4",
   "engines": {
-    "node": ">=22"
+    "bun": ">=1.4"
   },
   "scripts": {
-    "migrate": "node --env-file=../.env.local migrate.mjs",
-    "export": "node export.mjs",
-    "import": "node --env-file=../.env.local import.mjs",
-    "graph:index": "node --env-file=../.env.local index-page-dependencies.mjs",
-    "graph:verify": "node --env-file=../.env.local verify-page-index.mjs"
+    "migrate": "bun --env-file=../.env.local migrate.mjs",
+    "export": "bun export.mjs",
+    "import": "bun --env-file=../.env.local import.mjs",
+    "graph:index": "bun --env-file=../.env.local index-page-dependencies.mjs",
+    "graph:verify": "bun --env-file=../.env.local verify-page-index.mjs"
   },
   "dependencies": {
     "@tursodatabase/database": "0.8.3",

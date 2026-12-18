@@ -23,14 +23,14 @@ Every package publishes `query-ledger.json` with provider, endpoint version, par
 ## 5. Generate projections
 
 ```bash
-npm run data:registry:build
-npm run data:manifest
-npm run data:registry:check
-npm run data:packages:validate
+bun run data:registry:build
+bun run data:manifest
+bun run data:registry:check
+bun run data:packages:validate
 ```
 
 Files listed in `data/registry/generated-files.json` are generated. Change their canonical inputs or generator rather than editing projections by hand.
 
 ## 6. Validate and publish
 
-Run `rtk npm run build`; inspect the generated reading page, direct Explorer state, offline package and evidence-correction link.
+Run `rtk bun run build`; inspect the generated reading page, direct Explorer state, offline package and evidence-correction link.
