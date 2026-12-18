@@ -88,6 +88,6 @@ matched = unknownAge + outsideTime + missingReconstruction
 ## 验证命令
 
 ```powershell
-rtk npm run typecheck
+rtk bun run typecheck
 rtk proxy py -3.13 scripts/node-map-verify.py
 ```

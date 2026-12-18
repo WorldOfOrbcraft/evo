@@ -1,7 +1,10 @@
 // Parse every server, config and build script the deployment runs, so a
-// syntax error fails `npm run check` before a deploy instead of at runtime.
+// syntax error fails `bun run check` before a deploy instead of at runtime.
 //
-//   node scripts/check-syntax.mjs
+//   bun scripts/check-syntax.mjs
+//
+// The parse itself stays on `node --check`: Bun has no parse-only flag, and the
+// API functions these files serve run on Vercel's Node.js runtime.
 import { execFileSync } from 'node:child_process'
 import { readdirSync } from 'node:fs'
 import { join } from 'node:path'
@@ -13,7 +16,7 @@ const files = [
 ]
 let failed = 0
 for (const file of files) {
-  try { execFileSync(process.execPath, ['--check', file], { stdio: ['ignore', 'ignore', 'pipe'] }) } catch (error) {
+  try { execFileSync('node', ['--check', file], { stdio: ['ignore', 'ignore', 'pipe'] }) } catch (error) {
     failed++
     console.error(`${file}\n${error.stderr}`)
   }

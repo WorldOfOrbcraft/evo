@@ -5,13 +5,11 @@ import { spawnSync } from 'node:child_process'
 import { rootDir } from './data-lib.mjs'
 import { writeEvoContentPacks } from './content-packs.mjs'
 
-const npmCommand = process.platform === 'win32' ? 'npm.cmd' : 'npm'
-const npmCli = process.env.npm_execpath
+// Package scripts run through Bun: the running Bun when this script is under Bun, else `bun` from PATH.
+const bun = process.versions.bun ? process.execPath : process.platform === 'win32' ? 'bun.exe' : 'bun'
 
 function run(args) {
-  const command = npmCli ? process.execPath : npmCommand
-  const commandArgs = npmCli ? [npmCli, ...args] : args
-  const result = spawnSync(command, commandArgs, { cwd: rootDir, stdio: 'inherit' })
+  const result = spawnSync(bun, args, { cwd: rootDir, stdio: 'inherit' })
   if (result.error) throw result.error
   if (result.status !== 0) process.exit(result.status ?? 1)
 }
@@ -23,7 +21,7 @@ run(['run', 'release:metadata'])
 }
 run(['run', 'data:stage'])
 run(['run', 'typecheck'])
-run(['exec', '--', 'vite', 'build'])
+run(['x', 'vite', 'build'])
 // Vite copied the legacy public files. Keep only the generated links in this build.
 await rm('dist/catalogue-wikipedia', { recursive: true, force: true })
 await rm('dist/wikipedia-reading', { recursive: true, force: true })

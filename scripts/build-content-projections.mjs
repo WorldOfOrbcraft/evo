@@ -271,13 +271,13 @@ export function buildContentProjections({ root = process.cwd(), quiet = false, f
   function emit(path, text) {
     if (!check) return writeUtf8(path, text)
     if (!existsSync(path) || !readFileSync(path).equals(Buffer.from(text))) {
-      throw new Error('Content projection drift: ' + relative(root, path).replaceAll('\\', '/') + '. Run npm run content:build.')
+      throw new Error('Content projection drift: ' + relative(root, path).replaceAll('\\', '/') + '. Run bun run content:build.')
     }
     return false
   }
 
   function emitBinary(path, bytes) {
-    if (check) throw new Error('Content projection drift: ' + relative(root, path).replaceAll('\\', '/') + '. Run npm run content:build.')
+    if (check) throw new Error('Content projection drift: ' + relative(root, path).replaceAll('\\', '/') + '. Run bun run content:build.')
     mkdirSync(dirname(path), { recursive: true })
     const temporary = path + '.content-tmp'
     writeFileSync(temporary, bytes)

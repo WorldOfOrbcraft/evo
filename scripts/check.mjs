@@ -1,4 +1,4 @@
-// One command for every repository check: `npm run check`.
+// One command for every repository check: `bun run check`.
 //
 //   typecheck     tsc -b (strict, both projects)
 //   scripts       node --check over server, config and build scripts
@@ -7,14 +7,14 @@
 //   build         the hosted build (site/evo), content packs and snapshot
 //   perf          size report of the build (scripts/perf/check.mjs; prints, no budgets)
 //
-//   node scripts/check.mjs [--skip build,perf]
+//   bun scripts/check.mjs [--skip build,perf]
 import { execFileSync } from 'node:child_process'
 
 const skip = new Set((process.argv[process.argv.indexOf('--skip') + 1] ?? '').split(','))
 const steps = [
   ['typecheck', ['node_modules/typescript/bin/tsc', '-b', '--pretty', 'false']],
   ['scripts', ['scripts/check-syntax.mjs']],
-  ['relief', ['--test', 'scripts/paleo-relief-export.test.mjs']],
+  ['relief', process.versions.bun ? ['test', './scripts/paleo-relief-export.test.mjs'] : ['--test', 'scripts/paleo-relief-export.test.mjs']],
   ['content-packs', ['scripts/validate-platform.mjs', 'content-packs']],
   ['build', ['scripts/build-hosted-app.mjs']],
   ['perf', ['scripts/perf/check.mjs']],

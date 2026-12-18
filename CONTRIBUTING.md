@@ -12,7 +12,7 @@ Follow the [current project scope](docs/project-scope.md). The interactive appli
 
 ## Checks
 
-Use Node.js 22 and install dependencies with `rtk npm ci`. Run `rtk npm run typecheck` for TypeScript changes and `rtk npm run build` to build the application from its frozen inputs. Use the relevant import and data validation commands when changing a scientific source.
+Use Bun 1.4 (Capacitor and the Vercel functions still need Node.js 22+) and install dependencies with `rtk bun install --frozen-lockfile`. Run `rtk bun run typecheck` for TypeScript changes and `rtk bun run build` to build the application from its frozen inputs. Use the relevant import and data validation commands when changing a scientific source.
 
 Preserve original source bytes and hashes. Existing data and content still used by generators remain dependencies even if a navigation entry has been retired.
 

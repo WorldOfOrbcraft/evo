@@ -17,12 +17,12 @@ Evo Atlas 是双语深时探索应用。以全屏古地图和物种树为入口�
 使用 Node.js 22（见 `.nvmrc`）。锁文件冻结安装：
 
 ~~~powershell
-rtk npm ci
-rtk npm run dev
-rtk npm run check
+rtk bun install --frozen-lockfile
+rtk bun run dev
+rtk bun run check
 ~~~
 
-`npm run check` 一次跑完全部检查：严格类型检查、部署脚本语法、内容包校验、托管构建和性能预算。单项可用 `node scripts/check.mjs --skip build,perf` 跳过。同一提交在同一操作系统上重复构建得到逐字节相同的 `site/evo`（构建时间取提交时间，或 `SOURCE_DATE_EPOCH` / `BUILD_TIMESTAMP`）。内容包与快照跨平台一致；Windows 与 Linux（Vercel）上虚拟模块的分块文件名不同，内容哈希相同。
+`bun run check` 一次跑完全部检查：严格类型检查、部署脚本语法、内容包校验、托管构建和性能预算。单项可用 `bun scripts/check.mjs --skip build,perf` 跳过。同一提交在同一操作系统上重复构建得到逐字节相同的 `site/evo`（构建时间取提交时间，或 `SOURCE_DATE_EPOCH` / `BUILD_TIMESTAMP`）。内容包与快照跨平台一致；Windows 与 Linux（Vercel）上虚拟模块的分块文件名不同，内容哈希相同。
 
 | 前缀 | 用途 | 例子 |
 | --- | --- | --- |
@@ -32,7 +32,7 @@ rtk npm run check
 | `data:*` | 数据构建、校验与快照核对（多数需要本地 `data/`） | `data:content-packs:validate`、`data:snapshot:verify` |
 | `mobile:*` | 原生工程 | `mobile:build`、`mobile:sync` |
 
-应用完整构建使用 `rtk npm run build`；它仍依赖当前冻结科学输入，不等于发布本地 Turso 草稿。修改应用、来源导入或原生工程时，按[贡献说明](CONTRIBUTING.md)运行对应检查。灭绝结算与地球系统事件的内容、审核流程和缺口见[灭绝结算说明](docs/extinction-ledger.md)。
+应用完整构建使用 `rtk bun run build`；它仍依赖当前冻结科学输入，不等于发布本地 Turso 草稿。修改应用、来源导入或原生工程时，按[贡献说明](CONTRIBUTING.md)运行对应检查。灭绝结算与地球系统事件的内容、审核流程和缺口见[灭绝结算说明](docs/extinction-ledger.md)。
 
 ## 维护入口
 

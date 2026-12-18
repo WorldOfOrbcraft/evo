@@ -38,7 +38,7 @@ try {
   if (failures.length) {
     console.error(`Registry drift check failed with ${failures.length} stale generated file(s):`)
     for (const failure of failures.slice(0, 100)) console.error(`- ${failure}`)
-    console.error('Run npm run data:registry:build and commit the generated projection changes.')
+    console.error('Run bun run data:registry:build and commit the generated projection changes.')
     process.exitCode = 1
   } else {
     console.log('Registry drift check passed: generated projections match canonical inputs byte-for-byte.')
