@@ -21,3 +21,24 @@
 .projected-map__guides label{flex-direction:row;align-items:center;gap:5px;min-height:36px}
 .projected-map__guides input{width:18px;height:18px;margin:0}
 .projected-map__controls small[role]{display:block}
+
+.map-controls-window .projected-map__paleo{grid-column:1/-1;flex-basis:100%;color:var(--oc-accent);cursor:pointer;text-align:left}
+.map-controls-window[open] .projected-map__controls{height:auto;max-height:calc(100dvh - 152px);overflow:auto}
+.map-controls-window .projected-map__zoom{flex-wrap:wrap}
+
+/* SVG relief export of the shown PaleoDEM frame (PaleoReliefExport.tsx). */
+.map-controls-window .paleo-relief-export{grid-column:1/-1;border:1px solid #2a4248;border-radius:3px;padding:2px 8px 6px;background:#0e2329}
+.paleo-relief-export>summary{display:flex;align-items:center;min-height:36px;cursor:pointer;color:var(--oc-accent)}
+.paleo-relief-export p{margin:4px 0;font-size:11px;line-height:1.45;color:#a0b3ae;overflow-wrap:anywhere}
+.paleo-relief-export fieldset{margin:4px 0;padding:0;border:0;min-width:0}
+.paleo-relief-export legend{padding:0;margin-bottom:2px}
+.projected-map__controls .paleo-relief-export__choice{flex-direction:row;align-items:center;gap:6px;min-height:36px}
+.paleo-relief-export__fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:6px}
+.paleo-relief-export input[type=number]{min-height:36px;width:100%;box-sizing:border-box;border:1px solid #45635f;border-radius:3px;background:#132c30;color:inherit;font:inherit;font-size:16px;padding:4px 8px}
+.paleo-relief-export input[type=radio]{width:18px;height:18px;margin:0}
+.paleo-relief-export__actions{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.paleo-relief-export__actions button{cursor:pointer}
+.paleo-relief-export__actions button:disabled{opacity:.4;cursor:default}
+.paleo-relief-export [role=alert]{color:#f0b6a8}
+.paleo-relief-export__frame,.paleo-relief-export__range{color:#cfe0d6}
+@media(max-width:700px){.paleo-relief-export>summary,.projected-map__controls .paleo-relief-export__choice{min-height:44px}.paleo-relief-export input[type=number],.paleo-relief-export__actions button{min-height:44px}.paleo-relief-export__actions button{flex:1 1 130px}}
