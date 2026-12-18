@@ -1,7 +1,7 @@
 import { ByteCache } from '@dajiaohuang/orbcraft/data/cache'
 import { serveWorkerRpc } from '@dajiaohuang/orbcraft/render/worker'
-import { fetchVerified } from '@dajiaohuang/orbcraft/data/verified'
-import { decodeInt16Grid, hillshadeGridInto, resolveHillshadeGrid, type ElevationGridView } from '@dajiaohuang/orbcraft/terrain'
+import { hillshadeGridInto, resolveHillshadeGrid, type ElevationGridView } from '@dajiaohuang/orbcraft/terrain'
+import { loadVerifiedPaleoGrid } from '../utils/paleoReliefGrid'
 import { SHADE_SCALE, renderProjectedGrid, type ProjectedGridRequest, type ShadedElevationGrid } from '../utils/paleotopographyRendering'
 import { loadMapProjection, mapProjectionLoaded } from '../utils/mapProjection'
 
@@ -57,19 +57,8 @@ const GRID_CACHE_LIMIT = 4
 const grids = ByteCache.count<ShadedElevationGrid, string>(GRID_CACHE_LIMIT)
 
 async function initialize(message: PaleotopographyInitializeMessage, signal: AbortSignal): Promise<ShadedElevationGrid> {
-  // Some static hosts advertise .gz files with Content-Encoding: gzip, so
-  // fetch() exposes the decoded body. Other hosts expose the stored gzip
-  // bytes. Both transports must resolve to the same verified integer grid.
-  // The byte limit is the advertised grid size plus room for gzip framing.
-  const decoded = await fetchVerified({ url: message.url, sha256: message.sha256, sourceSha256: message.decodedSha256, sourceBytes: message.decodedBytes }, {
-    maximumBytes: message.decodedBytes + 1024 * 1024, signal,
-    // A body the host already decoded fails as the transferred grid, as it always did.
-    createError: failure => new Error(failure.kind === 'http' ? `PaleoDEM grid request failed (${failure.status})`
-      : 'decoded' in failure && failure.decoded ? 'PaleoDEM decoded grid checksum mismatch' : 'PaleoDEM grid checksum mismatch'),
-  })
-  signal.throwIfAborted()
-  if (decoded.byteLength !== message.width * message.height * 2) throw new Error('PaleoDEM decoded grid dimensions mismatch')
-  const values = decodeInt16Grid(decoded, message.width, message.height)
+  // The verified integer grid is the relief export worker's too (utils/paleoReliefGrid.ts).
+  const values = await loadVerifiedPaleoGrid({ url: message.url, sha256: message.sha256, decodedSha256: message.decodedSha256, decodedBytes: message.decodedBytes, width: message.width, height: message.height }, signal)
   const grid: ShadedElevationGrid = { values, width: message.width, height: message.height, bounds: [-180, -90, 180, 90] }
   // Display relief, computed once per verified slice and cached with it (and cloned to the page for previews).
   grid.shade = paleotopographyRelief(grid)

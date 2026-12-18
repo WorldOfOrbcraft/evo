@@ -2,6 +2,7 @@
 //
 //   typecheck     tsc -b (strict, both projects)
 //   scripts       node --check over server, config and build scripts
+//   relief        PaleoDEM grid windows, source/selection metadata and SVG export
 //   content-packs Orbcraft content-pack validation and Evo evidence rules
 //   build         the hosted build (site/evo), content packs and snapshot
 //   perf          size report of the build (scripts/perf/check.mjs; prints, no budgets)
@@ -13,6 +14,7 @@ const skip = new Set((process.argv[process.argv.indexOf('--skip') + 1] ?? '').sp
 const steps = [
   ['typecheck', ['node_modules/typescript/bin/tsc', '-b', '--pretty', 'false']],
   ['scripts', ['scripts/check-syntax.mjs']],
+  ['relief', ['--test', 'scripts/paleo-relief-export.test.mjs']],
   ['content-packs', ['scripts/validate-platform.mjs', 'content-packs']],
   ['build', ['scripts/build-hosted-app.mjs']],
   ['perf', ['scripts/perf/check.mjs']],

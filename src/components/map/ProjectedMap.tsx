@@ -9,7 +9,8 @@ import type { MapViewState } from '../../types'
 import type { RuntimePaleotopographyCollection, RuntimePaleotopographyFrame } from '../../data-client/types'
 import { ATLAS_ZOOM_LIMITS, MAP_PROJECTIONS, createMapProjection, loadMapProjection, mapCameraModel, normalizeMapView, type MapProjectionId } from '../../utils/mapProjection'
 import { fromLegacyView, toLegacyView } from '@dajiaohuang/orbcraft/adapters'
-import { ProjectionSelect, ZoomControls, type ProjectionOption } from '@dajiaohuang/orbcraft/react/map-ui'
+import { PaleoButton, ProjectionSelect, ZoomControls, type ProjectionOption } from '@dajiaohuang/orbcraft/react/map-ui'
+import { chooseEpoch } from '@dajiaohuang/orbcraft/paleo/navigation'
 import { projectionGroupOf } from '@dajiaohuang/orbcraft/projections/catalog'
 import type { CoordinateMode } from '../../utils/spatial'
 import type { MapGuidesHandle } from './MapGuides'
@@ -24,6 +25,8 @@ import { useMapVectorWorker } from '../../hooks/useMapVectorWorker'
 
 // The scale bar, graticule labels and distance measurement load when a reader turns one on.
 const MapGuides = lazy(() => import('./MapGuides'))
+// The SVG relief export (its own worker, Orbcraft's reliefSvg and terrainCells) loads when a PaleoDEM grid is shown and the reader opens the controls.
+const PaleoReliefExport = lazy(() => import('./PaleoReliefExport'))
 
 const PROJECTION_LABELS: Record<MapProjectionId, string> = {
   'equal-earth': 'Equal Earth (equal-area)',
@@ -105,6 +108,12 @@ export function ProjectedMap({ timeInteracting = false, projectionId, view, onVi
   const mainVectors = useRef<MainVectors | null>(null)
   const hoverSequence = useRef(new Generation())
   const hasTerrain = Boolean(terrain)
+  // The export is offered only while the shown PaleoDEM frame is loaded: no button without data.
+  const [terrainStatus, setTerrainStatus] = useState<'loading' | 'ready' | 'error'>('loading')
+  const handleTerrainStatus = useCallback((status: 'loading' | 'ready' | 'error', error?: string) => {
+    setTerrainStatus(status)
+    onTerrainStatus(status, error)
+  }, [onTerrainStatus])
   const [guides, setGuides] = useState({ scale: false, measure: false })
   const guidesRef = useRef<MapGuidesHandle | null>(null)
   const lastFrame = useRef<MapViewFrame | null>(null)
@@ -270,6 +279,9 @@ export function ProjectedMap({ timeInteracting = false, projectionId, view, onVi
     setDisplay(displayRef.current)
   }, [hasTerrain])
   useLayoutEffect(() => {
+    if (!hasTerrain) setTerrainStatus('loading')
+  }, [hasTerrain])
+  useLayoutEffect(() => {
     mapViewRef.current?.invalidate()
   }, [projectionId, shapes, timeInteracting, observations, nodePoints, hasTerrain, vectorWorker.active, quality])
 
@@ -277,7 +289,7 @@ export function ProjectedMap({ timeInteracting = false, projectionId, view, onVi
     <div className="projected-map__viewport" ref={hostRef}>
     {terrain && <PaleotopographyLayer
       collection={terrain.collection} frame={terrain.frame} projectionId={projectionId}
-      camera={camera} viewport={size} interacting={interacting || timeInteracting} quality={quality} onStatus={onTerrainStatus}
+      camera={camera} viewport={size} interacting={interacting || timeInteracting} quality={quality} onStatus={handleTerrainStatus}
     />}
     <canvas
       ref={canvasRef} className="projected-map__vectors" tabIndex={0} role="application"
@@ -292,7 +304,7 @@ export function ProjectedMap({ timeInteracting = false, projectionId, view, onVi
     </MapPopup>}
     </div>
     <details className="map-controls-window">
-    <summary>{t('Map projection')} · + / −</summary>
+    <summary>{t('Map projection')} · {language === 'zh' ? '古地球' : 'Palaeo Earth'} · + / −</summary>
     <div className="projected-map__controls">
       <ProjectionSelect choices={projectionChoices} value={projectionId} language={language}
         onChange={choice => { void onProjectionChange(choice.id) }}
@@ -313,9 +325,31 @@ export function ProjectedMap({ timeInteracting = false, projectionId, view, onVi
         <button type="button" onClick={() => updateView(toLegacyView(HOME_CAMERA, { clearBearing: true }))}>{t('Reset view')}</button>
         <button type="button" aria-pressed={panelsVisible} onClick={onTogglePanels}>{t(panelsVisible ? 'Hide map panels' : 'Show map panels')}</button>
       </div>
+      <PaleoAtlasEntry language={language === 'zh' ? 'zh' : 'en'} requestedAgeMa={reconstruction.requestedAgeMa} />
+      {terrain && terrainStatus === 'ready' && <Suspense fallback={null}>
+        <PaleoReliefExport collection={terrain.collection} frame={terrain.frame} requestedAgeMa={reconstruction.requestedAgeMa}
+          projectionId={projectionId} camera={camera} viewport={size} interacting={interacting || timeInteracting} />
+      </Suspense>}
       <output data-testid="map-view-centre">{t('View centre')}: {number(Number(camera.center[0].toFixed(2)))}°, {number(Number(camera.center[1].toFixed(2)))}°</output>
       <small>{language === 'zh' ? '单指拖动 · 双指或触摸板捏合缩放' : 'Drag to pan · pinch with two fingers or a trackpad to zoom'}</small>
     </div>
     </details>
   </div>
+}
+
+/** Opens the standalone atlas at the closest model frame and says how well it fits. The map age, fossils
+ * and routes are not changed. Ages in the 80 ka to 5 Ma gap or beyond 540 Ma open an edge frame, labelled. */
+function PaleoAtlasEntry({ language, requestedAgeMa }: { language: 'zh' | 'en'; requestedAgeMa: number }) {
+  const choice = chooseEpoch(requestedAgeMa * 1e6, { series: ['scotese', 'paleomist'] })
+  const zh = language === 'zh'
+  return <>
+    <PaleoButton className="projected-map__paleo" lang={language}
+      baseUrl={import.meta.env.VITE_ORBCRAFT_PALEO_BASE || 'https://worldoforbcraft.github.io/packs/paleo/'}
+      worker={() => new Worker(new URL('../../workers/earthAtlas.worker.ts', import.meta.url), { type: 'module' })}
+      series={choice.series as 'scotese' | 'paleomist'} yearsBP={choice.yearsBP}
+      initialNotice={choice.notice[language]} title={choice.detail[language]}>
+      {zh ? '古地球图集 · 冰期、古湖与陆桥' : 'Palaeo atlas · ice ages, ancient lakes & land bridges'}
+    </PaleoButton>
+    {choice.notice[language] && <small role="note">{choice.notice[language]}</small>}
+  </>
 }
