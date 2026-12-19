@@ -1,5 +1,5 @@
 import {
-  RasterProjectionCache, registerElevationPalette, renderElevationPalette, type ElevationGridView,
+  RasterProjectionCache, fastInverse, registerElevationPalette, renderElevationPalette, type ElevationGridView,
 } from "@dajiaohuang/orbcraft/terrain"
 import { createMapProjection, type MapProjectionId, type MapViewport } from "./mapProjection"
 import type { MapViewState } from "../types"
@@ -46,5 +46,5 @@ export function renderProjectedGrid(grid: ShadedElevationGrid, request: Projecte
   // The nearest node's relief (nodes span the bounds inclusively); 0 (never written) reads as flat.
   const relief = shade && ((lon: number, lat: number) =>
     shade[Math.round((north - lat) / (north - south) * rows) * grid.width + Math.round((lon - west) / (east - west) * columns)] / SHADE_SCALE || 1)
-  return renderElevationPalette(grid, { projection, projectionId, viewport, width, height, shade: relief }, "evo-paleodem", projectionCache, key)
+  return renderElevationPalette(grid, { projection, projectionId, viewport, width, height, shade: relief, inverse: fastInverse }, "evo-paleodem", projectionCache, key)
 }
