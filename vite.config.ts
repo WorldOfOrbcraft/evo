@@ -3,7 +3,7 @@ import { fileURLToPath } from 'node:url'
 import { defineConfig, type ProxyOptions } from 'vite'
 import react from '@vitejs/plugin-react'
 import { VitePWA } from 'vite-plugin-pwa'
-import { firstScreenGuard, orbcraftModules, splitModules, splitSource } from '@dajiaohuang/orbcraft/bundler'
+import { firstScreenGuard, orbcraftImports, orbcraftModules, splitModules, splitSource } from '@dajiaohuang/orbcraft/bundler'
 import { applicationDataPlugin } from './scripts/application-data.mjs'
 import { extinctionOutline } from './scripts/extinction-outline.mjs'
 import { earlyStart } from './scripts/early-start.mjs'
@@ -25,11 +25,9 @@ const FIRST_SCREEN_DATA = orbcraftModules(['./data/cache', './data/concurrency',
 const RENDER_WORKER = orbcraftModules(['./render/worker'])
 // The map route's own group names what the route imports (the public names, which orbcraftModules() follows to the build
 // files that define them) and leaves out those files' own imports: the closure of any public entry that reaches them is 8
-// to 29 files, and grouping all of them moved the map route's gzip from 73.5 to 78.6-81.4 KiB (Orbcraft 0.37).
-const MAP_ROUTE_ORBCRAFT = orbcraftModules({
-  './adapters': ['fromLegacyView', 'updateLegacyView'],
-  '.': ['normalizeCamera', 'visiblePointProjector', 'wrapLongitude', 'MERCATOR_LATITUDE_LIMIT'],
-}, { imports: false })
+// to 29 files, and grouping all of them moved the map route's gzip from 73.5 to 78.6-81.4 KiB (Orbcraft 0.37). orbcraftImports()
+// reads those names from src/utils/mapProjection.ts at build time, so the list follows the file's imports.
+const MAP_ROUTE_ORBCRAFT = orbcraftModules(orbcraftImports('src/utils/mapProjection.ts', { subpaths: ['.', './adapters'] }), { imports: false })
 const RPC = /@dajiaohuang[\\/]orbcraft[\\/]dist[\\/]render[\\/]workerRpc\.js$/
 const D3_GEO = /[\\/]d3-geo[\\/]dist[\\/]d3-geo\.mjs$/
 
