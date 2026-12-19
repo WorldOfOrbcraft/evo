@@ -27,7 +27,7 @@ const RENDER_WORKER = orbcraftModules(['./render/worker'])
 // files that define them) and leaves out those files' own imports: the closure of any public entry that reaches them is 8
 // to 29 files, and grouping all of them moved the map route's gzip from 73.5 to 78.6-81.4 KiB (Orbcraft 0.37). orbcraftImports()
 // reads those names from src/utils/mapProjection.ts at build time, so the list follows the file's imports.
-const MAP_ROUTE_ORBCRAFT = orbcraftModules(orbcraftImports('src/utils/mapProjection.ts', { subpaths: ['.', './adapters'] }), { imports: false })
+const MAP_ROUTE_ORBCRAFT = orbcraftModules(orbcraftImports('src/utils/mapProjection.ts', { subpaths: ['.', './adapters'], dynamic: true }), { imports: false })
 const RPC = /@dajiaohuang[\\/]orbcraft[\\/]dist[\\/]render[\\/]workerRpc\.js$/
 const D3_GEO = /[\\/]d3-geo[\\/]dist[\\/]d3-geo\.mjs$/
 
