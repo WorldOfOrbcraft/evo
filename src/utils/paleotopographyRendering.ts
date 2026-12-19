@@ -1,6 +1,7 @@
 import {
-  RasterProjectionCache, fastInverse, registerElevationPalette, renderElevationPalette, type ElevationGridView,
+  RasterProjectionCache, registerElevationPalette, renderElevationPalette, type ElevationGridView,
 } from "@dajiaohuang/orbcraft/terrain"
+import { fastInverse } from "@dajiaohuang/orbcraft/terrain/fast-inverse"
 import { createMapProjection, type MapProjectionId, type MapViewport } from "./mapProjection"
 import type { MapViewState } from "../types"
 
