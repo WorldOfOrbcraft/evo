@@ -6,6 +6,7 @@ import { createHash } from 'node:crypto'
 import { existsSync, readFileSync } from 'node:fs'
 import { gunzipSync } from 'node:zlib'
 import { test } from 'node:test'
+import release from '../hosted-data.json' with { type: 'json' }
 import { buildPaleoReliefSvg } from '../src/utils/paleoReliefExport.ts'
 import { ageText, degreeText, paleoReliefDocument, paleoReliefFilename, rangeText } from '../src/utils/paleoReliefDocument.ts'
 import { chooseSvgWidth, cropCells, globalBounds, normalizeRange, snapWindow, spanExtent, visibleGeographicWindow } from '../src/utils/paleoReliefWindow.ts'
@@ -215,8 +216,12 @@ test('a cancelled export stops before drawing', async () => {
   await assert.rejects(buildPaleoReliefSvg({ nodes: nodes.slice(1), width, height, range: globalBounds(), scope: 'frame', facts: facts(100) }), RangeError)
 })
 
-const root = process.env.PALEO_DATA_ROOT ?? 'D:/repo/evo/dist/data/releases/2026.09-2026.10-static-v5-rc156/maps'
-test('a real shipped frame verifies both checksums and exports whole, polar and across the antimeridian', { skip: !existsSync(`${root}/manifest.json`) && 'shipped PaleoDEM preview grids are not on this machine' }, async () => {
+// This test reads a real release frame (the maps manifest and the 100 Ma preview grid), which is not in the repository:
+// the release's data (hosted-data.json) is published separately and the checkout has no local data/. It is skipped
+// without them, and runs once `bun scripts/fetch-paleo-test-grid.mjs` has fetched the two files (about 0.3 MB) into
+// .local/paleo-test-data, or PALEO_DATA_ROOT names a release's maps/ directory.
+const root = process.env.PALEO_DATA_ROOT ?? `.local/paleo-test-data/${release.datasetVersion}/maps`
+test('a real shipped frame verifies both checksums and exports whole, polar and across the antimeridian', { skip: !existsSync(`${root}/manifest.json`) && 'the release\'s maps are not on this machine: run bun scripts/fetch-paleo-test-grid.mjs (or set PALEO_DATA_ROOT)' }, async () => {
   const manifest = JSON.parse(readFileSync(`${root}/manifest.json`, 'utf8')).paleotopography
   const frame = manifest.frames.find(candidate => candidate.archiveNominalAgeMa === 100)
   const stored = readFileSync(`${root}/${frame.grid.url.replace(/^.*?maps\//, '')}`)
