@@ -4,6 +4,7 @@ import {
 } from '@dajiaohuang/orbcraft'
 import { fromLegacyView, updateLegacyView } from '@dajiaohuang/orbcraft/adapters'
 import { mapCameras, rotatingCameras, type CameraModel } from '@dajiaohuang/orbcraft/view/interact'
+import { azimuthalEqualAreaChoice, interruptedMollweideChoice, loadProjectionChoice, mollweideChoice, projectionReady, stereographicChoice } from '@dajiaohuang/orbcraft/projections/catalog'
 import type { GeoProjection } from 'd3'
 import type { MapViewState } from '../types'
 
@@ -14,37 +15,17 @@ import type { MapViewState } from '../types'
  *  for the world's past oceans, since Orbcraft 0.25 fills regions that cross a lobe's seam at a pole correctly) (`/projections/<id>`), loaded only when that map is chosen. */
 export const MAP_PROJECTIONS = ['equal-earth', 'mollweide', 'interrupted-mollweide', 'azimuthal-equal-area', 'stereographic', 'orthographic', 'natural-earth', 'mercator'] as const
 export type MapProjectionId = Extract<ProjectionId, typeof MAP_PROJECTIONS[number]>
-const EXTENDED_PROJECTIONS: Partial<Record<MapProjectionId, () => Promise<{ register(): void }>>> = {
-  mollweide: () => import('@dajiaohuang/orbcraft/projections/mollweide'),
-  'azimuthal-equal-area': () => import('@dajiaohuang/orbcraft/projections/azimuthal-equal-area'),
-  stereographic: () => import('@dajiaohuang/orbcraft/projections/stereographic'),
-  'interrupted-mollweide': () => import('@dajiaohuang/orbcraft/projections/interrupted-mollweide'),
-}
+/** The catalogue's choices of the extended maps: the list names the loaders this page bundles, one chunk per map. */
+const EXTENDED_PROJECTIONS = [mollweideChoice, azimuthalEqualAreaChoice, stereographicChoice, interruptedMollweideChoice]
 
 export function isMapProjectionId(value: unknown): value is MapProjectionId {
   return (MAP_PROJECTIONS as readonly unknown[]).includes(value)
 }
 
-const loading = new Map<MapProjectionId, Promise<void>>()
-const registered = new Set<MapProjectionId>()
 /** Whether the projection can be created in this realm now, without waiting. */
-export function mapProjectionLoaded(id: MapProjectionId): boolean {
-  return registered.has(id) || !EXTENDED_PROJECTIONS[id]
-}
-/** Resolves once the projection can be created in this realm (page or worker); core projections at once. */
-export function loadMapProjection(id: MapProjectionId): Promise<void> {
-  if (mapProjectionLoaded(id)) return Promise.resolve()
-  let pending = loading.get(id)
-  if (!pending) {
-    pending = EXTENDED_PROJECTIONS[id]!().then(({ register }) => {
-      register()
-      registered.add(id)
-    })
-    pending.catch(() => loading.delete(id))
-    loading.set(id, pending)
-  }
-  return pending
-}
+export const mapProjectionLoaded = (id: MapProjectionId): boolean => projectionReady(id)
+/** Resolves once the projection can be created in this realm (page or worker); core projections at once. The catalogue's choice loads its entry once and again after a failed load. */
+export const loadMapProjection = (id: MapProjectionId): Promise<void> => loadProjectionChoice(EXTENDED_PROJECTIONS, id)
 export type MapViewport = Viewport
 export { MERCATOR_LATITUDE_LIMIT, visiblePointProjector, wrapLongitude } from '@dajiaohuang/orbcraft'
 
@@ -62,10 +43,7 @@ export function normalizeMapView(view: MapViewState, kind: MapProjectionId): Map
 const cameraModels = new Map<MapProjectionId, CameraModel>()
 export function mapCameraModel(kind: MapProjectionId): CameraModel {
   let model = cameraModels.get(kind)
-  if (!model) {
-    const base = mapCameras(kind)
-    cameraModels.set(kind, model = rotatingCameras({ ...base, project: (camera, viewport) => base.project(camera, viewport).precision(0.7) }))
-  }
+  if (!model) cameraModels.set(kind, model = rotatingCameras(mapCameras(kind, { precision: 0.7 })))
   return model
 }
 

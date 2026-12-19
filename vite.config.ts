@@ -3,7 +3,7 @@ import { fileURLToPath } from 'node:url'
 import { defineConfig, type ProxyOptions } from 'vite'
 import react from '@vitejs/plugin-react'
 import { VitePWA } from 'vite-plugin-pwa'
-import { firstScreenGuard, splitModules, splitSource } from '@dajiaohuang/orbcraft/bundler'
+import { firstScreenGuard, orbcraftModules, splitModules, splitSource } from '@dajiaohuang/orbcraft/bundler'
 import { applicationDataPlugin } from './scripts/application-data.mjs'
 import { extinctionOutline } from './scripts/extinction-outline.mjs'
 import { earlyStart } from './scripts/early-start.mjs'
@@ -17,9 +17,17 @@ type HostedRelease = { origin: string; datasetVersion: string; offlineCore: { ur
 // module only import() reaches (in the SQL worker's entry chunk).
 const ROLLDOWN_RUNTIME = /^\0?rolldown[\\/]runtime\.js$/
 
-// The map route's chunk group (see codeSplitting below): Orbcraft's view modules and d3-geo,
-// whole or as the parts splitModules() makes of it (splitSource() gives a part's file).
+// The chunk groups below (see codeSplitting) name Orbcraft's modules by the public subpaths of the entries that use
+// them, not by the library's internal file names: orbcraftModules() reads the installed package's exports and the
+// files each entry loads with it. d3-geo is matched whole or as the parts splitModules() makes of it (splitSource()
+// gives a part's file).
+const FIRST_SCREEN_DATA = orbcraftModules(['./data/cache', './data/concurrency', './data/persistent', './data/shards', './data/stream', './data/verified'])
+const RENDER_WORKER = orbcraftModules(['./render/worker'])
+// The map route's own group keeps the five core files by name: the closure of any public entry that reaches them
+// (adapters, the root, view/interact) is 8 to 29 files, and grouping all of them moved the map route's gzip from 73.5 to
+// 78.6-81.4 KiB (Orbcraft 0.35 orbcraftModules, measured against the five).
 const MAP_ROUTE_ORBCRAFT = /@dajiaohuang[\\/]orbcraft[\\/]dist[\\/](adapters|core[\\/](angles|projectionIds|types|projection))\.js$/
+const RPC = /@dajiaohuang[\\/]orbcraft[\\/]dist[\\/]render[\\/]workerRpc\.js$/
 const D3_GEO = /[\\/]d3-geo[\\/]dist[\\/]d3-geo\.mjs$/
 
 // The development server has no deployment rewrites, so the requests that
@@ -185,7 +193,7 @@ export default defineConfig(({ mode, command }) => {
               // The entries are named, not matched by a data-* pattern, which also took the point writers (data-points.js,
               // loaded only with the CSV downloads) and would take the next data entry imported with import() (Orbcraft's
               // docs/bundling.md, "Chunk groups that match a file name").
-              { name: 'vendor~index~orbcraft', test: /node_modules[\\/]@dajiaohuang[\\/]orbcraft[\\/]dist[\\/](data-(cache|concurrency|persistent|shards|stream|verified)\.js|data[\\/]sha256\.js|render[\\/]workerRpc\.js)$/, priority: 3 },
+              { name: 'vendor~index~orbcraft', test: id => FIRST_SCREEN_DATA.test(id) || RPC.test(id), priority: 3 },
               // The map's guides and its two lazily loaded projections load only after the map route
               // but share these modules with it; grouped by entries, the map route would take two
               // more requests before a phone's map paints (measured again with Orbcraft 0.15.3 and
@@ -194,7 +202,7 @@ export default defineConfig(({ mode, command }) => {
               // the map and the lazy guides share, becomes a 16th request. The lazy chunks still keep
               // the d3 only they use outside d3-geo (d3-array, d3-geo-projection); the first-screen
               // budgets catch a module here that the first screen comes to need.
-              { name: 'orbcraft~ExplorerWorkspace~PaleoMap~EvoTree', test: /@dajiaohuang[\\/]orbcraft[\\/]dist[\\/]render-worker\.js$/, priority: 2.5 },
+              { name: 'orbcraft~ExplorerWorkspace~PaleoMap~EvoTree', test: id => RENDER_WORKER.test(id), priority: 2.5 },
               { name: 'orbcraft~ExplorerWorkspace~PaleoMap', test: id => MAP_ROUTE_ORBCRAFT.test(id) || D3_GEO.test(splitSource(id) ?? id), priority: 2.5 },
               { name: 'orbcraft', test: /node_modules[\\/]@dajiaohuang[\\/]orbcraft[\\/]/, entriesAware: true, entriesAwareMergeThreshold: 1, priority: 2 },
               { name: 'vendor', test: /node_modules[\\/]/, entriesAware: true, entriesAwareMergeThreshold: 24 * 1024 },
