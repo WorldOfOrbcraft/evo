@@ -1,5 +1,5 @@
 import {
-  normalizeCamera, visiblePointProjector,
+  normalizeCamera,
   type ProjectionId, type Viewport,
 } from '@dajiaohuang/orbcraft'
 import { fromLegacyView, updateLegacyView } from '@dajiaohuang/orbcraft/adapters'
@@ -72,8 +72,3 @@ export function mapCameraModel(kind: MapProjectionId): CameraModel {
 export function createMapProjection(kind: MapProjectionId, view: MapViewState, viewport: MapViewport): GeoProjection {
   return mapCameraModel(kind).project(fromLegacyView(normalizeMapView(view, kind)), viewport) as GeoProjection
 }
-
-export function projectVisiblePoint(projection: GeoProjection, point: [number, number]): [number, number] | null {
-  return visiblePointProjector(projection)(point)
-}
-
