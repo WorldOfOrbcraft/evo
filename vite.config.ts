@@ -109,7 +109,7 @@ export default defineConfig(({ mode, command }) => {
           importScripts: ['cache-lifecycle.js'],
           maximumFileSizeToCacheInBytes: Number.MAX_SAFE_INTEGER,
           additionalManifestEntries: release?.offlineCore ?? [],
-          globPatterns: ['**/*.{html,css,svg}', 'assets/index-*.js', 'assets/rolldown-runtime-*.js', 'assets/vendor~index-*.js', 'assets/vendor~index~*.js', 'assets/vendor~workbox-window*.js', ...(hostedData ? [] : [`data/releases/${datasetVersion}/core/*.json.gz`])],
+          globPatterns: ['**/*.{html,css,svg}', 'assets/index-*.js', 'assets/rolldown-runtime-*.js', 'assets/vendor~index~*.js', 'assets/workbox-window*.js', ...(hostedData ? [] : [`data/releases/${datasetVersion}/core/*.json.gz`])],
           navigateFallback: '/evo/index.html',
           navigateFallbackDenylist: [/^\/evo\/.+/],
           cleanupOutdatedCaches: true,
