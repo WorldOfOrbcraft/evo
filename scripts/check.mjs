@@ -4,6 +4,7 @@
 //   scripts       node --check over server, config and build scripts
 //   relief        PaleoDEM grid windows, source/selection metadata and SVG export
 //   tree-search   name search over a tree (scientific, common and Chinese names, paths)
+//   tree-turnover clades present, first and last appearing at an age (Orbcraft time index), clock steps
 //   content-packs Orbcraft content-pack validation and Evo evidence rules
 //   build         the hosted build (site/evo), content packs and snapshot
 //   perf          size report of the build (scripts/perf/check.mjs; prints, no budgets)
@@ -17,6 +18,7 @@ const steps = [
   ['scripts', ['scripts/check-syntax.mjs']],
   ['relief', process.versions.bun ? ['test', './scripts/paleo-relief-export.test.mjs'] : ['--test', 'scripts/paleo-relief-export.test.mjs']],
   ['tree-search', process.versions.bun ? ['test', './scripts/tree-search.test.mjs'] : ['--test', 'scripts/tree-search.test.mjs']],
+  ['tree-turnover', process.versions.bun ? ['test', './scripts/tree-turnover.test.mjs'] : ['--test', 'scripts/tree-turnover.test.mjs']],
   ['content-packs', ['scripts/validate-platform.mjs', 'content-packs']],
   ['build', ['scripts/build-hosted-app.mjs']],
   ['perf', ['scripts/perf/check.mjs']],

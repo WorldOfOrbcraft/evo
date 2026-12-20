@@ -74,3 +74,22 @@
   .tree-search input { width: 150px; }
   .tree-lineage { bottom: 170px; width: calc(100% - 24px); }
 }
+
+/* Turnover at the shared clock's age: present clades, first and last appearances in the ICS unit, clock steps */
+.tree-turnover { position: relative; }
+.tree-turnover summary { display: flex; align-items: center; min-height: 27px; padding: 0 8px; border: 1px solid var(--oc-line-subtle); background: rgba(8, 17, 21, .93); color: var(--color-text-faint); font: 7px var(--oc-font-mono); cursor: pointer; list-style: none; }
+.tree-turnover summary::-webkit-details-marker { display: none; }
+.tree-turnover[open] summary, .tree-turnover summary:hover { border-color: var(--color-accent-dim); color: var(--oc-accent); }
+.tree-turnover__body { position: absolute; top: calc(100% + 2px); left: 0; z-index: 40; width: min(380px, 90vw); max-height: min(360px, 60vh); padding: 8px 10px; overflow: auto; border: 1px solid var(--oc-line); background: rgba(8, 17, 21, .98); color: var(--oc-muted); font-size: 9px; line-height: 1.45; }
+.tree-turnover__body p { margin: 0 0 6px; }
+.tree-turnover__steps { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-bottom: 8px; }
+.tree-turnover__steps span { color: var(--color-text-faint); font: 7px var(--oc-font-mono); text-transform: uppercase; }
+.tree-turnover .tree-turnover__steps button { min-height: 27px; }
+.tree-turnover__lists { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.tree-turnover__lists h4 { margin: 0 0 4px; color: var(--color-text-secondary); font: 7px var(--oc-font-mono); text-transform: uppercase; }
+.tree-turnover__lists ul { margin: 0; padding: 0; list-style: none; }
+.tree-turnover .tree-turnover__lists button { display: block; width: 100%; min-height: 0; padding: 3px 4px; border: 0; background: transparent; color: var(--oc-text); font: 9px var(--oc-font-sans); text-align: left; }
+.tree-turnover .tree-turnover__lists button:hover, .tree-turnover .tree-turnover__lists button:focus-visible { background: var(--oc-surface-raised); color: var(--oc-accent); }
+.tree-turnover__lists small { color: var(--color-text-faint); font: 7px var(--oc-font-mono); }
+.tree-turnover__note { color: var(--color-text-faint); font-size: 8px; }
+@media (max-width: 720px) { .tree-turnover__lists { grid-template-columns: 1fr; } }

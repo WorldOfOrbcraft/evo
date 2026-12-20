@@ -21,6 +21,7 @@ import './EvoTree.css'
 import { canLocateTreeNode, treePath, treeScope } from './treeScope'
 import { TreeSearchBox } from './TreeSearchBox'
 import { LineageAxis } from './LineageAxis'
+import { TreeTurnoverPanel } from './TreeTurnoverPanel'
 
 export type TreeMode = TreeDisplayMode
 
@@ -538,6 +539,7 @@ export function EvoTree({ scopeNodeId, selectionId, onSelectNode, displayMode, o
       </p>}
       <div className="tree-overlay-control" role="group" aria-label={t('Tree overlays and focus')}>
         <TreeSearchBox root={sourceTree} language={language} label={nodeLabel} onPick={pickFound} />
+        <TreeTurnoverPanel root={sourceTree} ageMa={currentAge} language={language} label={nodeLabel} onAge={setTime} onPick={pickFound} />
         <button disabled={!selectedSourceNode} onClick={() => {
           if (selectedSourceNode) useNodeMapStore.getState().select(selectedSourceNode.taxonId ?? selectedSourceNode.id, selectedSourceNode.name)
         }}>{language === 'zh' ? '在古地图查看' : 'View on ancient map'}</button>
