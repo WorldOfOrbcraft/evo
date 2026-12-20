@@ -15,6 +15,7 @@ import { searchReturnHash } from '../../utils/searchMapNavigation'
 import { MAX_MAP_ZOOM, MIN_MAP_ZOOM } from '../../constants'
 import { isMapProjectionId, loadMapProjection, normalizeMapView } from '../../utils/mapProjection'
 import { Generation } from '@dajiaohuang/orbcraft/render/worker'
+import { ShareButton } from '@dajiaohuang/orbcraft/react/shell'
 import { loadPackageForEntity } from '../../data-client/staticDataClient'
 import { useI18n } from '../../i18n'
 import { localizedProfileText } from '../../i18n/profileText'
@@ -169,8 +170,6 @@ export function ExplorerWorkspace({ params, syncRoute = true }: ExplorerWorkspac
   const datasetAccepted = !datasetMismatch || acceptedDataset === requestedDataset
   const [mobilePanel, setMobilePanel] = useState<'navigator' | 'inspector' | null>(null)
   const [query, setQuery] = useState('')
-  const [shareStatus, setShareStatus] = useState<'idle' | 'copied' | 'ready'>('idle')
-  const [shareUrl, setShareUrl] = useState('')
   const [guideMode, setGuideMode] = useState<GuideMode>('hidden')
   const [guideStep, setGuideStep] = useState(0)
   const [detailsOpen, setDetailsOpen] = useState(!dashboard)
@@ -371,18 +370,6 @@ export function ExplorerWorkspace({ params, syncRoute = true }: ExplorerWorkspac
   }
   const mainViewLabel = language === 'zh' ? view === 'tree' ? '返回古地图' : '前往物种树' : view === 'tree' ? 'Return to the paleomap' : 'Go to the species tree'
 
-  const shareState = async () => {
-    const url = explorationShareUrl(window.location.href, import.meta.env.VITE_NATIVE_APP === 'true')
-    setShareUrl(url)
-    try {
-      await navigator.clipboard.writeText(url)
-      setShareStatus('copied')
-      window.setTimeout(() => setShareStatus('idle'), 1600)
-    } catch {
-      setShareStatus('ready')
-    }
-  }
-
   const dismissGuide = () => {
     setGuideMode('hidden')
     setMobilePanel(null)
@@ -513,10 +500,10 @@ export function ExplorerWorkspace({ params, syncRoute = true }: ExplorerWorkspac
           {selectedPeriod && <small>{t(selectedPeriod.description)}</small>}
         </div>
 
-        <button className="share-button" onClick={shareState}>
-          <span>↗</span> {t(shareStatus === 'copied' ? 'Link copied' : shareStatus === 'ready' ? 'URL is ready' : 'Share state')}
-        </button>
-        {shareStatus === 'ready' && <input className="share-url" aria-label={language === 'zh' ? '复制分享链接' : 'Copy share link'} value={shareUrl} readOnly onFocus={event => event.currentTarget.select()} />}
+        <ShareButton className="share-button" mode="copy" url={() => explorationShareUrl(window.location.href, import.meta.env.VITE_NATIVE_APP === 'true')}
+          labels={{ copied: t('Link copied'), manual: language === 'zh' ? '复制分享链接：' : 'Copy share link:' }}>
+          <span aria-hidden="true">↗</span> {t('Share state')}
+        </ShareButton>
         <div className="dataset-status" role="status">
           <span>{t('Dataset')}</span>
           <strong>{manifest.datasetVersion}</strong>

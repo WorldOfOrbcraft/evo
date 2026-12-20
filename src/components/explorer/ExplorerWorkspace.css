@@ -142,10 +142,11 @@
 .navigator-section--time p { margin-top: 2px; color: var(--color-text-secondary); font-size: 9px; font-weight: 650; }
 .navigator-section--time > small { display: block; margin-top: 7px; color: var(--color-text-faint); font-size: 8px; line-height: 1.5; }
 
-.share-button {
+.share-button { display: block; margin: 14px; }
+
+.share-button > button {
   appearance: none;
-  margin: 14px;
-  min-height: 35px;
+  min-height: 44px;
   border: 1px solid var(--oc-line);
   background: var(--color-bg-elevated);
   color: var(--oc-muted);
@@ -154,8 +155,8 @@
   cursor: pointer;
 }
 
-.share-button:hover { color: var(--oc-text); border-color: var(--color-accent-dim); }
-.share-button span { color: var(--oc-accent); margin-right: 6px; }
+.share-button > button:hover { color: var(--oc-text); border-color: var(--color-accent-dim); }
+.share-button > button span { color: var(--oc-accent); margin-right: 6px; }
 
 .dataset-status { margin: 0 14px 14px; padding: 9px 10px; border-left: 2px solid var(--color-accent-dim); background: var(--color-bg-elevated); }
 .dataset-status span, .dataset-status strong, .dataset-status small { display: block; }
@@ -320,4 +321,5 @@
   .explorer-first-run { top: 52px; left: 8px; right: 8px; }
   .explorer-first-run ol { grid-template-columns: 1fr; }
 }
-.share-url { width: 100%; min-height: 44px; margin-block: 8px; }
+.share-button .oc-share-manual { display: block; }
+.share-button .oc-share-manual input { width: 100%; min-height: 44px; margin-block: 8px; }

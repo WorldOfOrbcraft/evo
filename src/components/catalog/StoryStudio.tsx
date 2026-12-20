@@ -1,4 +1,5 @@
 import { useMemo, useState, type ChangeEvent, type DragEvent } from 'react'
+import { ShareButton } from '@dajiaohuang/orbcraft/react/shell'
 import { evidenceClaims } from '../../services/evidence'
 import { getReferences, getTaxonProfile } from '../../services/catalog'
 import type { EvolutionStory } from '../../types'
@@ -194,7 +195,7 @@ export function StoryLearningPanel({ story }: { story: EvolutionStory }) {
         <article><small>{t('Glossary')}</small><h2>{t('Key taxa in this story')}</h2>{profiles.map((profile) => <details key={profile.id}><summary>{language === 'zh' ? profile.commonNameZh : profile.commonName}</summary><p><ReaderInlineText text={localizedProfileText(profile, profile.overview, language, t)} /></p></details>)}</article>
         <article><small>{t('Quick check')}</small><h2>{t('What does a story step represent?')}</h2>{choices.map((choice, index) => <button className={answer === index ? 'is-selected' : ''} key={choice} onClick={() => setAnswer(index)}>{t(choice)}</button>)}{answer !== null && <p role="status">{answer === 0 ? t('Correct: the state is reproducible, but its data and claims retain explicit limits.') : t('Not quite: a story state is bounded and evidence-linked, not a completeness or expert-consensus claim.')}</p>}</article>
       </div>
-      <div className="story-learning__share"><button onClick={() => void copy(false)}>{t('Copy teacher link')}</button><button onClick={() => void copy(true)}>{t('Copy embeddable story card')}</button></div>
+      <div className="story-learning__share"><ShareButton url={shareUrl} mode="copy" labels={{ copied: t('Teacher share link copied') }}>{t('Copy teacher link')}</ShareButton><button onClick={() => void copy(true)}>{t('Copy embeddable story card')}</button></div>
       {shareMessage && <p role="status">{t(shareMessage)}</p>}
     </section>
   )
