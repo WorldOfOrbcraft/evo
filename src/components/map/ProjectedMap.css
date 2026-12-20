@@ -42,3 +42,12 @@
 .paleo-relief-export [role=alert]{color:#f0b6a8}
 .paleo-relief-export__frame,.paleo-relief-export__range{color:#cfe0d6}
 @media(max-width:700px){.paleo-relief-export>summary,.projected-map__controls .paleo-relief-export__choice{min-height:44px}.paleo-relief-export input[type=number],.paleo-relief-export__actions button{min-height:44px}.paleo-relief-export__actions button{flex:1 1 130px}}
+.projected-map__terrain-side{position:absolute;inset:0;pointer-events:none}
+.projected-map__divider{position:absolute;top:0;bottom:0;z-index:3;width:44px;margin-left:-22px;cursor:ew-resize;touch-action:none;display:flex;align-items:center;justify-content:center}
+.projected-map__divider::before{content:"";position:absolute;top:0;bottom:0;left:50%;width:2px;margin-left:-1px;background:#d7c88b;box-shadow:0 0 0 1px rgba(7,23,28,.7)}
+.projected-map__divider i{position:relative;display:grid;place-items:center;width:30px;height:30px;border:2px solid #d7c88b;border-radius:50%;background:#132c30;color:#d7c88b;font-style:normal;font-size:14px}
+.projected-map__divider:focus-visible i{outline:2px solid #b9d8bd;outline-offset:2px}
+.projected-map__terrain-caption{position:absolute;top:8px;z-index:3;padding:3px 7px;border:1px solid #45635f;background:rgba(7,23,28,.86);color:#d7c88b;font:700 10px/1.2 ui-monospace,monospace;pointer-events:none}
+.paleo-compare{display:grid;gap:4px;margin:2px 0 4px;padding-left:16px}
+.paleo-compare label{display:flex;gap:6px;align-items:center}
+.paleo-compare input[type=number]{width:72px;min-height:28px}

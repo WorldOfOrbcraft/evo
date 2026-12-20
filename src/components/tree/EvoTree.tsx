@@ -19,6 +19,8 @@ import { WikipediaWindow } from './WikipediaWindow'
 import { frontendContract } from '../../platform/frontendContract'
 import './EvoTree.css'
 import { canLocateTreeNode, treePath, treeScope } from './treeScope'
+import { TreeSearchBox } from './TreeSearchBox'
+import { LineageAxis } from './LineageAxis'
 
 export type TreeMode = TreeDisplayMode
 
@@ -126,6 +128,8 @@ export function EvoTree({ scopeNodeId, selectionId, onSelectNode, displayMode, o
     return [...traits].map(([value, profile]) => ({ value, profile }))
       .sort((left, right) => left.value.localeCompare(right.value, 'en'))
   }, [alternativeNodes])
+  const selectedPath = useMemo(() => selectedNodeId ? treePath(sourceTree, selectedNodeId) : null, [sourceTree, selectedNodeId])
+  const setTime = useAppStore((state) => state.setTime)
   const activeNodeCount = alternativeNodes.filter((node) => activeAt(node, currentAge)).length
   const exportTree = sourceTree
   const selectedSourceNode = selectedNodeId ? findNode([exportTree], selectedNodeId) : null
@@ -186,6 +190,12 @@ export function EvoTree({ scopeNodeId, selectionId, onSelectNode, displayMode, o
       setCollapsedIds(current => new Set([...current].filter(id => !ancestors.has(id))))
     } else if (focusNode(nodeId)) pendingFocus.current = null
   }, [collapsedIds, focusNode, sourceTree])
+
+  const pickFound = useCallback((nodeId: string) => {
+    setClickedNodeId(nodeId)
+    onSelectNode?.(nodeId)
+    locateNode(nodeId)
+  }, [locateNode, onSelectNode])
 
   const applyFocusRequest = useEffectEvent(() => {
     if (!focusRequest || appliedFocus.current === focusRequest) return
@@ -527,6 +537,7 @@ export function EvoTree({ scopeNodeId, selectionId, onSelectNode, displayMode, o
           : 'Dimmed nodes remain for context; select a name to preview Wikipedia.'}
       </p>}
       <div className="tree-overlay-control" role="group" aria-label={t('Tree overlays and focus')}>
+        <TreeSearchBox root={sourceTree} language={language} label={nodeLabel} onPick={pickFound} />
         <button disabled={!selectedSourceNode} onClick={() => {
           if (selectedSourceNode) useNodeMapStore.getState().select(selectedSourceNode.taxonId ?? selectedSourceNode.id, selectedSourceNode.name)
         }}>{language === 'zh' ? '在古地图查看' : 'View on ancient map'}</button>
@@ -540,6 +551,10 @@ export function EvoTree({ scopeNodeId, selectionId, onSelectNode, displayMode, o
         <button onClick={() => downloadTree(exportTree, 'newick')}>{t('Newick')}</button>
         <button onClick={() => downloadTree(exportTree, 'nexus')}>{t('Nexus')}</button>
       </div>
+      {selectedPath && selectedPath.length > 0 && <details className="tree-lineage">
+        <summary>{language === 'zh' ? '所选谱系的年代轴' : 'Lineage on the time axis'}</summary>
+        <LineageAxis path={selectedPath} ageMa={currentAge} language={language} onAge={setTime} onPick={pickFound} label={nodeLabel} />
+      </details>}
       <svg ref={svgRef} role="tree" aria-label={t('{mode} visualization of the tree of life', { mode: t(mode) })} />
       <details className="tree-data-alternative">
         <summary>{t('Text and table alternative')}</summary>

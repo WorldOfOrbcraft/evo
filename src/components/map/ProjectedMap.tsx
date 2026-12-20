@@ -16,6 +16,7 @@ import type { CoordinateMode } from '../../utils/spatial'
 import type { MapGuidesHandle } from './MapGuides'
 import { useI18n } from '../../i18n'
 import { PaleotopographyLayer } from './PaleotopographyLayer'
+import { TerrainDivider } from './TerrainDivider'
 import type { MapPoint, MapShape } from './mapScene'
 import './ProjectedMap.css'
 import { MapGeometryPathCache } from '@dajiaohuang/orbcraft/canvas'
@@ -53,6 +54,8 @@ interface Props {
   nodePoints?: MapPoint[]
   onSelect: (point: MapPoint) => void
   terrain?: { collection: RuntimePaleotopographyCollection; frame: RuntimePaleotopographyFrame }
+  /** A second PaleoDEM frame drawn on the right of a draggable divider, the first on the left. */
+  compareTerrain?: { collection: RuntimePaleotopographyCollection; frame: RuntimePaleotopographyFrame }
   onTerrainStatus: (status: 'loading' | 'ready' | 'error', error?: string) => void
   /** For the measurement's source line: the CAO2024 frame shown, the requested age and the fossils' coordinates. */
   reconstruction: { frameAgeMa: number | null; requestedAgeMa: number; coordinateMode: CoordinateMode }
@@ -85,7 +88,7 @@ interface MainVectors {
   size: MapViewFrame['viewport']
 }
 
-export function ProjectedMap({ timeInteracting = false, projectionId, view, onViewChange, onProjectionChange, panelsVisible, onTogglePanels, shapes, observations, nodePoints = NO_NODE_POINTS, onSelect, terrain, onTerrainStatus, reconstruction }: Props) {
+export function ProjectedMap({ timeInteracting = false, projectionId, view, onViewChange, onProjectionChange, panelsVisible, onTogglePanels, shapes, observations, nodePoints = NO_NODE_POINTS, onSelect, terrain, compareTerrain, onTerrainStatus, reconstruction }: Props) {
   const { t, number, language } = useI18n()
   // The projection picker (Orbcraft's ProjectionSelect): the map's choices in the catalogue's groups, named in the
   // reader's language, each loading its module when chosen; it announces loading and failure itself.
@@ -108,6 +111,7 @@ export function ProjectedMap({ timeInteracting = false, projectionId, view, onVi
   const mainVectors = useRef<MainVectors | null>(null)
   const hoverSequence = useRef(new Generation())
   const hasTerrain = Boolean(terrain)
+  const [split, setSplit] = useState(50)
   // The export is offered only while the shown PaleoDEM frame is loaded: no button without data.
   const [terrainStatus, setTerrainStatus] = useState<'loading' | 'ready' | 'error'>('loading')
   const handleTerrainStatus = useCallback((status: 'loading' | 'ready' | 'error', error?: string) => {
@@ -287,10 +291,21 @@ export function ProjectedMap({ timeInteracting = false, projectionId, view, onVi
 
   return <div className="projected-map">
     <div className="projected-map__viewport" ref={hostRef}>
-    {terrain && <PaleotopographyLayer
-      collection={terrain.collection} frame={terrain.frame} projectionId={projectionId}
-      camera={camera} viewport={size} interacting={interacting || timeInteracting} quality={quality} onStatus={handleTerrainStatus}
-    />}
+    {terrain && <div className="projected-map__terrain-side" style={compareTerrain ? { clipPath: `inset(0 ${100 - split}% 0 0)` } : undefined}>
+      <PaleotopographyLayer
+        collection={terrain.collection} frame={terrain.frame} projectionId={projectionId}
+        camera={camera} viewport={size} interacting={interacting || timeInteracting} quality={quality} onStatus={handleTerrainStatus}
+      />
+    </div>}
+    {terrain && compareTerrain && <div className="projected-map__terrain-side" style={{ clipPath: `inset(0 0 0 ${split}%)` }}>
+      <PaleotopographyLayer
+        collection={compareTerrain.collection} frame={compareTerrain.frame} projectionId={projectionId}
+        camera={camera} viewport={size} interacting={interacting || timeInteracting} quality={quality}
+      />
+    </div>}
+    {terrain && compareTerrain && <TerrainDivider split={split} onSplit={setSplit}
+      left={`${terrain.frame.archiveNominalAgeMa} Ma`} right={`${compareTerrain.frame.archiveNominalAgeMa} Ma`}
+      label={language === 'zh' ? '古地形对比分隔线' : 'Palaeo-terrain comparison divider'} />}
     <canvas
       ref={canvasRef} className="projected-map__vectors" tabIndex={0} role="application"
       aria-label={t('Interactive map: drag to change the view centre; twist two fingers or Alt-drag to turn it; arrow keys pan, plus/minus zoom, Shift with left/right turns, Shift with up turns north up, Home resets.')}

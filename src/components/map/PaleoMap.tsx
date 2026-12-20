@@ -99,6 +99,7 @@ export function PaleoMap() {
   const [showContinentOceanBoundaries, setShowContinentOceanBoundaries] = useState(false)
   const [showStaticPolygons, setShowStaticPolygons] = useState(false)
   const [showPaleotopography, setShowPaleotopography] = useState(false)
+  const [compareAge, setCompareAge] = useState<number | null>(null)
   const [paleotopographyStatus, setPaleotopographyStatus] = useState<'idle' | 'loading' | 'ready' | 'error'>('idle')
   const [paleotopographyError, setPaleotopographyError] = useState<string | null>(null)
   const [enabledObservationDatasets, setEnabledObservationDatasets] = useState<Set<CaoObservationDatasetId>>(() => new Set())
@@ -203,6 +204,10 @@ export function PaleoMap() {
     [currentAge, paleotopographyCollection],
   )
   const paleotopographyAvailable = Boolean(paleotopographyFrame)
+  const compareFrame = useMemo(
+    () => compareAge !== null && paleotopographyCollection ? resolvePaleotopographyFrame(paleotopographyCollection, compareAge) : null,
+    [compareAge, paleotopographyCollection],
+  )
   const handlePaleotopographyStatus = useCallback((status: 'loading' | 'ready' | 'error', error?: string) => {
     setPaleotopographyStatus(status)
     setPaleotopographyError(error ?? null)
@@ -269,6 +274,7 @@ export function PaleoMap() {
           }
         }}
         terrain={showPaleotopography && paleotopographyCollection && paleotopographyFrame ? { collection: paleotopographyCollection, frame: paleotopographyFrame } : undefined}
+        compareTerrain={showPaleotopography && paleotopographyCollection && paleotopographyFrame && compareFrame ? { collection: paleotopographyCollection, frame: compareFrame } : undefined}
         onTerrainStatus={handlePaleotopographyStatus}
         reconstruction={{ frameAgeMa: primaryMapSelection?.selectedAgeMa ?? null, requestedAgeMa: currentAge, coordinateMode }}
       />
@@ -351,6 +357,20 @@ export function PaleoMap() {
             onChange={(event) => setShowPaleotopography(event.target.checked)}
           /> {t('PALEOMAP elevation and bathymetry')}
         </label>
+        {showPaleotopography && paleotopographyAvailable && <div className="paleo-compare">
+          <label>
+            <input type="checkbox" checked={compareAge !== null} onChange={(event) => setCompareAge(event.target.checked ? (currentAge > 2.5 ? 0 : 66) : null)} />
+            {' '}{language === 'zh' ? '与另一年代的古地形对比（滑动分隔）' : 'Compare with another age (swipe)'}
+          </label>
+          {compareAge !== null && <label>
+            <span>{language === 'zh' ? '右侧年代（Ma）' : 'Right side age (Ma)'}</span>
+            <input type="number" min={0} max={540} step={5} value={compareAge}
+              onChange={(event) => { const value = event.target.valueAsNumber; if (Number.isFinite(value)) setCompareAge(Math.max(0, Math.min(540, value))) }} />
+          </label>}
+          {compareAge !== null && compareFrame && paleotopographyFrame && <small>{language === 'zh'
+            ? `左：${paleotopographyFrame.archiveNominalAgeMa} Ma（当前时间最近的帧）；右：${compareFrame.archiveNominalAgeMa} Ma（最近的帧）。两帧都按同一投影从各自格网重投影，不做时间插值；拖动地图上的分隔线调整。`
+            : `Left: ${paleotopographyFrame.archiveNominalAgeMa} Ma (frame nearest the clock); right: ${compareFrame.archiveNominalAgeMa} Ma (nearest frame). Both are reprojected from their own grids with the same projection, with no temporal interpolation; drag the divider on the map.`}</small>}
+        </div>}
         {paleotopographyFrame && paleotopographyCollection && <small>{t('Nearest nominal frame {selected} Ma for requested {requested} Ma; no temporal interpolation. A worker loads only this independent {resolution}° integer-metre grid and reprojects it into the current map view.', { selected: paleotopographyFrame.archiveNominalAgeMa, requested: currentAge, resolution: paleotopographyCollection.delivery.resolutionDegrees })}</small>}
         {paleotopographyCollection?.delivery.profile === 'web-preview' && <small>{t('Web and browser-offline use a checksummed 0.3° exact every-third-cell preview. Android and iOS bundle every independent lossless 0.1° source grid.')}</small>}
         {paleotopographyFrame && <small>{t(PROJECTION_NOTES[mapProjection])}</small>}
