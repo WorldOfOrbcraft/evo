@@ -19,3 +19,4 @@
 @media(max-width:700px){.map-guides__buttons button{min-height:44px}}
 .map-guides__measure details summary{cursor:pointer;font-size:10px;color:#c9dad3;min-height:24px}
 .map-guides__measure details small{display:block;margin-top:4px}
+.map-guides__legs{margin:0;padding-left:18px;font-size:11px;font-variant-numeric:tabular-nums;color:#c9dad3;max-height:120px;overflow:auto}

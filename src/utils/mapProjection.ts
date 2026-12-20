@@ -4,7 +4,7 @@ import {
 } from '@dajiaohuang/orbcraft'
 import { fromLegacyView, updateLegacyView } from '@dajiaohuang/orbcraft/adapters'
 import { mapCameras, rotatingCameras, type CameraModel } from '@dajiaohuang/orbcraft/view/interact'
-import { azimuthalEqualAreaChoice, interruptedMollweideChoice, loadProjectionChoice, mollweideChoice, projectionReady, stereographicChoice } from '@dajiaohuang/orbcraft/projections/catalog'
+import { azimuthalEqualAreaChoice, interruptedBoggsChoice, interruptedHomolosineChoice, interruptedMollweideChoice, loadProjectionChoice, mollweideChoice, projectionReady, stereographicChoice } from '@dajiaohuang/orbcraft/projections/catalog'
 import type { GeoProjection } from 'd3'
 import type { MapViewState } from '../types'
 
@@ -12,11 +12,14 @@ import type { MapViewState } from '../types'
  *  past continents), a conformal polar map (stereographic, e.g. Gondwana seen over the South Pole), a globe, a
  *  compromise map and Mercator. Mollweide, the azimuthal equal-area map and the stereographic map come from
  *  Orbcraft's catalogue, each from its own entry (the interrupted Mollweide, equal-area in lobes over the continents
- *  for the world's past oceans, since Orbcraft 0.25 fills regions that cross a lobe's seam at a pole correctly) (`/projections/<id>`), loaded only when that map is chosen. */
-export const MAP_PROJECTIONS = ['equal-earth', 'mollweide', 'interrupted-mollweide', 'azimuthal-equal-area', 'stereographic', 'orthographic', 'natural-earth', 'mercator'] as const
+ *  for the world's past oceans, since Orbcraft 0.25 fills regions that cross a lobe's seam at a pole correctly) (`/projections/<id>`), loaded only when that map is chosen.
+ *  Goode's interrupted homolosine and the interrupted Boggs eumorphic are the other two lobed equal-area maps: since
+ *  Orbcraft 0.33 they invert a row of pixels at a time, and since 0.41 the PaleoDEM raster's fastInverse inverts them
+ *  lobe by lobe with results identical to the exact path, so the lobed maps pan as fast as the others. */
+export const MAP_PROJECTIONS = ['equal-earth', 'mollweide', 'interrupted-mollweide', 'interrupted-homolosine', 'interrupted-boggs', 'azimuthal-equal-area', 'stereographic', 'orthographic', 'natural-earth', 'mercator'] as const
 export type MapProjectionId = Extract<ProjectionId, typeof MAP_PROJECTIONS[number]>
 /** The catalogue's choices of the extended maps: the list names the loaders this page bundles, one chunk per map. */
-const EXTENDED_PROJECTIONS = [mollweideChoice, azimuthalEqualAreaChoice, stereographicChoice, interruptedMollweideChoice]
+const EXTENDED_PROJECTIONS = [mollweideChoice, azimuthalEqualAreaChoice, stereographicChoice, interruptedMollweideChoice, interruptedHomolosineChoice, interruptedBoggsChoice]
 
 export function isMapProjectionId(value: unknown): value is MapProjectionId {
   return (MAP_PROJECTIONS as readonly unknown[]).includes(value)

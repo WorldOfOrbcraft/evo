@@ -33,6 +33,8 @@ const PROJECTION_LABELS: Record<MapProjectionId, string> = {
   'equal-earth': 'Equal Earth (equal-area)',
   mollweide: 'Mollweide (equal-area)',
   'interrupted-mollweide': 'Interrupted Mollweide (equal-area, lobes over the continents)',
+  'interrupted-homolosine': 'Goode homolosine, interrupted (equal-area, lobes)',
+  'interrupted-boggs': 'Boggs eumorphic, interrupted (equal-area, lobes)',
   'azimuthal-equal-area': 'Lambert azimuthal equal-area (poles, hemispheres)',
   stereographic: 'Stereographic (conformal, poles)',
   orthographic: 'Orthographic globe',

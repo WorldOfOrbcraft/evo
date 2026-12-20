@@ -7,7 +7,7 @@ import { geoPath } from 'd3'
 import { invertPoint, visiblePointProjector, type LonLat } from '@dajiaohuang/orbcraft'
 import { graticule, scaleBar } from '@dajiaohuang/orbcraft/guides'
 import { createMapLabels } from '@dajiaohuang/orbcraft/labels'
-import { Ellipsoid, WGS84 } from '@dajiaohuang/orbcraft/geodesy'
+import { Ellipsoid, WGS84, geodesicLine, geodesicPath } from '@dajiaohuang/orbcraft/geodesy'
 import type { MapViewFrame } from '@dajiaohuang/orbcraft/view'
 import type { MapProjectionId } from '../../utils/mapProjection'
 import type { CoordinateMode } from '../../utils/spatial'
@@ -42,10 +42,20 @@ interface Props {
   lastFrame: () => MapViewFrame | null
 }
 
-/** Total and per-leg geodesic lengths in metres. */
-export function measuredLegs(points: readonly LonLat[]): { legs: number[]; total: number } {
-  const legs = points.slice(1).map((point, index) => ELLIPSOID.inverse(points[index], point).distance)
-  return { legs, total: legs.reduce((sum, leg) => sum + leg, 0) }
+/** Total and per-leg geodesic lengths in metres, with each leg's initial bearing (degrees clockwise from the
+ *  reconstruction's north, in (-180, 180]): Orbcraft's geodesicPath, the shortest geodesic of each leg. */
+export function measuredLegs(points: readonly LonLat[]): { legs: number[]; bearings: number[]; total: number } {
+  const path = geodesicPath(ELLIPSOID, points)
+  return { legs: path.legs.map(leg => leg.distance), bearings: path.legs.map(leg => leg.initialBearing), total: path.total }
+}
+
+const COMPASS = ['N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW'] as const
+const COMPASS_ZH: Record<typeof COMPASS[number], string> = { N: '北', NE: '东北', E: '东', SE: '东南', S: '南', SW: '西南', W: '西', NW: '西北' }
+/** A bearing as degrees in [0, 360) and the nearest of eight compass points. */
+export function formatBearing(bearing: number, zh: boolean): string {
+  const degrees = ((Math.round(bearing) % 360) + 360) % 360
+  const point = COMPASS[Math.round(degrees / 45) % 8]
+  return `${degrees}° ${zh ? COMPASS_ZH[point] : point}`
 }
 
 export function formatDistance(metres: number, number: (value: number) => string): string {
@@ -130,11 +140,12 @@ export default function MapGuides({ scale, measure, projectionId, frameAgeMa, re
       }
     }
 
-    // The measured positions, joined along great circles as d3 draws them.
+    // The measured positions, joined along the WGS84 geodesics whose lengths the panel gives (Orbcraft's geodesicLine
+    // samples each leg every 50 km, so the map draws the ellipsoid's path, not the sphere's great circle between the ends).
     const markers = markersRef.current!
     markers.replaceChildren()
     const measured = measure ? pointsRef.current : []
-    lineRef.current!.setAttribute('d', measured.length > 1 ? geoPath(frame.projection)({ type: 'LineString', coordinates: measured }) ?? '' : '')
+    lineRef.current!.setAttribute('d', measured.length > 1 ? geoPath(frame.projection)(geodesicLine(ELLIPSOID, measured, { step: 50_000 })) ?? '' : '')
     for (const point of measured) {
       const pixel = visible(point)
       if (!pixel) continue
@@ -168,7 +179,7 @@ export default function MapGuides({ scale, measure, projectionId, frameAgeMa, re
   })
   useEffect(() => { if (!measure) setPoints([]) }, [measure])
 
-  const { legs, total } = measuredLegs(points)
+  const { legs, bearings, total } = measuredLegs(points)
   const zh = language === 'zh'
   return <>
     <svg ref={svgRef} className="map-guides" aria-hidden="true">
@@ -182,6 +193,11 @@ export default function MapGuides({ scale, measure, projectionId, frameAgeMa, re
         <output aria-live="polite">{points.length < 2
           ? t('Click or tap the map to add positions ({count} of at least 2).', { count: points.length })
           : `${formatDistance(total, number)}${legs.length > 1 ? ` · ${t('{count} legs', { count: legs.length })}` : ''}`}</output>
+        {legs.length > 0 && <ol className="map-guides__legs" aria-label={zh ? '各段距离与起始方位' : 'Leg lengths and initial bearings'}>
+          {legs.map((leg, index) => <li key={index}>
+            {formatDistance(leg, number)} · {zh ? '起始方位' : 'heading'} {formatBearing(bearings[index], zh)}
+          </li>)}
+        </ol>}
         <div className="map-guides__buttons">
           <button type="button" onClick={() => { const frame = frameRef.current; if (frame) add(invertPoint(frame.projection, kind, [frame.viewport.width / 2, frame.viewport.height / 2], visiblePointProjector(frame.projection))) }}>{t('Add view centre')}</button>
           <button type="button" disabled={!points.length} onClick={() => setPoints(current => current.slice(0, -1))}>{t('Remove last')}</button>
@@ -195,6 +211,9 @@ export default function MapGuides({ scale, measure, projectionId, frameAgeMa, re
           <small>{zh
             ? '按今天的 WGS84 椭球计算测地线长度；复原模型只给出经纬度，不给出地球过去的形状。'
             : 'Geodesic lengths on today’s WGS84 ellipsoid; the reconstruction gives latitudes and longitudes, not the Earth’s past shape.'}</small>
+          <small>{zh
+            ? '线条沿同一椭球测地线绘制；起始方位以复原模型的北极为北，不是今天的方向。'
+            : 'The line follows the same ellipsoidal geodesics; headings are measured from the reconstruction’s north pole, not today’s directions.'}</small>
           <small>{t(coordinateMode === 'paleo'
             ? 'PBDB fossil palaeocoordinates may come from another reconstruction model and are not co-registered with this map.'
             : 'Fossil points now show modern collection coordinates, which are not aligned to this reconstruction.')}</small>
