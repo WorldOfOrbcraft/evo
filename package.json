@@ -67,7 +67,7 @@
     "@capacitor/ios": "^8.5.0",
     "@capacitor/splash-screen": "^8.0.2",
     "@capacitor/status-bar": "^8.0.3",
-    "@dajiaohuang/orbcraft": "https://github.com/WorldOfOrbcraft/orbcraft/releases/download/v0.46.0/dajiaohuang-orbcraft-0.46.0.tgz",
+    "@dajiaohuang/orbcraft": "https://github.com/WorldOfOrbcraft/orbcraft/releases/download/v0.47.0/dajiaohuang-orbcraft-0.47.0.tgz",
     "@duckdb/duckdb-wasm": "1.32.0",
     "@neondatabase/serverless": "^1.2.0",
     "d3": "^7.9.0",
