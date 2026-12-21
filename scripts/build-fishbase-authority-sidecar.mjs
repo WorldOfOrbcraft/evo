@@ -1,3 +1,4 @@
+import { chunkBySourceBytes } from './chunk-by-source-bytes.mjs'
 import { createHash } from 'node:crypto'
 import { mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs'
 import { dirname, join, resolve } from 'node:path'
@@ -86,23 +87,7 @@ function loadCrosswalk(path) {
   return { compressed, source, snapshot }
 }
 
-function chunkBySourceBytes(records, sourceByteLimit) {
-  const chunks = []
-  let current = []
-  let currentBytes = 0
-  for (const record of records) {
-    const bytes = Buffer.byteLength(JSON.stringify(record), 'utf8') + 1
-    if (current.length && currentBytes + bytes > sourceByteLimit) {
-      chunks.push(current)
-      current = []
-      currentBytes = 0
-    }
-    current.push(record)
-    currentBytes += bytes
-  }
-  if (current.length) chunks.push(current)
-  return chunks
-}
+
 
 function project(record) {
   return Object.fromEntries(RUNTIME_FIELDS.map((field) => [field, record[field]]))

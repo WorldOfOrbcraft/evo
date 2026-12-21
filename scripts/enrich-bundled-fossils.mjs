@@ -2,6 +2,7 @@ import './require-local-data.mjs'
 import { existsSync, mkdirSync, writeFileSync } from 'node:fs'
 import { dirname, join, resolve } from 'node:path'
 import { readJson, rootDir } from './data-lib.mjs'
+import { pbdbOccurrenceOptionalFields } from './pbdb-occurrence-fields.mjs'
 import { assignOccurrencePackage, occurrenceClassification } from './occurrence-package-map.mjs'
 
 const outputDirectory = resolve(process.argv.includes('--output')
@@ -38,22 +39,9 @@ async function fetchChunk(ids, attempt = 1) {
 }
 
 function optionalFields(record) {
-  return {
-    ...(record.pm1 ? { paleoModelId: `pbdb:${record.pm1}` } : {}),
-    ...(record.gpl ? { plateId: String(record.gpl) } : {}),
-    ...(record.prc ? { coordinatePrecision: record.prc } : {}),
-    ...(record.gsc ? { geographicScale: record.gsc } : {}),
-    ...(record.rid ? { referenceId: record.rid } : {}),
-    ...(record.aut ? { referenceAuthor: record.aut } : {}),
-    ...(record.pby && Number.isInteger(Number(record.pby)) && Number(record.pby) >= 1600 && Number(record.pby) <= 2026 ? { referenceYear: Number(record.pby) } : {}),
-    ...(record.sfm ? { formation: record.sfm } : {}),
-    ...(record.smb ? { member: record.smb } : {}),
-    ...([record.lt1, record.la1, record.lt2, record.la2].filter(Boolean).length
-      ? { lithology: [record.lt1, record.la1, record.lt2, record.la2].filter(Boolean).join('; ') }
-      : {}),
-    ...(record.env ? { paleoenvironment: record.env } : {}),
-    ...(record.tpm ? { specimenBasis: record.tpm } : {}),
-  }
+  const year = Number(record.pby)
+  const referenceYear = record.pby && Number.isInteger(year) && year >= 1600 && year <= 2026 ? year : undefined
+  return pbdbOccurrenceOptionalFields(record, referenceYear)
 }
 
 for (const period of periods) {

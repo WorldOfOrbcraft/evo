@@ -5,6 +5,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url'
 import { createGunzip } from 'node:zlib'
 import { createInterface } from 'node:readline'
 import { deterministicGzip } from './archive-determinism.mjs'
+import { chunkBySourceBytes } from './chunk-by-source-bytes.mjs'
 import { summarizeExtensions } from './manifest-extension-utils.mjs'
 import { buildBacteriaLpsnSidecar } from './build-bacteria-lpsn-sidecar.mjs'
 import { buildVirusIctvSidecar } from './build-virus-ictv-sidecar.mjs'
@@ -308,24 +309,6 @@ function ndjsonBytes(records) {
   return Buffer.from(`${records.map((record) => JSON.stringify(record)).join('\n')}\n`, 'utf8')
 }
 
-function chunkBySourceBytes(records, limit = RESOURCE_PACK_SOURCE_LIMIT) {
-  const chunks = []
-  let current = []
-  let currentBytes = 0
-  for (const record of records) {
-    const bytes = Buffer.byteLength(JSON.stringify(record), 'utf8') + 1
-    if (current.length && currentBytes + bytes > limit) {
-      chunks.push(current)
-      current = []
-      currentBytes = 0
-    }
-    current.push(record)
-    currentBytes += bytes
-  }
-  if (current.length) chunks.push(current)
-  return chunks
-}
-
 function loadArchaeaLpsnCrosswalk(path) {
   const bytes = readFileSync(path)
   const snapshot = JSON.parse(bytes.toString('utf8'))
@@ -488,7 +471,7 @@ export function writeResourcePacks({ resourcePacksRoot, registryRoot, sourceMani
     } catch (error) {
       if (error.code !== 'ENOENT') throw error
     }
-    const files = chunkBySourceBytes(records).map((chunk, index) => {
+    const files = chunkBySourceBytes(records, RESOURCE_PACK_SOURCE_LIMIT).map((chunk, index) => {
       const name = `species-${String(index).padStart(3, '0')}.jsonl.gz`
       const source = ndjsonBytes(chunk)
       const compressed = Buffer.from(deterministicGzip(source, { level: 9 }))

@@ -1,3 +1,4 @@
+import { chunkBySourceBytes as splitBySourceBytes } from './chunk-by-source-bytes.mjs'
 import { createHash } from 'node:crypto'
 import { existsSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs'
 import { dirname, join, resolve } from 'node:path'
@@ -118,21 +119,7 @@ function loadCrosswalk(path, species) {
 }
 
 function chunkBySourceBytes(records) {
-  const chunks = []
-  let current = []
-  let currentBytes = 0
-  for (const record of records) {
-    const bytes = Buffer.byteLength(JSON.stringify(record), 'utf8') + 1
-    if (current.length && currentBytes + bytes > SOURCE_BYTE_LIMIT) {
-      chunks.push(current)
-      current = []
-      currentBytes = 0
-    }
-    current.push(record)
-    currentBytes += bytes
-  }
-  if (current.length) chunks.push(current)
-  return chunks
+  return splitBySourceBytes(records, SOURCE_BYTE_LIMIT)
 }
 
 export function buildFungiAuthoritySidecar({ packageRoot, crosswalkPath, descriptorPath, resourcePacksRoot = dirname(packageRoot) }) {

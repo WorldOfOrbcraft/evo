@@ -1,5 +1,6 @@
 import { existsSync, mkdirSync, writeFileSync } from 'node:fs'
 import { dirname, resolve } from 'node:path'
+import { normalizePbdbBaseOccurrence } from './pbdb-occurrence-fields.mjs'
 
 function argument(name, fallback = null) {
   const index = process.argv.indexOf(`--${name}`)
@@ -42,34 +43,7 @@ while (records.length < requestedLimit) {
   offset += page.length
 }
 
-const normalized = records.slice(0, requestedLimit).map((record) => ({
-  oid: record.oid ?? '',
-  tna: record.tna ?? '',
-  idn: [record.idg, record.ids].filter(Boolean).join(' '),
-  tid: record.tid ?? '',
-  rnk: record.rnk ?? 0,
-  lng: String(record.lng ?? ''),
-  lat: String(record.lat ?? ''),
-  eag: record.eag,
-  lag: record.lag,
-  ...(Number.isFinite(record.pln) && Number.isFinite(record.pla) ? { paleolng: record.pln, paleolat: record.pla } : {}),
-  ...(record.pm1 ? { paleoModelId: `pbdb:${record.pm1}` } : {}),
-  ...(record.gpl ? { plateId: String(record.gpl) } : {}),
-  ...(record.prc ? { coordinatePrecision: record.prc } : {}),
-  ...(record.gsc ? { geographicScale: record.gsc } : {}),
-  ...(record.rid ? { referenceId: record.rid } : {}),
-  ...(record.aut ? { referenceAuthor: record.aut } : {}),
-  ...(record.pby && Number.isFinite(Number(record.pby)) ? { referenceYear: Number(record.pby) } : {}),
-  ...(record.sfm ? { formation: record.sfm } : {}),
-  ...(record.smb ? { member: record.smb } : {}),
-  ...([record.lt1, record.la1, record.lt2, record.la2].filter(Boolean).length ? { lithology: [record.lt1, record.la1, record.lt2, record.la2].filter(Boolean).join('; ') } : {}),
-  ...(record.env ? { paleoenvironment: record.env } : {}),
-  ...(record.tpm ? { specimenBasis: record.tpm } : {}),
-  cid: record.cid ?? '',
-  oei: record.oei ?? '',
-  ...(record.cc2 ? { cc2: record.cc2 } : {}),
-  ...(record.stp ? { stp: record.stp } : {}),
-}))
+const normalized = records.slice(0, requestedLimit).map(normalizePbdbBaseOccurrence)
 
 mkdirSync(dirname(output), { recursive: true })
 writeFileSync(output, `${JSON.stringify(normalized, null, 2)}\n`)

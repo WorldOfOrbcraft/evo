@@ -4,6 +4,7 @@ import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { decodeWfoSource } from './wfo-source-codec.mjs'
 import { deterministicGzip } from './archive-determinism.mjs'
+import { chunkBySourceBytes } from './chunk-by-source-bytes.mjs'
 import { replaceOwnedExtensions, summarizeExtensions } from './manifest-extension-utils.mjs'
 
 const SCRIPT_PATH = fileURLToPath(import.meta.url)
@@ -18,28 +19,10 @@ function sha256(bytes) {
   return createHash('sha256').update(bytes).digest('hex')
 }
 
-function chunkRecords(records) {
-  const chunks = []
-  let chunk = []
-  let bytes = 0
-  for (const record of records) {
-    const size = Buffer.byteLength(JSON.stringify(record), 'utf8') + 1
-    if (chunk.length && bytes + size > SOURCE_LIMIT) {
-      chunks.push(chunk)
-      chunk = []
-      bytes = 0
-    }
-    chunk.push(record)
-    bytes += size
-  }
-  if (chunk.length) chunks.push(chunk)
-  return chunks
-}
-
 function writeShards(root, prefix, records, pathPrefix, rangeField) {
   mkdirSync(root, { recursive: true })
   const sorted = [...records].sort((left, right) => left[rangeField].localeCompare(right[rangeField]))
-  return chunkRecords(sorted).map((chunk, index) => {
+  return chunkBySourceBytes(sorted, SOURCE_LIMIT).map((chunk, index) => {
     const name = `${prefix}-${String(index).padStart(3, '0')}.jsonl.gz`
     const source = Buffer.from(`${chunk.map((record) => JSON.stringify(record)).join('\n')}\n`, 'utf8')
     const compressed = Buffer.from(deterministicGzip(source, { level: 9 }))

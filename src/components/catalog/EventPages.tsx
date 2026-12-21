@@ -2,7 +2,7 @@ import { lazy, Suspense, useEffect, useState } from 'react'
 import { eventOutlines, getEventOutline, type EventOutline } from '../../services/eventOutline'
 import { eventEvidence, eventEvidenceLoaded, loadEventEvidence, type EventEvidence } from '../../services/eventEvidence'
 import type { AppRoute } from '../../utils/routing'
-import type { ReferenceRecord } from '../../types'
+import { ReferenceList } from './ReferenceList'
 import { useI18n } from '../../i18n'
 import './CatalogPages.css'
 import { NodeReadingSections } from '../reading/NodeReadingSections'
@@ -27,24 +27,6 @@ function formatAge(age: number, present = 'Present'): string {
   if (age >= 1000) return `${(age / 1000).toFixed(2)} Ga`
   if (age < 1) return `${Math.round(age * 1000)} ka`
   return `${Number.isInteger(age) ? age : age.toFixed(1)} Ma`
-}
-
-function ReferenceList({ records }: { records: ReferenceRecord[] }) {
-  const { t } = useI18n()
-  return (
-    <div className="reference-list">
-      {records.map((reference, index) => (
-        <a key={reference.id} href={reference.url} target="_blank" rel="noreferrer">
-          <span>{String(index + 1).padStart(2, '0')}</span>
-          <div>
-            <strong>{reference.title}</strong>
-            <small>{Array.isArray(reference.authors) ? reference.authors.join('; ') : reference.authors} · {reference.publishedYear ?? t('n.d.')}{reference.version ? ` · v${reference.version}` : ''}{reference.accessedAt ? ` · ${t('accessed {date}', { date: reference.accessedAt })}` : ''}{reference.doi ? ` · DOI ${reference.doi}` : ''}</small>
-          </div>
-          {reference.url && <i>↗</i>}
-        </a>
-      ))}
-    </div>
-  )
 }
 
 export function EventPage({ id, onNavigate }: EventPageProps) {

@@ -17,7 +17,7 @@ import { loadMediaForEntity, runtimeDataUrl } from '../../data-client/staticData
 import { EvidenceIssueLink } from '../common/EvidenceIssueLink'
 import { useAppStore } from '../../store'
 import type { AppRoute } from '../../utils/routing'
-import type { ReferenceRecord } from '../../types'
+import { ReferenceList } from './ReferenceList'
 import type { MediaAsset } from '../../types/catalog'
 import { useI18n } from '../../i18n'
 import { localizedIntroductionText, localizedProfileText } from '../../i18n/profileText'
@@ -48,24 +48,6 @@ function explorerTaxonState(id: string | undefined): Record<string, string> {
   if (!id) return {}
   const profile = getTaxonProfile(id)
   return profile ? { profile: profile.id } : { taxon: id }
-}
-
-function ReferenceList({ records }: { records: ReferenceRecord[] }) {
-  const { t } = useI18n()
-  return (
-    <div className="reference-list">
-      {records.map((reference, index) => (
-        <a key={reference.id} href={reference.url} target="_blank" rel="noreferrer">
-          <span>{String(index + 1).padStart(2, '0')}</span>
-          <div>
-            <strong>{reference.title}</strong>
-            <small>{Array.isArray(reference.authors) ? reference.authors.join('; ') : reference.authors} · {reference.publishedYear ?? t('n.d.')}{reference.version ? ` · v${reference.version}` : ''}{reference.accessedAt ? ` · ${t('accessed {date}', { date: reference.accessedAt })}` : ''}{reference.doi ? ` · DOI ${reference.doi}` : ''}</small>
-          </div>
-          {reference.url && <i>↗</i>}
-        </a>
-      ))}
-    </div>
-  )
 }
 
 function DivergenceLedger({ profileId }: { profileId: string }) {

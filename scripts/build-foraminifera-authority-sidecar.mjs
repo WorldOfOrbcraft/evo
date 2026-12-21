@@ -1,3 +1,4 @@
+import { chunkBySourceBytes as splitBySourceBytes } from './chunk-by-source-bytes.mjs'
 import { createHash } from 'node:crypto'
 import { existsSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs'
 import { dirname, join, resolve } from 'node:path'
@@ -94,21 +95,7 @@ function loadCrosswalk(path, species) {
 }
 
 function chunkByBytes(records) {
-  const chunks = []
-  let current = []
-  let bytes = 0
-  for (const record of records) {
-    const recordBytes = Buffer.byteLength(JSON.stringify(record), 'utf8') + 1
-    if (current.length && bytes + recordBytes > SHARD_SOURCE_BYTE_LIMIT) {
-      chunks.push(current)
-      current = []
-      bytes = 0
-    }
-    current.push(record)
-    bytes += recordBytes
-  }
-  if (current.length) chunks.push(current)
-  return chunks
+  return splitBySourceBytes(records, SHARD_SOURCE_BYTE_LIMIT)
 }
 
 export function buildForaminiferaAuthoritySidecar({ packageRoot = DEFAULT_PACKAGE_ROOT, crosswalkPath = DEFAULT_CROSSWALK, descriptorPath = DEFAULT_DESCRIPTOR }) {

@@ -1,4 +1,5 @@
 import { createHash } from 'node:crypto'
+import { normalizePbdbBaseOccurrence } from './pbdb-occurrence-fields.mjs'
 
 export const TARGETED_PBDB_PAGE_SIZE = 5000
 export const TARGETED_PACKAGE_RECORD_LIMIT = 5000
@@ -14,34 +15,7 @@ export function numericOccurrenceId(value) {
 
 export function normalizePbdbOccurrence(record, packageId) {
   return {
-    oid: record.oid ?? '',
-    tna: record.tna ?? '',
-    idn: [record.idg, record.ids].filter(Boolean).join(' '),
-    tid: record.tid ?? '',
-    rnk: record.rnk ?? 0,
-    lng: String(record.lng ?? ''),
-    lat: String(record.lat ?? ''),
-    eag: record.eag,
-    lag: record.lag,
-    ...(Number.isFinite(record.pln) && Number.isFinite(record.pla) ? { paleolng: record.pln, paleolat: record.pla } : {}),
-    ...(record.pm1 ? { paleoModelId: `pbdb:${record.pm1}` } : {}),
-    ...(record.gpl ? { plateId: String(record.gpl) } : {}),
-    ...(record.prc ? { coordinatePrecision: record.prc } : {}),
-    ...(record.gsc ? { geographicScale: record.gsc } : {}),
-    ...(record.rid ? { referenceId: record.rid } : {}),
-    ...(record.aut ? { referenceAuthor: record.aut } : {}),
-    ...(record.pby && Number.isFinite(Number(record.pby)) ? { referenceYear: Number(record.pby) } : {}),
-    ...(record.sfm ? { formation: record.sfm } : {}),
-    ...(record.smb ? { member: record.smb } : {}),
-    ...([record.lt1, record.la1, record.lt2, record.la2].filter(Boolean).length
-      ? { lithology: [record.lt1, record.la1, record.lt2, record.la2].filter(Boolean).join('; ') }
-      : {}),
-    ...(record.env ? { paleoenvironment: record.env } : {}),
-    ...(record.tpm ? { specimenBasis: record.tpm } : {}),
-    cid: record.cid ?? '',
-    oei: record.oei ?? '',
-    ...(record.cc2 ? { cc2: record.cc2 } : {}),
-    ...(record.stp ? { stp: record.stp } : {}),
+    ...normalizePbdbBaseOccurrence(record),
     classification: Object.fromEntries([
       ['phylum', record.phl],
       ['class', record.cll],

@@ -3,6 +3,7 @@ import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { gunzipSync } from 'node:zlib'
 import { deterministicGzip } from './archive-determinism.mjs'
+import { chunkBySourceBytes } from './chunk-by-source-bytes.mjs'
 import {
   EXPECTED_AVES_SPECIES,
   EXPECTED_AVILIST_SPECIES,
@@ -85,24 +86,6 @@ function loadCrosswalk(path) {
   return { bytes, sourceBytes, snapshot, packageRecords }
 }
 
-function chunkBySourceBytes(records) {
-  const chunks = []
-  let current = []
-  let currentBytes = 0
-  for (const record of records) {
-    const bytes = Buffer.byteLength(JSON.stringify(record), 'utf8') + 1
-    if (current.length && currentBytes + bytes > SOURCE_BYTE_LIMIT) {
-      chunks.push(current)
-      current = []
-      currentBytes = 0
-    }
-    current.push(record)
-    currentBytes += bytes
-  }
-  if (current.length) chunks.push(current)
-  return chunks
-}
-
 function projectPackageRecord(record) {
   const base = {
     colId: record.colId,
@@ -139,7 +122,7 @@ function projectPackageRecord(record) {
 }
 
 function writeShards({ records, root, prefix, pathPrefix, withColRanges }) {
-  return chunkBySourceBytes(records).map((chunk, index) => {
+  return chunkBySourceBytes(records, SOURCE_BYTE_LIMIT).map((chunk, index) => {
     const name = `${prefix}-${String(index).padStart(3, '0')}.json.gz`
     const sourceBytes = Buffer.from(`${JSON.stringify(chunk)}\n`, 'utf8')
     const compressed = Buffer.from(deterministicGzip(sourceBytes, { level: 9 }))
