@@ -9,6 +9,7 @@ import { timeScaleUnits } from '../../services/geology'
 import { extinctionAnchor, extinctionOutlines, geologicalChronology, mergeExtinctionTimeline } from '../../services/extinctionTime'
 import { useI18n } from '../../i18n'
 import { buildRouteHash } from '../../utils/routing'
+import { OrbClimateLabLauncher } from './OrbClimateLabLauncher'
 
 const TIMELINE_HEIGHT = 132
 const PADDING_X = 8
@@ -220,6 +221,7 @@ export function GeoTimeline() {
           commitNow(age)
           if (age > PHANEROZOIC_TOTAL_MA) setScaleMode('earth')
         }}><option value="">{t('Jump to…')}</option>{eventOptions}</select></label>
+        <OrbClimateLabLauncher ageMa={displayedAge} />
       </div>
       <div className="timeline-scale-switch" role="group" aria-label={t('Timeline scale')}>
         <button aria-label={language === 'zh' ? '拉远地质时间轴' : 'Zoom out geological timeline'} onClick={() => changeZoom(0.5, zoomAnchor)}>−</button>

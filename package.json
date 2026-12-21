@@ -67,7 +67,7 @@
     "@capacitor/ios": "^8.5.0",
     "@capacitor/splash-screen": "^8.0.2",
     "@capacitor/status-bar": "^8.0.3",
-    "@dajiaohuang/orbcraft": "https://github.com/WorldOfOrbcraft/orbcraft/releases/download/v0.50.0/dajiaohuang-orbcraft-0.50.0.tgz",
+    "@dajiaohuang/orbcraft": "file:vendor/orbcraft-396ef1c9.tgz",
     "@duckdb/duckdb-wasm": "1.32.0",
     "@neondatabase/serverless": "^1.2.0",
     "d3": "^7.9.0",
@@ -78,16 +78,19 @@
   },
   "devDependencies": {
     "@capacitor/cli": "^8.5.0",
+    "@testing-library/react": "^16.3.2",
     "@types/d3": "^7.4.3",
     "@types/node": "^24.12.2",
     "@types/react": "~19.2.14",
     "@types/react-dom": "~19.2.3",
     "@vitejs/plugin-react": "^6.0.1",
     "ajv": "^8.20.0",
+    "jsdom": "^29.1.1",
     "playwright-core": "^1.57.0",
     "typescript": "~6.0.2",
     "vite": "^8.0.10",
     "vite-plugin-pwa": "^1.3.0",
+    "vitest": "^4.1.11",
     "yaml": "^2.9.1"
   }
 }
